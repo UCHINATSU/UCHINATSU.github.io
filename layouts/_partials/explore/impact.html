@@ -1,5 +1,4 @@
 {{ $ja := eq .Language.Lang "ja" }}
-{{ $lang := cond $ja "ja" "en" }}
 {{ $impact := site.Data.impact }}
 {{ $papers := where site.Data.researchmap.papers "doi" "ne" "" }}
 <section class="stats impact-reach" id="social-reach">
@@ -18,6 +17,7 @@
 <section class="stats impact-papers" id="impact">
 <h2>{{ if $ja }}論文への社会的な反響{{ else }}Societal impact of publications{{ end }}</h2>
 {{ $score := 0 }}{{ $nScore := 0 }}{{ $news := 0 }}{{ $nNews := 0 }}{{ $x := 0 }}{{ $nX := 0 }}{{ $policy := 0 }}{{ $nPolicy := 0 }}
+{{ $views := 0 }}{{ $nViews := 0 }}{{ $springer := 0 }}{{ $nSpringer := 0 }}{{ $roundTo := 1 }}{{ $repoViews := 0 }}{{ $nRepoViews := 0 }}{{ $pdf := 0 }}{{ $nPdf := 0 }}{{ $readers := 0 }}{{ $nReaders := 0 }}
 {{ range $papers }}
 {{ $entry := index $impact.papers (lower .doi) | default dict }}
 {{ $publisher := $entry.publisher | default dict }}{{ $altmetric := $entry.altmetric | default dict }}
@@ -27,6 +27,23 @@
 {{ if isset $mentions "news" }}{{ $news = add $news $mentions.news }}{{ $nNews = add $nNews 1 }}{{ end }}
 {{ if isset $mentions "x" }}{{ $x = add $x $mentions.x }}{{ $nX = add $nX 1 }}{{ end }}
 {{ if isset $mentions "policy" }}{{ $policy = add $policy $mentions.policy }}{{ $nPolicy = add $nPolicy 1 }}{{ end }}
+{{ $repository := $entry.repository | default dict }}
+{{ if isset $publisher "views" }}{{ $views = add $views $publisher.views }}{{ $nViews = add $nViews 1 }}{{ end }}
+{{ with $publisher.accesses }}
+  {{ $access := lower (replace (printf "%v" .) "," "") }}
+  {{ if findRE "^[0-9]+$" $access }}
+    {{ $springer = add $springer (int $access) }}{{ $nSpringer = add $nSpringer 1 }}
+  {{ else if findRE "^[0-9]+([.][0-9]+)?[km]$" $access }}
+    {{ $scale := cond (in $access "k") 1000 1000000 }}
+    {{ $number := replaceRE "[km]$" "" $access }}
+    {{ $springer = add $springer (int (mul (float $number) $scale)) }}{{ $nSpringer = add $nSpringer 1 }}
+    {{ if gt $scale $roundTo }}{{ $roundTo = $scale }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ if isset $repository "views" }}{{ $repoViews = add $repoViews $repository.views }}{{ $nRepoViews = add $nRepoViews 1 }}{{ end }}
+{{ if isset $repository "pdf" }}{{ $pdf = add $pdf $repository.pdf }}{{ $nPdf = add $nPdf 1 }}{{ end }}
+{{ if isset $altmetric "mendeley" }}{{ $readers = add $readers $altmetric.mendeley }}{{ $nReaders = add $nReaders 1 }}
+{{ else if isset $publisher "mendeley" }}{{ $readers = add $readers $publisher.mendeley }}{{ $nReaders = add $nReaders 1 }}{{ end }}
 {{ end }}
 <div class="impact-overview" id="altmetric-summary">
 <div><span>{{ if $ja }}Altmetric スコア合計{{ else }}Total Altmetric score{{ end }}</span><b>{{ if $nScore }}{{ lang.FormatNumberCustom 0 $score }}{{ else }}—{{ end }}</b><small>{{ $nScore }}/{{ len $papers }} {{ if $ja }}論文の確認値{{ else }}papers verified{{ end }}</small></div>
@@ -34,30 +51,13 @@
 <div><span>{{ if $ja }}SNS（X）での言及{{ else }}Social mentions (X){{ end }}</span><b>{{ if $nX }}{{ lang.FormatNumberCustom 0 $x }}{{ else }}—{{ end }}</b><small>{{ if $nX }}{{ $nX }} {{ if $ja }}論文で確認{{ else if eq $nX 1 }}paper verified{{ else }}papers verified{{ end }}{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
 <div><span>{{ if $ja }}政策文書での言及{{ else }}Policy document mentions{{ end }}</span><b>{{ if $nPolicy }}{{ lang.FormatNumberCustom 0 $policy }}{{ else }}—{{ end }}</b><small>{{ if $nPolicy }}{{ $nPolicy }} {{ if $ja }}論文で確認{{ else if eq $nPolicy 1 }}paper verified{{ else }}papers verified{{ end }}{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
 </div>
-<p class="explain">{{ if $ja }}DOIのある論文{{ len $papers }}件のうち、数値を確認できた論文のみを集計した参考値です（確認日は論文によって異なります）。<a href="https://www.altmetric.com/">Altmetric</a>のスコアは各論文の単純合計で、著者全体に対する公式スコアではありません。言及数は確認できた情報のみの合計（情報源の重複を含む場合があります）。未取得の論文・言及数は0として扱いません。出典・確認時点は下の論文一覧を参照してください。{{ else }}Aggregates use only verified values among {{ len $papers }} DOI-linked publications, with snapshot dates varying by paper. The sum of individual <a href="https://www.altmetric.com/">Altmetric</a> scores is not an official author-level score. Mention counts sum verified values only and may include repeated sources. Missing values are not treated as zero. See sources and snapshot dates in the publication list below.{{ end }}</p>
-<h3 class="impact-usage-heading">{{ if $ja }}論文の閲覧・ダウンロード・読者数{{ else }}Publication usage and readership{{ end }}</h3>
-<p class="explain">{{ if $ja }}計測元によって指標の定義が異なるため、閲覧数・ダウンロード関連指標は合算しません。— は未取得・非公開を示し、0件とは異なります。{{ else }}Usage measures differ by provider and are not summed. — denotes unavailable data, not zero.{{ end }}</p>
-<div class="impact-list">
-{{ range $papers }}
-{{ $data := index $impact.papers (lower .doi) | default dict }}
-{{ $pub := $data.publisher | default dict }}
-{{ $res := $data.repository | default dict }}
-{{ $alt := $data.altmetric | default dict }}
-<article class="impact-paper">
-<div class="impact-paper-title"><a href="https://doi.org/{{ .doi }}">{{ index .title $lang | default .title.en }}</a><small>{{ .year }} · {{ index .venue $lang | default .venue.en }}</small></div>
-<div class="impact-paper-metrics">
-<div class="impact-value"><span class="impact-label">{{ if and (not (isset $pub "views")) (not (isset $res "views")) (isset $pub "accesses") }}{{ if $ja }}閲覧・DL合算{{ else }}Combined accesses{{ end }}{{ else }}{{ if $ja }}閲覧数{{ else }}Article views{{ end }}{{ end }}</span><b>{{ if isset $pub "views" }}{{ lang.FormatNumberCustom 0 $pub.views }}{{ else if isset $res "views" }}{{ lang.FormatNumberCustom 0 $res.views }}{{ else if isset $pub "accesses" }}{{ $pub.accesses }}{{ else }}—{{ end }}</b><small>{{ if isset $pub "views" }}Taylor &amp; Francis{{ else if isset $res "views" }}HUSCAP{{ else if isset $pub "accesses" }}Springer Nature{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
-<div class="impact-value"><span class="impact-label">{{ if $ja }}PDF閲覧・ダウンロード{{ else }}PDF views/downloads{{ end }}</span><b>{{ if isset $res "pdf" }}{{ lang.FormatNumberCustom 0 $res.pdf }}{{ else }}—{{ end }}</b><small>{{ if isset $res "pdf" }}HUSCAP{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
-<div class="impact-value"><span class="impact-label">{{ if $ja }}Mendeley読者{{ else }}Mendeley readers{{ end }}</span><b>{{ if isset $alt "mendeley" }}{{ lang.FormatNumberCustom 0 $alt.mendeley }}{{ else if isset $pub "mendeley" }}{{ lang.FormatNumberCustom 0 $pub.mendeley }}{{ else }}—{{ end }}</b><small>{{ if isset $alt "mendeley" }}Altmetric · {{ $alt.date }}{{ else if isset $pub "mendeley" }}{{ if $ja }}公開統計{{ else }}Public metrics{{ end }}{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
+<p class="explain">{{ if $ja }}DOIのある論文{{ len $papers }}件のうち、数値を確認できた論文のみを集計した参考値です（確認日は論文によって異なります）。<a href="https://www.altmetric.com/">Altmetric</a>のスコアは各論文の単純合計で、著者全体に対する公式スコアではありません。言及数は確認できた情報のみの合計（情報源の重複を含む場合があります）。未取得の論文・言及数は0として扱いません。{{ else }}Aggregates use only verified values among {{ len $papers }} DOI-linked publications, with snapshot dates varying by paper. The sum of individual <a href="https://www.altmetric.com/">Altmetric</a> scores is not an official author-level score. Mention counts sum verified values only and may include repeated sources. Missing values are not treated as zero.{{ end }}</p>
+<h3 class="impact-usage-heading">{{ if $ja }}論文の閲覧・ダウンロード・読者数（合計）{{ else }}Publication usage and readership totals{{ end }}</h3>
+<div class="impact-overview" id="usage-summary">
+<div><span>{{ if $ja }}論文閲覧数{{ else }}Article views{{ end }}<br>Taylor &amp; Francis</span><b>{{ if $nViews }}{{ lang.FormatNumberCustom 0 $views }}{{ else }}—{{ end }}</b><small>{{ $nViews }}/{{ len $papers }} {{ if $ja }}論文の確認値{{ else }}papers verified{{ end }}</small></div>
+<div><span>{{ if $ja }}閲覧・DL合算{{ else }}Combined accesses{{ end }}<br>Springer Nature</span><b>{{ if $nSpringer }}{{ if gt $roundTo 1 }}{{ if $ja }}約{{ else }}≈{{ end }}{{ lang.FormatNumberCustom 0 (mul (math.Round (div (float $springer) (float $roundTo))) $roundTo) }}{{ else }}{{ lang.FormatNumberCustom 0 $springer }}{{ end }}{{ else }}—{{ end }}</b><small>{{ $nSpringer }}/{{ len $papers }} {{ if $ja }}論文の確認値{{ else }}papers verified{{ end }}</small></div>
+<div><span>{{ if $ja }}PDF閲覧・ダウンロード{{ else }}PDF views/downloads{{ end }}<br>HUSCAP</span><b>{{ if $nPdf }}{{ lang.FormatNumberCustom 0 $pdf }}{{ else }}—{{ end }}</b><small>{{ $nPdf }}/{{ len $papers }} {{ if $ja }}論文の確認値{{ else }}papers verified{{ end }}{{ if $nRepoViews }}<br>{{ if $ja }}アイテム閲覧{{ else }}Item views{{ end }}: {{ lang.FormatNumberCustom 0 $repoViews }}（{{ $nRepoViews }}/{{ len $papers }}）{{ end }}</small></div>
+<div><span>{{ if $ja }}Mendeley読者数合計{{ else }}Total Mendeley readers{{ end }}</span><b>{{ if $nReaders }}{{ lang.FormatNumberCustom 0 $readers }}{{ else }}—{{ end }}</b><small>{{ $nReaders }}/{{ len $papers }} {{ if $ja }}論文の確認値{{ else }}papers verified{{ end }}</small></div>
 </div>
-<div class="impact-sources">
-{{ with $pub.source }}<a href="{{ . }}">{{ if eq $pub.kind "springer" }}Springer Nature{{ else }}Taylor &amp; Francis{{ end }} ↗</a> <span>{{ $pub.date }}{{ if eq $pub.kind "taylor" }} · {{ if $ja }}検索時点の参考値{{ else }}Search snapshot{{ end }}{{ end }}</span>{{ with $pub.accesses }}<span class="impact-combined">{{ if $ja }}閲覧・DL合算（Accesses）{{ else }}Combined views/downloads (Accesses){{ end }}: <b>{{ . }}</b></span>{{ end }}{{ end }}
-{{ with $res.source }}<a href="{{ . }}">HUSCAP ↗</a> <span>{{ $res.date }}{{ if isset $pub "views" }} · {{ if $ja }}アイテム閲覧{{ else }}Item views{{ end }} {{ $res.views }}{{ end }}</span>{{ end }}
-{{ with $alt.source }}<a href="{{ . }}">Altmetric ↗</a> <span>{{ $alt.date }} · {{ if $ja }}言及・読者の確認時点{{ else }}Attention/readership snapshot{{ end }}</span>{{ end }}
-{{ if and (not $pub) (not $res) }}<span>{{ if $ja }}出版社・リポジトリの数値未取得{{ else }}Publisher/repository usage not yet available{{ end }}</span>{{ end }}
-</div>
-</article>
-{{ end }}
-</div>
-<p class="explain">{{ if $ja }}Springer NatureのAccessesは閲覧とダウンロードを合わせた概数です。HUSCAPのPDF閲覧・DLはファイル閲覧回数であり、ダウンロードのみの件数ではありません。Mendeley読者数はAltmetricスコアに含まれません。{{ else }}Springer Nature Accesses are approximate combined views and downloads. HUSCAP PDF views/downloads measure file access, not downloads alone. Mendeley readership does not contribute to the Altmetric score.{{ end }}</p>
+<p class="explain">{{ if $ja }}閲覧・ダウンロード関連指標は計測元ごとに集計しています。Springer NatureのAccessesは閲覧とダウンロードを合わせた概数、HUSCAPのPDF閲覧・DLはファイル閲覧回数であり、いずれもダウンロードのみの件数ではありません。Mendeley読者数は論文ごとの確認値の合計で、重複する読者を含みます。Altmetricスコアには含まれません。— は未取得・非公開を示します。{{ else }}Usage totals are grouped by provider. Springer Nature Accesses are approximate combined views and downloads; HUSCAP PDF views/downloads measure file accesses, not downloads alone. Mendeley readership is summed across papers and may count the same reader more than once; it does not contribute to the Altmetric score. — denotes unavailable data.{{ end }}</p>
 </section>

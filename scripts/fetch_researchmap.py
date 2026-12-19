@@ -451,7 +451,7 @@ def fetch_all_items(member, rmtype):
         try:
             j = fetch_json(f"{API.format(member)}/{rmtype}?limit=1000&start={start}")
         except Exception:
-            return None if start == 1 else items
+            return None
         batch = None
         if isinstance(j, dict):
             batch = j.get("items")
@@ -460,7 +460,10 @@ def fetch_all_items(member, rmtype):
                 batch = (g[0].get("items") if g else []) or []
         elif isinstance(j, list):
             batch = j
-        batch = batch or []
+        if not isinstance(batch, list) or any(not isinstance(i, dict) for i in batch):
+            return None
+        if batch and items and batch[0].get("@id") == items[0].get("@id"):
+            return None
         items += batch
         if len(batch) < 1000:
             return items
@@ -485,9 +488,8 @@ def build_profile(root_json, merged):
         "bio": ml(root_json.get("profile")),
     }
     degrees = root_json.get("degrees") or []
-    if degrees:
-        d = degrees[0] if isinstance(degrees, list) else degrees
-        profile["degree"] = ml(d.get("degree_name") if isinstance(d, dict) else d)["ja"]
+    if isinstance(degrees, dict):
+        degrees = [degrees]
     affs = root_json.get("affiliations") or []
     if affs:
         a = affs[0]
@@ -500,6 +502,31 @@ def build_profile(root_json, merged):
     # 現職は経歴の先頭からも補完できる
     if not profile["affiliation"]["ja"] and merged.get("career"):
         profile["affiliation"] = merged["career"][0]["title"]
+    profile["modified"] = root_json.get("rm:modified", "")
+    profile["rmid"] = root_json.get("rm:user_id", "")
+    if root_json.get("display_name_kana") == "disclosed":
+        profile["kana"] = " ".join(root_json.get(k, {}).get("ja-Kana", "") for k in ("family_name","given_name")).strip()
+    profile["email"] = root_json.get("contact_point", "") if root_json.get("display_contact_point") == "disclosed" else ""
+    profile["erad"] = (root_json.get("identifiers", {}).get("erad_id") or [""])[0] if root_json.get("display_erad_id") == "disclosed" else ""
+    profile["extra"] = []
+    for a in affs[1:]:
+        if a.get("display_affiliation") == "disclosed":
+            keys = ["affiliation", "section"] + (["job"] if a.get("display_job") == "disclosed" else [])
+            profile["extra"].append({lang:" ".join(filter(None,(ml(a.get(k))[lang] for k in keys))) for lang in ("ja","en")})
+    profile["degreeFull"] = {}
+    for d in degrees:
+        if d.get("display_degree") != "disclosed":
+            continue
+        profile["degree"] = ml(d.get("degree"))["ja"]
+        for lang in ("ja","en"):
+            dt = d.get("degree_date","")
+            if lang == "ja" and re.fullmatch(r"[0-9]{4}-[0-9]{2}",dt):
+                dt = dt[:4]+"年"+str(int(dt[5:]))+"月"
+            detail = " ".join(filter(None,[dt,ml(d.get("degree_institution"))[lang]]))
+            profile["degreeFull"][lang] = ml(d.get("degree"))[lang]+(("（"+detail+"）" if lang=="ja" else " ("+detail+")") if detail else "")
+        break
+    urls = {x.get("label"):x.get("@id","") for x in root_json.get("see_also",[])}
+    profile["lab"] = {"ja":urls.get("url",""), "en":urls.get("url_en",urls.get("url",""))}
     return profile
 
 
@@ -654,7 +681,9 @@ def main():
             j = fetch_json(API.format(member))
         except Exception as e:
             print(f"[warn] {member}: API に到達できませんでした ({e})。今回は既存データのまま終了します。")
-            return 0
+            return 1
+        if j.get("permalink") != member or not j.get("@graph"):
+            raise ValueError("researchmap の応答を確認できないため前回のデータを保持します。")
         if member == PRIMARY:
             root_primary = j
         root_graph = j.get("@graph") or []
@@ -662,10 +691,14 @@ def main():
         # 種別ごとに全件取得(rootは件数上限で切れるため)。失敗した種別はrootの内容で代用
         full_graph = []
         for rmtype in SECTION_MAP:
-            items = fetch_all_items(member, rmtype)
-            if items is None:
-                sec = next((s for s in root_graph if s.get("@type") == rmtype), None)
-                items = (sec or {}).get("items") or []
+            sec = next((s for s in root_graph if s.get("@type") == rmtype), None)
+            items = (sec or {}).get("items") or []
+            if len(items) >= 20 or (sec and int(sec.get("total_items") or 0) > len(items)):
+                full = fetch_all_items(member, rmtype)
+                if not full or len(full) < int(sec.get("total_items") or 0) or not {i["@id"] for i in items}.issubset({i["@id"] for i in full}):
+                    raise ValueError(f"{rmtype} の全件取得に失敗しました。前回のデータを保持します。")
+                items = full
+            items = [i for i in items if i.get("display","disclosed") == "disclosed"]
             full_graph.append({"@type": rmtype, "items": items})
             if items and rmtype not in raw_samples:
                 raw_samples[rmtype] = items[0]
@@ -728,7 +761,7 @@ def main():
                 break
         except Exception:
             continue
-    else:
+    if PHOTO_SYNC and not (STATIC_IMG / "profile.jpg").is_file():
         print("[warn] 顔写真が取得できませんでした。既存の写真を使います。")
 
     # ---- ワードクラウド ----
@@ -751,6 +784,8 @@ def main():
                 links.update(json.loads(prof_path.read_text()).get("links", {}))
             except Exception:
                 pass
+        orcid = (root_primary.get("identifiers",{}).get("orc_id") or [""])[0]
+        links["orcid"] = "https://orcid.org/"+orcid if orcid and root_primary.get("display_orc_id")=="disclosed" else ""
         profile["links"] = links
         prof_path.write_text(json.dumps(profile, ensure_ascii=False, indent=1), encoding="utf-8")
     seen_path.write_text(json.dumps(sorted(seen), ensure_ascii=False, indent=0), encoding="utf-8")

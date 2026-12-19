@@ -1,95 +1,65 @@
 <!DOCTYPE html>
-<html lang="{{ .Language.LanguageCode }}">
+{{- $lang := .Language.Lang -}}
+{{- $ja := eq $lang "ja" -}}
+{{- $p := site.Data.profile -}}
+{{- $root := cond $ja "/" "/en/" -}}
+<html lang="{{ $lang }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-{{- $lang := .Language.Lang -}}
-{{- $siteTitle := cond (eq $lang "ja") site.Params.site_title_ja site.Params.site_title_en -}}
-<title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ $siteTitle }}</title>
-<meta name="description" content="{{ with site.Data.profile }}{{ index .bio $lang | truncate 120 }}{{ end }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ index $p.name $lang }} | {{ if $ja }}北海道大学{{ else }}Hokkaido University{{ end }}</title>
+<meta name="description" content="{{ index $p.bio $lang | truncate 150 }}">
+{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+<link rel="icon" href="/portal/mark.svg">
+<link rel="stylesheet" href="/portal/profile.css?v=1">
+<script defer src="/portal/profile.js?v=1"></script>
 </head>
-<body>
-
+<body id="top">
+<a class="skip" href="#main">{{ if $ja }}本文へ{{ else }}Skip to content{{ end }}</a>
+<div class="frame">
 <header>
-  <div class="tabbar">
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-label="{{ if eq $lang "ja" }}メニュー{{ else }}Menu{{ end }}">☰</button>
-    <div class="tabbar-in" id="tabbar-in">
-      {{- $cur := .RelPermalink -}}
-      {{- range $item := slice
-            (dict "key" "home" "url" "/")
-            (dict "key" "research" "url" "/research/")
-            (dict "key" "news" "url" "/news/")
-            (dict "key" "activities" "url" "/activities/") }}
-        {{- $u := relLangURL $item.url }}
-        <a href="{{ $u }}"{{ if eq $cur $u }} class="active"{{ end }}>{{ i18n $item.key }}</a>
-      {{- end }}
-      {{- range $t := slice
-            (dict "key" "career" "label" "career")
-            (dict "key" "education" "label" "education")
-            (dict "key" "committees" "label" "committees")
-            (dict "key" "awards" "label" "awards")
-            (dict "key" "papers" "label" "papers")
-            (dict "key" "misc" "label" "misc")
-            (dict "key" "presentations" "label" "presentations")
-            (dict "key" "teaching" "label" "teaching_short")
-            (dict "key" "memberships" "label" "memberships")
-            (dict "key" "projects" "label" "projects_short")
-            (dict "key" "social" "label" "social")
-            (dict "key" "media" "label" "media") }}
-        {{- $u := relLangURL (printf "/%s/" $t.key) }}
-        <a href="{{ $u }}"{{ if eq $cur $u }} class="active"{{ end }}>{{ i18n $t.label }}</a>
-      {{- end }}
-      <span class="tab-lang">
-        {{- range .AllTranslations }}
-          <a href="{{ .RelPermalink }}"{{ if eq .Language.Lang $lang }} class="active"{{ end }}>{{ .Language.LanguageName }}</a>
-        {{- end }}
-      </span>
-    </div>
-  </div>
+<div class="cap">
+<a class="brand" href="{{ $root }}"><img src="/portal/mark.svg" width="38" height="36" alt="">Natsuo Okada</a>
+<div class="tools">
+<a class="source" href="https://researchmap.jp/okada_n">researchmap<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 4h7v7m0-7L9 15m1-10H4v15h15v-6"/></svg></a>
+<svg class="globe" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+{{ range .AllTranslations }}<a class="language" lang="{{ .Language.Lang }}" href="{{ .RelPermalink }}" {{ if eq .Language.Lang $lang }}aria-current="page"{{ end }}>{{ if eq .Language.Lang "ja" }}日本語{{ else }}English{{ end }}</a>{{ end }}
+</div>
+</div>
+<div class="cover">
+<img class="portrait" src="/img/profile.jpg" alt="{{ index $p.name $lang }}" width="122" height="146">
+<div class="intro">
+<h1>{{ index $p.name $lang }}</h1>
+<div class="reading">{{ if $ja }}{{ $p.kana }}<span>{{ $p.name.en }}</span>{{ else }}{{ $p.name.ja }}{{ end }}</div>
+<p>{{ if $ja }}北海道大学 大学院工学研究院{{ else }}Hokkaido University, Graduate School of Engineering{{ end }}<b>{{ index $p.job_title $lang }}</b></p>
+</div>
+{{ with $p.modified }}<div class="modified">{{ if $ja }}更新日{{ else }}Updated{{ end }} <time datetime="{{ . }}">{{ $dt := time.AsTime . }}{{ ($dt.Add (time.ParseDuration "9h")).Format "2006/01/02" }}</time></div>{{ end }}
+</div>
+<nav class="tabs" aria-label="{{ if $ja }}メインメニュー{{ else }}Main menu{{ end }}">
+{{ range $i,$it := slice (slice "" "ホーム" "Home" "M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10") (slice "research/" "研究内容" "Research" "M9 3h6M10 3v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8") (slice "#papers" "研究業績" "Publications" "M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h6") (slice "#projects" "研究課題" "Projects" "M3 6h7l2 2h9v12H3zM3 11h18") (slice "news/" "お知らせ" "News" "M4 10h4l12-5v14L8 14H4zm3 4 2 6h3l-2-5") }}
+<a href="{{ $root }}{{ index $it 0 }}" {{ if or (and (eq $i 0) $.IsHome) (and (ne $i 0) (eq $.RelPermalink (print $root (index $it 0)))) }}aria-current="page"{{ end }}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ index $it 3 }}"/></svg>{{ if $ja }}{{ index $it 1 }}{{ else }}{{ index $it 2 }}{{ end }}</a>
+{{ end }}
+{{ with site.Data.activities }}<a href="{{ $root }}activities/">{{ if $ja }}活動記録{{ else }}Activities{{ end }}</a>{{ end }}
+</nav>
 </header>
-
-<main>
-{{ block "main" . }}{{ end }}
-</main>
-
-<footer>
-  <div class="footer-in">
-    <div>&copy; {{ now.Year }} {{ site.Params.copyright }} <span id="vcount" style="display:none;margin-left:14px;"></span></div>
-    <div>{{ with site.Data.profile }}{{ index .affiliation $lang }}{{ end }}</div>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var btn = document.getElementById("menu-btn");
-  var bar = document.getElementById("tabbar-in");
-  if (btn && bar) {
-    btn.addEventListener("click", function(){
-      var open = bar.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
-})();
-(function(){
-  // 訪問者カウンター(自前のCloudflare Workerに接続。同一訪問中は1カウント)
-  var el = document.getElementById("vcount");
-  if (!el || !window.fetch) return;
-  var base = "https://visit-counter.natsuookada01.workers.dev";
-  var counted = false;
-  try { counted = !!sessionStorage.getItem("vc"); } catch(e) {}
-  fetch(counted ? base + "/" : base + "/up").then(function(r){ return r.json(); }).then(function(d){
-    try { sessionStorage.setItem("vc", "1"); } catch(e) {}
-    if (d && typeof d.count === "number") {
-      el.textContent = "Visitors: " + d.count.toLocaleString();
-      el.style.display = "";
-    }
-  }).catch(function(){});
-})();
-</script>
+{{ $sections := slice (slice "basic" "基本情報" "Profile") (slice "keywords" "研究キーワード" "Research interests") (slice "fields" "研究分野" "Research areas") (slice "career" "経歴" "Experience") (slice "education" "学歴" "Education") (slice "committees" "委員歴" "Committee memberships") (slice "awards" "受賞" "Awards") (slice "papers" "論文" "Papers") (slice "misc" "MISC" "Miscellaneous") (slice "presentations" "講演・口頭発表等" "Presentations") (slice "teaching" "担当経験のある科目（授業）" "Teaching experience") (slice "memberships" "所属学協会" "Professional memberships") (slice "projects" "共同研究・競争的資金等の研究課題" "Research projects and grants") (slice "social" "社会貢献活動" "Social contributions") (slice "media" "メディア報道" "Media coverage") }}
+{{ .Store.Set "sections" $sections }}
+<div class="columns">
+<aside>
+<details id="index" open>
+<summary><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/></svg>{{ if $ja }}項目一覧{{ else }}Contents{{ end }}</summary>
+<nav>
+{{ range $sections }}
+{{ $key := index . 0 }}{{ $items := index site.Data.researchmap $key }}
+{{ if or (eq $key "basic") $items }}
+<a data-id="{{ $key }}" {{ if and $.IsHome (eq $key "basic") }}aria-current="location"{{ end }} href="{{ $root }}#{{ $key }}"><span>{{ if $ja }}{{ index . 1 }}{{ else }}{{ index . 2 }}{{ end }}</span>{{ with $items }}<small>{{ len . }}</small>{{ end }}</a>
+{{ end }}{{ end }}
+</nav>
+</details>
+</aside>
+<main id="main" class="{{ if not .IsHome }}inner{{ end }}">{{ block "main" . }}{{ end }}</main>
+</div>
+<footer><span>© {{ now.Year }} Natsuo Okada <span id="vcount" hidden></span></span><a href="https://researchmap.jp/okada_n">{{ if $ja }}研究者情報の出典{{ else }}Source{{ end }}　researchmap</a><a href="#top">{{ if $ja }}ページ上部へ{{ else }}Back to top{{ end }}</a></footer>
+</div>
 </body>
 </html>

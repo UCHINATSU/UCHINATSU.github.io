@@ -4,8 +4,8 @@
   "ja": "岡田 夏男",
   "en": "Natsuo Okada"
  },
- "kana": "",
- "degree": "",
+ "kana": "オカダ ナツオ",
+ "degree": "博士（工学）",
  "affiliation": {
   "ja": "北海道大学 大学院工学研究院 環境循環システム部門 資源マネージメント研究室",
   "en": "Hokkaido University Graduate School of Engineering, Division of Sustainable Resources Engineering, Resource Management Laboratory"
@@ -23,5 +23,23 @@
   "orcid": "https://orcid.org/0000-0002-9412-2687",
   "x": "https://x.com/NOkadamining",
   "linkedin": "https://www.linkedin.com/in/natsuo-okada-04247535a/"
+ },
+ "degreeFull": {
+  "ja": "博士（工学）（2025年3月 北海道大学）",
+  "en": "Ph.D. in Engineering (March 2025, Hokkaido University)"
+ },
+ "extra": [
+  {
+   "ja": "北海道大学 大学院工学研究院 環境循環システム部門 グローバル開発情報学研究室 助教",
+   "en": "Hokkaido University Graduate School of Engineering, Division of Sustainable Resources Engineering, Global Development Informatics Laboratory Assistant Professor"
+  }
+ ],
+ "email": "okadan@eng.hokudai.ac.jp",
+ "erad": "51022446",
+ "rmid": "R000047492",
+ "modified": "2026-12-18T19:10:37Z",
+ "lab": {
+  "ja": "https://resource-management.eng.hokudai.ac.jp/jpn/",
+  "en": "https://resource-management.eng.hokudai.ac.jp/"
  }
 }

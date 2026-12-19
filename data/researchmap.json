@@ -1090,6 +1090,151 @@
  ],
  "presentations": [
   {
+   "id": "https://api.researchmap.jp/okada_n/presentations/55568990",
+   "title": {
+    "ja": "Offline Small Language Models for Mining Data Intelligence: Latency Decomposition, Multi-Level Quantization and Classical Forecasting on Commodity Hardware",
+    "en": "Offline Small Language Models for Mining Data Intelligence: Latency Decomposition, Multi-Level Quantization and Classical Forecasting on Commodity Hardware"
+   },
+   "venue": {
+    "ja": "17th ISAJ Annual Symposium",
+    "en": "17th ISAJ Annual Symposium"
+   },
+   "authors": {
+    "ja": "Yash Gupta, Natsuo Okada, Debashish Chakravarty, Youhei Kawamura",
+    "en": "Yash Gupta, Natsuo Okada, Debashish Chakravarty, Youhei Kawamura"
+   },
+   "start": "2026-12-14",
+   "end": "",
+   "year": 2026,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/presentations/55546491",
+   "title": {
+    "ja": "Tamper-Evident Environmental Compliance Records for Mining: A Permissioned Blockchain Shared by Operators, Verifiers and Regulators",
+    "en": "Tamper-Evident Environmental Compliance Records for Mining: A Permissioned Blockchain Shared by Operators, Verifiers and Regulators"
+   },
+   "venue": {
+    "ja": "17th ISAJ Annual Symposium",
+    "en": "17th ISAJ Annual Symposium"
+   },
+   "authors": {
+    "ja": "Subham Sarkar, Natsuo Okada, Fidelis Suorineni, Debashish Chakravarty, Youhei Kawamura",
+    "en": "Subham Sarkar, Natsuo Okada, Fidelis Suorineni, Debashish Chakravarty, Youhei Kawamura"
+   },
+   "start": "2026-12-14",
+   "end": "",
+   "year": 2026,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/presentations/55499217",
+   "title": {
+    "ja": "民間航空路線を活用した高頻度赤潮モニタリングに向けた細胞密度推定モデルの構築",
+    "en": "Development of a Cell Density Estimation Model for High-Frequency Red Tide Monitoring Using Commercial Airline Routes"
+   },
+   "venue": {
+    "ja": "令和8年度日本水産学会北海道支部大会",
+    "en": "2026 Hokkaido Branch Meeting, Japanese Society of Fisheries Science"
+   },
+   "authors": {
+    "ja": "武井大樹, 高木力, 菅原昌大, 澤登笙, 松野孝平, 川村洋平, 岡田夏男, 小嶋雅之, 糸田拓馬, 笠井亮秀",
+    "en": "武井大樹, 高木力, 菅原昌大, 澤登笙, 松野孝平, 川村洋平, 岡田夏男, 小嶋雅之, 糸田拓馬, 笠井亮秀"
+   },
+   "start": "2026-12-12",
+   "end": "",
+   "year": 2026,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/presentations/54990405",
+   "title": {
+    "ja": "A Web-Based Digital Twin Integrating Surface, Geological, and Groundwater Data for Abandoned Mine Management",
+    "en": "A Web-Based Digital Twin Integrating Surface, Geological, and Groundwater Data for Abandoned Mine Management"
+   },
+   "venue": {
+    "ja": "The 2026 AGU Annual Meeting",
+    "en": "The 2026 AGU Annual Meeting"
+   },
+   "authors": {
+    "ja": "浜口怜子, 富山眞吾, 有馬孝彦, 濱井昂弥, 古谷尚稔, 岡田夏男, 大友陽子, 川村洋平",
+    "en": "浜口怜子, 富山眞吾, 有馬孝彦, 濱井昂弥, 古谷尚稔, 岡田夏男, 大友陽子, 川村洋平"
+   },
+   "start": "2026-12-07",
+   "end": "",
+   "year": 2026,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/presentations/54201174",
+   "title": {
+    "ja": "Critical minerals exploration in Southern Madagascar: Interpretable deep learning for multi-scale hyperspectral and satellite mapping of graphite and manganese",
+    "en": "Critical minerals exploration in Southern Madagascar: Interpretable deep learning for multi-scale hyperspectral and satellite mapping of graphite and manganese"
+   },
+   "venue": {
+    "ja": "International Symposium on Earth Science and Technology 2026",
+    "en": "International Symposium on Earth Science and Technology 2026"
+   },
+   "authors": {
+    "ja": "Urnissa Juanica Toviana, Natsuo Okada, Kosuke Egawa, Keiichi Ishizu, Yoko Ohtomo, Youhei Kawamura, Yasuhiro Yamada",
+    "en": "Urnissa Juanica Toviana, Natsuo Okada, Kosuke Egawa, Keiichi Ishizu, Yoko Ohtomo, Youhei Kawamura, Yasuhiro Yamada"
+   },
+   "start": "2026-12-03",
+   "end": "",
+   "year": 2026,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
    "id": "https://api.researchmap.jp/okada_n/presentations/55416809",
    "member": "okada_n",
    "title": {
@@ -4207,41 +4352,6 @@
    }
   },
   {
-   "id": "https://api.researchmap.jp/okada_n/awards/47400524",
-   "member": "okada_n",
-   "title": {
-    "ja": "エディテージ・グラント2024 次点",
-    "en": "Editage Grant 2024 Second Place"
-   },
-   "venue": {
-    "ja": "エディテージ",
-    "en": "Editage"
-   },
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "authors": {
-    "ja": "Natsuo Okada",
-    "en": "Natsuo Okada"
-   },
-   "start": "2024-07",
-   "end": "",
-   "year": 2024,
-   "peer_reviewed": false,
-   "invited": false,
-   "volume": "",
-   "number": "",
-   "page_start": "",
-   "page_end": "",
-   "doi": "",
-   "url": "",
-   "role": {
-    "ja": "",
-    "en": ""
-   }
-  },
-  {
    "id": "https://api.researchmap.jp/okada_n/awards/41283600",
    "member": "okada_n",
    "title": {
@@ -4314,26 +4424,55 @@
  ],
  "projects": [
   {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/55258846",
-   "member": "okada_n",
+   "id": "https://api.researchmap.jp/okada_n/research_projects/55685457",
    "title": {
-    "ja": "Come 2 KGP Come 2 India (C2KC2I) Research Program",
-    "en": "Come 2 KGP Come 2 India (C2KC2I) Research Program"
+    "ja": "（移行）低コスト・自律型鉱山開発技術を可能とするスモールスマートマイニングの実現",
+    "en": "(Transition) Realization of Small Smart Mining Enabling Low-Cost Autonomous Mine Development Technologies"
    },
    "venue": {
-    "ja": "Indian Institute of Technology Kharagpur",
-    "en": "Indian Institute of Technology Kharagpur"
-   },
-   "desc": {
-    "ja": "Platinum Jubilee Grant Scheme (7O2 Scheme 5)",
-    "en": "Platinum Jubilee Grant Scheme (7O2 Scheme 5)"
+    "ja": "科学技術振興機構（JST） 先端国際共同研究推進事業（招へい型） LOTUS（ASPIRE型）",
+    "en": "JST LOTUS (ASPIRE)"
    },
    "authors": {
-    "ja": "Debashish Chakravarty, Natsuo Okada",
-    "en": "Debashish Chakravarty, Natsuo Okada"
+    "ja": "岡田夏男, Debashish Chakravarty",
+    "en": "岡田夏男, Debashish Chakravarty"
    },
-   "start": "2026-11",
-   "end": "2026-12",
+   "start": "2027-04",
+   "end": "2029-09",
+   "year": 2027,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/52285204",
+   "member": "okada_n",
+   "title": {
+    "ja": "“いつ・どこを・どの頻度で”を自律的に観測指示する尾鉱ダムモニタリング技術の確立",
+    "en": "Establishment of an Autonomous Tailings Dam Monitoring Technology that Determines “When, Where, and How Frequently” to Observe"
+   },
+   "venue": {
+    "ja": "日本学術振興会",
+    "en": "Japan Society for the Promotion of Science"
+   },
+   "desc": {
+    "ja": "科学研究費助成事業 若手研究 26K17497 配分額: 4,550,000円(直接経費: 3,500,000円、間接経費: 1,050,000円)",
+    "en": "Grants-in-Aid for Scientific Research Grant-in-Aid for Early-Career Scientists 26K17497 Grant: ¥4,550,000 (Direct: ¥3,500,000, Indirect: ¥1,050,000)"
+   },
+   "authors": {
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2026-04",
+   "end": "2029-03",
    "year": 2026,
    "peer_reviewed": false,
    "invited": false,
@@ -4342,7 +4481,7 @@
    "page_start": "",
    "page_end": "",
    "doi": "",
-   "url": "",
+   "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-26K17497",
    "role": {
     "ja": "",
     "en": ""
@@ -4384,6 +4523,41 @@
    }
   },
   {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/52888533",
+   "member": "okada_n",
+   "title": {
+    "ja": "個人飲酒歴・遺伝的素因を反映したリアルタイムHSI-AI内視鏡スクリーニング",
+    "en": "Real-Time HSI-AI Endoscopic Screening Reflecting Individual Drinking History and Genetic Predisposition"
+   },
+   "venue": {
+    "ja": "公益財団法人 お酒の科学財団",
+    "en": "Osake-no-Kagaku Foundation"
+   },
+   "desc": {
+    "ja": "2026年度お酒の科学財団研究助成 配分額: 4,000,000円",
+    "en": "Osake-no-Kagaku Foundation Research Grants Grant: ¥4,000,000"
+   },
+   "authors": {
+    "ja": "岡田夏男, 大野正芳",
+    "en": "Natsuo Okada, Masayoshi Ono"
+   },
+   "start": "2026-04",
+   "end": "2028-03",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
    "id": "https://api.researchmap.jp/okada_n/research_projects/55274731",
    "member": "okada_n",
    "title": {
@@ -4404,6 +4578,41 @@
    },
    "start": "2026-10",
    "end": "2027-09",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/55258846",
+   "member": "okada_n",
+   "title": {
+    "ja": "Smart Mining",
+    "en": "Smart Mining"
+   },
+   "venue": {
+    "ja": "Indian Institute of Technology Kharagpur",
+    "en": "Indian Institute of Technology Kharagpur"
+   },
+   "desc": {
+    "ja": "Platinum Jubilee Grant Scheme (7O2 Scheme 5) Come 2 KGP Come 2 India (C2KC2I) Research Program",
+    "en": "Platinum Jubilee Grant Scheme (7O2 Scheme 5) Come 2 KGP Come 2 India (C2KC2I) Research Program"
+   },
+   "authors": {
+    "ja": "Debashish Chakravarty, Natsuo Okada",
+    "en": "Debashish Chakravarty, Natsuo Okada"
+   },
+   "start": "2026-11",
+   "end": "2027-03",
    "year": 2026,
    "peer_reviewed": false,
    "invited": false,
@@ -4489,76 +4698,6 @@
    }
   },
   {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/52285204",
-   "member": "okada_n",
-   "title": {
-    "ja": "“いつ・どこを・どの頻度で”を自律的に観測指示する尾鉱ダムモニタリング技術の確立",
-    "en": "Establishment of an Autonomous Tailings Dam Monitoring Technology that Determines “When, Where, and How Frequently” to Observe"
-   },
-   "venue": {
-    "ja": "日本学術振興会",
-    "en": "Japan Society for the Promotion of Science"
-   },
-   "desc": {
-    "ja": "科学研究費助成事業 若手研究 26K17497 配分額: 4,550,000円(直接経費: 3,500,000円、間接経費: 1,050,000円)",
-    "en": "Grants-in-Aid for Scientific Research Grant-in-Aid for Early-Career Scientists 26K17497 Grant: ¥4,550,000 (Direct: ¥3,500,000, Indirect: ¥1,050,000)"
-   },
-   "authors": {
-    "ja": "岡田 夏男",
-    "en": "Natsuo Okada"
-   },
-   "start": "2026-04",
-   "end": "2029-03",
-   "year": 2026,
-   "peer_reviewed": false,
-   "invited": false,
-   "volume": "",
-   "number": "",
-   "page_start": "",
-   "page_end": "",
-   "doi": "",
-   "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-26K17497",
-   "role": {
-    "ja": "",
-    "en": ""
-   }
-  },
-  {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/52888533",
-   "member": "okada_n",
-   "title": {
-    "ja": "個人飲酒歴・遺伝的素因を反映したリアルタイムHSI-AI内視鏡スクリーニング",
-    "en": "Real-Time HSI-AI Endoscopic Screening Reflecting Individual Drinking History and Genetic Predisposition"
-   },
-   "venue": {
-    "ja": "公益財団法人 お酒の科学財団",
-    "en": "Osake-no-Kagaku Foundation"
-   },
-   "desc": {
-    "ja": "2026年度お酒の科学財団研究助成 配分額: 4,000,000円",
-    "en": "Osake-no-Kagaku Foundation Research Grants Grant: ¥4,000,000"
-   },
-   "authors": {
-    "ja": "岡田夏男, 大野正芳",
-    "en": "Natsuo Okada, Masayoshi Ono"
-   },
-   "start": "2026-04",
-   "end": "2028-03",
-   "year": 2026,
-   "peer_reviewed": false,
-   "invited": false,
-   "volume": "",
-   "number": "",
-   "page_start": "",
-   "page_end": "",
-   "doi": "",
-   "url": "",
-   "role": {
-    "ja": "",
-    "en": ""
-   }
-  },
-  {
    "id": "https://api.researchmap.jp/okada_n/research_projects/53567774",
    "member": "okada_n",
    "title": {
@@ -4588,6 +4727,70 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/50839342",
+   "member": "okada_n",
+   "title": {
+    "ja": "落盤事故を予防する複数のセンサを融合した超効率的な岩盤安定評価手法の開発",
+    "en": "Development of an Ultra-Efficient Rock Mass Stability Assessment Method Integrating Multiple Sensors for the Prevention of Rockfall Accidents"
+   },
+   "venue": {
+    "ja": "日本学術振興会",
+    "en": "Japan Science and Technology Agency (JST)"
+   },
+   "desc": {
+    "ja": "科学研究費助成事業 研究活動スタート支援 25K23467 配分額: 2,730,000円(直接経費: 2,100,000円、間接経費: 630,000円)",
+    "en": "Grants-in-Aid for Scientific Research Grant-in-Aid for Research Activity Start-up 25K23467 Grant: ¥2,730,000 (Direct: ¥2,100,000, Indirect: ¥630,000)"
+   },
+   "authors": {
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2025-07",
+   "end": "2027-03",
+   "year": 2025,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-25K23467",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/55685446",
+   "title": {
+    "ja": "インドへの渡航支援（日本の鉱業技術の紹介）",
+    "en": "Travel support to India (Introduction to Japanese Mining Technology)"
+   },
+   "venue": {
+    "ja": "東京大学 日本留学促進のための海外ネットワーク機能強化事業（南西アジア地域） 渡航支援",
+    "en": "The University of Tokyo"
+   },
+   "authors": {
+    "ja": "岡田夏男",
+    "en": "岡田夏男"
+   },
+   "start": "2026-12",
+   "end": "2026-12",
+   "year": 2026,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
    "role": {
     "ja": "",
     "en": ""
@@ -4769,26 +4972,26 @@
    }
   },
   {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/50839342",
+   "id": "https://api.researchmap.jp/okada_n/research_projects/49869031",
    "member": "okada_n",
    "title": {
-    "ja": "落盤事故を予防する複数のセンサを融合した超効率的な岩盤安定評価手法の開発",
-    "en": "Development of an Ultra-Efficient Rock Mass Stability Assessment Method Integrating Multiple Sensors for the Prevention of Rockfall Accidents"
+    "ja": "（共同研究）日鉄鉱業株式会社",
+    "en": "(Joint Research) Nittetsu Mining Co."
    },
    "venue": {
-    "ja": "日本学術振興会",
-    "en": "Japan Science and Technology Agency (JST)"
+    "ja": "日鉄鉱業株式会社",
+    "en": "Nittetsu Mining Co."
    },
    "desc": {
-    "ja": "科学研究費助成事業 研究活動スタート支援 25K23467 配分額: 2,730,000円(直接経費: 2,100,000円、間接経費: 630,000円)",
-    "en": "Grants-in-Aid for Scientific Research Grant-in-Aid for Research Activity Start-up 25K23467 Grant: ¥2,730,000 (Direct: ¥2,100,000, Indirect: ¥630,000)"
+    "ja": "",
+    "en": ""
    },
    "authors": {
-    "ja": "岡田 夏男",
-    "en": "Natsuo Okada"
+    "ja": "大友陽子, 岡田夏男",
+    "en": "大友陽子, 岡田夏男"
    },
-   "start": "2025-07",
-   "end": "2027-03",
+   "start": "2025-04",
+   "end": "2026-03",
    "year": 2025,
    "peer_reviewed": false,
    "invited": false,
@@ -4797,7 +5000,7 @@
    "page_start": "",
    "page_end": "",
    "doi": "",
-   "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-25K23467",
+   "url": "",
    "role": {
     "ja": "",
     "en": ""
@@ -4824,41 +5027,6 @@
    },
    "start": "2025-05",
    "end": "",
-   "year": 2025,
-   "peer_reviewed": false,
-   "invited": false,
-   "volume": "",
-   "number": "",
-   "page_start": "",
-   "page_end": "",
-   "doi": "",
-   "url": "",
-   "role": {
-    "ja": "",
-    "en": ""
-   }
-  },
-  {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/49869031",
-   "member": "okada_n",
-   "title": {
-    "ja": "（共同研究）日鉄鉱業株式会社",
-    "en": "(Joint Research) Nittetsu Mining Co."
-   },
-   "venue": {
-    "ja": "日鉄鉱業株式会社",
-    "en": "Nittetsu Mining Co."
-   },
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "authors": {
-    "ja": "大友陽子, 岡田夏男",
-    "en": "大友陽子, 岡田夏男"
-   },
-   "start": "2025-04",
-   "end": "2026-03",
    "year": 2025,
    "peer_reviewed": false,
    "invited": false,
@@ -5473,6 +5641,64 @@
     "ja": "",
     "en": ""
    }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/committee_memberships/49868967",
+   "title": {
+    "ja": "教育システム改善委員会",
+    "en": "Education System Improvement Committee"
+   },
+   "venue": {
+    "ja": "北海道大学 大学院工学研究院 環境循環システム部門",
+    "en": "Hokkaido University, Division of Sustainable Resources Engineering"
+   },
+   "authors": {
+    "ja": "",
+    "en": ""
+   },
+   "start": "2025-04",
+   "end": "",
+   "year": 2025,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/committee_memberships/50957667",
+   "title": {
+    "ja": "Special Issue Editor",
+    "en": "Special Issue Editor"
+   },
+   "venue": {
+    "ja": "Advances and Innovations in Drone Technology for Mining and Construction Applications, drone, MDPI",
+    "en": "Advances and Innovations in Drone Technology for Mining and Construction Applications, drone, MDPI"
+   },
+   "authors": {
+    "ja": "",
+    "en": ""
+   },
+   "start": "2025-06",
+   "end": "2025-10",
+   "year": 2025,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
   }
  ],
  "memberships": [
@@ -5584,6 +5810,35 @@
  ],
  "teaching": [
   {
+   "id": "https://api.researchmap.jp/okada_n/teaching_experience/55685471",
+   "title": {
+    "ja": "資源循環システムⅠ",
+    "en": "Sustainable Resources Engineering I"
+   },
+   "venue": {
+    "ja": "北海道大学",
+    "en": "Hokkaido University"
+   },
+   "authors": {
+    "ja": "",
+    "en": ""
+   },
+   "start": "2025-10",
+   "end": "",
+   "year": 2025,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
    "id": "https://api.researchmap.jp/okada_n/teaching_experience/49622711",
    "member": "okada_n",
    "title": {
@@ -5655,6 +5910,64 @@
   }
  ],
  "social": [
+  {
+   "id": "https://api.researchmap.jp/okada_n/social_contribution/55685439",
+   "title": {
+    "ja": "（講演）Smart Mining and Extreme Mining: Collaboration between India and Japan",
+    "en": "(Lecture) Smart Mining and Extreme Mining: Collaboration between India and Japan"
+   },
+   "venue": {
+    "ja": "インド工科大学Kharagpur校",
+    "en": "Indian Institute of Technology Kharagpur"
+   },
+   "authors": {
+    "ja": "",
+    "en": ""
+   },
+   "start": "2026-12-14",
+   "end": "",
+   "year": 2026,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/social_contribution/55259100",
+   "title": {
+    "ja": "（講演）Let’s Study in Japan! Mining Engineering, Smart Mining in Japan",
+    "en": "(Lecture) Let’s Study in Japan! Mining Engineering, Smart Mining in Japan"
+   },
+   "venue": {
+    "ja": "インド工科大学Kharagpur校",
+    "en": "Indian Institute of Technology Kharagpur"
+   },
+   "authors": {
+    "ja": "",
+    "en": ""
+   },
+   "start": "2026-12-14",
+   "end": "",
+   "year": 2026,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
   {
    "id": "https://api.researchmap.jp/okada_n/social_contribution/55186011",
    "member": "okada_n",
@@ -6078,6 +6391,35 @@
    }
   },
   {
+   "id": "https://api.researchmap.jp/okada_n/media_coverage/52285316",
+   "title": {
+    "ja": "（記事）「さくらサイエンスプログラム」にて、北海道大学が招へいしたエチオピア・アクスム大学の教員・学生に、持続的な鉱山開発の取り組みについての講演を行います。",
+    "en": "(Article) A lecture on sustainable mining development initiatives will be delivered to faculty members and students from Aksum University, Ethiopia, invited by Hokkaido University under the Sakura Science Program."
+   },
+   "venue": {
+    "ja": "一般財団法人カーボンフロンティア機構",
+    "en": "JCOAL"
+   },
+   "authors": {
+    "ja": "",
+    "en": ""
+   },
+   "start": "2026-02-12",
+   "end": "",
+   "year": 2026,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
    "id": "https://api.researchmap.jp/okada_n/media_coverage/52285302",
    "member": "okada_n",
    "title": {
@@ -6177,6 +6519,35 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/media_coverage/47467870",
+   "title": {
+    "ja": "（記事）博士課程学生からのメッセージ",
+    "en": "(Article) Messages from Doctoral Students"
+   },
+   "venue": {
+    "ja": "北海道大学工学部 えんじにあRing",
+    "en": "Hokkaido University"
+   },
+   "authors": {
+    "ja": "",
+    "en": ""
+   },
+   "start": "2024-08",
+   "end": "",
+   "year": 2024,
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "url": "",
+   "doi": "",
+   "member": "okada_n",
    "role": {
     "ja": "",
     "en": ""

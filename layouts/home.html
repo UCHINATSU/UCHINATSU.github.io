@@ -1,62 +1,59 @@
 {{ define "main" }}
-{{- $lang := .Language.Lang -}}
-{{- $p := site.Data.profile -}}
-
-<div class="hero">
-  <div class="photo">
-    {{- $img := "" -}}
-    {{- if fileExists "static/img/profile.jpg" }}{{ $img = "/img/profile.jpg" }}{{ end }}
-    {{- with $img }}<img src="{{ . | relURL }}" alt="{{ index $p.name $lang }}">{{ end }}
-  </div>
-  <div>
-    <h1>{{ index $p.name $lang }}</h1>
-    <div class="name-sub">
-      {{- if eq $lang "ja" -}}
-        {{ index $p.name "en" }}{{ with $p.degree }} / {{ . }}{{ end }}
-      {{- else -}}
-        {{ with $p.kana }}{{ . }}{{ end }}{{ with $p.degree }} / {{ . }}{{ end }}
-      {{- end -}}
-    </div>
-    <div class="position">{{ index $p.affiliation $lang }} {{ index $p.job_title $lang }}</div>
-    <div class="intro">
-      {{- range split (index $p.bio $lang) "\n" }}
-        {{- with trim . " " }}<p>{{ . }}</p>{{ end }}
-      {{- end }}
-    </div>
-
-    {{- with site.Data.researchmap.keywords }}
-    <div class="meta-row chips">
-      <span class="meta-label">{{ i18n "keywords_label" }}</span>
-      {{- range . }}<span class="chip">{{ partial "ml.html" (dict "v" . "lang" $lang) }}</span>{{ end }}
-    </div>
-    {{- end }}
-    {{- with site.Data.researchmap.fields }}
-    <div class="meta-row chips">
-      <span class="meta-label">{{ i18n "fields_label" }}</span>
-      {{- range . }}<span class="chip">{{ partial "ml.html" (dict "v" . "lang" $lang) }}</span>{{ end }}
-    </div>
-    {{- end }}
-
-    <div class="links">
-      {{- with $p.links.researchmap }}<a href="{{ . }}" target="_blank" rel="noopener">researchmap</a>{{ end }}
-      {{- with $p.links.orcid }}<a href="{{ . }}" target="_blank" rel="noopener">ORCID</a>{{ end }}
-      {{- with $p.links.x }}<a href="{{ . }}" target="_blank" rel="noopener">X</a>{{ end }}
-      {{- with $p.links.linkedin }}<a href="{{ . }}" target="_blank" rel="noopener">LinkedIn</a>{{ end }}
-    </div>
-  </div>
+{{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}{{ $p := site.Data.profile }}
+<section id="basic">
+<h2>{{ if $ja }}基本情報{{ else }}Profile{{ end }}</h2>
+<div class="profile">
+<dl>
+<dt>{{ if $ja }}所属{{ else }}Affiliation{{ end }}</dt>
+<dd>{{ index $p.affiliation $lang }}　{{ index $p.job_title $lang }}{{ range $p.extra }}<br>{{ if $ja }}（兼任）{{ else }}Also at {{ end }}{{ index . $lang }}{{ end }}</dd>
+{{ with $p.degreeFull }}<dt>{{ if $ja }}学位{{ else }}Degree{{ end }}</dt><dd>{{ index . $lang }}</dd>{{ end }}
+</dl>
+<dl class="identifiers">
+{{ with $p.email }}<dt>{{ if $ja }}連絡先{{ else }}Email{{ end }}</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd>{{ end }}
+{{ with $p.erad }}<dt>{{ if $ja }}研究者番号{{ else }}Researcher No.{{ end }}</dt><dd><a href="https://nrid.nii.ac.jp/nrid/10000{{ . }}/">{{ . }}</a></dd>{{ end }}
+{{ with $p.links.orcid }}<dt>ORCID iD</dt><dd><a href="{{ . }}"><i class="orcid">iD</i>{{ replace . "https://orcid.org/" "" }}</a></dd>{{ end }}
+{{ with $p.rmid }}<dt>researchmap{{ if $ja }}会員ID{{ else }} ID{{ end }}</dt><dd><a href="https://researchmap.jp/okada_n">{{ . }}</a></dd>{{ end }}
+</dl>
+<dl>
+<dt>{{ if $ja }}外部リンク{{ else }}Links{{ end }}</dt>
+<dd class="links">{{ with $p.lab }}{{ with index . $lang }}<a href="{{ . }}">{{ if $ja }}資源マネージメント研究室{{ else }}Resource Management Laboratory{{ end }}</a>{{ end }}{{ end }}{{ with $p.links.x }}<a href="{{ . }}">X</a>{{ end }}{{ with $p.links.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}</dd>
+</dl>
+{{ with index $p.bio $lang }}<p class="bio">{{ . }}</p>{{ end }}
 </div>
-
-<section>
-  <h2 class="sec">
-    <span class="more"><a href="{{ relLangURL "/news/" }}">{{ i18n "all_link" }}</a></span>
-    {{ i18n "news" }}
-  </h2>
-  {{- $news := where (where site.RegularPages "Section" "news") "Draft" false }}
-  {{- range first 5 $news.ByDate.Reverse }}
-    {{ partial "newsitem.html" . }}
-  {{- else }}
-    <p class="empty-note">{{ if eq $lang "ja" }}お知らせはまだありません。{{ else }}No news yet.{{ end }}</p>
-  {{- end }}
 </section>
-
+{{ range .Store.Get "sections" }}
+{{ $key := index . 0 }}{{ $title := cond $ja (index . 1) (index . 2) }}
+{{ with index site.Data.researchmap $key }}
+<section id="{{ $key }}">
+<h2>{{ $title }} <span class="count">{{ len . }}</span></h2>
+{{ if eq $key "keywords" }}
+<div class="keywords">{{ range . }}<span>{{ index . $lang }}</span>{{ end }}</div>
+{{ else if eq $key "fields" }}
+<ul class="fields">{{ range . }}<li>{{ index . $lang }}</li>{{ end }}</ul>
+{{ else }}
+{{ $long := gt (len .) 6 }}
+{{ if $long }}<div class="filter" hidden><input type="search" placeholder="{{ if $ja }}{{ $title }}を検索{{ else }}Search {{ $title }}{{ end }}" aria-label="{{ $title }}"><output aria-live="polite"></output></div>{{ end }}
+<ul class="records" id="list-{{ $key }}">
+{{ range . }}
+{{ $link := replace .id "https://api.researchmap.jp/" "https://researchmap.jp/" }}
+{{ $period := in (slice "career" "education" "committees" "memberships" "teaching") $key }}
+<li class="{{ if or $period (eq $key "awards") }}period{{ end }}">
+{{ if or $period (eq $key "awards") }}<time>{{ partial "fmtdate.html" (dict "lang" $lang "d" .start) }}{{ if $period }} – {{ if .end }}{{ partial "fmtdate.html" (dict "lang" $lang "d" .end) }}{{ else if $ja }}現在{{ else }}Present{{ end }}{{ end }}</time>{{ end }}
+<div>
+<a class="record-title" href="{{ $link }}">{{ index .title $lang }}</a>
+{{ if or $period (eq $key "awards") }}{{ with index .venue $lang }}<span>　{{ . }}</span>{{ end }}
+{{ else }}
+{{ with index .authors $lang }}<div class="authors">{{ . }}</div>{{ end }}
+<div class="detail">{{ index .venue $lang }} {{ with .volume }}{{ . }}{{ end }}{{ with .number }}({{ . }}){{ end }} {{ with .page_start }}{{ . }}{{ end }}{{ if and .page_end (ne .page_start .page_end) }}–{{ .page_end }}{{ end }}
+{{ if eq $key "projects" }}{{ with index .desc $lang }}{{ . }}{{ end }}{{ end }}
+<time>{{ .start }}{{ if and .end (ne .start .end) (ne $key "presentations") }} – {{ .end }}{{ end }}</time>
+{{ if .peer_reviewed }}<span class="badge">{{ if $ja }}査読有り{{ else }}Peer reviewed{{ end }}</span>{{ end }}
+{{ if .invited }}<span class="badge">{{ if $ja }}招待有り{{ else }}Invited{{ end }}</span>{{ end }}
+{{ with .doi }}<a href="https://doi.org/{{ . }}">DOI</a>{{ else }}{{ with .url }}<a href="{{ . }}">{{ if $ja }}関連リンク{{ else }}Link{{ end }}</a>{{ end }}{{ end }}
+</div>{{ end }}
+</div></li>
+{{ end }}</ul>
+{{ if $long }}<button class="more" hidden aria-controls="list-{{ $key }}" aria-expanded="false">{{ if $ja }}もっと見る{{ else }}Show more{{ end }}</button>{{ end }}
+{{ end }}</section>
+{{ end }}{{ end }}
 {{ end }}

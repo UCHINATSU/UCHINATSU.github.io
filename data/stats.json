@@ -111,6 +111,30 @@
     "sid": "55546491",
     "date": "2026-12-14"
    }
+  ],
+  "marine": [
+   {
+    "category": "presentations",
+    "sid": "55186028",
+    "date": "2026-10-15"
+   },
+   {
+    "category": "presentations",
+    "sid": "53136864",
+    "date": "2026-06-26"
+   },
+   {
+    "category": "presentations",
+    "sid": "51398467",
+    "date": "2025-10-02"
+   }
+  ],
+  "xr": [
+   {
+    "category": "presentations",
+    "sid": "50940428",
+    "date": "2025-09-03"
+   }
   ]
  },
  "pairs": [
@@ -270,6 +294,23 @@
    ]
   },
   {
+   "ja": "デジタルツイン × 海洋研究",
+   "en": "Digital twins × Marine research",
+   "count": 2,
+   "items": [
+    {
+     "category": "presentations",
+     "sid": "55186028",
+     "date": "2026-10-15"
+    },
+    {
+     "category": "projects",
+     "sid": "55050716",
+     "date": "2026-10"
+    }
+   ]
+  },
+  {
    "ja": "スマートマイニング × デジタルツイン",
    "en": "Smart mining × Digital twins",
    "count": 1,
@@ -333,8 +374,18 @@
    "count": 12
   },
   {
+   "ja": "海洋研究",
+   "en": "Marine research",
+   "count": 6
+  },
+  {
    "ja": "ブロックチェーン",
    "en": "Blockchain",
+   "count": 2
+  },
+  {
+   "ja": "XR",
+   "en": "Extended reality",
    "count": 2
   },
   {

@@ -432,6 +432,35 @@
   "teaching_experience_type": "undergraduate_special_subjects",
   "address_country": "JPN"
  },
+ "academic_contribution": {
+  "@id": "https://api.researchmap.jp/okada_n/academic_contribution/55687061",
+  "@type": "academic_contribution",
+  "@reverse": "https://api.researchmap.jp/okada_n/academic_contribution",
+  "rm:id": "55687061",
+  "rm:user_id": "R000047492",
+  "display": "disclosed",
+  "major_achievement": false,
+  "rm:creator_id": "R000047492",
+  "rm:creator_type": "myself",
+  "rm:created": "2026-12-19T03:18:05Z",
+  "rm:modifier_id": "R000047492",
+  "rm:modifier_type": "myself",
+  "rm:modified": "2026-12-19T03:18:05Z",
+  "academic_contribution_title": {
+   "ja": "Special Issue Editor",
+   "en": "Special Issue Editor"
+  },
+  "academic_contribution_type": "peer_review_etc",
+  "academic_contribution_roles": [
+   "supervision"
+  ],
+  "promoter": {
+   "ja": "Advances and Innovations in Drone Technology for Mining and Construction Applications, drone, MDPI",
+   "en": "Advances and Innovations in Drone Technology for Mining and Construction Applications, drone, MDPI"
+  },
+  "from_event_date": "2025-06-01",
+  "to_event_date": "2025-10-31"
+ },
  "social_contribution": {
   "@id": "https://api.researchmap.jp/okada_n/social_contribution/55685439",
   "@type": "social_contribution",

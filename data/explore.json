@@ -17,6 +17,13 @@
    "delta": 6
   },
   {
+   "ja": "海洋研究",
+   "en": "Marine research",
+   "current": 4,
+   "past": 2,
+   "delta": 2
+  },
+  {
    "ja": "大規模言語モデル",
    "en": "Large language models",
    "current": 1,
@@ -45,6 +52,13 @@
    "delta": -1
   },
   {
+   "ja": "XR",
+   "en": "Extended reality",
+   "current": 0,
+   "past": 1,
+   "delta": -1
+  },
+  {
    "ja": "機械学習",
    "en": "Machine learning",
    "current": 5,
@@ -59,328 +73,30 @@
    "delta": -3
   }
  ],
- "stars": [
-  {
-   "ja": "川村 洋平",
-   "en": "Youhei Kawamura",
-   "slug": "youhei-kawamura",
-   "count": 16
-  },
-  {
-   "ja": "大友 陽子",
-   "en": "Yoko Ohtomo",
-   "slug": "yoko-ohtomo",
-   "count": 13
-  },
-  {
-   "ja": "有馬 孝彦",
-   "en": "Takahiko Arima",
-   "slug": "takahiko-arima",
-   "count": 3
-  },
-  {
-   "ja": "Yewuhalashet Fissha",
-   "en": "Yewuhalashet Fissha",
-   "slug": "yewuhalashet-fissha",
-   "count": 2
-  },
-  {
-   "ja": "池田 啓",
-   "en": "Hajime Ikeda",
-   "slug": "hajime-ikeda",
-   "count": 1
-  }
- ],
- "badges": [
-  {
-   "ja": "国境を越えて",
-   "en": "Across borders",
-   "value": 7,
-   "goal": 10,
-   "unitJA": "か国・地域",
-   "unitEN": "countries",
-   "progress": 70.0
-  },
-  {
-   "ja": "発表の積み重ね",
-   "en": "At the podium",
-   "value": 93,
-   "goal": 100,
-   "unitJA": "発表",
-   "unitEN": "talks",
-   "progress": 93.0
-  },
-  {
-   "ja": "共著の輪",
-   "en": "Research circle",
-   "value": 50,
-   "goal": 50,
-   "unitJA": "人",
-   "unitEN": "co-authors",
-   "progress": 100
-  },
-  {
-   "ja": "研究代表者の配分額",
-   "en": "PI funding",
-   "value": 40486498,
-   "goal": 50000000,
-   "unitJA": "円",
-   "unitEN": "JPY",
-   "progress": 80.972996
-  },
-  {
-   "ja": "引用の広がり",
-   "en": "Citation trail",
-   "value": 276,
-   "goal": 500,
-   "unitJA": "引用",
-   "unitEN": "citations",
-   "progress": 55.2
-  },
-  {
-   "ja": "査読を経た論文",
-   "en": "Peer review",
-   "value": 18,
-   "goal": 20,
-   "unitJA": "論文",
-   "unitEN": "papers",
-   "progress": 90.0
-  }
- ],
- "squares": [
-  {
-   "ja": "論文20本",
-   "en": "20 papers",
-   "value": 18,
-   "goal": 20,
-   "earned": false,
-   "line": false
-  },
-  {
-   "ja": "海外5地域",
-   "en": "5 countries",
-   "value": 7,
-   "goal": 5,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "初受賞",
-   "en": "First award",
-   "value": 3,
-   "goal": 1,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "招待講演",
-   "en": "Invited talk",
-   "value": 4,
-   "goal": 1,
-   "earned": true,
-   "line": true
-  },
-  {
-   "ja": "共著者75人",
-   "en": "75 partners",
-   "value": 50,
-   "goal": 75,
-   "earned": false,
-   "line": false
-  },
-  {
-   "ja": "国際共著10本",
-   "en": "10 intl. papers",
-   "value": 10,
-   "goal": 10,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "引用250回",
-   "en": "250 cites",
-   "value": 276,
-   "goal": 250,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "発表100件",
-   "en": "100 talks",
-   "value": 93,
-   "goal": 100,
-   "earned": false,
-   "line": false
-  },
-  {
-   "ja": "MISC 10件",
-   "en": "10 misc.",
-   "value": 13,
-   "goal": 10,
-   "earned": true,
-   "line": true
-  },
-  {
-   "ja": "海外10機関",
-   "en": "10 overseas orgs",
-   "value": 10,
-   "goal": 10,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "h指数 10",
-   "en": "h-index 10",
-   "value": 8,
-   "goal": 10,
-   "earned": false,
-   "line": false
-  },
-  {
-   "ja": "筆頭5本",
-   "en": "5 first-author",
-   "value": 7,
-   "goal": 5,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "FREE",
-   "en": "FREE",
-   "value": 1,
-   "goal": 1,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "共著者50人",
-   "en": "50 partners",
-   "value": 50,
-   "goal": 50,
-   "earned": true,
-   "line": true
-  },
-  {
-   "ja": "課題30件",
-   "en": "30 projects",
-   "value": 28,
-   "goal": 30,
-   "earned": false,
-   "line": false
-  },
-  {
-   "ja": "報道5件",
-   "en": "5 media items",
-   "value": 8,
-   "goal": 5,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "発表50件",
-   "en": "50 talks",
-   "value": 93,
-   "goal": 50,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "海外10地域",
-   "en": "10 countries",
-   "value": 7,
-   "goal": 10,
-   "earned": false,
-   "line": false
-  },
-  {
-   "ja": "引用100回",
-   "en": "100 cites",
-   "value": 276,
-   "goal": 100,
-   "earned": true,
-   "line": true
-  },
-  {
-   "ja": "受賞3件",
-   "en": "3 awards",
-   "value": 3,
-   "goal": 3,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "論文10本",
-   "en": "10 papers",
-   "value": 18,
-   "goal": 10,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "社会貢献15件",
-   "en": "15 outreach",
-   "value": 12,
-   "goal": 15,
-   "earned": false,
-   "line": false
-  },
-  {
-   "ja": "OA 10本",
-   "en": "10 OA papers",
-   "value": 13,
-   "goal": 10,
-   "earned": true,
-   "line": false
-  },
-  {
-   "ja": "課題20件",
-   "en": "20 projects",
-   "value": 28,
-   "goal": 20,
-   "earned": true,
-   "line": true
-  },
-  {
-   "ja": "i10指数 10",
-   "en": "i10-index 10",
-   "value": 8,
-   "goal": 10,
-   "earned": false,
-   "line": false
-  }
- ],
- "lines": 1,
- "earned": 17,
  "peak": 34,
  "months": [
   9
  ],
  "chars": 2026,
  "sheets": 5.1,
- "metals": [
-  {
-   "symbol": "Au",
-   "ja": "金",
-   "en": "Gold",
-   "price": 17302,
-   "metal": "gold",
-   "kg": "2.34"
-  },
-  {
-   "symbol": "Pt",
-   "ja": "プラチナ",
-   "en": "Platinum",
-   "price": 6747,
-   "metal": "platinum",
-   "kg": "6.00"
-  },
-  {
-   "symbol": "Ag",
-   "ja": "銀",
-   "en": "Silver",
-   "price": 209.4,
-   "metal": "silver",
-   "kg": "193.35"
-  }
- ]
+ "media": {
+  "total": 8,
+  "annual": [
+   {
+    "year": 2024,
+    "count": 2
+   },
+   {
+    "year": 2025,
+    "count": 2
+   },
+   {
+    "year": 2026,
+    "count": 4
+   }
+  ],
+  "outlets": 6,
+  "releases": 1,
+  "articles": 7
+ }
 }

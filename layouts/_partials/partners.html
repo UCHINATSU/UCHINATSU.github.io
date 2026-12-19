@@ -84,3 +84,17 @@
 </ul>
 </section>
 {{ end }}
+{{ with site.Data.explore.stars }}
+<section class="stats">
+<h2>{{ if $ja }}共著者の星座{{ else }}Co-author constellation{{ end }}</h2>
+<div class="orbit">
+<svg viewBox="0 0 600 250" preserveAspectRatio="none" aria-hidden="true">
+<g fill="none" stroke="#9acada" stroke-opacity=".26" stroke-dasharray="3 6"><ellipse cx="300" cy="125" rx="192" ry="87"/><ellipse cx="300" cy="125" rx="253" ry="114"/></g>
+{{ range $i,$v := . }}{{ $xy := index (slice (slice 120 60) (slice 480 60) (slice 100 180) (slice 500 180) (slice 300 213)) $i }}
+<path d="M300 125L{{ index $xy 0 }} {{ index $xy 1 }}" stroke="#6ad8d3" stroke-width="{{ add 1 (div .count 5) }}" opacity=".7"/>
+{{ end }}</svg>
+<strong>{{ if $ja }}岡田 夏男{{ else }}Natsuo Okada{{ end }}</strong>
+{{ range . }}<a href="{{ $root }}coauthors/{{ .slug }}/">{{ index . $lang }}<b>{{ .count }}{{ if $ja }}本{{ else }} papers{{ end }}</b></a>{{ end }}
+</div>
+<p class="explain">{{ if $ja }}共著者一覧に掲載した方との共著論文数を線の太さで表しました。名前を選ぶと一緒に書いた論文が開きます。{{ else }}Thicker lines indicate more papers with the featured co-authors. Select a name to see the papers.{{ end }}</p>
+</section>{{ end }}

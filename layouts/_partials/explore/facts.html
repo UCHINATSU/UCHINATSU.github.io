@@ -1,0 +1,14 @@
+{{ $ja := eq .Language.Lang "ja" }}{{ $e := site.Data.explore }}{{ $p := site.Data.partners }}
+<section class="stats">
+<h2>{{ if $ja }}発表が集中するのは何月？{{ else }}When is conference season?{{ end }}</h2>
+<div class="curios">
+<div>{{ if $ja }}発表が最も多い月{{ else }}Busiest month{{ end }}<b>{{ range $i,$m := $e.months }}{{ if $i }} · {{ end }}{{ if $ja }}{{ $m }}月{{ else }}{{ index (slice "" "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec") (int $m) }}{{ end }}{{ end }}</b>{{ if $ja }}先月末までの全期間で{{ $e.peak }}件{{ else }}{{ $e.peak }} talks through last month{{ end }}</div>
+<div>{{ if $ja }}最大の論文チーム{{ else }}Largest author team{{ end }}<b>{{ $p.largest }}{{ if $ja }}人{{ else }} authors{{ end }}</b>{{ if $ja }}本人を含む著者数{{ else }}Including Natsuo Okada{{ end }}</div>
+<div>{{ if $ja }}全論文の題名をつなぐと{{ else }}All paper titles combined{{ end }}<b>{{ $e.chars }}{{ if $ja }}文字{{ else }} chars{{ end }}</b>{{ if $ja }}400字詰め原稿用紙で約{{ $e.sheets }}枚{{ else }}≈ {{ $e.sheets }} pages of 400 characters{{ end }}</div>
+</div></section>
+<section class="stats">
+<h2>{{ if $ja }}研究費を貴金属に換算すると？{{ else }}How much metal is that?{{ end }}</h2>
+<p class="explain">{{ if $ja }}研究代表者の課題の配分額合計{{ lang.FormatNumberCustom 0 site.Data.stats.totals.pi }}円を、各金属の価格で割った場合の重さです。{{ else }}These weights divide total PI project budgets of ¥{{ lang.FormatNumberCustom 0 site.Data.stats.totals.pi }} by each metal’s price.{{ end }}</p>
+<div class="curios metals">{{ range $e.metals }}<div><i>{{ .symbol }}</i>{{ index . (cond $ja "ja" "en") }}<b>{{ .kg }} kg</b><a href="https://gold.tanaka.co.jp/commodity/souba/y-{{ .metal }}.php">¥{{ .price }}/g ↗</a></div>{{ end }}</div>
+<p class="explain">{{ if $ja }}田中貴金属の2025年平均参考小売価格（税抜）を固定して比較しています。価格を選ぶと出典を確認できます。{{ else }}Based on fixed 2025 annual average retail reference prices from TANAKA before tax. Select a price for its source.{{ end }}</p>
+</section>

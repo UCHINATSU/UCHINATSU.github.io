@@ -313,3 +313,9 @@ footer>span:first-child{width:100%}
  .pair meter{grid-column:1/-1;grid-row:2;height:5px}
  .pair summary:after{grid-row:1;grid-column:3}
 }
+
+.home-tools{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:15px}
+.home-tools a{font-size:13px;color:white;background:#173963aa;border:1px solid #ffffff75;border-radius:4px;display:inline-flex;align-items:center;gap:7px;padding:6px 10px}
+.home-tools b{font-variant-numeric:tabular-nums;color:#fff}
+.home-tools a:hover{background:#0c2d54}
+@media(max-width:610px){.home-tools{margin-top:7px;gap:4px}.home-tools a{padding:4px 7px;font-size:12px}.cover:has(.home-tools){align-items:flex-start}}

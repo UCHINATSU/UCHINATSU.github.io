@@ -11,6 +11,7 @@
 <nav class="topics" id="themes" aria-label="{{ if $ja }}研究テーマを選択{{ else }}Choose a research topic{{ end }}">
 {{ range $i, $theme := site.Data.themes }}<a href="#{{ .key }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ (index . $lang).title }}</a>{{ end }}
 </nav>
+<p class="image-note" style="padding:7px 15px">{{ if $ja }}テーマの選択回数をCounterAPIで集計しています。{{ else }}Topic selections are counted using CounterAPI.{{ end }} <a href="{{ if not $ja }}/en{{ end }}/stats/#visitors">{{ if $ja }}人気テーマを見る{{ else }}Topic ranking{{ end }}</a></p>
 </section>
 <section class="themes">
 <h2>{{ if $ja }}主な研究テーマ{{ else }}Research themes{{ end }}</h2>

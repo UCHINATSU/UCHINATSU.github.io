@@ -27,18 +27,28 @@ for (const button of document.querySelectorAll('.more[aria-controls]')) {
   });
 }
 (function(){
-  // 訪問者カウンター(自前のCloudflare Workerに接続。同一訪問中は1カウント)
-  var el = document.getElementById("vcount");
-  if (!el || !window.fetch) return;
-  var base = "https://visit-counter.natsuookada01.workers.dev";
-  var counted = false;
-  try { counted = !!sessionStorage.getItem("vc"); } catch(e) {}
-  fetch(counted ? base + "/" : base + "/up").then(function(r){ return r.json(); }).then(function(d){
-    try { sessionStorage.setItem("vc", "1"); } catch(e) {}
-    if (d && typeof d.count === "number") {
-      el.textContent = "Visitors: " + d.count.toLocaleString();
-      el.hidden = false;
+  // One visit per tab session, shared by the header, footer and statistics.
+  const labels = document.querySelectorAll('[data-visits]');
+  const footer = document.getElementById('vcount');
+  const base = "https://visit-counter.natsuookada01.workers.dev";
+  let counted = false;
+  try { counted = !!sessionStorage.getItem("vc"); } catch {}
+  function display(n) {
+    const label = n.toLocaleString();
+    for (const el of labels) el.textContent = label;
+    if (footer) {
+      footer.textContent = (ja ? '訪問回数 ' : 'Visits ') + label;
+      footer.hidden = false;
     }
-  }).catch(function(){});
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  fetch(base + (counted ? "/" : "/up"), {cache:'no-store',signal:controller.signal})
+    .then(r => r.json()).then(d => {
+      if (!Number.isSafeInteger(d.count) || d.count < 0) throw Error();
+      try { sessionStorage.setItem("vc","1"); } catch {}
+      display(d.count);
+    }).catch(() => {
+      for (const el of labels) el.textContent = ja ? "取得できません" : "Unavailable";
+    }).finally(() => clearTimeout(timer));
 })();
-

@@ -39,6 +39,8 @@ jobs:
           python3 scripts/statistics_page.py
           python3 -B scripts/partners.py ${{ steps.sync.outcome != 'skipped' && '--refresh' || '' }}
 
+          python3 -B scripts/explore.py
+
       # ---- Hugo ビルド ----
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
@@ -63,6 +65,9 @@ jobs:
               assert 'id=trace' in research and 'fieldwork.webp' in research
               stats = Path('public',lang,'stats/index.html').read_text()
               assert 'class=breakdown' not in stats and 'LOTUSは移行前後' not in stats
+              assert 'data-visits' in home and 'x.com/NOkadamining' in home
+              assert stats.count('class=chapter ') == 8
+              assert 'id=visitors' in stats and 'id=adventure' in stats
               assert 'id=funding' in stats and 'id=connections' in stats
           assert Path('public/portal/fieldwork.webp').stat().st_size > 0
           PYTHON

@@ -1,0 +1,56 @@
+{{ $ja := eq .Language.Lang "ja" }}{{ $root := cond $ja "/" "/en/" }}
+{{ $stops := slice
+(slice 79 48 "宇宙" "Space" "構想" "Concept" "試料を繰り返し採れない天体で、反射光から資源を探せるか。" "Could reflected light reveal resources on worlds we can rarely sample?" "ocean" "" )
+(slice 265 109 "上空" "Air" "ゴビ砂漠" "Gobi Desert" "ドローンと衛星の画像を組み合わせて、リチウム鉱石を探します。" "Drone and satellite images guide the search for lithium ore." "ocean" "presentations/50940463")
+(slice 135 181 "地表" "Land" "鉱山" "Mine site" "手頃な機材で鉱山の操業を自律化するには、どの情報を測ればよいでしょうか。" "What measurements could make autonomous mining affordable?" "satellite" "projects/53752586")
+(slice 471 204 "海洋" "Sea" "噴火湾" "Funka Bay" "海流モデルと練習船うしお丸の観測記録から、湾内の環境を再現します。" "A digital model combines current simulations and data from the training ship Ushio-maru." "twin" "projects/52142181")
+(slice 93 286 "岩盤" "Rock" "ミューオン" "Muons" "山を通り抜けた粒子の数から、内部の密度分布を調べます。" "Particles that pass through a mountain reveal differences in rock density." "muon" "")
+(slice 305 307 "坑道" "Tunnel" "石灰石鉱山" "Limestone mine" "坑道の三次元モデルと大規模言語モデルを結び、必要な観測記録を探します。" "A language model helps locate records in a 3D model of a mine." "llm" "presentations/54964235")
+(slice 521 336 "深海" "Seabed" "構想" "Concept" "水圧が高く光の届かない深海で、海底資源の分布をどう捉えるか。" "How could we map resources on a dark, high-pressure seabed?" "ocean" "") }}
+<section class="stats">
+<h2>{{ if $ja }}宇宙から深海へ{{ else }}From space to the seafloor{{ end }}</h2>
+<p class="explain">{{ if $ja }}断面図の番号を選んで、研究の舞台を巡ってみてください。宇宙と深海は研究構想です。{{ else }}Select a numbered stop to explore. Space and the deep seabed are proposed research settings.{{ end }}</p>
+<div class="survey">
+<svg viewBox="0 0 600 390" role="img" aria-label="{{ if $ja }}上空の衛星、鉱山、海底を描いた地質断面の模式図{{ else }}Schematic cross section from a satellite to the mine and seabed{{ end }}">
+<defs>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#081932"/><stop offset=".29" stop-color="#215483"/><stop offset=".5" stop-color="#ffcb84"/></linearGradient>
+<linearGradient id="bath" x2="0" y2="1"><stop stop-color="#42c2c9"/><stop offset="1" stop-color="#082f56"/></linearGradient>
+<pattern id="dust" width="39" height="27" patternUnits="userSpaceOnUse"><circle cx="7" cy="20" r=".8" fill="#fff"/><circle cx="27" cy="8" r=".55" fill="#fff"/></pattern>
+</defs>
+<path fill="url(#night)" d="M0 0H600V390H0Z"/><path fill="url(#dust)" d="M0 0H600V100H0Z"/>
+<circle cx="532" cy="62" r="29" fill="#ffefcf"/><path fill="#f1d69e" d="M532 33a29 29 0 0 1 0 58q25-32 0-58"/>
+<path d="M0 118Q280 -43 600 96" fill="none" stroke="#8adedb" stroke-dasharray="4 5"/>
+<g transform="translate(212 39) rotate(-15)"><path d="M-44 0H44" stroke="white" stroke-width="3"/><path fill="#3171a6" stroke="#b5d4ec" d="M-44-8h28V8h-28ZM16-8h28V8H16ZM-30-8V8M30-8V8"/><path fill="#ffd084" d="M-10-10h20v19h-20ZM-8 12h16q-8 14-16 0"/><path fill="#9de8ed" opacity=".18" d="M0 18l-40 130h75Z"/></g>
+<path fill="#537694" d="M0 168l62-45 63 42 97-37 58 21 46-29 111 66h163v64H0Z"/>
+<path fill="#265363" d="M0 159l81-41 36 25 56-48 52 50 18-6 71 37 51-10 79 52H0Z"/>
+<path fill="#f6ebd7" d="M130 132l43-37 33 32-27-11-7 10-8-9Z"/>
+<path fill="#508783" d="M0 152l78-21 75 34 65-8 84 30 95 1 50 37H0Z"/>
+<path fill="url(#bath)" d="M359 187H600V390H359Z"/>
+<path d="M365 188h235m-171 6h69m-9 12h49m43-8h19m-192 19h37" stroke="#bcf7ee" fill="none"/>
+<g transform="translate(538 185)" fill="white"><path d="M-29-9h52l-8 10h-36Z" fill="#133352"/><path d="M-16-20h20v11h-20ZM-7-32h2v12h-2Z"/><path d="M-14-17h4v4h-4ZM-7-17h4v4h-4Z" fill="#28506d"/></g>
+<path fill="#a86649" d="M0 168l45-5 21 10h27v12h19v13h27v13h44v-12h19v-12h22v-12h19l38 8h81l40 35 46 10 43 85 46 11 63-18v84H0Z"/>
+<path fill="#614856" d="M0 189l73 12 60 34 49-4 69-32 112 7 40 33 43 11 36 83 54 15 64-23v65H0Z"/>
+<path fill="#3d4354" d="M0 222l65 10 110 39 160-50 37 19 52 53 45 60 69 11 62-22v48H0Z"/>
+<path fill="#252e42" d="M0 279l149 31 184-44 130 102 58 14 79-15v23H0Z"/>
+<path d="M0 352l169-9 126 13 101-4 43 38H0Z" fill="#443440"/>
+<path fill="url(#dust)" opacity=".26" d="M0 237l155 45 195-39 151 138 99-30v39H0Z"/>
+<path d="M281 181v129H128m154-60h-83m83 25h100m-221 37v38h-52" fill="none" stroke="#131e30" stroke-width="12"/>
+<path d="M281 181v129H128m154-60h-83m83 25h100m-221 37v38h-52" fill="none" stroke="#ffc982" stroke-dasharray="3 9" stroke-width="2"/>
+<path fill="none" stroke="#28374b" stroke-width="4" d="M261 183l18-48h7l13 48m-31-15h26l-22-12h18M281 133h-12"/>
+<g fill="none" stroke="#fac97b" stroke-linejoin="round"><path d="M0 298l65 24 45 2 50 52 60-32 29 8 91-57 41 4 48 40 36-3 46 35 43-16 46 12" stroke-width="4"/><path d="M65 322l-24 34-41 5m110-37 15-36 52-19 22-20m21 95-1 34 24 12m97-95 29-38 41-2m19 84-20 40" stroke-width="2"/></g>
+<g fill="#fff0c0" stroke="#eaa653" stroke-width="3"><path d="M90 316l11-12 13 17-6 11-17-2ZM202 338l17-15 11 20-12 13ZM331 290l5-12 17 17-14 11ZM420 339l10-10 14 13-19 6Z"/></g>
+</svg>
+{{ range $i,$v := $stops }}<a class="pin" href="#stop-{{ $i }}" aria-label="{{ index $v (cond $ja 2 3) }}" style="left:{{ div (float (index $v 0)) 6 }}%;top:{{ div (float (index $v 1)) 3.9 }}%">{{ add $i 1 }}</a>{{ end }}
+</div>
+<nav class="stops">{{ range $i,$v := $stops }}<a href="#stop-{{ $i }}">{{ add $i 1 }} {{ index $v (cond $ja 2 3) }}</a>{{ end }}</nav>
+<div class="fieldnotes" aria-live="polite">
+{{ range $i,$v := $stops }}<article id="stop-{{ $i }}"><strong>{{ index $v (cond $ja 2 3) }} · {{ index $v (cond $ja 4 5) }}</strong>
+<p>{{ index $v (cond $ja 6 7) }}</p><a href="{{ $root }}research/#{{ index $v 8 }}">{{ if $ja }}研究紹介{{ else }}Research theme{{ end }} →</a>
+{{ with index $v 9 }}{{ with site.GetPage (print "/records/" .) }}<a href="{{ .RelPermalink }}">{{ if $ja }}関連業績{{ else }}Related work{{ end }} →</a>{{ end }}{{ end }}</article>{{ end }}
+</div></section>
+{{ with site.Data.stats.pairs }}
+<section class="stats"><h2>{{ if $ja }}研究の鉱脈図{{ else }}Research veins{{ end }}</h2>
+<p class="explain">{{ if $ja }}同じ題名に現れたキーワードをつないでいます。鉱石の数字は業績数です。鉱脈を選ぶと、対応する業績一覧が開きます。{{ else }}Each vein joins two terms in the same title. Select a vein to open the matching records.{{ end }}</p>
+<div class="veins">{{ range $i,$pair := . }}
+<a href="#pair-{{ .count }}-{{ $i }}"><span>{{ index (split (index . (cond $ja "ja" "en")) " × ") 0 }}</span><b style="--size:{{ add 24 (math.Min 15 (mul 1.5 .count)) }}px">{{ .count }}</b><span>{{ index (split (index . (cond $ja "ja" "en")) " × ") 1 }}</span></a>
+{{ end }}</div></section>{{ end }}

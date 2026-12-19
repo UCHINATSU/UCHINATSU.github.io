@@ -1,0 +1,530 @@
+{
+ "critical": {
+  "japan": {
+   "checked": "2026-12-19",
+   "items": [
+    "マンガン",
+    "ニッケル",
+    "クロム",
+    "タングステン",
+    "モリブデン",
+    "コバルト",
+    "ニオブ",
+    "タンタル",
+    "アンチモン",
+    "リチウム",
+    "ボロン",
+    "チタン",
+    "バナジウム",
+    "ストロンチウム",
+    "希土類金属",
+    "白金族",
+    "ベリリウム",
+    "ガリウム",
+    "ゲルマニウム",
+    "セレン",
+    "ルビジウム",
+    "ジルコニウム",
+    "インジウム",
+    "テルル",
+    "セシウム",
+    "バリウム",
+    "ハフニウム",
+    "レニウム",
+    "タリウム",
+    "ビスマス",
+    "グラファイト",
+    "フッ素",
+    "マグネシウム",
+    "シリコン",
+    "リン",
+    "ウラン"
+   ],
+   "period": "2026-12-19",
+   "url": "https://laws.e-gov.go.jp/law/504CO0000000394"
+  }
+ },
+ "imports": {
+  "250410": {
+   "checked": "2026-12-19",
+   "origins": [
+    {
+     "amount": 40226.74,
+     "country": "China",
+     "share": 81.2
+    },
+    {
+     "amount": 3748.07,
+     "country": "Madagascar",
+     "share": 7.6
+    },
+    {
+     "amount": 1262.56,
+     "country": "Sri Lanka",
+     "share": 2.5
+    },
+    {
+     "amount": 1006.36,
+     "country": "Indonesia",
+     "share": 2.0
+    },
+    {
+     "amount": 941.12,
+     "country": "Brazil",
+     "share": 1.9
+    }
+   ],
+   "period": "2025",
+   "total": 49519.21,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/250410"
+  },
+  "260111": {
+   "checked": "2026-12-19",
+   "origins": [
+    {
+     "amount": 4766019.84,
+     "country": "Australia",
+     "share": 54.3
+    },
+    {
+     "amount": 2733938.45,
+     "country": "Brazil",
+     "share": 31.2
+    },
+    {
+     "amount": 718969.6,
+     "country": "Canada",
+     "share": 8.2
+    },
+    {
+     "amount": 417961.39,
+     "country": "South Africa",
+     "share": 4.8
+    },
+    {
+     "amount": 57393.03,
+     "country": "Peru",
+     "share": 0.7
+    }
+   ],
+   "period": "2025",
+   "total": 8772783.53,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260111"
+  },
+  "260300": {
+   "checked": "2026-12-19",
+   "origins": [
+    {
+     "amount": 5274278.28,
+     "country": "Chile",
+     "share": 40.6
+    },
+    {
+     "amount": 1781568.71,
+     "country": "Peru",
+     "share": 13.7
+    },
+    {
+     "amount": 1670754.24,
+     "country": "Australia",
+     "share": 12.9
+    },
+    {
+     "amount": 1202805.31,
+     "country": "Papua New Guinea",
+     "share": 9.3
+    },
+    {
+     "amount": 850586.67,
+     "country": "United States",
+     "share": 6.5
+    }
+   ],
+   "period": "2025",
+   "total": 12986824.64,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260300"
+  },
+  "260400": {
+   "checked": "2026-12-19",
+   "origins": [
+    {
+     "amount": 49503.84,
+     "country": "New Caledonia",
+     "share": 88.0
+    },
+    {
+     "amount": 6721.9,
+     "country": "Philippines",
+     "share": 12.0
+    },
+    {
+     "amount": 6.02,
+     "country": "United States",
+     "share": 0.0
+    }
+   ],
+   "period": "2025",
+   "total": 56231.76,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260400"
+  },
+  "260600": {
+   "checked": "2026-12-19",
+   "origins": [
+    {
+     "amount": 7988.29,
+     "country": "China",
+     "share": 62.5
+    },
+    {
+     "amount": 4229.06,
+     "country": "Guyana",
+     "share": 33.1
+    },
+    {
+     "amount": 350.45,
+     "country": "Spain",
+     "share": 2.7
+    },
+    {
+     "amount": 212.25,
+     "country": "Turkey",
+     "share": 1.7
+    }
+   ],
+   "period": "2025",
+   "total": 12780.04,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260600"
+  },
+  "260700": {
+   "checked": "2026-12-19",
+   "origins": [
+    {
+     "amount": 182267.92,
+     "country": "Mexico",
+     "share": 39.9
+    },
+    {
+     "amount": 111084.14,
+     "country": "Australia",
+     "share": 24.3
+    },
+    {
+     "amount": 71871.95,
+     "country": "Bolivia",
+     "share": 15.7
+    },
+    {
+     "amount": 53338.98,
+     "country": "United States",
+     "share": 11.7
+    },
+    {
+     "amount": 36002.71,
+     "country": "Peru",
+     "share": 7.9
+    }
+   ],
+   "period": "2025",
+   "total": 457058.77,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260700"
+  },
+  "260800": {
+   "checked": "2026-12-19",
+   "origins": [
+    {
+     "amount": 241632.98,
+     "country": "Bolivia",
+     "share": 33.6
+    },
+    {
+     "amount": 140535.24,
+     "country": "Mexico",
+     "share": 19.6
+    },
+    {
+     "amount": 128635.85,
+     "country": "United States",
+     "share": 17.9
+    },
+    {
+     "amount": 124257.7,
+     "country": "Australia",
+     "share": 17.3
+    },
+    {
+     "amount": 73213.72,
+     "country": "Peru",
+     "share": 10.2
+    }
+   ],
+   "period": "2025",
+   "total": 718623.38,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260800"
+  },
+  "283691": {
+   "checked": "2026-12-19",
+   "origins": [
+    {
+     "amount": 107149.28,
+     "country": "Chile",
+     "share": 68.4
+    },
+    {
+     "amount": 27529.99,
+     "country": "Argentina",
+     "share": 17.6
+    },
+    {
+     "amount": 14940.71,
+     "country": "China",
+     "share": 9.5
+    },
+    {
+     "amount": 5067.34,
+     "country": "Germany",
+     "share": 3.2
+    },
+    {
+     "amount": 1987.82,
+     "country": "Korea, Rep.",
+     "share": 1.3
+    }
+   ],
+   "period": "2025",
+   "total": 156756.76,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/283691"
+  }
+ },
+ "prices": {
+  "world": {
+   "checked": "2026-12-19",
+   "months": [
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "period": "2026-11",
+   "series": {
+    "Aluminum": [
+     2876,
+     3142,
+     3065,
+     3373,
+     3600,
+     3666,
+     3439,
+     3161,
+     3251,
+     3283,
+     3061,
+     3093
+    ],
+    "Copper": [
+     11785,
+     13012,
+     12951,
+     12529,
+     12951,
+     13543,
+     13552,
+     13543,
+     14326,
+     14474,
+     14508,
+     13109
+    ],
+    "Gold": [
+     4309,
+     4753,
+     5020,
+     4856,
+     4721,
+     4587,
+     4228,
+     4073,
+     4411,
+     4319,
+     4105,
+     3821
+    ],
+    "Lead": [
+     1940,
+     1995,
+     1917,
+     1878,
+     1930,
+     1991,
+     1946,
+     1842,
+     1855,
+     1873,
+     1860,
+     1837
+    ],
+    "Nickel": [
+     14884,
+     17769,
+     17173,
+     17076,
+     17962,
+     18806,
+     17588,
+     16651,
+     16751,
+     16324,
+     15436,
+     15646
+    ],
+    "Platinum": [
+     1893,
+     2434,
+     2137,
+     2046,
+     2028,
+     1998,
+     1726,
+     1622,
+     1780,
+     1784,
+     1621,
+     1421
+    ],
+    "Silver": [
+     62.3,
+     92.1,
+     81.9,
+     77.9,
+     75.9,
+     78,
+     66.7,
+     58.8,
+     65.4,
+     64.6,
+     57,
+     47.4
+    ],
+    "Tin": [
+     41220,
+     49538,
+     48694,
+     47324,
+     48806,
+     53563,
+     53037,
+     52971,
+     55385,
+     53712,
+     51696,
+     44151
+    ],
+    "Zinc": [
+     3168,
+     3213,
+     3324,
+     3182,
+     3364,
+     3482,
+     3539,
+     3599,
+     3875,
+     4021,
+     3818,
+     3735
+    ]
+   },
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+  }
+ },
+ "supply": {
+  "cobalt": {
+   "checked": "2026-12-19",
+   "floor": false,
+   "period": "2025",
+   "prior": 302000,
+   "production": 310000,
+   "reserves": 12000000,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf"
+  },
+  "copper": {
+   "checked": "2026-12-19",
+   "floor": false,
+   "period": "2025",
+   "prior": 23000000,
+   "production": 23000000,
+   "reserves": 980000000,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf"
+  },
+  "gold": {
+   "checked": "2026-12-19",
+   "floor": false,
+   "period": "2025",
+   "prior": 3280,
+   "production": 3300,
+   "reserves": 66000,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf"
+  },
+  "lead": {
+   "checked": "2026-12-19",
+   "floor": false,
+   "period": "2025",
+   "prior": 4600000,
+   "production": 4500000,
+   "reserves": 95000000,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lead.pdf"
+  },
+  "nickel": {
+   "checked": "2026-12-19",
+   "floor": true,
+   "period": "2025",
+   "prior": 3710000,
+   "production": 3900000,
+   "reserves": 140000000,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nickel.pdf"
+  },
+  "rare-earths": {
+   "checked": "2026-12-19",
+   "floor": true,
+   "period": "2025",
+   "prior": 380000,
+   "production": 390000,
+   "reserves": 75000000,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
+  },
+  "silver": {
+   "checked": "2026-12-19",
+   "floor": false,
+   "period": "2025",
+   "prior": 25300,
+   "production": 26000,
+   "reserves": 610000,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silver.pdf"
+  },
+  "tin": {
+   "checked": "2026-12-19",
+   "floor": true,
+   "period": "2025",
+   "prior": 294000,
+   "production": 290000,
+   "reserves": 6000000,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tin.pdf"
+  },
+  "zinc": {
+   "checked": "2026-12-19",
+   "floor": false,
+   "period": "2025",
+   "prior": 11900000,
+   "production": 13000000,
+   "reserves": 240000000,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-zinc.pdf"
+  }
+ }
+}

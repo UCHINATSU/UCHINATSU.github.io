@@ -2,10 +2,10 @@
 {{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}{{ $root := cond $ja "/" "/en/" }}{{ $books := site.Data.textbook.books }}
 <article class="textbook shelf">
 <section id="contents">
-<h2>{{ .Title }}<small>{{ if $ja }}全{{ len $books }}冊{{ else }}{{ len $books }} books{{ end }}</small></h2>
+<h2>{{ .Title }}<small>{{ if $ja }}全{{ len $books }}編{{ else }}{{ len $books }} notes{{ end }}</small></h2>
 <div class="book-lead">
 <h3>{{ if $ja }}はじめに{{ else }}Introduction{{ end }}</h3>
-<p>{{ if $ja }}鉱山工学の基礎と、資源分野で用いる計測・情報技術を、科目ごとに解説します。{{ else }}These textbooks cover the basics of mining engineering and the sensing and information technologies used in the resources sector, one subject per book.{{ end }}</p>
+<p>{{ if $ja }}鉱山工学の基礎と、資源分野で用いる計測・情報技術について、項目ごとにまとめた個人の研究ノートです。間違いが含まれる可能性があります。{{ else }}Personal research notes on the basics of mining engineering and the sensing and information technologies used in the resources sector, organised by topic. They may contain errors.{{ end }}</p>
 </div>
 <div class="books">
 {{ range $i, $book := $books }}{{ $b := index $book $lang }}{{ $chapters := cond (eq $book.id "mining") site.Data.mining.chapters $book.chapters }}

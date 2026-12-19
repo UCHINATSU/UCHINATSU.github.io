@@ -6,7 +6,7 @@
       "ja": {
         "title": "資源開発",
         "sub": "鉱山工学入門",
-        "desc": "銅鉱山を例に、探査、鉱床評価、開発、採掘、選鉱、製錬、閉山までの流れを解説します。"
+        "desc": "銅鉱山を例に、探査、鉱床評価、開発、採掘、選鉱、製錬、閉山までの流れについてのノートです。"
       },
       "en": {
         "title": "Mineral development",
@@ -35,14 +35,14 @@
       "ja": {
         "title": "ハイパースペクトルイメージング",
         "sub": "鉱物同定と品位推定への応用",
-        "desc": "分光計測の基礎、計測系と前処理、分類、定量、波長選択、現場への展開を、著者らの研究結果に基づいて解説します。",
-        "lead": "本書では、可視・近赤外域（400〜1,000 nm）のハイパースペクトルイメージングを、鉱物の同定と品位推定に用いる方法を解説します。分光計測の基礎、計測系と前処理、分類、定量、波長選択、現場への展開の順に扱います。数値と事例は、巻末の参考文献に挙げた著者らの論文と学位論文に基づきます。"
+        "desc": "分光計測の基礎、計測系と前処理、分類、定量、波長選択、現場への展開について、著者らの研究結果をもとにまとめたノートです。",
+        "lead": "可視・近赤外域（400〜1,000 nm）のハイパースペクトルイメージングを、鉱物の同定と品位推定に用いる方法についての研究ノートです。分光計測の基礎、計測系と前処理、分類、定量、波長選択、現場への展開の順に扱います。数値と事例は、巻末の参考文献に挙げた著者らの論文と学位論文に基づきます。"
       },
       "en": {
         "title": "Hyperspectral imaging",
         "sub": "Application to mineral identification and grade estimation",
         "desc": "Fundamentals of spectral measurement, acquisition and preprocessing, classification, quantification, band selection and field deployment, based on the authors' research.",
-        "lead": "This book describes how hyperspectral imaging in the visible and near infrared (400 to 1,000 nm) is used for mineral identification and grade estimation. It covers the fundamentals of spectral measurement, acquisition and preprocessing, classification, quantification, band selection and field deployment. Figures and examples are drawn from the authors' papers and doctoral thesis listed in the references."
+        "lead": "These notes cover how hyperspectral imaging in the visible and near infrared (400 to 1,000 nm) is used for mineral identification and grade estimation. They cover the fundamentals of spectral measurement, acquisition and preprocessing, classification, quantification, band selection and field deployment. Figures and examples are drawn from the authors' papers and doctoral thesis listed in the references."
       },
       "chapters": [
         {
@@ -53,7 +53,7 @@
               {
                 "h": "反射率とデータキューブ",
                 "p": [
-                  "ハイパースペクトル画像は、空間2次元と波長1次元からなる3次元のデータ（データキューブ）で、各画素が連続した反射スペクトルを持ちます。本書の例で用いるカメラ（Specim IQ）は、400〜1,000 nmを204バンドで記録し、1回の撮像で512 × 512 × 204、約5,350万個の値が得られます。"
+                  "ハイパースペクトル画像は、空間2次元と波長1次元からなる3次元のデータ（データキューブ）で、各画素が連続した反射スペクトルを持ちます。このノートの例で用いるカメラ（Specim IQ）は、400〜1,000 nmを204バンドで記録し、1回の撮像で512 × 512 × 204、約5,350万個の値が得られます。"
                 ]
               },
               {
@@ -77,7 +77,7 @@
               {
                 "h": "Reflectance and the data cube",
                 "p": [
-                  "A hyperspectral image is a three-dimensional data cube with two spatial axes and one spectral axis, in which every pixel holds a contiguous reflectance spectrum. The camera used in the examples in this book (Specim IQ) records 400 to 1,000 nm in 204 bands, and a single capture yields 512 × 512 × 204, or about 53.5 million, values."
+                  "A hyperspectral image is a three-dimensional data cube with two spatial axes and one spectral axis, in which every pixel holds a contiguous reflectance spectrum. The camera used in the examples in these notes (Specim IQ) records 400 to 1,000 nm in 204 bands, and a single capture yields 512 × 512 × 204, or about 53.5 million, values."
                 ]
               },
               {
@@ -359,7 +359,7 @@
               {
                 "h": "研究事例の一覧",
                 "p": [
-                  "本書で引用した研究の対象と結果を表1にまとめます。いずれも室内または限られた現場での結果で、試料の産地、粒径、照明条件が変わったときの精度は別途検証が必要です。花崗岩の風化度の評価（Kim et al., 2022）のように、岩盤の評価にも適用されています。"
+                  "このノートで引用した研究の対象と結果を表1にまとめます。いずれも室内または限られた現場での結果で、試料の産地、粒径、照明条件が変わったときの精度は別途検証が必要です。花崗岩の風化度の評価（Kim et al., 2022）のように、岩盤の評価にも適用されています。"
                 ],
                 "table": {
                   "caption": "表1　ハイパースペクトルイメージングによる研究事例",
@@ -437,7 +437,7 @@
               {
                 "h": "Summary of studies",
                 "p": [
-                  "Table 1 summarises the studies cited in this book. All results were obtained in the laboratory or at limited field sites, and accuracy under different sample sources, grain sizes and illumination needs separate verification. The method has also been applied to rock mass assessment, such as evaluating the degree of weathering of granite (Kim et al., 2022)."
+                  "Table 1 summarises the studies cited in these notes. All results were obtained in the laboratory or at limited field sites, and accuracy under different sample sources, grain sizes and illumination needs separate verification. The method has also been applied to rock mass assessment, such as evaluating the degree of weathering of granite (Kim et al., 2022)."
                 ],
                 "table": {
                   "caption": "Table 1. Studies using hyperspectral imaging",
@@ -561,14 +561,14 @@
       "ja": {
         "title": "ミューオン探査",
         "sub": "ミュオグラフィの原理と応用",
-        "desc": "ミューオンの性質、ミュオグラフィの原理、検出器と観測、応用と限界を解説します。",
-        "lead": "本書では、宇宙線ミューオンを用いて地下の密度分布を調べるミュオグラフィを解説します。ミューオンの性質、透視の原理、検出器と観測、応用と限界の順に扱います。"
+        "desc": "ミューオンの性質、ミュオグラフィの原理、検出器と観測、応用と限界についてのノートです。",
+        "lead": "宇宙線ミューオンを用いて地下の密度分布を調べるミュオグラフィについての研究ノートです。ミューオンの性質、透視の原理、検出器と観測、応用と限界の順に扱います。"
       },
       "en": {
         "title": "Muography",
         "sub": "Principles and applications",
         "desc": "Properties of muons, the principle of muography, detectors and surveys, and applications and limitations.",
-        "lead": "This book introduces muography, which uses cosmic-ray muons to investigate density distribution underground. It covers the properties of muons, the imaging principle, detectors and surveys, and applications and limitations."
+        "lead": "These notes cover muography, which uses cosmic-ray muons to investigate density distribution underground. They cover the properties of muons, the imaging principle, detectors and surveys, and applications and limitations."
       },
       "chapters": [
         {
@@ -727,14 +727,14 @@
       "ja": {
         "title": "大規模言語モデル",
         "sub": "基礎と資源分野への応用",
-        "desc": "言語モデルの仕組み、能力と限界、検索拡張生成、業務での利用を解説します。",
-        "lead": "本書では、大規模言語モデル（LLM）の基礎と、資源分野での利用を解説します。仕組み、能力と限界、検索拡張生成、業務での利用の順に扱います。"
+        "desc": "言語モデルの仕組み、能力と限界、検索拡張生成、業務での利用についてのノートです。",
+        "lead": "大規模言語モデル（LLM）の基礎と、資源分野での利用についての研究ノートです。仕組み、能力と限界、検索拡張生成、業務での利用の順に扱います。"
       },
       "en": {
         "title": "Large language models",
         "sub": "Fundamentals and applications in the resources sector",
         "desc": "How language models work, their capabilities and limitations, retrieval-augmented generation, and use in practice.",
-        "lead": "This book introduces large language models (LLMs) and their use in the resources sector. It covers how they work, their capabilities and limitations, retrieval-augmented generation, and use in practice."
+        "lead": "These notes cover large language models (LLMs) and their use in the resources sector. They cover how they work, their capabilities and limitations, retrieval-augmented generation, and use in practice."
       },
       "chapters": [
         {
@@ -893,14 +893,14 @@
       "ja": {
         "title": "ブロックチェーン",
         "sub": "基礎と鉱物トレーサビリティ",
-        "desc": "ブロックチェーンの仕組み、ハッシュ関数、鉱物のトレーサビリティ、限界と運用を解説します。",
-        "lead": "本書では、ブロックチェーンの基礎と、鉱物のトレーサビリティへの応用を解説します。仕組み、ハッシュ関数、鉱物のトレーサビリティ、限界と運用の順に扱います。"
+        "desc": "ブロックチェーンの仕組み、ハッシュ関数、鉱物のトレーサビリティ、限界と運用についてのノートです。",
+        "lead": "ブロックチェーンの基礎と、鉱物のトレーサビリティへの応用についての研究ノートです。仕組み、ハッシュ関数、鉱物のトレーサビリティ、限界と運用の順に扱います。"
       },
       "en": {
         "title": "Blockchain",
         "sub": "Fundamentals and mineral traceability",
         "desc": "How a blockchain works, hash functions, mineral traceability, and limitations and operation.",
-        "lead": "This book introduces blockchain and its application to mineral traceability. It covers how a blockchain works, hash functions, mineral traceability, and limitations and operation."
+        "lead": "These notes cover blockchain and its application to mineral traceability. They cover how a blockchain works, hash functions, mineral traceability, and limitations and operation."
       },
       "chapters": [
         {

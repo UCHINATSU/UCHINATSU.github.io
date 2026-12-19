@@ -6,11 +6,12 @@
 <h2>{{ .Title }}<small>{{ if $ja }}鉱山工学入門　全7章{{ else }}Introduction to mining engineering · 7 chapters{{ end }}</small></h2>
 <div class="book-lead">
 <h3>{{ if $ja }}はじめに{{ else }}Introduction{{ end }}</h3>
-<p>{{ if $ja }}本書では、銅鉱山を例に、探査から閉山後の管理までの資源開発の流れを解説します。鉱床の形と採掘法の関係、品位と回収率による鉱石量の計算も扱います。{{ else }}This book describes the stages of mineral development, from exploration to post-closure management, using a copper mine as an example. It also covers the relationship between deposit geometry and mining method, and the calculation of ore requirements from grade and recovery.{{ end }}</p>
+<p>{{ if $ja }}銅鉱山を例に、探査から閉山後の管理までの資源開発の流れをまとめた研究ノートです。鉱床の形と採掘法の関係、品位と回収率による鉱石量の計算も扱います。{{ else }}These notes follow the stages of mineral development, from exploration to post-closure management, using a copper mine as an example. They also cover the relationship between deposit geometry and mining method, and the calculation of ore requirements from grade and recovery.{{ end }}</p>
 </div>
 <nav class="sequence" aria-label="{{ if $ja }}資源開発の流れ{{ else }}Stages of mineral development{{ end }}">
 {{ range $i,$c := $book.chapters }}<a href="#{{ .id }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ index (index . $lang) 0 }}</a>{{ end }}
 </nav>
+{{ partial "textbook-disclaimer.html" . }}
 </section>
 {{ range $i,$c := $book.chapters }}{{ $t := index $c $lang }}{{ $study := index $c.study $lang }}{{ $num := add 1 $i }}
 <section id="{{ .id }}" class="lesson">
@@ -76,7 +77,7 @@
 </div>
 <nav class="chapter-links" aria-label="{{ if $ja }}第{{ $num }}章の前後{{ else }}Chapter {{ $num }} navigation{{ end }}">
 {{ if gt $i 0 }}{{ $prev := index $book.chapters (sub $i 1) }}<a href="#{{ $prev.id }}">← {{ if $ja }}第{{ $i }}章{{ else }}Ch. {{ $i }}{{ end }}　{{ index (index $prev $lang) 0 }}</a>{{ else }}<a href="#contents">↑ {{ if $ja }}目次{{ else }}Contents{{ end }}</a>{{ end }}
-{{ if lt $num (len $book.chapters) }}{{ $next := index $book.chapters $num }}<a href="#{{ $next.id }}">{{ if $ja }}第{{ add 1 $num }}章{{ else }}Ch. {{ add 1 $num }}{{ end }}　{{ index (index $next $lang) 0 }} →</a>{{ else }}<a href="{{ $root }}textbook/">{{ if $ja }}教科書の一覧{{ else }}All books{{ end }} →</a>{{ end }}
+{{ if lt $num (len $book.chapters) }}{{ $next := index $book.chapters $num }}<a href="#{{ $next.id }}">{{ if $ja }}第{{ add 1 $num }}章{{ else }}Ch. {{ add 1 $num }}{{ end }}　{{ index (index $next $lang) 0 }} →</a>{{ else }}<a href="{{ $root }}textbook/">{{ if $ja }}研究ノートの一覧{{ else }}All notes{{ end }} →</a>{{ end }}
 </nav></section>
 {{ end }}
 <section id="reading">

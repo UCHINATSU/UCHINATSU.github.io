@@ -28,3 +28,5 @@
 .refs li+li{margin-top:7px}
 .refs a{text-decoration:underline;text-underline-offset:3px;color:#13588d}
 #references .lesson-body{padding-bottom:16px}
+.textbook .disclaimer{padding:10px 20px;background:#fcf9f3;border-top:1px solid var(--edge);color:#755122}
+@media(max-width:740px){.textbook .disclaimer{padding:10px 14px}}

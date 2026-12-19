@@ -9,11 +9,11 @@
 {{ $social := index $impact.social (index . 0) }}
 <div class="reach-card"><a href="{{ $social.profile }}">{{ index . 1 }} ↗</a>
 <strong>{{ if isset $social "count" }}{{ lang.FormatNumberCustom 0 $social.count }}{{ else }}—{{ end }}</strong><small>{{ if $ja }}フォロワー{{ else }}Followers{{ end }}</small>
-<a class="reach-source" href="{{ $social.source }}">{{ if eq $social.kind "third_party" }}{{ if $ja }}外部集計の参考値{{ else }}Third-party snapshot{{ end }}{{ else }}{{ if $ja }}検索キャッシュ{{ else }}Search snapshot{{ end }}{{ end }} · {{ $social.date }}</a></div>
+<a class="reach-source" href="{{ $social.source }}">{{ if eq $social.kind "third_party" }}{{ if $ja }}外部集計の参考値{{ else }}Third-party snapshot{{ end }}{{ else if eq $social.kind "official" }}{{ if $ja }}公式公開値{{ else }}Official snapshot{{ end }}{{ else if eq $social.kind "self_reported" }}{{ if $ja }}本人確認値{{ else }}Confirmed by account owner{{ end }}{{ else }}{{ if $ja }}検索キャッシュ{{ else }}Search snapshot{{ end }}{{ end }} · {{ $social.date }}</a></div>
 {{ end }}
 <div class="reach-card"><span>{{ if $ja }}サイトへの累計訪問{{ else }}Total website visits{{ end }}</span><strong data-visits>…</strong><small>{{ if $ja }}訪問回数{{ else }}Visits{{ end }}</small><span class="reach-source">{{ if $ja }}リアルタイム集計{{ else }}Live counter{{ end }}</span></div>
 </div>
-<p class="explain">{{ if $ja }}SNSは公開時点の参考値で、リアルタイムではありません。訪問回数は同じタブでのページ移動を1回とし、再訪を含みます。{{ else }}Follower counts are public snapshots, not live counts. Website visits count once per tab session and include repeat visits.{{ end }}</p>
+<p class="explain">{{ if $ja }}SNSは毎週公開情報を確認し、より新しい数値が取得できた場合に更新します（リアルタイムではありません）。訪問回数は同じタブでのページ移動を1回とし、再訪を含みます。{{ else }}Follower counts are checked weekly and updated when newer verified figures are available; these are not live counts. Website visits count once per tab session and include repeat visits.{{ end }}</p>
 </section>
 <section class="stats impact-papers" id="impact">
 <h2>{{ if $ja }}論文への社会的な反響{{ else }}Societal impact of publications{{ end }}</h2>
@@ -30,9 +30,9 @@
 {{ end }}
 <div class="impact-overview" id="altmetric-summary">
 <div><span>{{ if $ja }}Altmetric スコア合計{{ else }}Total Altmetric score{{ end }}</span><b>{{ if $nScore }}{{ lang.FormatNumberCustom 0 $score }}{{ else }}—{{ end }}</b><small>{{ $nScore }}/{{ len $papers }} {{ if $ja }}論文の確認値{{ else }}papers verified{{ end }}</small></div>
-<div><span>{{ if $ja }}ニュースでの言及{{ else }}News mentions{{ end }}</span><b>{{ if $nNews }}{{ lang.FormatNumberCustom 0 $news }}{{ else }}—{{ end }}</b><small>{{ if $nNews }}{{ $nNews }} {{ if $ja }}論文で確認{{ else }}papers verified{{ end }}{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
-<div><span>{{ if $ja }}SNS（X）での言及{{ else }}Social mentions (X){{ end }}</span><b>{{ if $nX }}{{ lang.FormatNumberCustom 0 $x }}{{ else }}—{{ end }}</b><small>{{ if $nX }}{{ $nX }} {{ if $ja }}論文で確認{{ else }}papers verified{{ end }}{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
-<div><span>{{ if $ja }}政策文書での言及{{ else }}Policy document mentions{{ end }}</span><b>{{ if $nPolicy }}{{ lang.FormatNumberCustom 0 $policy }}{{ else }}—{{ end }}</b><small>{{ if $nPolicy }}{{ $nPolicy }} {{ if $ja }}論文で確認{{ else }}papers verified{{ end }}{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
+<div><span>{{ if $ja }}ニュースでの言及{{ else }}News mentions{{ end }}</span><b>{{ if $nNews }}{{ lang.FormatNumberCustom 0 $news }}{{ else }}—{{ end }}</b><small>{{ if $nNews }}{{ $nNews }} {{ if $ja }}論文で確認{{ else if eq $nNews 1 }}paper verified{{ else }}papers verified{{ end }}{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
+<div><span>{{ if $ja }}SNS（X）での言及{{ else }}Social mentions (X){{ end }}</span><b>{{ if $nX }}{{ lang.FormatNumberCustom 0 $x }}{{ else }}—{{ end }}</b><small>{{ if $nX }}{{ $nX }} {{ if $ja }}論文で確認{{ else if eq $nX 1 }}paper verified{{ else }}papers verified{{ end }}{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
+<div><span>{{ if $ja }}政策文書での言及{{ else }}Policy document mentions{{ end }}</span><b>{{ if $nPolicy }}{{ lang.FormatNumberCustom 0 $policy }}{{ else }}—{{ end }}</b><small>{{ if $nPolicy }}{{ $nPolicy }} {{ if $ja }}論文で確認{{ else if eq $nPolicy 1 }}paper verified{{ else }}papers verified{{ end }}{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
 </div>
 <p class="explain">{{ if $ja }}DOIのある論文{{ len $papers }}件のうち、数値を確認できた論文のみを集計した参考値です（確認日は論文によって異なります）。<a href="https://www.altmetric.com/">Altmetric</a>のスコアは各論文の単純合計で、著者全体に対する公式スコアではありません。言及数は確認できた情報のみの合計（情報源の重複を含む場合があります）。未取得の論文・言及数は0として扱いません。出典・確認時点は下の論文一覧を参照してください。{{ else }}Aggregates use only verified values among {{ len $papers }} DOI-linked publications, with snapshot dates varying by paper. The sum of individual <a href="https://www.altmetric.com/">Altmetric</a> scores is not an official author-level score. Mention counts sum verified values only and may include repeated sources. Missing values are not treated as zero. See sources and snapshot dates in the publication list below.{{ end }}</p>
 <h3 class="impact-usage-heading">{{ if $ja }}論文の閲覧・ダウンロード・読者数{{ else }}Publication usage and readership{{ end }}</h3>

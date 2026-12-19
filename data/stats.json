@@ -3,6 +3,16 @@
   "satellite": [
    {
     "category": "presentations",
+    "sid": "55690488",
+    "date": "2026-12-14"
+   },
+   {
+    "category": "presentations",
+    "sid": "55690487",
+    "date": "2026-12-14"
+   },
+   {
+    "category": "presentations",
     "sid": "55416809",
     "date": "2026-11-30"
    },
@@ -18,21 +28,17 @@
    },
    {
     "category": "presentations",
-    "sid": "52030309",
-    "date": "2026-03-16"
-   },
-   {
-    "category": "presentations",
-    "sid": "52030296",
-    "date": "2026-03-05"
-   },
-   {
-    "category": "presentations",
-    "sid": "45677926",
-    "date": "2024-03-17"
+    "sid": "55690491",
+    "date": "2026-07-21"
    }
   ],
-  "ocean": [],
+  "ocean": [
+   {
+    "category": "presentations",
+    "sid": "55690487",
+    "date": "2026-12-14"
+   }
+  ],
   "spectra": [
    {
     "category": "presentations",
@@ -311,6 +317,18 @@
    ]
   },
   {
+   "ja": "スマートマイニング × エクストリームマイニング",
+   "en": "Smart mining × Extreme mining",
+   "count": 1,
+   "items": [
+    {
+     "category": "presentations",
+     "sid": "55690487",
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  {
    "ja": "スマートマイニング × デジタルツイン",
    "en": "Smart mining × Digital twins",
    "count": 1,
@@ -356,7 +374,7 @@
   {
    "ja": "人工知能",
    "en": "Artificial intelligence",
-   "count": 19
+   "count": 22
   },
   {
    "ja": "機械学習",
@@ -366,12 +384,12 @@
   {
    "ja": "スマートマイニング",
    "en": "Smart mining",
-   "count": 12
+   "count": 16
   },
   {
    "ja": "デジタルツイン",
    "en": "Digital twins",
-   "count": 12
+   "count": 13
   },
   {
    "ja": "海洋研究",
@@ -394,14 +412,14 @@
    "count": 2
   },
   {
-   "ja": "大規模言語モデル",
-   "en": "Large language models",
+   "ja": "エクストリームマイニング",
+   "en": "Extreme mining",
    "count": 1
   },
   {
-   "ja": "エクストリームマイニング",
-   "en": "Extreme mining",
-   "count": 0
+   "ja": "大規模言語モデル",
+   "en": "Large language models",
+   "count": 1
   },
   {
    "ja": "ミューオン",
@@ -452,7 +470,7 @@
   {
    "year": 2019,
    "papers": 0,
-   "talks": 3
+   "talks": 4
   },
   {
    "year": 2020,
@@ -467,7 +485,7 @@
   {
    "year": 2022,
    "papers": 1,
-   "talks": 2
+   "talks": 3
   },
   {
    "year": 2023,
@@ -482,14 +500,14 @@
   {
    "year": 2025,
    "papers": 6,
-   "talks": 25
+   "talks": 26
   },
   {
    "year": 2026,
    "papers": 3,
-   "talks": 42
+   "talks": 47
   }
  ],
- "works": 152,
+ "works": 166,
  "peer": 18
 }

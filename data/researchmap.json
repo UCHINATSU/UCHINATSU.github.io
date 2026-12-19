@@ -633,6 +633,216 @@
  ],
  "misc": [
   {
+   "id": "https://api.researchmap.jp/okada_n/misc/55690452",
+   "member": "okada_n",
+   "title": {
+    "ja": "Innovative Framework for Ground Source Heat Utilization Potential Assessment utilizing Generative AI in Data-Scarce Regions",
+    "en": "Innovative Framework for Ground Source Heat Utilization Potential Assessment utilizing Generative AI in Data-Scarce Regions"
+   },
+   "venue": {
+    "ja": "Proceedings of 14th Asian Rock Mechanics Symposium",
+    "en": "Proceedings of 14th Asian Rock Mechanics Symposium"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "Kotaro Matsuo, Natsuo Okada, Yoko Ohtomo, Fumiaki Inagaki, Youhei Kawamura",
+    "en": "Kotaro Matsuo, Natsuo Okada, Yoko Ohtomo, Fumiaki Inagaki, Youhei Kawamura"
+   },
+   "start": "2026-11-22",
+   "end": "",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/misc/55690451",
+   "member": "okada_n",
+   "title": {
+    "ja": "Short-horizon deformation screening in tailings storage facilities using MT- DInSAR and a zone-specific baseline-referenced forecasting framework",
+    "en": "Short-horizon deformation screening in tailings storage facilities using MT- DInSAR and a zone-specific baseline-referenced forecasting framework"
+   },
+   "venue": {
+    "ja": "Proceedings of 14th Asian Rock Mechanics Symposium",
+    "en": "Proceedings of 14th Asian Rock Mechanics Symposium"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "Vanessa Sánchez, Natsuo Okada, Yoko Ohtomo, Rafael Quispe, Cristian Orozco, Sneyder Gallegos, Sebastián Morales, Youhei Kawamura",
+    "en": "Vanessa Sánchez, Natsuo Okada, Yoko Ohtomo, Rafael Quispe, Cristian Orozco, Sneyder Gallegos, Sebastián Morales, Youhei Kawamura"
+   },
+   "start": "2026-11-22",
+   "end": "",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/misc/55690428",
+   "member": "okada_n",
+   "title": {
+    "ja": "Development of a Generalizable AI-Assisted Tunnel Blasting Design System Using Volume-Based Indicators",
+    "en": "Development of a Generalizable AI-Assisted Tunnel Blasting Design System Using Volume-Based Indicators"
+   },
+   "venue": {
+    "ja": "Proceedings of 14th Asian Rock Mechanics Symposium",
+    "en": "Proceedings of 14th Asian Rock Mechanics Symposium"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "Kotaro Nakane, Yulin Xu, Koichi Aoki, Yuta Kagaya, Shigetaka Isihama, Natsuo Okada, Yoko Ohtomo, Youhei Kawamura",
+    "en": "Kotaro Nakane, Yulin Xu, Koichi Aoki, Yuta Kagaya, Shigetaka Isihama, Natsuo Okada, Yoko Ohtomo, Youhei Kawamura"
+   },
+   "start": "2026-11-22",
+   "end": "",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/misc/55690427",
+   "member": "okada_n",
+   "title": {
+    "ja": "Identification of High-Potential Discharge Zones in Heap Leach Pad Operations using a Random Forest Regression model (RFR)",
+    "en": "Identification of High-Potential Discharge Zones in Heap Leach Pad Operations using a Random Forest Regression model (RFR)"
+   },
+   "venue": {
+    "ja": "Proceedings of 14th Asian Rock Mechanics Symposium",
+    "en": "Proceedings of 14th Asian Rock Mechanics Symposium"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "Angelo Paravecino, Natsuo Okada, Yoko Ohtomo, Youhei Kawamura",
+    "en": "Angelo Paravecino, Natsuo Okada, Yoko Ohtomo, Youhei Kawamura"
+   },
+   "start": "2026-11-22",
+   "end": "",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/misc/55690426",
+   "member": "okada_n",
+   "title": {
+    "ja": "Seasonal Characteristics of Particulate Matter Transport from the Cerro Quemado Quarry, Galápagos Islands",
+    "en": "Seasonal Characteristics of Particulate Matter Transport from the Cerro Quemado Quarry, Galápagos Islands"
+   },
+   "venue": {
+    "ja": "Proceedings of 14th Asian Rock Mechanics Symposium",
+    "en": "Proceedings of 14th Asian Rock Mechanics Symposium"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "Ryo Itano, Yadira Vanessa Sanchez Villarreal, Natsuo Okada, Arciniegas Ortega Susana, Youhei Kawamura",
+    "en": "Ryo Itano, Yadira Vanessa Sanchez Villarreal, Natsuo Okada, Arciniegas Ortega Susana, Youhei Kawamura"
+   },
+   "start": "2026-11-22",
+   "end": "",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/misc/55690425",
+   "member": "okada_n",
+   "title": {
+    "ja": "Digital Twin Framework for Site Rehabilitation Management for Closed Mine Sites",
+    "en": "Digital Twin Framework for Site Rehabilitation Management for Closed Mine Sites"
+   },
+   "venue": {
+    "ja": "Proceedings of 14th Asian Rock Mechanics Symposium",
+    "en": "Proceedings of 14th Asian Rock Mechanics Symposium"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "Reiko Hamaguchi, Takahiko Arima, Takaya Hamai, Hisatoshi Furuya, Ryo Itano, Natsuo Okada, Yoko Ohtomo, Youhei Kawamura",
+    "en": "Reiko Hamaguchi, Takahiko Arima, Takaya Hamai, Hisatoshi Furuya, Ryo Itano, Natsuo Okada, Yoko Ohtomo, Youhei Kawamura"
+   },
+   "start": "2026-11-22",
+   "end": "",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
    "id": "https://api.researchmap.jp/okada_n/misc/55395627",
    "member": "okada_n",
    "title": {
@@ -1148,6 +1358,76 @@
    "year": 2026,
    "peer_reviewed": false,
    "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/presentations/55690488",
+   "member": "okada_n",
+   "title": {
+    "ja": "Let’s Study in Japan! Mining Engineering, Smart Mining in Japan",
+    "en": "Let’s Study in Japan! Mining Engineering, Smart Mining in Japan"
+   },
+   "venue": {
+    "ja": "インド工科大学Kharagpur校",
+    "en": "Indian Institute of Technology Kharagpur"
+   },
+   "desc": {
+    "ja": "文部科学省委託事業「日本留学促進のための海外ネットワーク機能強化事業（南西アジア地域）」の一環として、東京大学が実施するJapan Scholar制度に参加。インド工科大学カラグプル校（IIT Kharagpur）への訪問を通じて、スマートマイニング（自動化・IoT・AIを活用した次世代資源開発）に関する特別講義を実施する予定。また、現地の大学生・大学院生および高校生を対象とした教育・研究交流活動、日本留学に関する情報提供、現地教員との学術交流を通じて、日印間の教育・研究交流の促進を図る。",
+    "en": "Participation in the Japan Scholar Program, administered by the University of Tokyo as part of the Ministry of Education, Culture, Sports, Science and Technology (MEXT)'s Global Network Project to Promote Study in Japan (Southwest Asia Region). The planned activities include visiting the Indian Institute of Technology Kharagpur (IIT Kharagpur), India, and delivering special lectures on smart mining (next-generation mineral resource development utilizing automation, IoT, and AI). The program also aims to promote educational and research exchanges between Japan and India through outreach activities targeting undergraduate and graduate students as well as high school students, academic interactions with local faculty members, and the provision of information on study opportunities in Japan."
+   },
+   "authors": {
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2026-12-14",
+   "end": "",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": true,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/presentations/55690487",
+   "member": "okada_n",
+   "title": {
+    "ja": "Smart Mining and Extreme Mining: Collaboration between India and Japan",
+    "en": "Smart Mining and Extreme Mining: Collaboration between India and Japan"
+   },
+   "venue": {
+    "ja": "インド工科大学Kharagpur校",
+    "en": "Indian Institute of Technology, Kharagpur"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2026-12-14",
+   "end": "",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": true,
    "volume": "",
    "number": "",
    "page_start": "",
@@ -2035,6 +2315,111 @@
    }
   },
   {
+   "id": "https://api.researchmap.jp/okada_n/presentations/55690490",
+   "member": "okada_n",
+   "title": {
+    "ja": "Japan's initiatives in Advanced Digital Technologies for Mining Operations in the Mine 4.0",
+    "en": "Japan's initiatives in Advanced Digital Technologies for Mining Operations in the Mine 4.0"
+   },
+   "venue": {
+    "ja": "Eduardo Mondlane University",
+    "en": "Eduardo Mondlane University"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2026-07-24",
+   "end": "2026-07-24",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": true,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/presentations/55690489",
+   "member": "okada_n",
+   "title": {
+    "ja": "Japanese mining industry initiatives",
+    "en": "Japanese mining industry initiatives"
+   },
+   "venue": {
+    "ja": "Higher Institute of Science and Technology of Mozambique",
+    "en": "Higher Institute of Science and Technology of Mozambique"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2026-07-24",
+   "end": "2026-07-24",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": true,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/presentations/55690491",
+   "member": "okada_n",
+   "title": {
+    "ja": "Proposal of an Environmentally Sustainable Mining Development System Utilizing \"Smart Mining+\"",
+    "en": "Proposal of an Environmentally Sustainable Mining Development System Utilizing \"Smart Mining+\""
+   },
+   "venue": {
+    "ja": "Instituto Superior Politécnico de Tete",
+    "en": "Instituto Superior Politécnico de Tete"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2026-07-21",
+   "end": "2026-07-21",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": true,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
    "id": "https://api.researchmap.jp/okada_n/presentations/53782897",
    "member": "okada_n",
    "title": {
@@ -2548,6 +2933,41 @@
    "year": 2026,
    "peer_reviewed": false,
    "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/presentations/55690492",
+   "member": "okada_n",
+   "title": {
+    "ja": "Smart Mining in Japan",
+    "en": "Smart Mining in Japan"
+   },
+   "venue": {
+    "ja": "インド工科大学Kharagpur校",
+    "en": "Indian Institute of Technology Kharagpur"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2025-11-29",
+   "end": "2025-11-29",
+   "year": 2025,
+   "peer_reviewed": false,
+   "invited": true,
    "volume": "",
    "number": "",
    "page_start": "",
@@ -4205,6 +4625,41 @@
    }
   },
   {
+   "id": "https://api.researchmap.jp/okada_n/presentations/55690493",
+   "member": "okada_n",
+   "title": {
+    "ja": "鉱山工学分野における人工知能の活用～波長から鉱物を知る～",
+    "en": "Application of Artificial Intelligence in Mining Engineering - Understanding Minerals from Wavelengths"
+   },
+   "venue": {
+    "ja": "サイエンスカフェ(オンライン)",
+    "en": "Science Cafe (Online)"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2022-07-31",
+   "end": "2022-07-31",
+   "year": 2022,
+   "peer_reviewed": false,
+   "invited": true,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
    "id": "https://api.researchmap.jp/okada_n/presentations/41283449",
    "member": "okada_n",
    "title": {
@@ -4228,6 +4683,41 @@
    "year": 2021,
    "peer_reviewed": false,
    "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "role": {
+    "ja": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/presentations/55690494",
+   "member": "okada_n",
+   "title": {
+    "ja": "Classificação de Tipos de Rochas e Minerais Usando Dados Hiperespectrais e Aprendizado Profundo(Deep Learning)",
+    "en": "Classificação de Tipos de Rochas e Minerais Usando Dados Hiperespectrais e Aprendizado Profundo(Deep Learning)"
+   },
+   "venue": {
+    "ja": "Instituto Superior Politécnico de TETE",
+    "en": "Instituto Superior Politécnico de TETE"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2019-11-14",
+   "end": "2019-11-14",
+   "year": 2019,
+   "peer_reviewed": false,
+   "invited": true,
    "volume": "",
    "number": "",
    "page_start": "",

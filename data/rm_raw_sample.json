@@ -78,68 +78,50 @@
   ]
  },
  "misc": {
-  "@id": "https://api.researchmap.jp/okada_n/misc/55395627",
+  "@id": "https://api.researchmap.jp/okada_n/misc/55690452",
   "@type": "misc",
   "@reverse": "https://api.researchmap.jp/okada_n/misc",
-  "rm:id": "55395627",
+  "rm:id": "55690452",
   "rm:user_id": "R000047492",
   "display": "disclosed",
   "major_achievement": false,
   "rm:creator_id": "R000047492",
   "rm:creator_type": "myself",
-  "rm:created": "2026-11-02T06:38:24Z",
+  "rm:created": "2026-12-19T19:36:21Z",
   "rm:modifier_id": "R000047492",
   "rm:modifier_type": "myself",
-  "rm:modified": "2026-11-02T23:50:35Z",
+  "rm:modified": "2026-12-19T19:36:21Z",
   "paper_title": {
-   "en": "A Web-Based System for Automated Rock Segmentation Using Hyperspectral Imaging"
+   "en": "Innovative Framework for Ground Source Heat Utilization Potential Assessment utilizing Generative AI in Data-Scarce Regions"
   },
   "authors": {
    "en": [
     {
+     "name": "Kotaro Matsuo"
+    },
+    {
      "name": "Natsuo Okada"
     },
     {
-     "name": "Kaito Takizawa"
-    },
-    {
-     "name": "Seishin Nakagawa"
-    },
-    {
-     "name": "Utsuki Shinji"
-    },
-    {
      "name": "Yoko Ohtomo"
+    },
+    {
+     "name": "Fumiaki Inagaki"
     },
     {
      "name": "Youhei Kawamura"
     }
    ]
   },
-  "published_paper_owner_roles": [
-   "lead"
-  ],
-  "publication_date": "2026-11-01",
+  "publication_date": "2026-11-22",
   "publication_name": {
-   "en": "Proceedings of 11th International Symposium on Lead and Zinc Processing"
+   "en": "Proceedings of 14th Asian Rock Mechanics Symposium"
   },
   "languages": [
    "eng"
   ],
-  "referee": true,
-  "misc_type": "introduction_international_proceedings",
-  "rm:is_open_access": false,
-  "identifiers": {
-   "rm:research_project_id": [
-    "50839342"
-   ]
-  },
-  "see_also": [
-   {
-    "@id": "https://api.researchmap.jp/okada_n/research_projects/50839342",
-    "label": "rm:research_project_id"
-   }
-  ]
+  "misc_type": "summary_international_conference",
+  "rm:is_open_access": false
  },
  "presentations": {
   "@id": "https://api.researchmap.jp/okada_n/presentations/55568990",

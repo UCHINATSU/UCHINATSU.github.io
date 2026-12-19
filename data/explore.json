@@ -5,16 +5,23 @@
   {
    "ja": "スマートマイニング",
    "en": "Smart mining",
-   "current": 9,
-   "past": 1,
+   "current": 10,
+   "past": 2,
    "delta": 8
   },
   {
    "ja": "デジタルツイン",
    "en": "Digital twins",
-   "current": 8,
+   "current": 9,
    "past": 2,
-   "delta": 6
+   "delta": 7
+  },
+  {
+   "ja": "人工知能",
+   "en": "Artificial intelligence",
+   "current": 9,
+   "past": 7,
+   "delta": 2
   },
   {
    "ja": "海洋研究",
@@ -36,13 +43,6 @@
    "current": 1,
    "past": 0,
    "delta": 1
-  },
-  {
-   "ja": "人工知能",
-   "en": "Artificial intelligence",
-   "current": 7,
-   "past": 7,
-   "delta": 0
   },
   {
    "ja": "ブロックチェーン",

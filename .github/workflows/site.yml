@@ -23,27 +23,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # ---- researchmap 同期(定期実行・手動実行のときだけ) ----
+      # Refresh on schedule, on manual runs and during the first deployment.
       - name: Sync from researchmap
-        if: github.event_name != 'push'
+        id: sync
+        if: github.event_name != 'push' || hashFiles('data/lastsync.json') == ''
         continue-on-error: true
         run: python3 scripts/fetch_researchmap.py
 
-      - name: Update lab announcements and public X posts
-        if: github.event_name != 'push'
+      - name: Update lab announcements and OpenAlex
+        if: steps.sync.outcome != 'skipped'
         run: python3 scripts/fetch_updates.py
 
       - name: Build statistics
         run: python3 scripts/statistics_page.py
-
-      - name: Commit changes
-        if: github.event_name != 'push'
-        run: |
-          git config user.name  "researchmap-sync[bot]"
-          git config user.email "actions@users.noreply.github.com"
-          git add data content static/img/profile.jpg
-          git diff --cached --quiet || git commit -m "sync: site data $(date -u +%Y-%m-%d)"
-          git push
 
       # ---- Hugo ビルド ----
       - name: Setup Hugo
@@ -53,7 +45,26 @@ jobs:
           extended: true
 
       - name: Build
-        run: hugo --minify
+        run: |
+          hugo --minify --cleanDestinationDir
+          test ! -e public/x/index.html
+          test ! -e public/en/x/index.html
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          for lang in ('', 'en/'):
+              home = Path('public',lang,'index.html').read_text()
+              assert 'id=basic' in home and 'labnews' not in home and '/news/' not in home
+              assert Path('public',lang,'stats/index.html').is_file()
+          PYTHON
+
+      - name: Commit changes
+        if: steps.sync.outcome != 'skipped'
+        run: |
+          git config user.name  "researchmap-sync[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add data content
+          git diff --cached --quiet || git commit -m "sync: site data $(date -u +%Y-%m-%d)"
+          git push
 
       # ---- GitHub Pages へ公開 ----
       - name: Setup Pages

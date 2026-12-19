@@ -1,10 +1,8 @@
 {{ $ja := eq .Language.Lang "ja" }}
-{{ $root := cond $ja "/" "/en/" }}
 {{ $list := site.Data.labnews }}
 <section class="labnews">
-<h2>{{ if .IsHome }}<a href="{{ $root }}news/">{{ if $ja }}お知らせ{{ else }}Lab news{{ end }}</a><a class="all" href="{{ $root }}news/">{{ if $ja }}一覧へ{{ else }}All news{{ end }} ›</a>{{ $list = first 2 $list }}
-{{ else }}{{ if $ja }}お知らせ{{ else }}Lab news{{ end }} <span class="count">{{ len $list }}</span>{{ end }}</h2>
-{{ if not .IsHome }}<p class="source"><a href="https://resource-management.eng.hokudai.ac.jp/jpn/notification.html">{{ if $ja }}北海道大学 資源マネージメント研究室{{ else }}Resource Management Laboratory, Hokkaido University (in Japanese){{ end }} ↗</a></p>{{ end }}
+<h2>{{ if $ja }}お知らせ{{ else }}Lab news{{ end }} <span class="count">{{ len $list }}</span></h2>
+<p class="source"><a href="https://resource-management.eng.hokudai.ac.jp/jpn/notification.html">{{ if $ja }}北海道大学 資源マネージメント研究室{{ else }}Resource Management Laboratory, Hokkaido University (in Japanese){{ end }} ↗</a></p>
 <ul>{{ range $list }}
 <li><time datetime="{{ .date }}">{{ replace .date "-" "/" }}</time><a lang="ja" href="{{ .url }}">{{ .title }}</a></li>
 {{ end }}</ul>

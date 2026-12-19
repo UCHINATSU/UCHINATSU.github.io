@@ -2,7 +2,6 @@
 import json
 import re
 from datetime import date, datetime, timedelta, timezone
-from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -10,8 +9,6 @@ from urllib.request import Request, urlopen
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
 LAB = 'https://resource-management.eng.hokudai.ac.jp/jpn/notification.html'
-HANDLE = 'NOkadamining'
-TIMELINE = 'https://syndication.twitter.com/srv/timeline-profile/screen-name/' + HANDLE
 JST = timezone(timedelta(hours=9))
 
 
@@ -66,28 +63,6 @@ def news(html):
     return sorted(parser.items.values(), key=lambda item: item['date'], reverse=True)[:100]
 
 
-def posts(html):
-    match = re.search(r'<script[^>]*id="__NEXT_DATA__"[^>]*>(.+?)</script>', html, re.S)
-    if not match:
-        raise ValueError('no embedded public timeline data')
-    data = json.loads(match[1])['props']['pageProps']['timeline']
-    items = {}
-    for entry in data.get('entries', []):
-        t = entry.get('content', {}).get('tweet') or {}
-        if (t.get('user', {}).get('screen_name', '').lower() != HANDLE.lower()
-                or t.get('retweeted_status') or t.get('in_reply_to_status_id_str')):
-            continue
-        ident = str(t.get('id_str') or '')
-        body = unescape(t.get('full_text') or t.get('text') or '').strip()
-        if not body or not re.fullmatch(r'\d{17,21}', ident):
-            continue
-        day = datetime.fromtimestamp(((int(ident) >> 22) + 1288834974657)/1000, JST)
-        items[ident] = dict(id=ident, date=day.date().isoformat(), text=body[:25000], lang=t.get('lang') or 'und')
-    if not items:
-        raise ValueError('no public posts')
-    return sorted(items.values(), key=lambda item: int(item['id']), reverse=True)[:20]
-
-
 def save(key, rows):
     file = DATA / (key + '.json')
     if file.exists():
@@ -121,7 +96,7 @@ def citations(data):
 
 
 def main():
-    for key, url, parse in [('labnews', LAB, news), ('xtimeline', TIMELINE, posts),
+    for key, url, parse in [('labnews', LAB, news),
                             ('bibliometrics', 'https://api.openalex.org/authors/https://orcid.org/' + ORCID,
                              lambda raw: citations(json.loads(raw)))]:
         try:

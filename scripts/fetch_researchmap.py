@@ -18,7 +18,7 @@ import re
 import sys
 import unicodedata
 import urllib.request
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 # ======================== 設定 ========================
@@ -416,6 +416,7 @@ def norm_item(rmtype, item, member):
         out["desc"] = {"ja": "", "en": ""}
     if rmtype == "research_projects":
         owner = item.get("research_project_owner_role", "")
+        out["international"] = item.get("is_international_collaboration") is True
         out["owner"] = owner
         role = {
             "principal_investigator": {"ja": "研究代表者", "en": "Principal investigator"},
@@ -817,6 +818,7 @@ def main():
         profile["links"] = links
         prof_path.write_text(json.dumps(profile, ensure_ascii=False, indent=1), encoding="utf-8")
     seen_path.write_text(json.dumps(sorted(seen), ensure_ascii=False, indent=0), encoding="utf-8")
+    (DATA / "lastsync.json").write_text(json.dumps({"at": datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="minutes")}) + "\n")
     print("[info] data/researchmap.json / data/profile.json を更新しました。")
     return 0
 

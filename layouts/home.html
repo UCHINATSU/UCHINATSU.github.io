@@ -1,9 +1,5 @@
 {{ define "main" }}
 {{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}{{ $p := site.Data.profile }}
-<div class="highlights">
-{{ partial "labnews.html" . }}
-{{ partial "posts.html" . }}
-</div>
 <section id="basic">
 <h2>{{ if $ja }}基本情報{{ else }}Profile{{ end }}</h2>
 <div class="profile">
@@ -20,7 +16,7 @@
 </dl>
 <dl>
 <dt>{{ if $ja }}外部リンク{{ else }}Links{{ end }}</dt>
-<dd class="links">{{ with $p.lab }}{{ with index . $lang }}{{ if not (strings.Contains (lower .) "researchmap.jp") }}<a href="{{ . }}">{{ if $ja }}資源マネージメント研究室{{ else }}Resource Management Laboratory{{ end }}</a>{{ end }}{{ end }}{{ end }}{{ with $p.links.x }}<a href="{{ . }}">X</a>{{ end }}{{ with $p.links.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}</dd>
+<dd class="links">{{ with $p.lab }}{{ with index . $lang }}{{ if not (strings.Contains (lower .) "researchmap.jp") }}<a href="{{ . }}">{{ if $ja }}資源マネージメント研究室{{ else }}Resource Management Laboratory{{ end }}</a>{{ end }}{{ end }}{{ end }}{{ with $p.links.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}</dd>
 </dl>
 {{ with index $p.bio $lang }}<p class="bio">{{ . }}</p>{{ end }}
 </div>

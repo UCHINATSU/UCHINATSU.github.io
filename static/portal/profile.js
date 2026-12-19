@@ -2,7 +2,7 @@
 const ja = document.documentElement.lang === 'ja';
 const mobile = matchMedia('(max-width: 800px)');
 const resize = () => {
-  for (const d of document.querySelectorAll('#index,#categories,#coauthors')) d.open = !mobile.matches;
+  for (const d of document.querySelectorAll('#categories,#coauthors')) d.open = !mobile.matches;
 };
 resize();
 mobile.addEventListener('change', resize);

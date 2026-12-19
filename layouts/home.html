@@ -1,5 +1,9 @@
 {{ define "main" }}
 {{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}{{ $p := site.Data.profile }}
+<div class="highlights">
+{{ partial "labnews.html" . }}
+{{ partial "posts.html" . }}
+</div>
 <section id="basic">
 <h2>{{ if $ja }}基本情報{{ else }}Profile{{ end }}</h2>
 <div class="profile">

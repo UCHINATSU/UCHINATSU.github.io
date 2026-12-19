@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $lang := .Language.Lang -}}
 {{ $ja := eq $lang "ja" }}
-<h2 class="page-title">{{ if eq .Section "records" }}{{ if $ja }}研究者情報{{ else }}Researcher profile{{ end }}{{ else if eq .Section "coauthors" }}{{ if $ja }}共著者の一覧{{ else }}Coauthors{{ end }}{{ else }}{{ .Title }}{{ end }}</h2>
+{{ if ne .Section "news" }}<h2 class="page-title">{{ if eq .Section "records" }}{{ if $ja }}研究者情報{{ else }}Researcher profile{{ end }}{{ else if eq .Section "coauthors" }}{{ if $ja }}共著者の一覧{{ else }}Coauthors{{ end }}{{ else }}{{ .Title }}{{ end }}</h2>{{ end }}
 
 {{ if eq .Section "records" }}
   {{ range .Store.Get "sections" }}
@@ -14,14 +14,7 @@
 {{ else if eq .Section "coauthors" }}
   {{ range .RegularPages }}<p class="news-item"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
 {{- else if eq .Section "news" }}
-  <section style="margin-top:20px;">
-    {{- range .RegularPages.ByDate.Reverse }}
-      {{ partial "newsitem.html" . }}
-    {{- else }}
-      <p class="empty-note">{{ if eq $lang "ja" }}お知らせはまだありません。{{ else }}No news yet.{{ end }}</p>
-    {{- end }}
-  </section>
-
+  {{ partial "labnews.html" . }}
 {{- else if eq .Section "activities" }}
   <section style="margin-top:20px;">
     {{- $acts := site.Data.activities | default slice }}

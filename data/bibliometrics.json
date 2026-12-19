@@ -1,0 +1,44 @@
+[
+ {
+  "author": "https://openalex.org/A5005055615",
+  "date": "2026-12-19",
+  "h": 8,
+  "i10": 8,
+  "cited": 274,
+  "works": 31,
+  "years": [
+   {
+    "year": 2019,
+    "count": 0
+   },
+   {
+    "year": 2020,
+    "count": 1
+   },
+   {
+    "year": 2021,
+    "count": 4
+   },
+   {
+    "year": 2022,
+    "count": 13
+   },
+   {
+    "year": 2023,
+    "count": 24
+   },
+   {
+    "year": 2024,
+    "count": 38
+   },
+   {
+    "year": 2025,
+    "count": 79
+   },
+   {
+    "year": 2026,
+    "count": 115
+   }
+  ]
+ }
+]

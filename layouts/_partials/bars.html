@@ -1,0 +1,9 @@
+{{ $max := 1 }}{{ range .items }}{{ if gt .count $max }}{{ $max = .count }}{{ end }}{{ end }}
+<div class="bars {{ .kind }}">
+{{ $lang := .lang }}
+{{ range .items }}
+<div class="bar"><span>{{ if isset . "year" }}{{ .year }}{{ else }}{{ index . $lang }}{{ end }}</span>
+<meter min="0" max="{{ $max }}" value="{{ .count }}" aria-hidden="true"></meter>
+<span>{{ if eq $.kind "yen" }}¥{{ lang.FormatNumberCustom 0 .count }}{{ else }}{{ .count }}{{ end }}</span></div>
+{{ end }}
+</div>

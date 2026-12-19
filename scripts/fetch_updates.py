@@ -1,4 +1,4 @@
-"""Refresh the two public feeds independently. Keep the last usable data on failure."""
+"""Refresh the public feeds independently. Keep the last usable data on failure."""
 import json
 import re
 from datetime import date, datetime, timedelta, timezone
@@ -41,6 +41,10 @@ class NewsParser(HTMLParser):
     def handle_data(self, text):
         if self.link:
             self.parts.append(text)
+
+    def handle_endtag(self, tag):
+        if tag in ("time", "li"):
+            self.finish()
 
     def finish(self):
         if self.link:
@@ -96,8 +100,30 @@ def save(key, rows):
     print(f"[updates] {key}: {len(rows)} entries, newest {rows[0]['date']}")
 
 
+
+
+ORCID = '0000-0002-9412-2687'
+
+
+def citations(data):
+    if data.get('orcid') != 'https://orcid.org/' + ORCID or data.get('display_name') != 'Natsuo Okada':
+        raise ValueError('unmatched author')
+    if not re.fullmatch(r'https://openalex.org/A[0-9]+', data['id']):
+        raise ValueError('unexpected author URL')
+    metrics = dict(author=data['id'], date=datetime.now(JST).date().isoformat(),
+                   h=data['summary_stats']['h_index'], i10=data['summary_stats']['i10_index'],
+                   cited=data['cited_by_count'], works=data['works_count'])
+    if any(type(metrics[k]) != int or metrics[k] < 0 for k in ('h','i10','cited','works')):
+        raise ValueError('missing OpenAlex metrics')
+    metrics['years'] = sorted([dict(year=int(row['year']), count=int(row['cited_by_count']))
+                               for row in data['counts_by_year']], key=lambda row: row['year'])
+    return [metrics]
+
+
 def main():
-    for key, url, parse in [('labnews', LAB, news), ('xtimeline', TIMELINE, posts)]:
+    for key, url, parse in [('labnews', LAB, news), ('xtimeline', TIMELINE, posts),
+                            ('bibliometrics', 'https://api.openalex.org/authors/https://orcid.org/' + ORCID,
+                             lambda raw: citations(json.loads(raw)))]:
         try:
             save(key, parse(fetch(url)))
         except Exception as error:

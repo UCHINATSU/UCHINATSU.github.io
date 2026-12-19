@@ -1,0 +1,137 @@
+{
+ "words": [
+  {
+   "ja": "ハイパースペクトル",
+   "en": "Hyperspectral imaging",
+   "count": 40
+  },
+  {
+   "ja": "人工知能",
+   "en": "Artificial intelligence",
+   "count": 19
+  },
+  {
+   "ja": "機械学習",
+   "en": "Machine learning",
+   "count": 18
+  },
+  {
+   "ja": "スマートマイニング",
+   "en": "Smart mining",
+   "count": 12
+  },
+  {
+   "ja": "デジタルツイン",
+   "en": "Digital twins",
+   "count": 12
+  },
+  {
+   "ja": "ブロックチェーン",
+   "en": "Blockchain",
+   "count": 2
+  },
+  {
+   "ja": "地下水",
+   "en": "Groundwater",
+   "count": 2
+  },
+  {
+   "ja": "大規模言語モデル",
+   "en": "Large language models",
+   "count": 1
+  },
+  {
+   "ja": "エクストリームマイニング",
+   "en": "Extreme mining",
+   "count": 0
+  },
+  {
+   "ja": "ミューオン",
+   "en": "Muons",
+   "count": 0
+  },
+  {
+   "ja": "リモートセンシング",
+   "en": "Remote sensing",
+   "count": 0
+  }
+ ],
+ "totals": {
+  "pi": 39686498,
+  "co": 2000000,
+  "other": 0,
+  "available": 18,
+  "omitted": 1,
+  "original": 3000000
+ },
+ "funding": [
+  {
+   "year": 2022,
+   "count": 4649100
+  },
+  {
+   "year": 2023,
+   "count": 2150000
+  },
+  {
+   "year": 2024,
+   "count": 50000
+  },
+  {
+   "year": 2025,
+   "count": 9491240
+  },
+  {
+   "year": 2026,
+   "count": 14340158
+  },
+  {
+   "year": 2027,
+   "count": 9006000
+  }
+ ],
+ "annual": [
+  {
+   "year": 2019,
+   "papers": 0,
+   "talks": 3
+  },
+  {
+   "year": 2020,
+   "papers": 1,
+   "talks": 0
+  },
+  {
+   "year": 2021,
+   "papers": 1,
+   "talks": 1
+  },
+  {
+   "year": 2022,
+   "papers": 1,
+   "talks": 2
+  },
+  {
+   "year": 2023,
+   "papers": 0,
+   "talks": 7
+  },
+  {
+   "year": 2024,
+   "papers": 6,
+   "talks": 13
+  },
+  {
+   "year": 2025,
+   "papers": 6,
+   "talks": 25
+  },
+  {
+   "year": 2026,
+   "papers": 3,
+   "talks": 42
+  }
+ ],
+ "works": 149,
+ "peer": 18
+}

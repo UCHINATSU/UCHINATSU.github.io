@@ -1,0 +1,54 @@
+{{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}{{ $root := cond $ja "/" "/en/" }}
+{{ $s := site.Data.stats }}{{ $t := $s.totals }}{{ $d := site.Data.researchmap }}
+<section class="stats">
+<h2>{{ .Title }}</h2>
+<nav class="stats-nav"><a href="#citations">{{ if $ja }}引用指標{{ else }}Citations{{ end }}</a><a href="#output">{{ if $ja }}研究業績{{ else }}Output{{ end }}</a><a href="#topics">{{ if $ja }}キーワード{{ else }}Keywords{{ end }}</a><a href="#funding">{{ if $ja }}研究費{{ else }}Funding{{ end }}</a></nav>
+{{ with index site.Data.bibliometrics 0 }}
+<div class="metrics" id="citations">
+<div>h-index<b>{{ .h }}</b></div><div>i10-index<b>{{ .i10 }}</b></div>
+<div>{{ if $ja }}総被引用数{{ else }}Citations{{ end }}<b>{{ .cited }}</b></div>
+<div>{{ if $ja }}収録文献数{{ else }}Works{{ end }}<b>{{ .works }}</b></div>
+</div>
+<p class="explain"><a href="{{ .author }}">OpenAlex ↗</a> · {{ .date }}　{{ if $ja }}ORCIDで照合した著者の全収録文献が対象です。h指数は、被引用数がそれぞれ h 回以上の文献が h 件以上あるときの最大の h です。i10指数は10回以上引用された文献の数です。{{ else }}Based on all works attributed to this ORCID in OpenAlex. The h-index is the largest h for which h works have at least h citations each. The i10-index counts works cited at least ten times.{{ end }}</p>
+<h3>{{ if $ja }}年別の被引用数{{ else }}Citations received by year{{ end }}</h3>
+{{ partial "bars.html" (dict "items" .years "kind" "citations" "lang" $lang) }}
+{{ end }}
+</section>
+<section class="stats" id="output">
+<h2>{{ if $ja }}研究業績{{ else }}Research output{{ end }}</h2>
+<div class="metrics">
+{{ range slice (slice "papers" "論文" "Papers") (slice "presentations" "講演・発表" "Talks") (slice "awards" "受賞" "Awards") (slice "projects" "研究課題" "Projects") }}
+<a href="{{ $root }}{{ index . 0 }}/">{{ if $ja }}{{ index . 1 }}{{ else }}{{ index . 2 }}{{ end }}<b>{{ len (index $d (index . 0)) }}</b></a>
+{{ end }}</div>
+<p class="explain">{{ if $ja }}このサイトの研究業績を集計しています。論文のうち査読付きは{{ $s.peer }}件です。{{ else }}Counts from this site include {{ $s.peer }} peer-reviewed papers.{{ end }}</p>
+<h3>{{ if $ja }}論文と講演・発表の件数{{ else }}Papers and presentations by year{{ end }}</h3>
+{{ $max := 1 }}{{ range $s.annual }}{{ $max = math.Max $max (add .papers .talks) }}{{ end }}
+<div class="annual">
+<div class="arow legend"><span>{{ if $ja }}年{{ else }}Year{{ end }}</span><span></span><span>{{ if $ja }}論文{{ else }}Papers{{ end }}</span><span>{{ if $ja }}発表{{ else }}Talks{{ end }}</span></div>
+{{ range $s.annual }}
+<div class="arow"><span>{{ .year }}</span><div aria-hidden="true"><i style="width:{{ mul 100 (div (float .papers) $max) }}%"></i><i style="width:{{ mul 100 (div (float .talks) $max) }}%"></i></div><span>{{ .papers }}</span><span>{{ .talks }}</span></div>
+{{ end }}</div>
+</section>
+<section class="stats" id="topics">
+<h2>{{ if $ja }}研究キーワードの出現件数{{ else }}Keywords in research titles{{ end }}</h2>
+<p class="explain">{{ if $ja }}論文・MISC・講演・研究課題の計{{ $s.works }}件について、日英の題名に各語や略称が含まれる件数です。同じ業績で同じ語は1回だけ数えます。題名に出ていない研究も<a href="/research/">研究紹介</a>に掲載しています。{{ else }}Each of {{ $s.works }} papers, miscellaneous works, presentations and projects counts once per term if either title includes that term or an abbreviation. See <a href="/en/research/">research themes</a> for topics beyond titles.{{ end }}</p>
+{{ partial "bars.html" (dict "items" $s.words "kind" "words" "lang" $lang) }}
+</section>
+<section class="stats" id="funding">
+<h2>{{ if $ja }}研究費・配分額{{ else }}Research funding{{ end }}</h2>
+<div class="metrics money">
+<div>{{ if $ja }}研究代表者の課題{{ else }}Principal investigator{{ end }}<b>¥{{ lang.FormatNumberCustom 0 $t.pi }}</b></div>
+<div>{{ if $ja }}研究分担者の課題{{ else }}Co-investigator{{ end }}<b>¥{{ lang.FormatNumberCustom 0 $t.co }}</b></div>
+</div>
+<p class="explain">{{ if $ja }}全{{ len $d.projects }}件のうち{{ $t.available }}件に配分額の記載があります。金額は課題全体の配分額で、間接経費や開始予定の課題を含みます。分担者の金額は本人への配分額を示すものではありません。{{ else }}{{ $t.available }} of {{ len $d.projects }} projects list a budget. Figures include indirect costs where reported and future awards. They cover whole projects, including those where I am a co-investigator.{{ end }}</p>
+{{ if $t.original }}<p class="explain">{{ if $ja }}LOTUSは移行前後の期間が重なるため、重複を避ける目的で移行後のASPIRE型のみを合計に含めました。移行前の{{ lang.FormatNumberCustom 0 $t.original }}円も含めた代表課題の登録額合計は{{ lang.FormatNumberCustom 0 (add $t.pi $t.original) }}円です。{{ else }}The two LOTUS periods overlap. Only the ASPIRE phase is counted above. Including the earlier ¥{{ lang.FormatNumberCustom 0 $t.original }} gives ¥{{ lang.FormatNumberCustom 0 (add $t.pi $t.original) }} in listed PI budgets.{{ end }}</p>{{ end }}
+<h3>{{ if $ja }}代表課題の開始年度別配分額（4月始まり）{{ else }}PI budgets by starting fiscal year (April–March){{ end }}</h3>
+{{ partial "bars.html" (dict "items" $s.funding "kind" "yen" "lang" $lang) }}
+<h3>{{ if $ja }}課題ごとの内訳{{ else }}Individual projects{{ end }}</h3>
+<ul class="breakdown">
+{{ range $d.projects }}{{ $id := partial "record-slug.html" .id }}
+<li><div><a href="{{ $root }}records/projects/{{ $id }}/">{{ index .title $lang }}</a><br>
+<small>{{ .start }}{{ with .end }} – {{ . }}{{ end }}　{{ index .role $lang }}{{ if and $t.original (eq $id "55274731") }}　{{ if $ja }}移行前・合計から除外{{ else }}Earlier phase, excluded{{ end }}{{ end }}</small></div>
+<span>{{ if isset . "total_cost" }}¥{{ lang.FormatNumberCustom 0 .total_cost }}{{ else }}{{ if $ja }}記載なし{{ else }}Not listed{{ end }}{{ end }}</span></li>
+{{ end }}</ul>
+</section>

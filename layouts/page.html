@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $lang := .Language.Lang -}}
-{{ if not (or .Params.rmkey .Params.research_page .Params.x_page) }}<h2 class="page-title">{{ .Title }}</h2>{{ end }}
+{{ if not (or .Params.rmkey .Params.research_page .Params.x_page .Params.stats_page) }}<h2 class="page-title">{{ .Title }}</h2>{{ end }}
 {{ if .Params.rmkey }}
   {{ partial "records.html" (dict "key" .Params.rmkey "lang" $lang "title" .Title "home" false) }}
   {{ if not (index site.Data.researchmap .Params.rmkey) }}<p>{{ if eq $lang "ja" }}現在、公開中の情報はありません。{{ else }}No public records.{{ end }}</p>{{ end }}
@@ -58,6 +58,8 @@
     var tm; window.addEventListener("resize", function(){ clearTimeout(tm); tm = setTimeout(draw, 250); });
   })();
   </script>
+{{- else if .Params.stats_page }}
+  {{ partial "stats.html" . }}
 {{- else if .Params.x_page }}
   {{ partial "posts.html" . }}
 {{- else }}

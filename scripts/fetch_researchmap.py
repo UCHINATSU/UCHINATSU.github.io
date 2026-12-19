@@ -333,7 +333,7 @@ def norm_item(rmtype, item, member):
     if venue["ja"] == title["ja"] and venue["en"] == title["en"]:
         venue = {"ja": "", "en": ""}  # タイトルと同じ団体名は重複表示しない
     desc = ml(item.get("description") or item.get("job") or item.get("section") or item.get("department"))
-    # 役割(講師など)。研究課題では表示しない(先頭の名前が代表者という慣例のため)
+    # 役割は公開元の登録値を使用
     role = {"ja": "", "en": ""}
     if item.get("social_contribution_roles"):
         labels = [role_label(r) for r in item["social_contribution_roles"]]
@@ -414,6 +414,20 @@ def norm_item(rmtype, item, member):
                     parts.append(v)
             out["title"][lang] = " ".join(p for p in parts if p)
         out["desc"] = {"ja": "", "en": ""}
+    if rmtype == "research_projects":
+        owner = item.get("research_project_owner_role", "")
+        out["owner"] = owner
+        role = {
+            "principal_investigator": {"ja": "研究代表者", "en": "Principal investigator"},
+            "coinvestigator": {"ja": "研究分担者", "en": "Co-investigator"}
+        }.get(owner, role)
+        if isinstance(amount, dict):
+            for field in ("total_cost", "direct_cost", "indirect_cost"):
+                value = str(amount.get(field, "")).replace(",", "").strip()
+                if value.isdecimal():
+                    out[field] = int(value)
+        out["grant_number"] = grant
+        out["abstract"] = ml(item.get("description"))
     out["role"] = role
     return out
 

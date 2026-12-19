@@ -25,6 +25,11 @@
 {{ if or $r.peer_reviewed $r.invited }}<dt>{{ if $ja }}区分{{ else }}Type{{ end }}</dt><dd>{{ if $r.peer_reviewed }}{{ if $ja }}査読有り{{ else }}Peer reviewed{{ end }}{{ end }} {{ if $r.invited }}{{ if $ja }}招待有り{{ else }}Invited{{ end }}{{ end }}</dd>{{ end }}
 {{ with index $r.role $lang }}<dt>{{ if $ja }}役割{{ else }}Role{{ end }}</dt><dd>{{ . }}</dd>{{ end }}
 {{ with index $r.desc $lang }}<dt>{{ if $ja }}詳細{{ else }}Details{{ end }}</dt><dd>{{ . }}</dd>{{ end }}
+{{ if eq $key "projects" }}
+{{ if not (isset $r "total_cost") }}<dt>{{ if $ja }}配分額{{ else }}Budget{{ end }}</dt><dd>{{ if $ja }}公開情報に記載なし{{ else }}No published amount{{ end }}</dd>{{ end }}
+{{ with $r.abstract }}{{ with index . $lang }}<dt>{{ if $ja }}研究概要{{ else }}Abstract{{ end }}</dt><dd>{{ . }}</dd>{{ end }}{{ end }}
+<dt>{{ if $ja }}研究費の集計{{ else }}Funding{{ end }}</dt><dd><a href="{{ if not $ja }}/en{{ end }}/stats/#funding">{{ if $ja }}研究統計で内訳を見る{{ else }}See funding breakdown{{ end }}</a></dd>
+{{ end }}
 {{ with $r.doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}">{{ . }}</a></dd>{{ end }}
 {{ with $r.url }}{{ if and (not (strings.Contains (lower .) "researchmap.jp")) (not (and $r.doi (strings.Contains . $r.doi))) (findRE "^https?://" .) }}<dt>{{ if $ja }}関連リンク{{ else }}Related link{{ end }}</dt><dd><a href="{{ . }}">{{ . }}</a></dd>{{ end }}{{ end }}
 </dl>

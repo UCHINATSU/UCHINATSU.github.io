@@ -2,14 +2,8 @@
 <section class="overview">
 <h2>{{ .Title }}</h2>
 <div class="statement">
-<h3>{{ if $ja }}極限環境資源開発（Extreme Mining）{{ else }}Extreme Mining{{ end }}</h3>
-{{ if $ja }}
-<p>地下深くの鉱物をどう探すか。採掘中の異変にどう気づき、閉山後の水や土壌をどう見守るか。私は、鉱山工学と情報科学を組み合わせ、人が直接観察しにくい場所で起きていることを、光や電波、センサーのデータから読み取る研究をしています。</p>
-<p>インド、中南米、アフリカでの鉱物・エネルギー資源の研究を出発点に、海洋や深海、将来の宇宙での資源探査・開発にも応用できる技術を目指しています。</p>
-{{ else }}
-<p>How can we find minerals deep underground, detect changes during mining and monitor water and soil after a mine closes? I combine mining engineering and information science to study places that are difficult to observe directly, using light, radar and field sensors.</p>
-<p>My work began with mineral and energy resources in India, Latin America and Africa. My longer-term goal is to develop methods that could also support resource exploration and development in the ocean, the deep sea and eventually space.</p>
-{{ end }}
+<p>{{ if $ja }}鉱山で集めたデータから、岩石の中身や地下水の流れをどう読み取るか。鉱山工学と情報科学を組み合わせ、資源探査から閉山後の環境管理までを研究しています。{{ else }}I combine mining engineering and information science to study mineral resources, mining operations and the environment after closure.{{ end }}</p>
+<nav class="topics">{{ range site.Data.themes }}<a href="#{{ .key }}">{{ (index . $lang).title }}</a>{{ end }}</nav>
 </div>
 </section>
 <section class="themes">

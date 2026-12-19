@@ -4425,159 +4425,69 @@
  "projects": [
   {
    "id": "https://api.researchmap.jp/okada_n/research_projects/55685457",
+   "member": "okada_n",
    "title": {
     "ja": "（移行）低コスト・自律型鉱山開発技術を可能とするスモールスマートマイニングの実現",
     "en": "(Transition) Realization of Small Smart Mining Enabling Low-Cost Autonomous Mine Development Technologies"
-   },
-   "venue": {
-    "ja": "科学技術振興機構（JST） 先端国際共同研究推進事業（招へい型） LOTUS（ASPIRE型）",
-    "en": "JST LOTUS (ASPIRE)"
-   },
-   "authors": {
-    "ja": "岡田夏男, Debashish Chakravarty",
-    "en": "岡田夏男, Debashish Chakravarty"
-   },
-   "start": "2027-04",
-   "end": "2029-09",
-   "year": 2027,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "url": "",
-   "doi": "",
-   "member": "okada_n",
-   "role": {
-    "ja": "",
-    "en": ""
-   }
-  },
-  {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/52285204",
-   "member": "okada_n",
-   "title": {
-    "ja": "“いつ・どこを・どの頻度で”を自律的に観測指示する尾鉱ダムモニタリング技術の確立",
-    "en": "Establishment of an Autonomous Tailings Dam Monitoring Technology that Determines “When, Where, and How Frequently” to Observe"
-   },
-   "venue": {
-    "ja": "日本学術振興会",
-    "en": "Japan Society for the Promotion of Science"
-   },
-   "desc": {
-    "ja": "科学研究費助成事業 若手研究 26K17497 配分額: 4,550,000円(直接経費: 3,500,000円、間接経費: 1,050,000円)",
-    "en": "Grants-in-Aid for Scientific Research Grant-in-Aid for Early-Career Scientists 26K17497 Grant: ¥4,550,000 (Direct: ¥3,500,000, Indirect: ¥1,050,000)"
-   },
-   "authors": {
-    "ja": "岡田 夏男",
-    "en": "Natsuo Okada"
-   },
-   "start": "2026-04",
-   "end": "2029-03",
-   "year": 2026,
-   "peer_reviewed": false,
-   "invited": false,
-   "volume": "",
-   "number": "",
-   "page_start": "",
-   "page_end": "",
-   "doi": "",
-   "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-26K17497",
-   "role": {
-    "ja": "",
-    "en": ""
-   }
-  },
-  {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/55050716",
-   "member": "okada_n",
-   "title": {
-    "ja": "噴火湾デジタルツインの構築による持続可能な水産業・海洋環境管理基盤の創出",
-    "en": "Development of a Sustainable Fisheries and Marine Environmental Management Platform through the Construction of a Digital Twin of Funka Bay"
-   },
-   "venue": {
-    "ja": "北海道大学",
-    "en": "Hokkaido University"
-   },
-   "desc": {
-    "ja": "北海道ユニバーシティアライアンス連携研究支援事業（2026年度）",
-    "en": "Hokkaido University Alliance Collaborative Research Support Program (FY2026)"
-   },
-   "authors": {
-    "ja": "岡田夏男, 川村洋平, 渡邉真也, 岩﨑慎介, 高木力, 五味伸太郎",
-    "en": "Natsuo Okada, Youhei Kawamura, Shinya Watanabe, Shinsuke Iwasaki, Tsutomu Takagi, Shintaro Gomi"
-   },
-   "start": "2026-10",
-   "end": "2028-03",
-   "year": 2026,
-   "peer_reviewed": false,
-   "invited": false,
-   "volume": "",
-   "number": "",
-   "page_start": "",
-   "page_end": "",
-   "doi": "",
-   "url": "",
-   "role": {
-    "ja": "",
-    "en": ""
-   }
-  },
-  {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/52888533",
-   "member": "okada_n",
-   "title": {
-    "ja": "個人飲酒歴・遺伝的素因を反映したリアルタイムHSI-AI内視鏡スクリーニング",
-    "en": "Real-Time HSI-AI Endoscopic Screening Reflecting Individual Drinking History and Genetic Predisposition"
-   },
-   "venue": {
-    "ja": "公益財団法人 お酒の科学財団",
-    "en": "Osake-no-Kagaku Foundation"
-   },
-   "desc": {
-    "ja": "2026年度お酒の科学財団研究助成 配分額: 4,000,000円",
-    "en": "Osake-no-Kagaku Foundation Research Grants Grant: ¥4,000,000"
-   },
-   "authors": {
-    "ja": "岡田夏男, 大野正芳",
-    "en": "Natsuo Okada, Masayoshi Ono"
-   },
-   "start": "2026-04",
-   "end": "2028-03",
-   "year": 2026,
-   "peer_reviewed": false,
-   "invited": false,
-   "volume": "",
-   "number": "",
-   "page_start": "",
-   "page_end": "",
-   "doi": "",
-   "url": "",
-   "role": {
-    "ja": "",
-    "en": ""
-   }
-  },
-  {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/55274731",
-   "member": "okada_n",
-   "title": {
-    "ja": "低コスト・自律型鉱山開発技術を可能とするスモールスマートマイニングの実現",
-    "en": "Realization of Small Smart Mining Enabling Low-Cost Autonomous Mine Development Technologies"
    },
    "venue": {
     "ja": "国立研究開発法人科学技術振興機構（JST）",
     "en": "Japan Science and Technology Agency (JST)"
    },
    "desc": {
-    "ja": "インド若手科学頭脳循環プログラム（LOTUS（1年型）） 配分額: 3,000,000円(直接経費: 2,728,000円、間接経費: 272,000円)",
-    "en": "India-Japan Circulation of Talented Youths in Science Programme (LOTUS Basic) Grant: ¥3,000,000 (Direct: ¥2,728,000, Indirect: ¥272,000)"
+    "ja": "先端国際共同研究推進事業（招へい型） LOTUS（ASPIRE型） 配分額: 9,006,000円(直接経費: 6,928,000円、間接経費: 2,078,000円)",
+    "en": "Adopting Sustainable Partnerships for Innovative Research Ecosystem (ASPIRE) LOTUS-ASPIRE Grant: ¥9,006,000 (Direct: ¥6,928,000, Indirect: ¥2,078,000)"
    },
    "authors": {
     "ja": "岡田夏男, Debashish Chakravarty",
     "en": "Natsuo Okada, Debashish Chakravarty"
    },
-   "start": "2026-10",
-   "end": "2027-09",
+   "start": "2027-04",
+   "end": "2029-09",
+   "year": 2027,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "owner": "principal_investigator",
+   "total_cost": 9006000,
+   "direct_cost": 6928000,
+   "indirect_cost": 2078000,
+   "grant_number": "",
+   "abstract": {
+    "ja": "北海道大学とインド工科大学カラプール校との国際共同研究を通じて、低コスト・自律型鉱山開発技術を実現するためのスモールスマートマイニング技術の開発を行う。2026年度LOTUS（1年型）から2027年度LOTUS（ASPIRE型）への移行が承認された。",
+    "en": "This project aims to develop Small Smart Mining technologies for low-cost autonomous mine development through international collaborative research between Hokkaido University and the Indian Institute of Technology Kharagpur. The transition from the FY2026 LOTUS Basic Type to the FY2027 LOTUS ASPIRE Type was approved."
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/55685446",
+   "member": "okada_n",
+   "title": {
+    "ja": "インドへの渡航支援（日本の鉱業技術の紹介）",
+    "en": "Travel support to India (Introduction to Japanese Mining Technology)"
+   },
+   "venue": {
+    "ja": "東京大学",
+    "en": "The University of Tokyo"
+   },
+   "desc": {
+    "ja": "日本留学促進のための海外ネットワーク機能強化事業（南西アジア地域） 渡航支援",
+    "en": "Global Network Project to Promote Study in Japan (South Asia Region) Travel Support"
+   },
+   "authors": {
+    "ja": "岡田夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2026-12",
+   "end": "2026-12",
    "year": 2026,
    "peer_reviewed": false,
    "invited": false,
@@ -4587,9 +4497,15 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -4622,9 +4538,100 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "coinvestigator",
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究分担者",
+    "en": "Co-investigator"
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/55050716",
+   "member": "okada_n",
+   "title": {
+    "ja": "噴火湾デジタルツインの構築による持続可能な水産業・海洋環境管理基盤の創出",
+    "en": "Development of a Sustainable Fisheries and Marine Environmental Management Platform through the Construction of a Digital Twin of Funka Bay"
+   },
+   "venue": {
+    "ja": "北海道大学",
+    "en": "Hokkaido University"
+   },
+   "desc": {
+    "ja": "北海道ユニバーシティアライアンス連携研究支援事業（2026年度）",
+    "en": "Hokkaido University Alliance Collaborative Research Support Program (FY2026)"
+   },
+   "authors": {
+    "ja": "岡田夏男, 川村洋平, 渡邉真也, 岩﨑慎介, 高木力, 五味伸太郎",
+    "en": "Natsuo Okada, Youhei Kawamura, Shinya Watanabe, Shinsuke Iwasaki, Tsutomu Takagi, Shintaro Gomi"
+   },
+   "start": "2026-10",
+   "end": "2028-03",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "owner": "principal_investigator",
+   "grant_number": "",
+   "abstract": {
+    "ja": "",
+    "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/55274731",
+   "member": "okada_n",
+   "title": {
+    "ja": "低コスト・自律型鉱山開発技術を可能とするスモールスマートマイニングの実現",
+    "en": "Realization of Small Smart Mining Enabling Low-Cost Autonomous Mine Development Technologies"
+   },
+   "venue": {
+    "ja": "国立研究開発法人科学技術振興機構（JST）",
+    "en": "Japan Science and Technology Agency (JST)"
+   },
+   "desc": {
+    "ja": "インド若手科学頭脳循環プログラム（LOTUS（1年型）） 配分額: 3,000,000円(直接経費: 2,728,000円、間接経費: 272,000円)",
+    "en": "India-Japan Circulation of Talented Youths in Science Programme (LOTUS Basic) Grant: ¥3,000,000 (Direct: ¥2,728,000, Indirect: ¥272,000)"
+   },
+   "authors": {
+    "ja": "岡田夏男, Debashish Chakravarty",
+    "en": "Natsuo Okada, Debashish Chakravarty"
+   },
+   "start": "2026-10",
+   "end": "2027-09",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "owner": "principal_investigator",
+   "total_cost": 3000000,
+   "direct_cost": 2728000,
+   "indirect_cost": 272000,
+   "grant_number": "",
+   "abstract": {
+    "ja": "",
+    "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -4657,9 +4664,16 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 5790158,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -4692,9 +4706,101 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/52285204",
+   "member": "okada_n",
+   "title": {
+    "ja": "“いつ・どこを・どの頻度で”を自律的に観測指示する尾鉱ダムモニタリング技術の確立",
+    "en": "Establishment of an Autonomous Tailings Dam Monitoring Technology that Determines “When, Where, and How Frequently” to Observe"
+   },
+   "venue": {
+    "ja": "日本学術振興会",
+    "en": "Japan Society for the Promotion of Science"
+   },
+   "desc": {
+    "ja": "科学研究費助成事業 若手研究 26K17497 配分額: 4,550,000円(直接経費: 3,500,000円、間接経費: 1,050,000円)",
+    "en": "Grants-in-Aid for Scientific Research Grant-in-Aid for Early-Career Scientists 26K17497 Grant: ¥4,550,000 (Direct: ¥3,500,000, Indirect: ¥1,050,000)"
+   },
+   "authors": {
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
+   },
+   "start": "2026-04",
+   "end": "2029-03",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-26K17497",
+   "owner": "principal_investigator",
+   "total_cost": 4550000,
+   "direct_cost": 3500000,
+   "indirect_cost": 1050000,
+   "grant_number": "26K17497",
+   "abstract": {
+    "ja": "",
+    "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/52888533",
+   "member": "okada_n",
+   "title": {
+    "ja": "個人飲酒歴・遺伝的素因を反映したリアルタイムHSI-AI内視鏡スクリーニング",
+    "en": "Real-Time HSI-AI Endoscopic Screening Reflecting Individual Drinking History and Genetic Predisposition"
+   },
+   "venue": {
+    "ja": "公益財団法人 お酒の科学財団",
+    "en": "Osake-no-Kagaku Foundation"
+   },
+   "desc": {
+    "ja": "2026年度お酒の科学財団研究助成 配分額: 4,000,000円",
+    "en": "Osake-no-Kagaku Foundation Research Grants Grant: ¥4,000,000"
+   },
+   "authors": {
+    "ja": "岡田夏男, 大野正芳",
+    "en": "Natsuo Okada, Masayoshi Ono"
+   },
+   "start": "2026-04",
+   "end": "2028-03",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "owner": "principal_investigator",
+   "total_cost": 4000000,
+   "grant_number": "",
+   "abstract": {
+    "ja": "",
+    "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -4727,73 +4833,15 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "owner": "coinvestigator",
+   "grant_number": "",
+   "abstract": {
+    "ja": "",
+    "en": ""
+   },
    "role": {
-    "ja": "",
-    "en": ""
-   }
-  },
-  {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/50839342",
-   "member": "okada_n",
-   "title": {
-    "ja": "落盤事故を予防する複数のセンサを融合した超効率的な岩盤安定評価手法の開発",
-    "en": "Development of an Ultra-Efficient Rock Mass Stability Assessment Method Integrating Multiple Sensors for the Prevention of Rockfall Accidents"
-   },
-   "venue": {
-    "ja": "日本学術振興会",
-    "en": "Japan Science and Technology Agency (JST)"
-   },
-   "desc": {
-    "ja": "科学研究費助成事業 研究活動スタート支援 25K23467 配分額: 2,730,000円(直接経費: 2,100,000円、間接経費: 630,000円)",
-    "en": "Grants-in-Aid for Scientific Research Grant-in-Aid for Research Activity Start-up 25K23467 Grant: ¥2,730,000 (Direct: ¥2,100,000, Indirect: ¥630,000)"
-   },
-   "authors": {
-    "ja": "岡田 夏男",
-    "en": "Natsuo Okada"
-   },
-   "start": "2025-07",
-   "end": "2027-03",
-   "year": 2025,
-   "peer_reviewed": false,
-   "invited": false,
-   "volume": "",
-   "number": "",
-   "page_start": "",
-   "page_end": "",
-   "doi": "",
-   "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-25K23467",
-   "role": {
-    "ja": "",
-    "en": ""
-   }
-  },
-  {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/55685446",
-   "title": {
-    "ja": "インドへの渡航支援（日本の鉱業技術の紹介）",
-    "en": "Travel support to India (Introduction to Japanese Mining Technology)"
-   },
-   "venue": {
-    "ja": "東京大学 日本留学促進のための海外ネットワーク機能強化事業（南西アジア地域） 渡航支援",
-    "en": "The University of Tokyo"
-   },
-   "authors": {
-    "ja": "岡田夏男",
-    "en": "岡田夏男"
-   },
-   "start": "2026-12",
-   "end": "2026-12",
-   "year": 2026,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "url": "",
-   "doi": "",
-   "member": "okada_n",
-   "role": {
-    "ja": "",
-    "en": ""
+    "ja": "研究分担者",
+    "en": "Co-investigator"
    }
   },
   {
@@ -4826,9 +4874,16 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 1000000,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -4861,9 +4916,16 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 4461240,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -4896,9 +4958,16 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 300000,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -4931,9 +5000,16 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 500000,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -4966,32 +5042,39 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 500000,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
-   "id": "https://api.researchmap.jp/okada_n/research_projects/49869031",
+   "id": "https://api.researchmap.jp/okada_n/research_projects/50839342",
    "member": "okada_n",
    "title": {
-    "ja": "（共同研究）日鉄鉱業株式会社",
-    "en": "(Joint Research) Nittetsu Mining Co."
+    "ja": "落盤事故を予防する複数のセンサを融合した超効率的な岩盤安定評価手法の開発",
+    "en": "Development of an Ultra-Efficient Rock Mass Stability Assessment Method Integrating Multiple Sensors for the Prevention of Rockfall Accidents"
    },
    "venue": {
-    "ja": "日鉄鉱業株式会社",
-    "en": "Nittetsu Mining Co."
+    "ja": "日本学術振興会",
+    "en": "Japan Science and Technology Agency (JST)"
    },
    "desc": {
-    "ja": "",
-    "en": ""
+    "ja": "科学研究費助成事業 研究活動スタート支援 25K23467 配分額: 2,730,000円(直接経費: 2,100,000円、間接経費: 630,000円)",
+    "en": "Grants-in-Aid for Scientific Research Grant-in-Aid for Research Activity Start-up 25K23467 Grant: ¥2,730,000 (Direct: ¥2,100,000, Indirect: ¥630,000)"
    },
    "authors": {
-    "ja": "大友陽子, 岡田夏男",
-    "en": "大友陽子, 岡田夏男"
+    "ja": "岡田 夏男",
+    "en": "Natsuo Okada"
    },
-   "start": "2025-04",
-   "end": "2026-03",
+   "start": "2025-07",
+   "end": "2027-03",
    "year": 2025,
    "peer_reviewed": false,
    "invited": false,
@@ -5000,10 +5083,19 @@
    "page_start": "",
    "page_end": "",
    "doi": "",
-   "url": "",
-   "role": {
+   "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-25K23467",
+   "owner": "principal_investigator",
+   "total_cost": 2730000,
+   "direct_cost": 2100000,
+   "indirect_cost": 630000,
+   "grant_number": "25K23467",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -5036,9 +5128,56 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "coinvestigator",
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究分担者",
+    "en": "Co-investigator"
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/49869031",
+   "member": "okada_n",
+   "title": {
+    "ja": "（共同研究）日鉄鉱業株式会社",
+    "en": "(Joint Research) Nittetsu Mining Co."
+   },
+   "venue": {
+    "ja": "日鉄鉱業株式会社",
+    "en": "Nittetsu Mining Co."
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "authors": {
+    "ja": "大友陽子, 岡田夏男",
+    "en": "大友陽子, 岡田夏男"
+   },
+   "start": "2025-04",
+   "end": "2026-03",
+   "year": 2025,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "owner": "coinvestigator",
+   "grant_number": "",
+   "abstract": {
+    "ja": "",
+    "en": ""
+   },
+   "role": {
+    "ja": "研究分担者",
+    "en": "Co-investigator"
    }
   },
   {
@@ -5071,9 +5210,16 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 50000,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -5106,9 +5252,16 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "coinvestigator",
+   "total_cost": 2000000,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究分担者",
+    "en": "Co-investigator"
    }
   },
   {
@@ -5141,9 +5294,16 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 150000,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -5176,9 +5336,18 @@
    "page_end": "",
    "doi": "",
    "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-23KJ0029",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 2000000,
+   "direct_cost": 2000000,
+   "indirect_cost": 0,
+   "grant_number": "23KJ0029",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -5211,9 +5380,16 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 3649100,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -5246,9 +5422,16 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 600000,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   },
   {
@@ -5281,9 +5464,16 @@
    "page_end": "",
    "doi": "",
    "url": "",
-   "role": {
+   "owner": "principal_investigator",
+   "total_cost": 400000,
+   "grant_number": "",
+   "abstract": {
     "ja": "",
     "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
    }
   }
  ],

@@ -4671,6 +4671,49 @@
    }
   },
   {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/55689340",
+   "member": "okada_n",
+   "title": {
+    "ja": "メダカの顔認知を支える色情報の分光学的解明",
+    "en": "Spectroscopic Elucidation of the Color Information Underlying Face Recognition in Medaka"
+   },
+   "venue": {
+    "ja": "北海道大学",
+    "en": "Hokkaido University"
+   },
+   "desc": {
+    "ja": "機能強化促進事業継続事業 銅賞 配分額: 100,000円",
+    "en": "Continuation Project of the Functional Enhancement Promotion Program Bronze Award Grant: ¥100,000"
+   },
+   "authors": {
+    "ja": "横井沙織, 岡田夏男",
+    "en": "Saori Yokoi, Natsuo Okada"
+   },
+   "start": "2026-10",
+   "end": "",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "international": false,
+   "owner": "coinvestigator",
+   "total_cost": 100000,
+   "grant_number": "",
+   "abstract": {
+    "ja": "",
+    "en": ""
+   },
+   "role": {
+    "ja": "研究分担者",
+    "en": "Co-investigator"
+   }
+  },
+  {
    "id": "https://api.researchmap.jp/okada_n/research_projects/53752586",
    "member": "okada_n",
    "title": {
@@ -4918,6 +4961,92 @@
    "international": false,
    "owner": "principal_investigator",
    "total_cost": 1000000,
+   "grant_number": "",
+   "abstract": {
+    "ja": "",
+    "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/52142181",
+   "member": "okada_n",
+   "title": {
+    "ja": "海流モデル・うしお丸観測データを用いた噴火湾水圏環境の再現",
+    "en": "Reproduction of the Aquatic Environment of Funka Bay Using an Ocean Current Model and Observation Data from the T/S Ushio-maru"
+   },
+   "venue": {
+    "ja": "北海道大学",
+    "en": "Hokkaido University"
+   },
+   "desc": {
+    "ja": "機能強化促進事業継続事業 銅賞 配分額: 100,000円",
+    "en": "Continuation Project of the Functional Enhancement Promotion Program Bronze Award Grant: ¥100,000"
+   },
+   "authors": {
+    "ja": "岡田夏男, 五味伸太郎, 黒田寛, 川村洋平, 福田覚, 高木力, 浦和寛",
+    "en": "Natsuo Okada, Shintaro Gomi, Hiroshi Kuroda, Youhei Kawamura, Satoru Fukuda, Tsutomu Takagi, Kazuhiro Ura"
+   },
+   "start": "2025-10",
+   "end": "",
+   "year": 2025,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "international": false,
+   "owner": "principal_investigator",
+   "total_cost": 100000,
+   "grant_number": "",
+   "abstract": {
+    "ja": "",
+    "en": ""
+   },
+   "role": {
+    "ja": "研究代表者",
+    "en": "Principal investigator"
+   }
+  },
+  {
+   "id": "https://api.researchmap.jp/okada_n/research_projects/52142178",
+   "member": "okada_n",
+   "title": {
+    "ja": "ハイパースペクトルイメージングカメラと機械深層学習を用いた新規内視鏡画像診断システムの開発",
+    "en": "Development of a Novel Endoscopic Diagnostic Imaging System Using a Hyperspectral Imaging Camera and Machine/Deep Learning"
+   },
+   "venue": {
+    "ja": "北海道大学",
+    "en": "Hokkaido University"
+   },
+   "desc": {
+    "ja": "機能強化促進事業継続事業 奨励賞 配分額: 200,000円",
+    "en": "Continuation Project of the Functional Enhancement Promotion Program Encouragement Award Grant: ¥200,000"
+   },
+   "authors": {
+    "ja": "岡田夏男, 大野正芳",
+    "en": "Natsuo Okada, Masayoshi Ono"
+   },
+   "start": "2025-10",
+   "end": "",
+   "year": 2025,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "doi": "",
+   "url": "",
+   "international": false,
+   "owner": "principal_investigator",
+   "total_cost": 200000,
    "grant_number": "",
    "abstract": {
     "ja": "",

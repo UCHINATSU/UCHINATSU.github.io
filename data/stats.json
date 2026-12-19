@@ -113,11 +113,204 @@
    }
   ]
  },
+ "pairs": [
+  {
+   "ja": "ハイパースペクトル × 人工知能",
+   "en": "Hyperspectral imaging × Artificial intelligence",
+   "count": 9,
+   "items": [
+    {
+     "category": "presentations",
+     "sid": "54510649",
+     "date": "2026-09-15"
+    },
+    {
+     "category": "presentations",
+     "sid": "53126271",
+     "date": "2026-06-26"
+    },
+    {
+     "category": "misc",
+     "sid": "54332612",
+     "date": "2026-06-24"
+    },
+    {
+     "category": "projects",
+     "sid": "52888533",
+     "date": "2026-04"
+    },
+    {
+     "category": "papers",
+     "sid": "51359574",
+     "date": "2025-09-25"
+    },
+    {
+     "category": "presentations",
+     "sid": "50262677",
+     "date": "2025-06-25"
+    },
+    {
+     "category": "presentations",
+     "sid": "50205910",
+     "date": "2025-05-08"
+    },
+    {
+     "category": "papers",
+     "sid": "48095719",
+     "date": "2024-10-02"
+    },
+    {
+     "category": "presentations",
+     "sid": "42922118",
+     "date": "2023-06-29"
+    }
+   ]
+  },
+  {
+   "ja": "ハイパースペクトル × 機械学習",
+   "en": "Hyperspectral imaging × Machine learning",
+   "count": 8,
+   "items": [
+    {
+     "category": "presentations",
+     "sid": "50940445",
+     "date": "2025-09-03"
+    },
+    {
+     "category": "presentations",
+     "sid": "49089698",
+     "date": "2025-05-30"
+    },
+    {
+     "category": "presentations",
+     "sid": "50205910",
+     "date": "2025-05-08"
+    },
+    {
+     "category": "presentations",
+     "sid": "48582138",
+     "date": "2025-03-12"
+    },
+    {
+     "category": "papers",
+     "sid": "48095719",
+     "date": "2024-10-02"
+    },
+    {
+     "category": "presentations",
+     "sid": "46260539",
+     "date": "2024-09-02"
+    },
+    {
+     "category": "papers",
+     "sid": "46726207",
+     "date": "2024-06-06"
+    },
+    {
+     "category": "misc",
+     "sid": "49089745",
+     "date": "2024"
+    }
+   ]
+  },
+  {
+   "ja": "機械学習 × 人工知能",
+   "en": "Machine learning × Artificial intelligence",
+   "count": 3,
+   "items": [
+    {
+     "category": "presentations",
+     "sid": "50940524",
+     "date": "2025-09-02"
+    },
+    {
+     "category": "presentations",
+     "sid": "50205910",
+     "date": "2025-05-08"
+    },
+    {
+     "category": "papers",
+     "sid": "48095719",
+     "date": "2024-10-02"
+    }
+   ]
+  },
+  {
+   "ja": "スマートマイニング × 人工知能",
+   "en": "Smart mining × Artificial intelligence",
+   "count": 2,
+   "items": [
+    {
+     "category": "presentations",
+     "sid": "54510649",
+     "date": "2026-09-15"
+    },
+    {
+     "category": "misc",
+     "sid": "53788715",
+     "date": "2026-07-10"
+    }
+   ]
+  },
+  {
+   "ja": "デジタルツイン × 地下水",
+   "en": "Digital twins × Groundwater",
+   "count": 2,
+   "items": [
+    {
+     "category": "presentations",
+     "sid": "54990405",
+     "date": "2026-12-07"
+    },
+    {
+     "category": "presentations",
+     "sid": "55007922",
+     "date": "2026-09-22"
+    }
+   ]
+  },
+  {
+   "ja": "スマートマイニング × デジタルツイン",
+   "en": "Smart mining × Digital twins",
+   "count": 1,
+   "items": [
+    {
+     "category": "presentations",
+     "sid": "55008314",
+     "date": "2026-09-22"
+    }
+   ]
+  },
+  {
+   "ja": "スマートマイニング × ハイパースペクトル",
+   "en": "Smart mining × Hyperspectral imaging",
+   "count": 1,
+   "items": [
+    {
+     "category": "presentations",
+     "sid": "54510649",
+     "date": "2026-09-15"
+    }
+   ]
+  },
+  {
+   "ja": "デジタルツイン × 大規模言語モデル",
+   "en": "Digital twins × Large language models",
+   "count": 1,
+   "items": [
+    {
+     "category": "presentations",
+     "sid": "54964235",
+     "date": "2026-09-09"
+    }
+   ]
+  }
+ ],
  "words": [
   {
    "ja": "ハイパースペクトル",
    "en": "Hyperspectral imaging",
-   "count": 40
+   "count": 41
   },
   {
    "ja": "人工知能",
@@ -171,10 +364,10 @@
   }
  ],
  "totals": {
-  "pi": 40186498,
-  "co": 2000000,
+  "pi": 40486498,
+  "co": 2100000,
   "other": 0,
-  "available": 19,
+  "available": 22,
   "omitted": 1,
   "original": 3000000
  },
@@ -193,7 +386,7 @@
   },
   {
    "year": 2025,
-   "count": 9491240
+   "count": 9791240
   },
   {
    "year": 2026,
@@ -246,6 +439,6 @@
    "talks": 42
   }
  ],
- "works": 149,
+ "works": 152,
  "peer": 18
 }

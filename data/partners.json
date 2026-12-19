@@ -2,6 +2,44 @@
  "date": "2026-12-19",
  "n": 18,
  "total": 18,
+ "collaboration": {
+  "repeat": 18,
+  "share": 36.0,
+  "frequent": 5,
+  "maximum": 16,
+  "timeline": [
+   {
+    "year": 2020,
+    "new": 5,
+    "returning": 0
+   },
+   {
+    "year": 2021,
+    "new": 0,
+    "returning": 5
+   },
+   {
+    "year": 2022,
+    "new": 4,
+    "returning": 1
+   },
+   {
+    "year": 2024,
+    "new": 22,
+    "returning": 3
+   },
+   {
+    "year": 2025,
+    "new": 12,
+    "returning": 7
+   },
+   {
+    "year": 2026,
+    "new": 7,
+    "returning": 9
+   }
+  ]
+ },
  "international": 10,
  "percentage": 55.6,
  "countries": [

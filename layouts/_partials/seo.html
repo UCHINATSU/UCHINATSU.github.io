@@ -1,0 +1,66 @@
+{{- $lang := .Language.Lang -}}
+{{- $ja := eq $lang "ja" -}}
+{{- $p := site.Data.profile -}}
+{{- $name := index $p.name $lang -}}
+{{- $suffix := cond $ja "岡田 夏男 (Natsuo Okada) | 北海道大学" "Natsuo Okada (岡田 夏男) | Hokkaido University" -}}
+{{- $title := printf "%s | %s" .Title $suffix -}}
+{{- if .IsHome -}}
+  {{- $title = cond $ja "岡田 夏男 (Natsuo Okada) | 北海道大学・鉱山工学" "Natsuo Okada | Mining Engineering, Hokkaido University" -}}
+{{- end -}}
+{{- $desc := .Description -}}
+{{- if not $desc -}}
+  {{- if .IsHome -}}
+    {{- $desc = cond $ja "岡田夏男 (Natsuo Okada) は北海道大学大学院工学研究院の助教。鉱山工学、Extreme Mining、AI・機械学習、ハイパースペクトルイメージング、デジタルツイン、資源探査・環境モニタリングの研究紹介、論文、研究課題、活動情報を掲載。" "Natsuo Okada, Assistant Professor at Hokkaido University, Japan. Research on mining engineering, extreme mining, AI, hyperspectral imaging, digital twins, mineral exploration and environmental monitoring." -}}
+  {{- else if .Params.research_page -}}
+    {{- $desc = cond $ja "北海道大学・岡田夏男の研究紹介。鉱山工学、極限環境資源開発、AI、デジタルツイン、資源探査と環境モニタリング。" "Research by Natsuo Okada at Hokkaido University: mining engineering, extreme mining, AI, digital twins, mineral exploration and environmental monitoring." -}}
+  {{- else if .Params.stats_page -}}
+    {{- $desc = cond $ja "岡田夏男の研究統計。研究業績、共著・研究活動、研究費、現地調査などの公開情報。" "Research statistics for Natsuo Okada: scholarly output, research activities, funding and fieldwork." -}}
+  {{- else if .Params.resources_page -}}
+    {{- $desc = cond $ja "鉱物資源・金属の価格、埋蔵量、生産、需要、貿易と重要鉱物に関する資源統計。岡田夏男（北海道大学）。" "Mineral resource statistics: metal prices, reserves, production, demand, trade and critical minerals. Natsuo Okada, Hokkaido University." -}}
+  {{- else if eq .Layout "record" -}}
+    {{- $record := index (index site.Data.researchmap .Params.category) .Params.position -}}
+    {{- $desc = printf "%s — %s. %s" .Title (index $record.venue $lang | default "") (index $record.authors $lang | default "") -}}
+    {{- if $record.doi -}}{{- $desc = printf "%s. DOI: %s" $desc $record.doi -}}{{- end -}}
+  {{- else if eq .Section "news" -}}
+    {{- if .IsSection -}}
+      {{- $desc = cond $ja "岡田夏男（北海道大学）の研究論文、国際会議、研究プロジェクト、受賞、研究室の最新情報。" "Latest research, publications, conferences, projects, awards and laboratory news from Natsuo Okada, Hokkaido University." -}}
+    {{- else -}}
+      {{- $desc = printf "%s | %s" .Title $suffix -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $desc = cond $ja (printf "%s — 北海道大学・岡田夏男 (Natsuo Okada) の研究者情報。" .Title) (printf "%s — research and academic profile of Natsuo Okada, Hokkaido University." .Title) -}}
+  {{- end -}}
+{{- end -}}
+{{- $desc = $desc | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- $portrait := "img/profile.jpg" | absURL -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ $name }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AllTranslations -}}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{ end -}}
+{{ if gt (len .AllTranslations) 1 -}}
+{{ range .AllTranslations -}}{{ if eq .Language.Lang "ja" -}}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{ end -}}{{ end -}}{{ end -}}
+<meta property="og:type" content="{{ if .IsHome }}profile{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ $name }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $portrait }}">
+<meta property="og:image:alt" content="{{ $name }}">
+<meta property="og:locale" content="{{ if $ja }}ja_JP{{ else }}en_US{{ end }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $portrait }}">
+{{ with $p.links.x -}}<meta name="twitter:creator" content="@{{ strings.TrimPrefix "https://x.com/" . }}">{{ end }}
+{{- if .IsHome -}}
+  {{- $same := slice $p.links.orcid $p.links.researchmap $p.links.linkedin $p.links.x "https://www.researchgate.net/profile/Natsuo-Okada-2" "https://researchers.general.hokudai.ac.jp/search/detail.html?lang=en&systemId=8be54a95ef95b7dd520e17560c007669" -}}
+  {{- $person := dict "@type" "Person" "@id" ("#person" | absURL) "name" $name "alternateName" (slice "Natsuo Okada" "岡田 夏男" "岡田夏男" "Okada Natsuo" "オカダ ナツオ") "url" .Permalink "image" $portrait "description" $desc "jobTitle" (index $p.job_title $lang) "worksFor" (dict "@type" "CollegeOrUniversity" "name" (cond $ja "北海道大学" "Hokkaido University") "url" "https://www.hokudai.ac.jp/") "sameAs" $same "knowsAbout" (slice "Mining engineering" "Extreme Mining" "Machine learning" "Digital twins" "Hyperspectral imaging" "Mineral exploration" "Environmental monitoring") -}}
+  {{- $profile := dict "@context" "https://schema.org" "@type" "ProfilePage" "@id" (printf "%s#profile" .Permalink) "url" .Permalink "inLanguage" $lang "name" $title "description" $desc "mainEntity" $person -}}
+<script type="application/ld+json">{{ $profile | jsonify | safeJS }}</script>
+{{- end }}

@@ -7,9 +7,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ index $p.name $lang }} | {{ if $ja }}北海道大学{{ else }}Hokkaido University{{ end }}</title>
-<meta name="description" content="{{ if .Params.mining_page }}{{ .Description }}{{ else }}{{ index $p.bio $lang | truncate 150 }}{{ end }}">
-{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+{{ partial "seo.html" . }}
 <link rel="icon" href="/portal/mark.svg">
 <link rel="stylesheet" href="/portal/profile.css?v=14">
 <script defer src="/portal/profile.js?v=7"></script>

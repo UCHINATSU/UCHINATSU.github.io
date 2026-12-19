@@ -15,7 +15,8 @@ BANK = 'https://www.worldbank.org/en/research/commodity-markets'
 PINK = 'https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx'
 WITS = 'https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/{}/tradeflow/Imports/partner/ALL/product/{}'
 USGS = 'https://pubs.usgs.gov/periodicals/mcs{0}/mcs{0}-{1}.pdf'
-IEA = 'https://www.iea.org/reports/'
+DEMAND = 'https://pvpc.info/analisis/minerales-criticos-energias-limpias/'
+
 LAW = '504CO0000000394'
 def fetch(url):
     req=Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; Mineral statistics; +https://uchinatsu.github.io/)'})
@@ -76,7 +77,7 @@ def trade(code):
 LIMITS={'copper':(1000,23,980),'lithium':(1,.29,37),'cobalt':(1,.31,12),
         'nickel':(1,3.9,140),'gold':(1,.0033,.066),'silver':(1,.026,.6),
         'zinc':(1000,13,240),'lead':(1000,4.5,90),'tin':(1,.3,5),
-        'graphite':(1000,1.8,300),'rare-earths':(1,.39,90)}
+        'graphite':(1,1.8,300),'rare-earths':(1,.39,90)}
 def supply(name):
     unit,prod,res=LIMITS[name]
     for edition in (YEAR,YEAR-1):
@@ -86,6 +87,11 @@ def supply(name):
             if not pdf.startswith(b'%PDF'): raise ValueError('missing PDF')
             raw=subprocess.run(['pdftotext','-layout','-','-'],input=pdf,stdout=subprocess.PIPE,timeout=10,check=True).stdout.decode()
             line=next(x.strip() for x in raw.splitlines() if re.search(r'World total *\(rounded\)',x,re.I))
+            if name=='lithium':
+                # Superscript 8 sits on a line above the totals in MCS 2026.
+                chunk=raw[raw.index(line):][:265]
+                numbers=re.findall(r'(?<!\d)\d{1,3}(?:,\d{3})+(?!\d)',chunk)
+                if len(numbers)>=3: line=' '.join(numbers[:3])
             print('[supply]',name,edition,line)
             assert str(edition-1) in raw and 'reserves' in raw.lower()
             fields=re.findall(r'[>]?\d[\d,]*',line)
@@ -105,26 +111,28 @@ def supply(name):
             if edition==YEAR-1: raise
             print('[mineral]',name,edition,repr(exc)[:80])
 
-def demand(name):
-    stem=name+'-2' if name!='rare-earth-elements' else 'rare-earth-elements-2025'
-    urls=[IEA+stem]
-    try:
-        report=IEA+'global-critical-minerals-outlook-'+str(YEAR)
-        for a in html(report).select('a[href]'):
-            href=urljoin(report,a['href'])
-            if re.fullmatch(re.escape(IEA+name)+r'(-\d+)?/?',href) and href not in urls:urls.insert(0,href)
-    except Exception: pass
-    for url in urls:
-        for table in html(url).select('table'):
-            rows=[[' '.join(c.stripped_strings) for c in tr.select('th,td')] for tr in table.select('tr')]
-            hdr=next((r for r in rows if r and r[0].strip()=='STEPS'),None)
-            total=next((r for r in rows if r and 'total demand (kt)' in r[0].lower()),None)
-            if not total or not hdr or len(hdr)!=len(total):continue
-            vals={int(k):int(re.sub(r'[\s,]','',v)) for k,v in zip(hdr[1:],total[1:])}
-            base=max(y for y in vals if y<2030)
-            assert base<YEAR and vals[base]>0 and vals[2030]>0 and vals[2040]>0
-            return dict(period=str(base),url=url,base=vals[base],mid=vals[2030],future=vals[2040])
-    raise ValueError('no matching STEPS table')
+def demand():
+    # IEA Critical Minerals Dataset, STEPS annual demand table as published by PVPC.
+    doc=html(DEMAND)
+    labels={'Cobre':'copper','Níquel':'nickel','Litio':'lithium','Cobalto':'cobalt','Grafito':'graphite','Tierras raras para imanes':'rare-earths'}
+    for table in doc.select('table'):
+        rows=[[' '.join(c.stripped_strings) for c in tr.select('th,td')] for tr in table.select('tr')]
+        if not rows or rows[0][0]!='Material' or not {'2030','2040','2050'}<=set(rows[0]):continue
+        context=' '.join(doc.stripped_strings)
+        start=context.find('Demanda mundial total')
+        if start<0 or 'STEPS' not in context[start:start+180]:continue
+        edition=int(re.search(r'Critical Minerals Dataset (20[0-9]{2})', context[start:start+1500])[1])
+        years=[int(x) for x in rows[0][1:]]
+        if years[0]!=edition-1:continue
+        result={}
+        for row in rows[1:]:
+            if row[0] not in labels: continue
+            values={str(y):float(v.replace('.','').replace(',','.')) for y,v in zip(years,row[1:])}
+            assert len(values)==len(years) and all(0<x<200000 for x in values.values())
+            result[labels[row[0]]]=values
+        if len(result)==6 and result['copper']['2030']>20000:
+            return dict(period=str(edition),base=str(years[0]),values=result,url=DEMAND)
+    raise ValueError('STEPS demand table unavailable')
 
 def designated():
     urls=['https://laws.e-gov.go.jp/api/1/lawdata/'+LAW,'https://laws.e-gov.go.jp/api/2/law_data/'+LAW+'?response_format=xml']
@@ -141,9 +149,9 @@ def designated():
 
 def main():
     data=json.loads(OUT.read_text()) if OUT.exists() else {}
-    tasks=[('prices','world',prices,()),('critical','japan',designated,())]
+    tasks=[('prices','world',prices,()),('critical','japan',designated,()),('demand','steps',demand,())]
     for group,fn,keys in [('imports',trade,['260300','260400','260800','260700','260111','260600','283691','250410']),
-                          ('supply',supply,LIMITS),('demand',demand,['copper','lithium','nickel','cobalt','graphite','rare-earth-elements'])]:
+                          ('supply',supply,LIMITS)]:
         tasks.extend((group,k,fn,(k,)) for k in keys)
     def get(task):
         group,key,func,args=task

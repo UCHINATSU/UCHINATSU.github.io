@@ -44,6 +44,64 @@
    "url": "https://laws.e-gov.go.jp/law/504CO0000000394"
   }
  },
+ "demand": {
+  "steps": {
+   "base": "2025",
+   "checked": "2026-12-19",
+   "period": "2026",
+   "url": "https://pvpc.info/analisis/minerales-criticos-energias-limpias/",
+   "values": {
+    "cobalt": {
+     "2025": 259,
+     "2030": 298,
+     "2035": 322,
+     "2040": 334,
+     "2045": 368,
+     "2050": 389
+    },
+    "copper": {
+     "2025": 27775,
+     "2030": 31370,
+     "2035": 33522,
+     "2040": 34984,
+     "2045": 36579,
+     "2050": 37572
+    },
+    "graphite": {
+     "2025": 5779,
+     "2030": 8650,
+     "2035": 10756,
+     "2040": 10947,
+     "2045": 9539,
+     "2050": 9856
+    },
+    "lithium": {
+     "2025": 275,
+     "2030": 476,
+     "2035": 717,
+     "2040": 932,
+     "2045": 1068,
+     "2050": 1122
+    },
+    "nickel": {
+     "2025": 3532,
+     "2030": 4464,
+     "2035": 5292,
+     "2040": 5832,
+     "2045": 6250,
+     "2050": 6509
+    },
+    "rare-earths": {
+     "2025": 92.6,
+     "2030": 116,
+     "2035": 131,
+     "2040": 140,
+     "2045": 153,
+     "2050": 167
+    }
+   }
+  }
+ },
  "imports": {
   "250410": {
    "checked": "2026-12-19",
@@ -472,6 +530,15 @@
    "reserves": 66000,
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf"
   },
+  "graphite": {
+   "checked": "2026-12-19",
+   "floor": false,
+   "period": "2025",
+   "prior": 1550000,
+   "production": 1800000,
+   "reserves": 310000000,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-graphite.pdf"
+  },
   "lead": {
    "checked": "2026-12-19",
    "floor": false,
@@ -480,6 +547,15 @@
    "production": 4500000,
    "reserves": 95000000,
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lead.pdf"
+  },
+  "lithium": {
+   "checked": "2026-12-19",
+   "floor": false,
+   "period": "2025",
+   "prior": 222000,
+   "production": 290000,
+   "reserves": 37000000,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf"
   },
   "nickel": {
    "checked": "2026-12-19",

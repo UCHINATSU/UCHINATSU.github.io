@@ -20,3 +20,5 @@
 .impact-sources a{text-decoration:underline;color:#245b78}
 .impact-combined{margin-right:9px;color:#173e66}
 @media(max-width:700px){.reach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reach-card:last-child{grid-column:1/-1}.impact-paper-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.impact-alt{grid-column:1/-1}.impact-value,.impact-alt{padding:8px}.impact-paper{padding:12px}.reach-card{padding:12px}.impact-value b{font-size:18px}}
+
+.impact-mentions{font-size:11px;color:#415c76;line-height:1.5}.impact-mentions a{color:#245b78;text-decoration:underline}

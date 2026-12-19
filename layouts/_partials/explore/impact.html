@@ -23,21 +23,24 @@
 {{ $data := index $impact.papers (lower .doi) | default dict }}
 {{ $pub := $data.publisher | default dict }}
 {{ $res := $data.repository | default dict }}
+{{ $alt := $data.altmetric | default dict }}
 <article class="impact-paper">
 <div class="impact-paper-title"><a href="https://doi.org/{{ .doi }}">{{ index .title $lang | default .title.en }}</a><small>{{ .year }} · {{ index .venue $lang | default .venue.en }}</small></div>
 <div class="impact-paper-metrics">
 <div class="impact-alt"><span class="impact-label">Altmetric {{ if $ja }}スコア・言及{{ else }}score & mentions{{ end }}</span>
-<div class="altmetric-embed" data-doi="{{ .doi }}" data-badge-type="medium-donut" data-badge-details="right" data-badge-popover="right" data-condensed="true"></div>
-<span class="impact-alt-fallback">{{ if isset $pub "score" }}{{ $pub.score }} <small>({{ if $ja }}公開統計{{ else }}snapshot{{ end }})</small>{{ else }}—{{ end }}</span>
+<div class="altmetric-embed" data-doi="{{ .doi }}" data-badge-type="donut" data-badge-details="right" data-condensed="true"></div>
+<span class="impact-alt-fallback">{{ if isset $alt "score" }}{{ $alt.score }} <small>{{ if $ja }}（確認時点）{{ else }}(snapshot){{ end }}</small>{{ else if isset $pub "score" }}{{ $pub.score }} <small>({{ if $ja }}公開統計{{ else }}snapshot{{ end }})</small>{{ else }}—{{ end }}</span>
+{{ with $alt.mentions }}<small class="impact-mentions">{{ if $ja }}ニュース{{ else }}News{{ end }} {{ if isset . "news" }}{{ .news }}{{ else }}—{{ end }} · X {{ if isset . "x" }}{{ .x }}{{ else }}—{{ end }} · {{ if $ja }}政策文書{{ else }}Policy{{ end }} {{ if isset . "policy" }}{{ .policy }}{{ else }}—{{ end }} <a href="{{ $alt.source }}">{{ if $ja }}言及内訳{{ else }}Details{{ end }} ↗</a></small>{{ end }}
 </div>
-<div class="impact-value"><span class="impact-label">{{ if $ja }}閲覧数{{ else }}Article views{{ end }}</span><b>{{ if isset $pub "views" }}{{ lang.FormatNumberCustom 0 $pub.views }}{{ else if isset $res "views" }}{{ lang.FormatNumberCustom 0 $res.views }}{{ else }}—{{ end }}</b><small>{{ if isset $pub "views" }}Taylor &amp; Francis{{ else if isset $res "views" }}HUSCAP{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
+<div class="impact-value"><span class="impact-label">{{ if and (not (isset $pub "views")) (not (isset $res "views")) (isset $pub "accesses") }}{{ if $ja }}閲覧・DL合算{{ else }}Combined accesses{{ end }}{{ else }}{{ if $ja }}閲覧数{{ else }}Article views{{ end }}{{ end }}</span><b>{{ if isset $pub "views" }}{{ lang.FormatNumberCustom 0 $pub.views }}{{ else if isset $res "views" }}{{ lang.FormatNumberCustom 0 $res.views }}{{ else if isset $pub "accesses" }}{{ $pub.accesses }}{{ else }}—{{ end }}</b><small>{{ if isset $pub "views" }}Taylor &amp; Francis{{ else if isset $res "views" }}HUSCAP{{ else if isset $pub "accesses" }}Springer Nature{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
 <div class="impact-value"><span class="impact-label">{{ if $ja }}PDF閲覧・ダウンロード{{ else }}PDF views/downloads{{ end }}</span><b>{{ if isset $res "pdf" }}{{ lang.FormatNumberCustom 0 $res.pdf }}{{ else }}—{{ end }}</b><small>{{ if isset $res "pdf" }}HUSCAP{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
-<div class="impact-value"><span class="impact-label">{{ if $ja }}Mendeley読者{{ else }}Mendeley readers{{ end }}</span><b>{{ if isset $pub "mendeley" }}{{ lang.FormatNumberCustom 0 $pub.mendeley }}{{ else }}—{{ end }}</b><small>{{ if isset $pub "mendeley" }}{{ if $ja }}公開統計{{ else }}Public metrics{{ end }}{{ else }}{{ if $ja }}バッジも参照{{ else }}See badge if available{{ end }}{{ end }}</small></div>
+<div class="impact-value"><span class="impact-label">{{ if $ja }}Mendeley読者{{ else }}Mendeley readers{{ end }}</span><b>{{ if isset $alt "mendeley" }}{{ lang.FormatNumberCustom 0 $alt.mendeley }}{{ else if isset $pub "mendeley" }}{{ lang.FormatNumberCustom 0 $pub.mendeley }}{{ else }}—{{ end }}</b><small>{{ if isset $alt "mendeley" }}Altmetric · {{ $alt.date }}{{ else if isset $pub "mendeley" }}{{ if $ja }}公開統計{{ else }}Public metrics{{ end }}{{ else }}{{ if $ja }}バッジも参照{{ else }}See badge if available{{ end }}{{ end }}</small></div>
 </div>
 <div class="impact-sources">
 {{ with $pub.source }}<a href="{{ . }}">{{ if eq $pub.kind "springer" }}Springer Nature{{ else }}Taylor &amp; Francis{{ end }} ↗</a> <span>{{ $pub.date }}{{ if eq $pub.kind "taylor" }} · {{ if $ja }}検索時点の参考値{{ else }}Search snapshot{{ end }}{{ end }}</span>{{ with $pub.accesses }}<span class="impact-combined">{{ if $ja }}閲覧・DL合算（Accesses）{{ else }}Combined views/downloads (Accesses){{ end }}: <b>{{ . }}</b></span>{{ end }}{{ end }}
 {{ with $res.source }}<a href="{{ . }}">HUSCAP ↗</a> <span>{{ $res.date }}{{ if isset $pub "views" }} · {{ if $ja }}アイテム閲覧{{ else }}Item views{{ end }} {{ $res.views }}{{ end }}</span>{{ end }}
-{{ if not $data }}<span>{{ if $ja }}出版社・リポジトリの数値未取得{{ else }}Publisher/repository usage not yet available{{ end }}</span>{{ end }}
+{{ with $alt.source }}<a href="{{ . }}">Altmetric ↗</a> <span>{{ $alt.date }} · {{ if $ja }}言及・読者の確認時点{{ else }}Attention/readership snapshot{{ end }}</span>{{ end }}
+{{ if and (not $pub) (not $res) }}<span>{{ if $ja }}出版社・リポジトリの数値未取得{{ else }}Publisher/repository usage not yet available{{ end }}</span>{{ end }}
 </div>
 </article>
 {{ end }}

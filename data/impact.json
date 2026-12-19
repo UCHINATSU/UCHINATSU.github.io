@@ -95,6 +95,15 @@
         "date": "2026-05-20",
         "views": 81,
         "pdf": 133
+      },
+      "altmetric": {
+        "source": "https://www.altmetric.com/details.php?domain=uchinatsu.github.io&citation_id=184855706",
+        "date": "2026-12-20",
+        "score": 1,
+        "mendeley": 13,
+        "mentions": {
+          "x": 1
+        }
       }
     },
     "10.1080/17480930.2022.2051135": {
@@ -104,6 +113,51 @@
         "date": "2026-12",
         "views": 396,
         "score": 0
+      }
+    },
+    "10.1016/j.gsme.2025.09.004": {
+      "altmetric": {
+        "source": "https://www.altmetric.com/details.php?domain=uchinatsu.github.io&citation_id=187120422",
+        "date": "2026-12-20",
+        "score": 1,
+        "mendeley": 5,
+        "mentions": {
+          "x": 1
+        }
+      }
+    },
+    "10.1038/s41598-024-62166-0": {
+      "altmetric": {
+        "source": "https://www.altmetric.com/details.php?domain=uchinatsu.github.io&citation_id=164537775",
+        "date": "2026-12-20",
+        "score": 11,
+        "mendeley": 25,
+        "mentions": {
+          "news": 1,
+          "x": 1
+        }
+      }
+    },
+    "10.2473/journalofmmij.137.1": {
+      "altmetric": {
+        "source": "https://www.altmetric.com/details.php?domain=uchinatsu.github.io&citation_id=99002689",
+        "date": "2026-12-20",
+        "score": 1,
+        "mendeley": 10,
+        "mentions": {
+          "x": 1
+        }
+      }
+    },
+    "10.3390/min10090809": {
+      "altmetric": {
+        "source": "https://www.altmetric.com/details.php?domain=uchinatsu.github.io&citation_id=184452846",
+        "date": "2026-12-20",
+        "score": 7,
+        "mendeley": 120,
+        "mentions": {
+          "x": 1
+        }
       }
     }
   }

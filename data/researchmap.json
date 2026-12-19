@@ -1091,6 +1091,7 @@
  "presentations": [
   {
    "id": "https://api.researchmap.jp/okada_n/presentations/55568990",
+   "member": "okada_n",
    "title": {
     "ja": "Offline Small Language Models for Mining Data Intelligence: Latency Decomposition, Multi-Level Quantization and Classical Forecasting on Commodity Hardware",
     "en": "Offline Small Language Models for Mining Data Intelligence: Latency Decomposition, Multi-Level Quantization and Classical Forecasting on Commodity Hardware"
@@ -1099,20 +1100,25 @@
     "ja": "17th ISAJ Annual Symposium",
     "en": "17th ISAJ Annual Symposium"
    },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
    "authors": {
     "ja": "Yash Gupta, Natsuo Okada, Debashish Chakravarty, Youhei Kawamura",
     "en": "Yash Gupta, Natsuo Okada, Debashish Chakravarty, Youhei Kawamura"
    },
    "start": "2026-12-14",
-   "end": "",
+   "end": "2026-12-15",
    "year": 2026,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "url": "",
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
    "doi": "",
-   "member": "okada_n",
+   "url": "",
    "role": {
     "ja": "",
     "en": ""
@@ -1120,6 +1126,7 @@
   },
   {
    "id": "https://api.researchmap.jp/okada_n/presentations/55546491",
+   "member": "okada_n",
    "title": {
     "ja": "Tamper-Evident Environmental Compliance Records for Mining: A Permissioned Blockchain Shared by Operators, Verifiers and Regulators",
     "en": "Tamper-Evident Environmental Compliance Records for Mining: A Permissioned Blockchain Shared by Operators, Verifiers and Regulators"
@@ -1128,20 +1135,25 @@
     "ja": "17th ISAJ Annual Symposium",
     "en": "17th ISAJ Annual Symposium"
    },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
    "authors": {
     "ja": "Subham Sarkar, Natsuo Okada, Fidelis Suorineni, Debashish Chakravarty, Youhei Kawamura",
     "en": "Subham Sarkar, Natsuo Okada, Fidelis Suorineni, Debashish Chakravarty, Youhei Kawamura"
    },
    "start": "2026-12-14",
-   "end": "",
+   "end": "2026-12-15",
    "year": 2026,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "url": "",
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
    "doi": "",
-   "member": "okada_n",
+   "url": "",
    "role": {
     "ja": "",
     "en": ""
@@ -1149,28 +1161,34 @@
   },
   {
    "id": "https://api.researchmap.jp/okada_n/presentations/55499217",
+   "member": "okada_n",
    "title": {
     "ja": "民間航空路線を活用した高頻度赤潮モニタリングに向けた細胞密度推定モデルの構築",
     "en": "Development of a Cell Density Estimation Model for High-Frequency Red Tide Monitoring Using Commercial Airline Routes"
    },
    "venue": {
     "ja": "令和8年度日本水産学会北海道支部大会",
-    "en": "2026 Hokkaido Branch Meeting, Japanese Society of Fisheries Science"
+    "en": "2026 Annual Meeting of the Hokkaido Branch of the Japanese Society of Fisheries Science"
    },
-   "authors": {
-    "ja": "武井大樹, 高木力, 菅原昌大, 澤登笙, 松野孝平, 川村洋平, 岡田夏男, 小嶋雅之, 糸田拓馬, 笠井亮秀",
-    "en": "武井大樹, 高木力, 菅原昌大, 澤登笙, 松野孝平, 川村洋平, 岡田夏男, 小嶋雅之, 糸田拓馬, 笠井亮秀"
-   },
-   "start": "2026-12-12",
-   "end": "",
-   "year": 2026,
    "desc": {
     "ja": "",
     "en": ""
    },
-   "url": "",
+   "authors": {
+    "ja": "武井大樹, 高木力, 菅原昌大, 澤登笙, 松野孝平, 川村洋平, 岡田夏男, 小嶋雅之, 糸田拓馬, 笠井亮秀",
+    "en": "Daiki Takei, Tsutomu Takagi, Shota Sugawara, Sho Sawanobori, Kohei Matsuno, Youhei Kawamura, Natsuo Okada, Masayuki Kojima, Takuma Itoda, Akihide Kasai"
+   },
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
    "doi": "",
-   "member": "okada_n",
+   "url": "",
    "role": {
     "ja": "",
     "en": ""
@@ -1178,6 +1196,7 @@
   },
   {
    "id": "https://api.researchmap.jp/okada_n/presentations/54990405",
+   "member": "okada_n",
    "title": {
     "ja": "A Web-Based Digital Twin Integrating Surface, Geological, and Groundwater Data for Abandoned Mine Management",
     "en": "A Web-Based Digital Twin Integrating Surface, Geological, and Groundwater Data for Abandoned Mine Management"
@@ -1186,20 +1205,25 @@
     "ja": "The 2026 AGU Annual Meeting",
     "en": "The 2026 AGU Annual Meeting"
    },
-   "authors": {
-    "ja": "浜口怜子, 富山眞吾, 有馬孝彦, 濱井昂弥, 古谷尚稔, 岡田夏男, 大友陽子, 川村洋平",
-    "en": "浜口怜子, 富山眞吾, 有馬孝彦, 濱井昂弥, 古谷尚稔, 岡田夏男, 大友陽子, 川村洋平"
-   },
-   "start": "2026-12-07",
-   "end": "",
-   "year": 2026,
    "desc": {
     "ja": "",
     "en": ""
    },
-   "url": "",
+   "authors": {
+    "ja": "浜口怜子, 富山眞吾, 有馬孝彦, 濱井昂弥, 古谷尚稔, 岡田夏男, 大友陽子, 川村洋平",
+    "en": "Reiko Hamaguchi, Shingo Tomiyama, Takahiko Arima, Takaya Hamai, Hisatoshi Furuya, Natsuo Okada, Yoko Ohtomo, Youhei Kawamura"
+   },
+   "start": "2026-12-07",
+   "end": "2026-12-11",
+   "year": 2026,
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
    "doi": "",
-   "member": "okada_n",
+   "url": "",
    "role": {
     "ja": "",
     "en": ""
@@ -1207,6 +1231,7 @@
   },
   {
    "id": "https://api.researchmap.jp/okada_n/presentations/54201174",
+   "member": "okada_n",
    "title": {
     "ja": "Critical minerals exploration in Southern Madagascar: Interpretable deep learning for multi-scale hyperspectral and satellite mapping of graphite and manganese",
     "en": "Critical minerals exploration in Southern Madagascar: Interpretable deep learning for multi-scale hyperspectral and satellite mapping of graphite and manganese"
@@ -1215,20 +1240,25 @@
     "ja": "International Symposium on Earth Science and Technology 2026",
     "en": "International Symposium on Earth Science and Technology 2026"
    },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
    "authors": {
     "ja": "Urnissa Juanica Toviana, Natsuo Okada, Kosuke Egawa, Keiichi Ishizu, Yoko Ohtomo, Youhei Kawamura, Yasuhiro Yamada",
     "en": "Urnissa Juanica Toviana, Natsuo Okada, Kosuke Egawa, Keiichi Ishizu, Yoko Ohtomo, Youhei Kawamura, Yasuhiro Yamada"
    },
    "start": "2026-12-03",
-   "end": "",
+   "end": "2026-12-04",
    "year": 2026,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "url": "",
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
    "doi": "",
-   "member": "okada_n",
+   "url": "",
    "role": {
     "ja": "",
     "en": ""
@@ -1327,7 +1357,7 @@
    "end": "2026-11-27",
    "year": 2026,
    "peer_reviewed": false,
-   "invited": true,
+   "invited": false,
    "volume": "",
    "number": "",
    "page_start": "",
@@ -4356,19 +4386,19 @@
    "member": "okada_n",
    "title": {
     "ja": "北光会賞",
-    "en": "Hokko kai Award"
+    "en": "Hokkokai Award for Academic Excellence"
    },
    "venue": {
     "ja": "秋田大学",
     "en": "Akita University"
    },
    "desc": {
-    "ja": "",
-    "en": ""
+    "ja": "学部卒業時における学業成績優秀者表彰",
+    "en": "Awarded for outstanding academic achievement upon graduation."
    },
    "authors": {
     "ja": "岡田夏男",
-    "en": "岡田夏男"
+    "en": "Natsuo Okada"
    },
    "start": "2020-02",
    "end": "",
@@ -4453,6 +4483,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": true,
    "owner": "principal_investigator",
    "total_cost": 9006000,
    "direct_cost": 6928000,
@@ -4497,6 +4528,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "grant_number": "",
    "abstract": {
@@ -4538,6 +4570,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "coinvestigator",
    "grant_number": "",
    "abstract": {
@@ -4561,8 +4594,8 @@
     "en": "Hokkaido University"
    },
    "desc": {
-    "ja": "北海道ユニバーシティアライアンス連携研究支援事業（2026年度）",
-    "en": "Hokkaido University Alliance Collaborative Research Support Program (FY2026)"
+    "ja": "北海道ユニバーシティアライアンス連携研究支援事業（2026年度） 配分額: 500,000円",
+    "en": "Hokkaido University Alliance Collaborative Research Support Program (FY2026) Grant: ¥500,000"
    },
    "authors": {
     "ja": "岡田夏男, 川村洋平, 渡邉真也, 岩﨑慎介, 高木力, 五味伸太郎",
@@ -4579,7 +4612,9 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
+   "total_cost": 500000,
    "grant_number": "",
    "abstract": {
     "ja": "",
@@ -4620,6 +4655,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": true,
    "owner": "principal_investigator",
    "total_cost": 3000000,
    "direct_cost": 2728000,
@@ -4664,6 +4700,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": true,
    "owner": "principal_investigator",
    "total_cost": 5790158,
    "grant_number": "",
@@ -4706,6 +4743,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "grant_number": "",
    "abstract": {
@@ -4747,6 +4785,7 @@
    "page_end": "",
    "doi": "",
    "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-26K17497",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 4550000,
    "direct_cost": 3500000,
@@ -4791,6 +4830,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 4000000,
    "grant_number": "",
@@ -4833,6 +4873,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "coinvestigator",
    "grant_number": "",
    "abstract": {
@@ -4874,6 +4915,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 1000000,
    "grant_number": "",
@@ -4916,6 +4958,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 4461240,
    "grant_number": "",
@@ -4958,6 +5001,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 300000,
    "grant_number": "",
@@ -5000,6 +5044,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 500000,
    "grant_number": "",
@@ -5042,6 +5087,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 500000,
    "grant_number": "",
@@ -5084,6 +5130,7 @@
    "page_end": "",
    "doi": "",
    "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-25K23467",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 2730000,
    "direct_cost": 2100000,
@@ -5128,6 +5175,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "coinvestigator",
    "grant_number": "",
    "abstract": {
@@ -5169,6 +5217,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "coinvestigator",
    "grant_number": "",
    "abstract": {
@@ -5185,19 +5234,19 @@
    "member": "okada_n",
    "title": {
     "ja": "エディテージ・グラント2024 若手研究者向け助成・支援プログラム",
-    "en": "エディテージ・グラント2024 若手研究者向け助成・支援プログラム"
+    "en": "Editage Grant 2024 – Support Program for Young Researchers"
    },
    "venue": {
     "ja": "カクタスコミュニケーションズ",
-    "en": "カクタスコミュニケーションズ"
+    "en": "Cactus Communications"
    },
    "desc": {
     "ja": "エディテージ・グラント2024 若手研究者向け助成・支援プログラム 配分額: 50,000円",
-    "en": "エディテージ・グラント2024 若手研究者向け助成・支援プログラム Grant: ¥50,000"
+    "en": "Editage Grant 2024 – Support Program for Young Researchers Grant: ¥50,000"
    },
    "authors": {
     "ja": "岡田夏男",
-    "en": "岡田夏男"
+    "en": "Natsuo Okada"
    },
    "start": "2024-08",
    "end": "2025-03",
@@ -5210,6 +5259,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 50000,
    "grant_number": "",
@@ -5252,6 +5302,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "coinvestigator",
    "total_cost": 2000000,
    "grant_number": "",
@@ -5294,6 +5345,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 150000,
    "grant_number": "",
@@ -5336,6 +5388,7 @@
    "page_end": "",
    "doi": "",
    "url": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-23KJ0029",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 2000000,
    "direct_cost": 2000000,
@@ -5380,6 +5433,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 3649100,
    "grant_number": "",
@@ -5422,6 +5476,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 600000,
    "grant_number": "",
@@ -5464,6 +5519,7 @@
    "page_end": "",
    "doi": "",
    "url": "",
+   "international": false,
    "owner": "principal_investigator",
    "total_cost": 400000,
    "grant_number": "",
@@ -5834,13 +5890,18 @@
   },
   {
    "id": "https://api.researchmap.jp/okada_n/committee_memberships/49868967",
+   "member": "okada_n",
    "title": {
     "ja": "教育システム改善委員会",
     "en": "Education System Improvement Committee"
    },
    "venue": {
     "ja": "北海道大学 大学院工学研究院 環境循環システム部門",
-    "en": "Hokkaido University, Division of Sustainable Resources Engineering"
+    "en": "Hokkaido University"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
    },
    "authors": {
     "ja": "",
@@ -5849,42 +5910,14 @@
    "start": "2025-04",
    "end": "",
    "year": 2025,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "url": "",
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
    "doi": "",
-   "member": "okada_n",
-   "role": {
-    "ja": "",
-    "en": ""
-   }
-  },
-  {
-   "id": "https://api.researchmap.jp/okada_n/committee_memberships/50957667",
-   "title": {
-    "ja": "Special Issue Editor",
-    "en": "Special Issue Editor"
-   },
-   "venue": {
-    "ja": "Advances and Innovations in Drone Technology for Mining and Construction Applications, drone, MDPI",
-    "en": "Advances and Innovations in Drone Technology for Mining and Construction Applications, drone, MDPI"
-   },
-   "authors": {
-    "ja": "",
-    "en": ""
-   },
-   "start": "2025-06",
-   "end": "2025-10",
-   "year": 2025,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
    "url": "",
-   "doi": "",
-   "member": "okada_n",
    "role": {
     "ja": "",
     "en": ""
@@ -6001,6 +6034,7 @@
  "teaching": [
   {
    "id": "https://api.researchmap.jp/okada_n/teaching_experience/55685471",
+   "member": "okada_n",
    "title": {
     "ja": "資源循環システムⅠ",
     "en": "Sustainable Resources Engineering I"
@@ -6009,6 +6043,10 @@
     "ja": "北海道大学",
     "en": "Hokkaido University"
    },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
    "authors": {
     "ja": "",
     "en": ""
@@ -6016,13 +6054,14 @@
    "start": "2025-10",
    "end": "",
    "year": 2025,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "url": "",
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
    "doi": "",
-   "member": "okada_n",
+   "url": "",
    "role": {
     "ja": "",
     "en": ""
@@ -6102,13 +6141,18 @@
  "social": [
   {
    "id": "https://api.researchmap.jp/okada_n/social_contribution/55685439",
+   "member": "okada_n",
    "title": {
     "ja": "（講演）Smart Mining and Extreme Mining: Collaboration between India and Japan",
     "en": "(Lecture) Smart Mining and Extreme Mining: Collaboration between India and Japan"
    },
    "venue": {
     "ja": "インド工科大学Kharagpur校",
-    "en": "Indian Institute of Technology Kharagpur"
+    "en": "Indian Institute of Technology, Kharagpur"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
    },
    "authors": {
     "ja": "",
@@ -6117,20 +6161,22 @@
    "start": "2026-12-14",
    "end": "",
    "year": 2026,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "url": "",
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
    "doi": "",
-   "member": "okada_n",
+   "url": "",
    "role": {
-    "ja": "",
-    "en": ""
+    "ja": "講師",
+    "en": "Lecturer"
    }
   },
   {
    "id": "https://api.researchmap.jp/okada_n/social_contribution/55259100",
+   "member": "okada_n",
    "title": {
     "ja": "（講演）Let’s Study in Japan! Mining Engineering, Smart Mining in Japan",
     "en": "(Lecture) Let’s Study in Japan! Mining Engineering, Smart Mining in Japan"
@@ -6139,6 +6185,10 @@
     "ja": "インド工科大学Kharagpur校",
     "en": "Indian Institute of Technology Kharagpur"
    },
+   "desc": {
+    "ja": "文部科学省委託事業「日本留学促進のための海外ネットワーク機能強化事業（南西アジア地域）」の一環として、東京大学が実施するJapan Scholar制度に参加。インド工科大学カラグプル校（IIT Kharagpur）への訪問を通じて、スマートマイニング（自動化・IoT・AIを活用した次世代資源開発）に関する特別講義を実施する予定。また、現地の大学生・大学院生および高校生を対象とした教育・研究交流活動、日本留学に関する情報提供、現地教員との学術交流を通じて、日印間の教育・研究交流の促進を図る。",
+    "en": "Participation in the Japan Scholar Program, administered by the University of Tokyo as part of the Ministry of Education, Culture, Sports, Science and Technology (MEXT)'s Global Network Project to Promote Study in Japan (Southwest Asia Region). The planned activities include visiting the Indian Institute of Technology Kharagpur (IIT Kharagpur), India, and delivering special lectures on smart mining (next-generation mineral resource development utilizing automation, IoT, and AI). The program also aims to promote educational and research exchanges between Japan and India through outreach activities targeting undergraduate and graduate students as well as high school students, academic interactions with local faculty members, and the provision of information on study opportunities in Japan."
+   },
    "authors": {
     "ja": "",
     "en": ""
@@ -6146,16 +6196,17 @@
    "start": "2026-12-14",
    "end": "",
    "year": 2026,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "url": "",
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
    "doi": "",
-   "member": "okada_n",
+   "url": "",
    "role": {
-    "ja": "",
-    "en": ""
+    "ja": "講師",
+    "en": "Lecturer"
    }
   },
   {
@@ -6582,13 +6633,18 @@
   },
   {
    "id": "https://api.researchmap.jp/okada_n/media_coverage/52285316",
+   "member": "okada_n",
    "title": {
     "ja": "（記事）「さくらサイエンスプログラム」にて、北海道大学が招へいしたエチオピア・アクスム大学の教員・学生に、持続的な鉱山開発の取り組みについての講演を行います。",
     "en": "(Article) A lecture on sustainable mining development initiatives will be delivered to faculty members and students from Aksum University, Ethiopia, invited by Hokkaido University under the Sakura Science Program."
    },
    "venue": {
     "ja": "一般財団法人カーボンフロンティア機構",
-    "en": "JCOAL"
+    "en": "Japan Carbon Frontier Organization (JCOAL)"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
    },
    "authors": {
     "ja": "",
@@ -6597,13 +6653,14 @@
    "start": "2026-02-12",
    "end": "",
    "year": 2026,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "url": "",
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
    "doi": "",
-   "member": "okada_n",
+   "url": "",
    "role": {
     "ja": "",
     "en": ""
@@ -6716,13 +6773,18 @@
   },
   {
    "id": "https://api.researchmap.jp/okada_n/media_coverage/47467870",
+   "member": "okada_n",
    "title": {
     "ja": "（記事）博士課程学生からのメッセージ",
     "en": "(Article) Messages from Doctoral Students"
    },
    "venue": {
-    "ja": "北海道大学工学部 えんじにあRing",
-    "en": "Hokkaido University"
+    "ja": "北海道大学工学部",
+    "en": "北海道大学工学部"
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
    },
    "authors": {
     "ja": "",
@@ -6731,13 +6793,14 @@
    "start": "2024-08",
    "end": "",
    "year": 2024,
-   "desc": {
-    "ja": "",
-    "en": ""
-   },
-   "url": "",
+   "peer_reviewed": false,
+   "invited": false,
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
    "doi": "",
-   "member": "okada_n",
+   "url": "",
    "role": {
     "ja": "",
     "en": ""

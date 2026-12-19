@@ -142,35 +142,32 @@
   ]
  },
  "presentations": {
-  "@id": "https://api.researchmap.jp/okada_n/presentations/55416809",
+  "@id": "https://api.researchmap.jp/okada_n/presentations/55568990",
   "@type": "presentations",
   "@reverse": "https://api.researchmap.jp/okada_n/presentations",
-  "rm:id": "55416809",
+  "rm:id": "55568990",
   "rm:user_id": "R000047492",
   "display": "disclosed",
   "major_achievement": false,
   "rm:creator_id": "R000047492",
   "rm:creator_type": "myself",
-  "rm:created": "2026-11-05T02:35:10Z",
+  "rm:created": "2026-11-30T03:59:20Z",
   "rm:modifier_id": "R000047492",
   "rm:modifier_type": "myself",
-  "rm:modified": "2026-11-30T07:19:32Z",
+  "rm:modified": "2026-12-18T17:52:08Z",
   "presentation_title": {
-   "ja": "Smart Mining+～カザフスタンにおける環境調和型鉱山開発～",
-   "en": "Smart Mining+ ~Environmental Harmonized Mining in Kazakhstan~"
+   "en": "Offline Small Language Models for Mining Data Intelligence: Latency Decomposition, Multi-Level Quantization and Classical Forecasting on Commodity Hardware"
   },
   "presenters": {
-   "ja": [
-    {
-     "name": "岡田夏男"
-    },
-    {
-     "name": "川村洋平"
-    }
-   ],
    "en": [
     {
+     "name": "Yash Gupta"
+    },
+    {
      "name": "Natsuo Okada"
+    },
+    {
+     "name": "Debashish Chakravarty"
     },
     {
      "name": "Youhei Kawamura"
@@ -178,18 +175,28 @@
    ]
   },
   "event": {
-   "ja": "寄附講座「未利用資源エネルギー工学講座」 中間報告会",
-   "en": "Interim Report Meeting for Endowed Course \"Unutilized Resource Energy Engineering\""
+   "en": "17th ISAJ Annual Symposium"
   },
-  "publication_date": "2026-11-30",
-  "from_event_date": "2026-11-30",
-  "to_event_date": "2026-11-30",
-  "invited": true,
+  "publication_date": "2026-12-14",
+  "from_event_date": "2026-12-14",
+  "to_event_date": "2026-12-15",
+  "invited": false,
   "languages": [
-   "jpn"
+   "eng"
   ],
-  "presentation_type": "public_discourse",
-  "rm:is_open_access": false
+  "presentation_type": "poster_presentation",
+  "rm:is_open_access": false,
+  "identifiers": {
+   "rm:research_project_id": [
+    "55274731"
+   ]
+  },
+  "see_also": [
+   {
+    "@id": "https://api.researchmap.jp/okada_n/research_projects/55274731",
+    "label": "rm:research_project_id"
+   }
+  ]
  },
  "awards": {
   "@id": "https://api.researchmap.jp/okada_n/awards/53307774",
@@ -204,7 +211,7 @@
   "rm:created": "2026-04-10T07:21:21Z",
   "rm:modifier_id": "R000047492",
   "rm:modifier_type": "myself",
-  "rm:modified": "2026-04-10T07:21:21Z",
+  "rm:modified": "2026-12-18T18:50:40Z",
   "award_name": {
    "en": "Krupiński Award"
   },
@@ -218,76 +225,75 @@
   "association": {
    "en": "World Mining Congress"
   },
-  "award_date": "2026-04"
+  "award_date": "2026-04",
+  "award_type": "international_academic_award"
  },
  "research_projects": {
-  "@id": "https://api.researchmap.jp/okada_n/research_projects/52285204",
+  "@id": "https://api.researchmap.jp/okada_n/research_projects/55685457",
   "@type": "research_projects",
   "@reverse": "https://api.researchmap.jp/okada_n/research_projects",
-  "rm:id": "52285204",
+  "rm:id": "55685457",
   "rm:user_id": "R000047492",
   "display": "disclosed",
   "major_achievement": false,
   "rm:creator_id": "R000047492",
   "rm:creator_type": "myself",
-  "rm:created": "2026-02-28T05:31:30Z",
+  "rm:created": "2026-12-18T18:14:55Z",
   "rm:modifier_id": "R000047492",
   "rm:modifier_type": "myself",
-  "rm:modified": "2026-05-06T02:15:19Z",
+  "rm:modified": "2026-12-18T18:14:55Z",
   "research_project_title": {
-   "ja": "“いつ・どこを・どの頻度で”を自律的に観測指示する尾鉱ダムモニタリング技術の確立",
-   "en": "Establishment of an Autonomous Tailings Dam Monitoring Technology that Determines “When, Where, and How Frequently” to Observe"
+   "ja": "（移行）低コスト・自律型鉱山開発技術を可能とするスモールスマートマイニングの実現",
+   "en": "(Transition) Realization of Small Smart Mining Enabling Low-Cost Autonomous Mine Development Technologies"
   },
   "investigators": {
    "ja": [
     {
-     "name": "岡田 夏男"
+     "name": "岡田夏男"
+    },
+    {
+     "name": "Debashish Chakravarty"
     }
    ],
    "en": [
     {
      "name": "Natsuo Okada"
+    },
+    {
+     "name": "Debashish Chakravarty"
     }
    ]
   },
   "offer_organization": {
-   "ja": "日本学術振興会",
-   "en": "Japan Society for the Promotion of Science"
+   "ja": "国立研究開発法人科学技術振興機構（JST）",
+   "en": "Japan Science and Technology Agency (JST)"
   },
   "system_name": {
-   "ja": "科学研究費助成事業",
-   "en": "Grants-in-Aid for Scientific Research"
+   "ja": "先端国際共同研究推進事業（招へい型）",
+   "en": "Adopting Sustainable Partnerships for Innovative Research Ecosystem (ASPIRE)"
   },
   "category": {
-   "ja": "若手研究",
-   "en": "Grant-in-Aid for Early-Career Scientists"
+   "ja": "LOTUS（ASPIRE型）",
+   "en": "LOTUS-ASPIRE"
   },
   "institution_name": {
    "ja": "北海道大学",
    "en": "Hokkaido University"
   },
-  "from_date": "2026-04",
-  "to_date": "2029-03",
+  "from_date": "2027-04",
+  "to_date": "2029-09",
   "research_project_owner_role": "principal_investigator",
   "overall_grant_amount": {
-   "total_cost": "4550000",
-   "direct_cost": "3500000",
-   "indirect_cost": "1050000"
+   "total_cost": "9006000",
+   "direct_cost": "6928000",
+   "indirect_cost": "2078000"
   },
-  "identifiers": {
-   "grant_number": [
-    "26K17497"
-   ],
-   "national_grant_number": [
-    "JP26K17497"
-   ]
+  "description": {
+   "ja": "北海道大学とインド工科大学カラプール校との国際共同研究を通じて、低コスト・自律型鉱山開発技術を実現するためのスモールスマートマイニング技術の開発を行う。2026年度LOTUS（1年型）から2027年度LOTUS（ASPIRE型）への移行が承認された。",
+   "en": "This project aims to develop Small Smart Mining technologies for low-cost autonomous mine development through international collaborative research between Hokkaido University and the Indian Institute of Technology Kharagpur. The transition from the FY2026 LOTUS Basic Type to the FY2027 LOTUS ASPIRE Type was approved."
   },
-  "see_also": [
-   {
-    "@id": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-26K17497",
-    "label": "kaken"
-   }
-  ]
+  "fund_type": "competitive_research_funding",
+  "is_international_collaboration": true
  },
  "research_experience": {
   "@id": "https://api.researchmap.jp/okada_n/research_experience/55428019",
@@ -399,67 +405,68 @@
   "to_date": "9999"
  },
  "teaching_experience": {
-  "@id": "https://api.researchmap.jp/okada_n/teaching_experience/49622711",
+  "@id": "https://api.researchmap.jp/okada_n/teaching_experience/55685471",
   "@type": "teaching_experience",
   "@reverse": "https://api.researchmap.jp/okada_n/teaching_experience",
-  "rm:id": "49622711",
+  "rm:id": "55685471",
   "rm:user_id": "R000047492",
   "display": "disclosed",
   "major_achievement": false,
   "rm:creator_id": "R000047492",
   "rm:creator_type": "myself",
-  "rm:created": "2025-03-31T22:41:12Z",
+  "rm:created": "2026-12-18T19:10:37Z",
   "rm:modifier_id": "R000047492",
   "rm:modifier_type": "myself",
-  "rm:modified": "2025-04-16T12:43:20Z",
+  "rm:modified": "2026-12-18T19:10:37Z",
   "subject_name": {
-   "ja": "資源情報学",
-   "en": "Resource Informatics"
+   "ja": "資源循環システムⅠ",
+   "en": "Sustainable Resources Engineering I"
   },
   "rm:institution_code": "0100000000",
   "institution_name": {
    "ja": "北海道大学",
    "en": "Hokkaido University"
   },
-  "from_date": "2025-04",
-  "to_date": "2025-05"
+  "from_date": "2025-10",
+  "to_date": "9999",
+  "teaching_experience_type": "undergraduate_special_subjects",
+  "address_country": "JPN"
  },
  "social_contribution": {
-  "@id": "https://api.researchmap.jp/okada_n/social_contribution/55186011",
+  "@id": "https://api.researchmap.jp/okada_n/social_contribution/55685439",
   "@type": "social_contribution",
   "@reverse": "https://api.researchmap.jp/okada_n/social_contribution",
-  "rm:id": "55186011",
+  "rm:id": "55685439",
   "rm:user_id": "R000047492",
   "display": "disclosed",
   "major_achievement": false,
   "rm:creator_id": "R000047492",
   "rm:creator_type": "myself",
-  "rm:created": "2026-10-06T22:43:16Z",
+  "rm:created": "2026-12-18T17:37:46Z",
   "rm:modifier_id": "R000047492",
   "rm:modifier_type": "myself",
-  "rm:modified": "2026-10-06T22:43:16Z",
+  "rm:modified": "2026-12-18T18:21:05Z",
   "social_contribution_title": {
-   "ja": "（寄稿）Krupiński賞受賞報告",
-   "en": "(Contribution) Announcement of Receiving the Krupiński Award"
+   "ja": "（講演）Smart Mining and Extreme Mining: Collaboration between India and Japan",
+   "en": "(Lecture) Smart Mining and Extreme Mining: Collaboration between India and Japan"
   },
   "social_contribution_roles": [
-   "contribution"
+   "lecturer"
   ],
-  "event": {
-   "ja": "季刊資源と素材",
-   "en": "MMIJ Quartelry"
+  "promoter": {
+   "ja": "インド工科大学Kharagpur校",
+   "en": "Indian Institute of Technology, Kharagpur"
   },
-  "from_event_date": "2026-10-01",
-  "to_event_date": "2026-10-01",
-  "social_contribution_type": "pr",
+  "from_event_date": "2026-12-14",
+  "social_contribution_type": "lecture",
   "identifiers": {
    "rm:research_project_id": [
-    "50584209"
+    "55685446"
    ]
   },
   "see_also": [
    {
-    "@id": "https://api.researchmap.jp/okada_n/research_projects/50584209",
+    "@id": "https://api.researchmap.jp/okada_n/research_projects/55685446",
     "label": "rm:research_project_id"
    }
   ]

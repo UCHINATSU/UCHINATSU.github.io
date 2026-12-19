@@ -1,0 +1,25 @@
+{{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}
+{{ $profile := site.Data.profile.links.x }}
+<section class="posts">
+<h2>{{ .Title }}</h2>
+<div class="account">
+<img src="/img/profile.jpg" width="46" height="46" alt="">
+<div><strong>{{ index site.Data.profile.name $lang }}</strong><br><a href="{{ $profile }}" rel="noopener noreferrer">@NOkadamining</a></div>
+<a class="open-x" href="{{ $profile }}" rel="noopener noreferrer">{{ if $ja }}Xで見る{{ else }}View on X{{ end }}</a>
+</div>
+<div class="feed">
+<a class="twitter-timeline" data-width="740" data-height="580" data-dnt="true" data-lang="{{ $lang }}" data-chrome="noheader nofooter noborders" href="https://twitter.com/NOkadamining">{{ if $ja }}@NOkadamining のタイムライン{{ else }}Timeline of @NOkadamining{{ end }}</a>
+</div>
+</section>
+<section class="posts">
+<h2>{{ if $ja }}投稿の抜粋と日本語要約{{ else }}Selected posts with English summaries{{ end }}</h2>
+{{ range site.Data.xposts }}
+<article class="post">
+<header><a href="{{ $profile }}/status/{{ .id }}" rel="noopener noreferrer">@NOkadamining</a><time datetime="{{ .date }}">{{ replace .date "-" "/" }}</time></header>
+<blockquote lang="es">{{ .excerpt }}</blockquote>
+<p>{{ index . $lang }}</p>
+<a class="original" href="{{ $profile }}/status/{{ .id }}" rel="noopener noreferrer">{{ if $ja }}Xで原文を読む{{ else }}Read the original on X{{ end }}</a>
+</article>
+{{ end }}
+</section>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>

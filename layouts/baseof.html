@@ -11,8 +11,8 @@
 <meta name="description" content="{{ index $p.bio $lang | truncate 150 }}">
 {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
 <link rel="icon" href="/portal/mark.svg">
-<link rel="stylesheet" href="/portal/profile.css?v=3">
-<script defer src="/portal/profile.js?v=3"></script>
+<link rel="stylesheet" href="/portal/profile.css?v=4">
+<script defer src="/portal/profile.js?v=4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">{{ if $ja }}本文へ{{ else }}Skip to content{{ end }}</a>
@@ -54,8 +54,9 @@
 <summary>{{ if $ja }}メニュー{{ else }}Menu{{ end }}</summary>
 <nav>
 <a href="{{ $root }}" {{ if or .IsHome .Params.rmkey .Params.category }}aria-current="location"{{ end }}>{{ if $ja }}マイポータル{{ else }}My portal{{ end }}</a>
-<a href="{{ $root }}research/" {{ if .Params.research_page }}aria-current="location"{{ end }}>{{ if $ja }}研究内容{{ else }}Research{{ end }}</a>
+<a href="{{ $root }}research/" {{ if .Params.research_page }}aria-current="location"{{ end }}>{{ if $ja }}研究紹介{{ else }}Research{{ end }}</a>
 <a href="{{ $root }}news/" {{ if eq .Section "news" }}aria-current="location"{{ end }}>{{ if $ja }}お知らせ{{ else }}News{{ end }}</a>
+<a href="{{ $root }}x/" {{ if .Params.x_page }}aria-current="location"{{ end }}>{{ if $ja }}Xの投稿{{ else }}Posts on X{{ end }}</a>
 {{ with site.Data.activities }}<a href="{{ $root }}activities/">{{ if $ja }}活動記録{{ else }}Activities{{ end }}</a>{{ end }}
 </nav></details>
 <details id="coauthors" open>

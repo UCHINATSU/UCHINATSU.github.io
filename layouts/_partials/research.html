@@ -1,0 +1,35 @@
+{{- $lang := .Language.Lang -}}{{- $ja := eq $lang "ja" -}}
+<section class="overview">
+<h2>{{ .Title }}</h2>
+<div class="statement">
+<h3>{{ if $ja }}極限環境資源開発（Extreme Mining）{{ else }}Extreme Mining{{ end }}</h3>
+{{ if $ja }}
+<p>地下深くの鉱物をどう探すか。採掘中の異変にどう気づき、閉山後の水や土壌をどう見守るか。私は、鉱山工学と情報科学を組み合わせ、人が直接観察しにくい場所で起きていることを、光や電波、センサーのデータから読み取る研究をしています。</p>
+<p>インド、中南米、アフリカでの鉱物・エネルギー資源の研究を出発点に、海洋や深海、将来の宇宙での資源探査・開発にも応用できる技術を目指しています。</p>
+{{ else }}
+<p>How can we find minerals deep underground, detect changes during mining and monitor water and soil after a mine closes? I combine mining engineering and information science to study places that are difficult to observe directly, using light, radar and field sensors.</p>
+<p>My work began with mineral and energy resources in India, Latin America and Africa. My longer-term goal is to develop methods that could also support resource exploration and development in the ocean, the deep sea and eventually space.</p>
+{{ end }}
+</div>
+</section>
+<section class="themes">
+<h2>{{ if $ja }}主な研究テーマ{{ else }}Research themes{{ end }}</h2>
+{{ range site.Data.themes }}
+{{ $text := index . $lang }}
+<article id="{{ .key }}" class="theme">
+<img class="diagram" src="/portal/{{ .key }}.svg" width="164" height="108" alt="">
+<div>
+<h3>{{ $text.title }}</h3>
+<p>{{ $text.body }}</p>
+<div class="references">
+{{ range .refs }}
+  {{ $ref := . }}{{ $category := index . 0 }}
+  {{ with site.GetPage (printf "/records/%s/%s" $category (index . 1)) }}
+    <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ if $ja }}{{ index $ref 2 }}{{ else }}{{ index $ref 3 }}{{ end }}</a>
+  {{ end }}
+{{ end }}
+</div>
+</div>
+</article>
+{{ end }}
+</section>

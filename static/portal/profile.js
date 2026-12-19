@@ -6,39 +6,25 @@ const resize = () => {
 };
 resize();
 mobile.addEventListener('change', resize);
-for (const bar of document.querySelectorAll('.filter')) {
-  const section = bar.parentElement;
-  const list = [...section.querySelectorAll('.records > li')];
-  const input = bar.querySelector('input');
-  const button = section.querySelector('.more');
-  const counter = bar.querySelector('output');
-  const normalize = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
-  const text = list.map(row => normalize(row.textContent));
-  const limit = bar.dataset.home === 'true' ? 20 : Infinity;
-  let expanded = false;
-  function show() {
-    const q = normalize(input.value);
-    let count = 0;
-    list.forEach((li, i) => {
-      const ok = text[i].includes(q);
-      if (ok) count++;
-      li.hidden = !ok || (!expanded && count > limit);
-    });
-    counter.textContent = q ? (ja ? count + '件' : count + ' results') : '';
-    button.hidden = count <= limit;
-    if (button.hidden) return;
-    button.textContent = expanded ? (ja ? '閉じる' : 'Show less') :
-      (ja ? 'もっと見る（残り' + (count-limit) + '件）' : 'Show ' + (count-limit) + ' more');
-    button.setAttribute('aria-expanded', String(expanded));
+// Only the home page collapses long lists. All entries are present without JS.
+for (const button of document.querySelectorAll('.more[aria-controls]')) {
+  const list = document.getElementById(button.getAttribute('aria-controls'));
+  const extra = Array.from(list.children).slice(20);
+  if (!extra.length) continue;
+  const section = list.closest('section');
+  function setExpanded(open) {
+    for (const item of extra) item.hidden = !open;
+    button.textContent = open ? (ja ? '閉じる' : 'Show less') :
+      (ja ? 'もっと見る（残り' + extra.length + '件）' : 'Show ' + extra.length + ' more');
+    button.setAttribute('aria-expanded', String(open));
   }
-  bar.hidden = false;
-  button.onclick = () => {
-    expanded = !expanded;
-    show();
-    if (!expanded) section.scrollIntoView();
-  };
-  input.oninput = () => { expanded = false; show(); };
-  show();
+  button.hidden = false;
+  setExpanded(false);
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    setExpanded(open);
+    if (!open) section.scrollIntoView();
+  });
 }
 (function(){
   // 訪問者カウンター(自前のCloudflare Workerに接続。同一訪問中は1カウント)

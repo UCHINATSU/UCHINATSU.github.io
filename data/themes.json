@@ -1,0 +1,32 @@
+[
+ {
+  "key":"spectra",
+  "ja":{"title":"光の反射から鉱石を見分ける","body":"一見よく似た岩石でも、含まれる鉱物によって、どの波長の光をどれだけ反射するかが変わります。ハイパースペクトルカメラは、画像の一点ごとに、この違いを細かく記録します。私は、鉱石やボーリングで採取した岩石の画像を機械学習で解析し、ヒ素を含む鉱物の分布を調べています。現場での選別を速めるため、判別に必要な波長をどこまで絞れるかも検討しています。"},
+  "en":{"title":"Identifying minerals by the light they reflect","body":"Rocks that look alike can reflect light differently at particular wavelengths. A hyperspectral camera records this pattern at each point in an image. I use machine learning to identify arsenic-bearing minerals in ore and drill cores. I also study which wavelengths are essential for the task, so that sorting equipment can make decisions more quickly."},
+  "refs":[["papers","41282628","ヒ素含有鉱石の分類","Classifying arsenic-bearing ores"],["papers","46567193","鉱石選別に使う波長の選択","Wavelength selection for ore sorting"],["papers","51398351","ボーリングコア中のヒ素の検出","Arsenic detection in drill cores"]]
+ },
+ {
+  "key":"satellite",
+  "ja":{"title":"衛星から尾鉱ダムのわずかな動きを捉える","body":"鉱石から有用な鉱物を取り出した後に残る細かい粒子を、尾鉱と呼びます。尾鉱をためるダムの管理では、広い範囲から注意すべき場所を見つける必要があります。そこで、人工衛星が異なる時期に観測したレーダーの信号を比べ、地表がどこでどのくらい動いたかを調べます。変化に応じて次に観測する場所や頻度を決める仕組みも研究しています。"},
+  "en":{"title":"Measuring small movements at tailings dams from space","body":"The fine particles left after valuable minerals are separated from ore are called tailings. Engineers monitoring a tailings dam need to know which parts of a large area deserve closer attention. I compare satellite radar signals acquired at different times to measure ground movement. I am also studying how these measurements can guide where and how often to observe next."},
+  "refs":[["papers","51837007","衛星レーダーによる尾鉱施設の観測","Satellite radar monitoring of tailings facilities"],["projects","52285204","観測場所と頻度を決める研究","Adaptive observation planning"]]
+ },
+ {
+  "key":"twin",
+  "ja":{"title":"閉山後の地下水の流れを立体的に調べる","body":"鉱山が操業を終えた後も、地下水の動きは周辺の環境に影響します。地表の起伏、地下の地層、地下水の観測結果を同じ座標で重ね、実際の鉱山をコンピューター上に再現する「デジタルツイン」を構築しています。地表からは見えない地下の構造を、現場の担当者がさまざまな角度から確かめ、管理方法を検討できるようにすることが目標です。"},
+  "en":{"title":"Following groundwater after a mine closes","body":"Groundwater can continue to affect the surrounding environment after mining ends. We bring topography, geological layers and groundwater observations into a shared three-dimensional model of the site, known as a digital twin. The goal is to let people managing a closed mine examine hidden structures from different angles and compare management options."},
+  "refs":[["presentations","54990405","地表・地質・地下水を統合したデジタルツイン","A web-based digital twin for abandoned mines"],["presentations","55007922","休廃止鉱山の地下水予測","Groundwater prediction at a closed mine"]]
+ },
+ {
+  "key":"ocean",
+  "ja":{"title":"鉱山で培った観測技術を北海道の海へ","body":"鉱物を見分けるために使う光の情報は、海の観測にも役立ちます。北海道の沿岸では、海草のアマモが広がる面積や草丈を分光画像から推定する研究に取り組んでいます。噴火湾では、海の状態をコンピューター上に再現し、赤潮の予測やホタテの幼生が運ばれる経路の解析に役立てる研究を進めています。"},
+  "en":{"title":"Taking imaging techniques from mines to the seas of Hokkaido","body":"The spectral information used to distinguish minerals can also help us study coastal habitats. In Hokkaido, we are investigating how to estimate the extent and height of eelgrass beds from spectral images. In Funka Bay, we are developing a digital twin of the marine environment to study red tides and the paths of drifting scallop larvae."},
+  "refs":[["projects","50768722","北海道沿岸のブルーカーボン","Blue carbon in Hokkaido"],["projects","55050716","噴火湾デジタルツイン","Funka Bay digital twin"],["presentations","55186028","水産現場への応用","Applications in fisheries"]]
+ },
+ {
+  "key":"trace",
+  "ja":{"title":"鉱物の産地と環境管理の記録をたどる","body":"製品に使われる鉱物は、採掘から加工までに多くの事業者の手を経ます。産地や環境管理の記録を後から確認できるようにするには、誰がいつ記録し、誰が確かめたのかを残す必要があります。事業者、検証機関、規制当局が記録を共有し、後から加えた変更を検出できる仕組みを、ブロックチェーンを使って研究しています。"},
+  "en":{"title":"Tracing mineral origins and environmental records","body":"Minerals pass through many hands between extraction and processing. To check where a mineral came from and how a site was managed, we need to know who made each record, when it was made and who verified it. I study how operators, verifiers and regulators can use a shared blockchain to make later changes to environmental records detectable."},
+  "refs":[["projects","51162102","責任ある鉱物調達のための技術開発","Responsible mineral sourcing"],["presentations","55546491","鉱山の環境管理記録の共有","Sharing environmental compliance records"]]
+ }
+]

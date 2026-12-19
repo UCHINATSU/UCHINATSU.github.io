@@ -1,17 +1,14 @@
 {{ define "main" }}
 {{- $lang := .Language.Lang -}}
-{{ if not .Params.rmkey }}<h2 class="page-title">{{ .Title }}</h2>{{ end }}
+{{ if not (or .Params.rmkey .Params.research_page .Params.x_page) }}<h2 class="page-title">{{ .Title }}</h2>{{ end }}
 {{ if .Params.rmkey }}
   {{ partial "records.html" (dict "key" .Params.rmkey "lang" $lang "title" .Title "home" false) }}
   {{ if not (index site.Data.researchmap .Params.rmkey) }}<p>{{ if eq $lang "ja" }}現在、公開中の情報はありません。{{ else }}No public records.{{ end }}</p>{{ end }}
 {{- else if .Params.research_page }}
-  {{- /* 研究内容: researchmapの業績から自動生成されるワードクラウド */ -}}
-  <section style="margin-top:20px;">
-    <p class="auto-note">
-      {{ if eq $lang "ja" }}論文・講演・研究課題のタイトルと研究キーワードから自動生成しています(researchmapの更新に合わせて変化します)。{{ else }}Generated automatically from the titles of papers, presentations, and research projects on researchmap.{{ end }}
-    </p>
-    <div id="wc-wrap" style="width:100%;"><canvas id="wc"></canvas></div>
-    {{ with .Content }}<div class="research-text" style="margin-top:28px;">{{ . }}</div>{{ end }}
+  {{ partial "research.html" . }}
+  <section class="cloud">
+    <h2>{{ if eq $lang "ja" }}研究業績に登場するキーワード{{ else }}Keywords in my research{{ end }}</h2>
+    <div id="wc-wrap"><canvas id="wc" aria-label="{{ if eq $lang "ja" }}論文・講演・研究課題から集計したキーワード{{ else }}Keywords from papers, talks and projects{{ end }}"></canvas></div>
   </section>
   <script>
   (function(){
@@ -61,6 +58,8 @@
     var tm; window.addEventListener("resize", function(){ clearTimeout(tm); tm = setTimeout(draw, 250); });
   })();
   </script>
+{{- else if .Params.x_page }}
+  {{ partial "posts.html" . }}
 {{- else }}
   <section style="margin-top:20px;">{{ .Content }}</section>
 {{- end }}

@@ -9,8 +9,7 @@
 {{ else if eq $key "fields" }}
 <ul class="fields">{{ range $i,$v := . }}<li id="field-{{ $i }}">{{ if $home }}<a href="{{ $root }}fields/#field-{{ $i }}">{{ index . $lang }}</a>{{ else }}{{ index . $lang }}{{ end }}</li>{{ end }}</ul>
 {{ else }}
-{{ $long := gt (len .) 6 }}
-{{ if $long }}<div class="filter" data-home="{{ $home }}" hidden><input type="search" placeholder="{{ if $ja }}{{ $title }}を検索{{ else }}Search {{ $title }}{{ end }}" aria-label="{{ $title }}"><output aria-live="polite"></output></div>{{ end }}
+{{ $long := and $home (gt (len .) 20) }}
 <ul class="records" id="list-{{ $key }}">
 {{ range . }}
 {{ $id := partial "record-slug.html" .id }}{{ $link := print $root "records/" $key "/" $id "/" }}

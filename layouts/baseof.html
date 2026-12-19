@@ -71,7 +71,7 @@
 </aside>
 <main id="main" class="{{ if and (not .IsHome) (not .Params.rmkey) (not .Params.category) }}inner{{ end }}">{{ block "main" . }}{{ end }}</main>
 </div>
-<footer><span>© {{ now.Year }} Natsuo Okada <span id="vcount" hidden></span></span><span>{{ if $ja }}研究者情報の出典{{ else }}Source{{ end }}　researchmap{{ with site.Data.lastsync }} ・ {{ if $ja }}最終同期{{ else }}Last sync{{ end }} <time datetime="{{ .at }}">{{ (time.AsTime .at).Format "2006/01/02 15:04" }} JST</time>{{ end }}</span><a href="#top">{{ if $ja }}ページ上部へ{{ else }}Back to top{{ end }}</a></footer>
+<footer><span>© {{ now.Year }} Natsuo Okada <span id="vcount" hidden></span></span><span>{{ if $ja }}研究者情報の出典{{ else }}Source{{ end }}　researchmap{{ with site.Data.lastsync }} ・ {{ if $ja }}最終同期{{ else }}Last sync{{ end }} <time datetime="{{ .at }}">{{ replace (replace (substr .at 0 16) "T" " ") "-" "/" }} JST</time>{{ end }}</span><a href="#top">{{ if $ja }}ページ上部へ{{ else }}Back to top{{ end }}</a></footer>
 </div>
 </body>
 </html>

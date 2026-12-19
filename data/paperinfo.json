@@ -1,0 +1,425 @@
+{
+ "date": "2026-12-19",
+ "works": {
+  "10.1007/s42452-024-05888-0": {
+   "sites": {
+    "https://openalex.org/I78545622": [
+     "ET",
+     "Aksum University"
+    ],
+    "https://openalex.org/I189109744": [
+     "IN",
+     "Indian Institute of Technology Dhanbad"
+    ],
+    "https://openalex.org/I114017466": [
+     "AU",
+     "University of Technology Sydney"
+    ]
+   },
+   "first": false,
+   "oa": true,
+   "cited": 52,
+   "team": 10,
+   "people": [
+    "https://openalex.org/A5001490863",
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5051232593",
+    "https://openalex.org/A5083149404",
+    "https://openalex.org/A5084696038",
+    "https://openalex.org/A5086884734",
+    "https://openalex.org/A5092150199",
+    "https://openalex.org/A5100649857",
+    "https://openalex.org/A5101017690"
+   ],
+   "abroad": [
+    "https://openalex.org/A5001490863",
+    "https://openalex.org/A5083149404",
+    "https://openalex.org/A5084696038",
+    "https://openalex.org/A5086884734",
+    "https://openalex.org/A5092150199",
+    "https://openalex.org/A5100649857"
+   ]
+  },
+  "10.3390/min15020131": {
+   "sites": {
+    "https://openalex.org/I189109744": [
+     "IN",
+     "Indian Institute of Technology Dhanbad"
+    ],
+    "https://openalex.org/I98365261": [
+     "IN",
+     "Indian Institute of Engineering Science and Technology, Shibpur"
+    ],
+    "https://openalex.org/I78545622": [
+     "ET",
+     "Aksum University"
+    ],
+    "https://openalex.org/I94234084": [
+     "IN",
+     "Indian Institute of Technology Kanpur"
+    ]
+   },
+   "first": false,
+   "oa": true,
+   "cited": 24,
+   "team": 8,
+   "people": [
+    "https://openalex.org/A5072561937",
+    "https://openalex.org/A5078630500",
+    "https://openalex.org/A5084696038",
+    "https://openalex.org/A5086884734",
+    "https://openalex.org/A5092361873",
+    "https://openalex.org/A5101017690",
+    "https://openalex.org/A5102883784"
+   ],
+   "abroad": [
+    "https://openalex.org/A5072561937",
+    "https://openalex.org/A5078630500",
+    "https://openalex.org/A5084696038",
+    "https://openalex.org/A5086884734",
+    "https://openalex.org/A5102883784"
+   ]
+  },
+  "10.3390/min10090809": {
+   "sites": {},
+   "first": true,
+   "oa": true,
+   "cited": 108,
+   "team": 6,
+   "people": [
+    "https://openalex.org/A5001993576",
+    "https://openalex.org/A5015491394",
+    "https://openalex.org/A5059621973",
+    "https://openalex.org/A5064402618",
+    "https://openalex.org/A5101017690"
+   ],
+   "abroad": []
+  },
+  "10.1038/s41598-024-62166-0": {
+   "sites": {
+    "https://openalex.org/I4210160534": [
+     "MZ",
+     "Instituto Superior Politecnico de Tete"
+    ],
+    "https://openalex.org/I78545622": [
+     "ET",
+     "Aksum University"
+    ]
+   },
+   "first": true,
+   "oa": true,
+   "cited": 20,
+   "team": 8,
+   "people": [
+    "https://openalex.org/A5003186589",
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5035346226",
+    "https://openalex.org/A5086884734",
+    "https://openalex.org/A5101017690",
+    "https://openalex.org/A5105370441",
+    "https://openalex.org/A5112397349"
+   ],
+   "abroad": [
+    "https://openalex.org/A5003186589",
+    "https://openalex.org/A5086884734"
+   ]
+  },
+  "10.1109/tgrs.2026.3659086": {
+   "sites": {},
+   "first": false,
+   "oa": false,
+   "cited": 1,
+   "team": 8,
+   "people": [
+    "https://openalex.org/A5012409264",
+    "https://openalex.org/A5015491394",
+    "https://openalex.org/A5040784514",
+    "https://openalex.org/A5077866562",
+    "https://openalex.org/A5080520104",
+    "https://openalex.org/A5121670801",
+    "https://openalex.org/A5124096544"
+   ],
+   "abroad": []
+  },
+  "10.3390/min15101015": {
+   "sites": {},
+   "first": false,
+   "oa": true,
+   "cited": 8,
+   "team": 4,
+   "people": [
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5101017690",
+    "https://openalex.org/A5107738612"
+   ],
+   "abroad": []
+  },
+  "10.1080/17480930.2024.2360743": {
+   "sites": {},
+   "first": true,
+   "oa": true,
+   "cited": 13,
+   "team": 8,
+   "people": [
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5015491394",
+    "https://openalex.org/A5077866562",
+    "https://openalex.org/A5100413746",
+    "https://openalex.org/A5101017690",
+    "https://openalex.org/A5105370441",
+    "https://openalex.org/A5113416782"
+   ],
+   "abroad": []
+  },
+  "10.1016/j.scitotenv.2025.181161": {
+   "sites": {
+    "https://openalex.org/I4210091861": [
+     "EC",
+     "Universidad UTE"
+    ],
+    "https://openalex.org/I141930428": [
+     "EC",
+     "Central University of Ecuador"
+    ],
+    "https://openalex.org/I60559429": [
+     "KZ",
+     "Nazarbayev University"
+    ]
+   },
+   "first": false,
+   "oa": false,
+   "cited": 4,
+   "team": 7,
+   "people": [
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5039341003",
+    "https://openalex.org/A5064210712",
+    "https://openalex.org/A5072580206",
+    "https://openalex.org/A5100734516",
+    "https://openalex.org/A5101017690"
+   ],
+   "abroad": [
+    "https://openalex.org/A5039341003",
+    "https://openalex.org/A5072580206",
+    "https://openalex.org/A5100734516"
+   ]
+  },
+  "10.2473/journalofmmij.137.1": {
+   "sites": {},
+   "first": true,
+   "oa": true,
+   "cited": 11,
+   "team": 6,
+   "people": [
+    "https://openalex.org/A5001993576",
+    "https://openalex.org/A5015491394",
+    "https://openalex.org/A5059621973",
+    "https://openalex.org/A5064402618",
+    "https://openalex.org/A5101017690"
+   ],
+   "abroad": []
+  },
+  "10.1080/17480930.2022.2051135": {
+   "sites": {},
+   "first": false,
+   "oa": false,
+   "cited": 10,
+   "team": 6,
+   "people": [
+    "https://openalex.org/A5007752187",
+    "https://openalex.org/A5046029605",
+    "https://openalex.org/A5077866562",
+    "https://openalex.org/A5084119648",
+    "https://openalex.org/A5101017690"
+   ],
+   "abroad": []
+  },
+  "10.3390/mining4040042": {
+   "sites": {
+    "https://openalex.org/I4210160534": [
+     "MZ",
+     "Instituto Superior Politecnico de Tete"
+    ]
+   },
+   "first": false,
+   "oa": true,
+   "cited": 4,
+   "team": 7,
+   "people": [
+    "https://openalex.org/A5003186589",
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5035346226",
+    "https://openalex.org/A5040784514",
+    "https://openalex.org/A5101017690",
+    "https://openalex.org/A5109793947"
+   ],
+   "abroad": [
+    "https://openalex.org/A5003186589",
+    "https://openalex.org/A5109793947"
+   ]
+  },
+  "10.1080/17480930.2024.2410041": {
+   "sites": {
+    "https://openalex.org/I78545622": [
+     "ET",
+     "Aksum University"
+    ]
+   },
+   "first": true,
+   "oa": true,
+   "cited": 4,
+   "team": 12,
+   "people": [
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5015491394",
+    "https://openalex.org/A5047895619",
+    "https://openalex.org/A5077866562",
+    "https://openalex.org/A5086884734",
+    "https://openalex.org/A5101017690",
+    "https://openalex.org/A5102018268",
+    "https://openalex.org/A5107738612",
+    "https://openalex.org/A5110733547",
+    "https://openalex.org/A5113146347",
+    "https://openalex.org/A5113416782"
+   ],
+   "abroad": [
+    "https://openalex.org/A5086884734"
+   ]
+  },
+  "10.1007/s42452-025-06796-7": {
+   "sites": {},
+   "first": false,
+   "oa": true,
+   "cited": 1,
+   "team": 6,
+   "people": [
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5075645248",
+    "https://openalex.org/A5078882081",
+    "https://openalex.org/A5101017690"
+   ],
+   "abroad": []
+  },
+  "10.1007/s42797-025-00125-2": {
+   "sites": {
+    "https://openalex.org/I98365261": [
+     "IN",
+     "Indian Institute of Engineering Science and Technology, Shibpur"
+    ],
+    "https://openalex.org/I78545622": [
+     "ET",
+     "Aksum University"
+    ],
+    "https://openalex.org/I25757504": [
+     "CN",
+     "China University of Mining and Technology"
+    ],
+    "https://openalex.org/I189109744": [
+     "IN",
+     "Indian Institute of Technology Dhanbad"
+    ]
+   },
+   "first": false,
+   "oa": false,
+   "cited": 1,
+   "team": 6,
+   "people": [
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5072561937",
+    "https://openalex.org/A5086884734",
+    "https://openalex.org/A5102883784",
+    "https://openalex.org/A5118619373"
+   ],
+   "abroad": [
+    "https://openalex.org/A5072561937",
+    "https://openalex.org/A5086884734",
+    "https://openalex.org/A5102883784",
+    "https://openalex.org/A5118619373"
+   ]
+  },
+  "10.1038/s41598-025-01138-4": {
+   "sites": {},
+   "first": true,
+   "oa": true,
+   "cited": 1,
+   "team": 11,
+   "people": [
+    "https://openalex.org/A5006043828",
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5073665252",
+    "https://openalex.org/A5101017690",
+    "https://openalex.org/A5111192892",
+    "https://openalex.org/A5113416782",
+    "https://openalex.org/A5115413098"
+   ],
+   "abroad": []
+  },
+  "10.1007/s10163-024-02080-9": {
+   "sites": {
+    "https://openalex.org/I78545622": [
+     "ET",
+     "Aksum University"
+    ]
+   },
+   "first": true,
+   "oa": true,
+   "cited": 1,
+   "team": 6,
+   "people": [
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5012409264",
+    "https://openalex.org/A5035346226",
+    "https://openalex.org/A5086884734",
+    "https://openalex.org/A5101017690"
+   ],
+   "abroad": [
+    "https://openalex.org/A5086884734"
+   ]
+  },
+  "10.1016/j.gsme.2025.09.004": {
+   "sites": {
+    "https://openalex.org/I78545622": [
+     "ET",
+     "Aksum University"
+    ]
+   },
+   "first": false,
+   "oa": true,
+   "cited": 0,
+   "team": 7,
+   "people": [
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5015491394",
+    "https://openalex.org/A5086884734",
+    "https://openalex.org/A5101017690",
+    "https://openalex.org/A5113416782",
+    "https://openalex.org/A5119597885"
+   ],
+   "abroad": [
+    "https://openalex.org/A5086884734"
+   ]
+  },
+  "10.1080/17480930.2026.2632872": {
+   "sites": {
+    "https://openalex.org/I4210160534": [
+     "MZ",
+     "Instituto Superior Politecnico de Tete"
+    ]
+   },
+   "first": false,
+   "oa": false,
+   "cited": 0,
+   "team": 6,
+   "people": [
+    "https://openalex.org/A5003186589",
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5101017690",
+    "https://openalex.org/A5105370441",
+    "https://openalex.org/A5113416782"
+   ],
+   "abroad": [
+    "https://openalex.org/A5003186589"
+   ]
+  }
+ }
+}

@@ -35,7 +35,9 @@ jobs:
         run: python3 scripts/fetch_updates.py
 
       - name: Build statistics
-        run: python3 scripts/statistics_page.py
+        run: |
+          python3 scripts/statistics_page.py
+          python3 -B scripts/partners.py ${{ steps.sync.outcome != 'skipped' && '--refresh' || '' }}
 
       # ---- Hugo ビルド ----
       - name: Setup Hugo

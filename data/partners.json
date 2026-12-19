@@ -1,0 +1,184 @@
+{
+ "date": "2026-12-19",
+ "n": 18,
+ "total": 18,
+ "international": 10,
+ "percentage": 55.6,
+ "countries": [
+  {
+   "code": "ET",
+   "location": {
+    "en": "Ethiopia",
+    "ja": "エチオピア",
+    "x": 438,
+    "y": 156
+   },
+   "ids": [
+    "46299540",
+    "46567193",
+    "48095719",
+    "48111083",
+    "48770748",
+    "49034678",
+    "51398351"
+   ],
+   "count": 7,
+   "institutes": [
+    {
+     "name": "Aksum University",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "code": "IN",
+   "location": {
+    "en": "India",
+    "ja": "インド",
+    "x": 519,
+    "y": 127
+   },
+   "ids": [
+    "46299540",
+    "48770748",
+    "49034678"
+   ],
+   "count": 3,
+   "institutes": [
+    {
+     "name": "Indian Institute of Technology Dhanbad",
+     "count": 3
+    },
+    {
+     "name": "Indian Institute of Engineering Science and Technology, Shibpur",
+     "count": 2
+    },
+    {
+     "name": "Indian Institute of Technology Kanpur",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "code": "MZ",
+   "location": {
+    "en": "Mozambique",
+    "ja": "モザンビーク",
+    "x": 436,
+    "y": 200
+   },
+   "ids": [
+    "46567193",
+    "48085788",
+    "52402620"
+   ],
+   "count": 3,
+   "institutes": [
+    {
+     "name": "Instituto Superior Politecnico de Tete",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "code": "AU",
+   "location": {
+    "en": "Australia",
+    "ja": "オーストラリア",
+    "x": 628,
+    "y": 220
+   },
+   "ids": [
+    "46299540"
+   ],
+   "count": 1,
+   "institutes": [
+    {
+     "name": "University of Technology Sydney",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "code": "CN",
+   "location": {
+    "en": "People's Republic of China",
+    "ja": "中国",
+    "x": 573,
+    "y": 107
+   },
+   "ids": [
+    "48770748"
+   ],
+   "count": 1,
+   "institutes": [
+    {
+     "name": "China University of Mining and Technology",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "code": "EC",
+   "location": {
+    "en": "Ecuador",
+    "ja": "エクアドル",
+    "x": 204,
+    "y": 175
+   },
+   "ids": [
+    "51837007"
+   ],
+   "count": 1,
+   "institutes": [
+    {
+     "name": "Universidad UTE",
+     "count": 1
+    },
+    {
+     "name": "Central University of Ecuador",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "code": "KZ",
+   "location": {
+    "en": "Kazakhstan",
+    "ja": "カザフスタン",
+    "x": 497,
+    "y": 74
+   },
+   "ids": [
+    "51837007"
+   ],
+   "count": 1,
+   "institutes": [
+    {
+     "name": "Nazarbayev University",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "institutes": 10,
+ "people": 50,
+ "abroad": 15,
+ "largest": 12,
+ "first": 7,
+ "oa": 13,
+ "top": [
+  {
+   "sid": "41282643",
+   "cited": 108
+  },
+  {
+   "sid": "46299540",
+   "cited": 52
+  },
+  {
+   "sid": "49034678",
+   "cited": 24
+  }
+ ]
+}

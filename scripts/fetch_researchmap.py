@@ -818,7 +818,7 @@ def main():
         profile["links"] = links
         prof_path.write_text(json.dumps(profile, ensure_ascii=False, indent=1), encoding="utf-8")
     seen_path.write_text(json.dumps(sorted(seen), ensure_ascii=False, indent=0), encoding="utf-8")
-    (DATA / "lastsync.json").write_text(json.dumps({"at": datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="minutes")}) + "\n")
+    (DATA / "lastsync.json").write_text(json.dumps({"at": datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="seconds")}) + "\n")
     print("[info] data/researchmap.json / data/profile.json を更新しました。")
     return 0
 

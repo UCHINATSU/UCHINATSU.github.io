@@ -1,15 +1,11 @@
 'use strict';
 const ja = document.documentElement.lang === 'ja';
-const menu = document.querySelector('#index');
 const mobile = matchMedia('(max-width: 800px)');
-const links = [...menu.querySelectorAll('[data-id]')];
-const sections = links.map(a => document.getElementById(a.dataset.id)).filter(Boolean);
-const resize = () => menu.open = !mobile.matches;
+const resize = () => {
+  for (const d of document.querySelectorAll('#index,#categories,#coauthors')) d.open = !mobile.matches;
+};
 resize();
 mobile.addEventListener('change', resize);
-menu.addEventListener('click', e => {
-  if (mobile.matches && e.target.closest('a')) menu.open = false;
-});
 for (const bar of document.querySelectorAll('.filter')) {
   const section = bar.parentElement;
   const list = [...section.querySelectorAll('.records > li')];
@@ -18,6 +14,7 @@ for (const bar of document.querySelectorAll('.filter')) {
   const counter = bar.querySelector('output');
   const normalize = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
   const text = list.map(row => normalize(row.textContent));
+  const limit = bar.dataset.home === 'true' ? 20 : Infinity;
   let expanded = false;
   function show() {
     const q = normalize(input.value);
@@ -25,12 +22,13 @@ for (const bar of document.querySelectorAll('.filter')) {
     list.forEach((li, i) => {
       const ok = text[i].includes(q);
       if (ok) count++;
-      li.hidden = !ok || (!expanded && count > 5);
+      li.hidden = !ok || (!expanded && count > limit);
     });
     counter.textContent = q ? (ja ? count + '件' : count + ' results') : '';
-    button.hidden = count <= 5;
+    button.hidden = count <= limit;
+    if (button.hidden) return;
     button.textContent = expanded ? (ja ? '閉じる' : 'Show less') :
-      (ja ? 'もっと見る（残り' + (count-5) + '件）' : 'Show ' + (count-5) + ' more');
+      (ja ? 'もっと見る（残り' + (count-limit) + '件）' : 'Show ' + (count-limit) + ' more');
     button.setAttribute('aria-expanded', String(expanded));
   }
   bar.hidden = false;
@@ -41,26 +39,6 @@ for (const bar of document.querySelectorAll('.filter')) {
   };
   input.oninput = () => { expanded = false; show(); };
   show();
-}
-if (sections.length) {
-  const update = () => {
-    let current = sections[0];
-    for (const s of sections) if (s.getBoundingClientRect().top <= 100) current = s;
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = sections.at(-1);
-    for (const a of links) {
-      if (a.dataset.id === current.id) a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
-    }
-    const group = ['papers','presentations','misc'].includes(current.id) ? '#papers' :
-      (current.id === 'projects' ? '#projects' : '');
-    for (const a of document.querySelectorAll('.tabs a')) {
-      if (a.hash === group && (group || a.pathname === location.pathname)) a.setAttribute('aria-current','page');
-      else a.removeAttribute('aria-current');
-    }
-  };
-  addEventListener('scroll', update, {passive:true});
-  addEventListener('load', update);
-  update();
 }
 (function(){
   // 訪問者カウンター(自前のCloudflare Workerに接続。同一訪問中は1カウント)

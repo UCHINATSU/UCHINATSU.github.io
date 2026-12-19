@@ -1,16 +1,9 @@
 {{ define "main" }}
 {{- $lang := .Language.Lang -}}
-<h2 class="page-title">{{ .Title }}</h2>
-
-{{- if .Params.rmkey }}
-  {{- /* researchmap 自動生成ページ */ -}}
-  <section style="margin-top:20px;">
-    {{ partial "rmlist.html" (dict
-        "key" .Params.rmkey
-        "style" (.Params.style | default "timeline")
-        "period" (.Params.period | default "single")
-        "lang" $lang) }}
-  </section>
+{{ if not .Params.rmkey }}<h2 class="page-title">{{ .Title }}</h2>{{ end }}
+{{ if .Params.rmkey }}
+  {{ partial "records.html" (dict "key" .Params.rmkey "lang" $lang "title" .Title "home" false) }}
+  {{ if not (index site.Data.researchmap .Params.rmkey) }}<p>{{ if eq $lang "ja" }}現在、公開中の情報はありません。{{ else }}No public records.{{ end }}</p>{{ end }}
 {{- else if .Params.research_page }}
   {{- /* 研究内容: researchmapの業績から自動生成されるワードクラウド */ -}}
   <section style="margin-top:20px;">

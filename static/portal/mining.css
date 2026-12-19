@@ -11,11 +11,9 @@
 .book-lead h3{font-size:20px}
 .sequence{display:grid;grid-template-columns:repeat(7,1fr);background:var(--edge);gap:1px;border-block:1px solid var(--edge)}
 .sequence a{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;color:var(--ink);background:#f5fafb;padding:12px 4px;font-weight:500;line-height:1.45;font-size:13px}
-.sequence a:hover,.sequence a:focus-visible{background:#dbefec}
-.sequence a[href="#extraction"]{background:var(--teal);color:#fff}
+.sequence a:hover,.sequence a:focus-visible{background:#ebf3f9}
 .sequence a:not(:last-child):after{content:"";position:absolute;z-index:1;top:44%;right:-4px;width:7px;height:7px;background:inherit;border:solid #9ab5be;border-width:1px 1px 0 0;transform:rotate(45deg)}
-.sequence span{color:var(--teal);font-size:12px;font-weight:600;margin-bottom:4px}
-.sequence a[href="#extraction"] span{color:#b8efe8}
+.sequence span{color:#496781;font-size:12px;font-weight:600;margin-bottom:4px}
 .textbook .book-note,.drilling figcaption,.methods .key{font-size:13px;color:#4d6375;line-height:1.7}
 #contents .book-note{padding:12px 20px}
 .textbook .drilling{margin:18px 0 0}
@@ -34,10 +32,10 @@
 #selectors button[aria-pressed="true"]{background:#146e6e;color:white;border-color:#146e6e}
 #plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:12px 0 19px}
 .method{border:1px solid #cddde4;padding-top:14px;border-radius:5px;overflow:hidden;break-inside:avoid}
-.plate-tag,.method h4,.method .english{padding:0 15px}
+.plate-tag,.method h5,.method .english{padding:0 15px}
 .plate-tag{font-size:12px;color:var(--teal);display:flex;gap:9px;align-items:center}
 .plate-tag b{background:#e6f3f3;border-radius:3px;padding:0 6px}
-.method h4{font-size:16px;margin:6px 0;color:var(--ink);line-height:1.4}
+.method h5{font-size:16px;margin:6px 0;color:var(--ink);line-height:1.4}
 .method .english{font-size:12px;color:#516575;line-height:1.45}
 .method-drawing{background:#f0f6f9;border-top:1px solid var(--edge);margin-top:10px}
 .method-drawing text{fill:#213f55;font-size:12px;font-weight:500}
@@ -64,8 +62,47 @@
 #reset-example{margin-top:12px}
 #reading ul{padding-left:20px;margin-bottom:12px}
 #reading a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:1040px){.sequence{grid-template-columns:repeat(4,1fr)}.sequence a:nth-child(4):after{display:none}.sequence a:last-child{grid-column:span 2}.method h4{font-size:15px}}
+@media(max-width:1040px){.sequence{grid-template-columns:repeat(4,1fr)}.sequence a:nth-child(4):after{display:none}.sequence a:last-child{grid-column:span 2}.method h5{font-size:15px}}
 @media(max-width:740px){#plates{grid-template-columns:1fr}.lesson-body,.book-lead,#balance{padding:14px}.book-lead h3{font-size:18px}.lesson-body h3{font-size:16px}.sequence a{font-size:12px;padding:9px 3px}.textbook button{padding:8px 10px}.concept{padding:10px 12px}#contents .book-note{padding:10px 14px}#adjust{grid-template-columns:1fr;gap:6px}#adjust b{float:right;font-size:15px}.math li{padding:8px 11px}.math li span{width:100%}.key span{margin-left:0;margin-right:12px}}
 @media print{.textbook .method[hidden]{display:block!important}#selectors,#reset-example,.lesson h2 a{display:none}.inner .textbook .lesson h2,.lesson h2 span{color:#173855;background:white}.textbook{print-color-adjust:exact}.drilling,.concept,#balance{break-inside:avoid}}
 
-.textbook .plate-heading{margin-top:22px}
+
+.course-link{display:grid;grid-template-columns:115px 1fr;gap:17px;border-top:1px solid var(--edge);padding:16px 20px 18px;background:#f7f9fb}
+.course-type{font-weight:600;color:#274d6c;border-right:1px solid #cbd9e2;padding:1px 12px 0 0}
+.course-type small{display:block;font-size:12px;font-weight:400;color:#52697c}
+.course-link a{color:#13588d;text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:15px}
+.course-link a:hover{color:#103f67}
+.course-link .credit{font-size:13px;color:#465e72;margin:3px 0 0}
+.course-link p+p{margin-top:6px;line-height:1.7}
+.textbook .unit{font-size:15px;font-weight:600;line-height:1.55;margin:21px 0 6px;color:var(--ink);display:flex;align-items:baseline;gap:10px}
+.unit span{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.03em;color:var(--teal)}
+.lesson-body>h3{font-size:19px;padding-bottom:10px;border-bottom:1px solid var(--edge)}
+.lesson-body>h3+.unit{margin-top:14px}
+.lesson-body>p{line-height:1.95}
+.self-check{border-left:3px solid #c28d45;padding:14px 16px;background:#fcf9f3;margin-top:23px;break-inside:avoid}
+.self-check h4{margin:0 0 5px;font-size:14px;line-height:1.6;color:#755122}
+.self-check .review{border:0;margin:10px 0 0}
+.self-check .review summary{color:#23577e;background:transparent;padding:4px 2px 4px 0;justify-content:start;min-height:32px;font-weight:500}
+.self-check .review summary:after{margin-left:4px}
+.self-check .review p{padding:10px 0 0;border-top:1px solid #e2dace}
+.chapter-links{display:flex;justify-content:space-between;border-top:1px solid var(--edge);background:#f7fafc}
+.chapter-links a{font-size:13px;padding:11px 19px;color:#285b83;max-width:50%;line-height:1.7}
+.chapter-links a:last-child{text-align:right}
+.chapter-links a:hover{background:#e7f1f8}
+.textbook .life-chart{margin:20px 0 0}
+.life-chart figcaption,.copper-steps caption{font-size:13px;color:var(--ink);text-align:left;font-weight:600;padding:0 0 7px;line-height:1.6}
+.life-stages,.life-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:13px;line-height:1.45}
+.life-stages span{color:#294d6e;background:#e9f0f5;padding:9px 3px;border-right:1px solid white}
+.life-bars{gap:6px 0;padding:9px 0;border:1px solid var(--edge);background:linear-gradient(90deg,transparent 33.1%,#d4e1e7 33.1% 33.4%,transparent 33.4% 66.5%,#d4e1e7 66.5% 66.8%,transparent 66.8%)}
+.life-bars div{padding:7px;margin:0 6px;grid-column:1/3;border-radius:3px;color:white;background:#286581}
+.life-bars div:nth-child(2){grid-column:2/3;background:#965425}
+.life-bars div:nth-child(3){background:#266e70}
+.life-bars div:last-child{grid-column:1/4;background:#375572}
+.life-chart p{margin-top:7px}
+.copper-steps{margin-top:20px;border-collapse:collapse;width:100%;line-height:1.6;font-size:14px}
+.copper-steps td,.copper-steps th{border:1px solid #d1dee7;text-align:left;padding:9px 11px}
+.copper-steps th{color:var(--ink);background:#f4f8fa;font-weight:500;width:25%}
+.copper-steps thead th{background:#e4edf4}
+.copper-steps thead th:last-child{width:43%}
+@media(max-width:620px){.course-link{grid-template-columns:1fr;gap:6px;padding:12px 14px}.course-type{border:0;display:flex;gap:10px;align-items:center}.course-link a{font-size:14px}.lesson-body>h3{font-size:17px}.chapter-links a{padding:10px 12px;font-size:12px}.self-check{padding:12px}.life-stages,.life-bars{font-size:12px}.life-bars div{padding:6px 2px;margin:0 3px}.copper-steps{font-size:13px}.copper-steps td,.copper-steps th{padding:7px 5px}.inner .lesson>h2{gap:7px;font-size:16px}.inner .lesson h2 span{font-size:13px}.inner .lesson h2 a{white-space:nowrap}}
+@media print{.chapter-links,.lesson h2 a{display:none}.self-check details::details-content{content-visibility:visible}.self-check details p{display:block}.lesson-body>h3,.unit{break-after:avoid}.life-chart,.copper-steps{break-inside:avoid}}

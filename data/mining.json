@@ -13,7 +13,21 @@
     "Where is the deposit and how far does it extend?",
     "A mineral deposit is a natural concentration of minerals. To look for copper, geologists use maps and satellite images to identify promising rocks and alteration zones. They sample rocks and soils in the field and may survey the electrical properties of the ground.",
     "Drilling recovers cylinders of rock called core. Assays measure copper content, or grade, at intervals along each core. A single intersection tells us little about how far the deposit extends sideways. Geologists compare several holes to model its shape and decide where to drill next."
-   ]
+   ],
+   "study": {
+    "ja": [
+     "探査範囲を絞り込む",
+     "ボーリングで地下を確かめる",
+     "図1で、鉱体の右端をもっと正確に知るには、次の孔をどこに掘ればよいでしょうか。",
+     "BとCの間が候補です。Bでは銅を含む区間があり、Cでは確認できません。例えば中間に孔を掘ると、その結果に応じて、境界を探す範囲をさらに絞り込めます。"
+    ],
+    "en": [
+     "Narrowing the search",
+     "Testing the ground by drilling",
+     "In Figure 1, where would you drill next to locate the right-hand edge of the ore body?",
+     "Between B and C. Hole B intersects mineralisation and C does not. A hole halfway between them would help narrow down the interval containing the boundary."
+    ]
+   }
   },
   {
    "id": "evaluation",
@@ -28,7 +42,21 @@
     "When can a deposit become a mine?",
     "Engineers divide the deposit into blocks and estimate the mass and grade of each block using assays and rock density. A tonne of ore grading 0.5% copper contains 5 kg of copper. Only part of that metal will reach the final product.",
     "Reserves are the economically mineable part of a sufficiently well-defined mineral resource. Estimates account for mining and processing tests, prices, costs, environmental and social constraints and other factors. At the same grade, lifting rock from greater depth can change the economics."
-   ]
+   ],
+   "study": {
+    "ja": [
+     "鉱石の量と品位を推定する",
+     "資源量から埋蔵量を見積もる",
+     "銅品位0.8％の鉱石が250 tあります。含まれる銅は何トンでしょうか。",
+     "250 t × 0.008 ＝ 2 tです。これは鉱石中に含まれる銅の量です。実際に取り出せる量を知るには、第5章で扱う回収率が必要です。"
+    ],
+    "en": [
+     "Estimating tonnage and grade",
+     "From resources to reserves",
+     "How much copper is contained in 250 t of ore grading 0.8%?",
+     "250 t × 0.008 = 2 t of contained copper. To estimate how much copper reaches the concentrate, we also need the recovery introduced in Chapter 5."
+    ]
+   }
   },
   {
    "id": "development",
@@ -43,7 +71,21 @@
     "Plan for closure before construction",
     "Teams compare mining methods and sequences, budget for the processing plant, roads, power and water, and document baseline water quality and ecosystems. They discuss water use and future land use with local communities. A feasibility study tests whether the project can proceed, including the cost of closure and long-term care.",
     "After approval and permitting, surface mines remove overlying material. Underground mines develop shafts or inclined access routes. Drainage, haulage and, underground, ventilation systems must also be in place."
-   ]
+   ],
+   "study": {
+    "ja": [
+     "事業の実現可能性を調べる",
+     "鉱床に到達する道をつくる",
+     "操業を始める前に河川の水質を測るのはなぜでしょうか。",
+     "開発前の水質が比較の基準になるからです。雨の多い時期と少ない時期の違いも記録しておくと、操業中や閉山後に観測した変化を解釈する手掛かりになります。"
+    ],
+    "en": [
+     "Testing feasibility",
+     "Building access to the deposit",
+     "Why measure stream water quality before operations begin?",
+     "These measurements establish a baseline. Recording the differences between wet and dry periods also helps interpret changes during operations and after closure."
+    ]
+   }
   },
   {
    "id": "extraction",
@@ -58,7 +100,21 @@
     "Match the method to the deposit",
     "Surface mines remove the material above a deposit. Underground mines reach it through shafts or tunnels. Even a broad, shallow copper mine can switch to underground methods as the amount of surrounding rock that must be removed increases with depth.",
     "After excavation, rock is routed to the plant, stockpiled for later processing or set aside as waste rock. When surrounding rock mixes with ore during mining, it reduces the grade delivered to the plant. This is called dilution."
-   ]
+   ],
+   "study": {
+    "ja": [
+     "露天掘りと坑内掘りを比べる",
+     "鉱石とズリを分ける",
+     "同じ炭層を掘るのに、場所によって採掘法が変わるのはなぜでしょうか。",
+     "地表に近い部分では、炭層を覆う土や岩を取り除いて採ることができます。山の下まで同じ炭層が続く場合、取り除く岩の量が増え、坑道から炭層に届く方が有利になることがあります。"
+    ],
+    "en": [
+     "Comparing surface and underground mining",
+     "Separating ore from waste rock",
+     "Why might miners use different methods along the same coal seam?",
+     "Where cover is thin, removing it to expose the coal can be practical. Beneath a hill the same seam has much more rock above it, so reaching it through tunnels may be more economical."
+    ]
+   }
   },
   {
    "id": "processing",
@@ -73,7 +129,21 @@
     "Separate copper minerals from other grains",
     "Consider a copper sulphide ore. Crushing and grinding free grains of minerals such as chalcopyrite from the surrounding minerals. In water, the surfaces of selected grains are conditioned so that they attach to bubbles and rise. This separation is called froth flotation.",
     "The enriched product is concentrate. The remaining material is called tailings. Concentrate also contains iron, sulphur and other elements, so the mass of concentrate differs from the mass of copper it contains."
-   ]
+   ],
+   "study": {
+    "ja": [
+     "鉱物を分離する",
+     "精鉱と尾鉱に分ける",
+     "例題で鉱石の量と品位、回収率を固定し、精鉱の銅品位だけを25％から30％に上げると、何が変わるでしょうか。",
+     "回収した銅の量は4.5 tのままです。精鉱の質量は4.5 t ÷ 0.30 ＝ 15 tになり、元の18 tから3 t減ります。上のスライダーで確かめてください。"
+    ],
+    "en": [
+     "Liberating and separating minerals",
+     "Concentrate and tailings",
+     "In the example, what changes if the concentrate grade rises from 25% to 30% while feed tonnage, feed grade and recovery stay fixed?",
+     "The concentrate still contains 4.5 t of copper. Its total mass falls from 18 t to 4.5 t ÷ 0.30 = 15 t. Try this with the sliders above."
+    ]
+   }
   },
   {
    "id": "refining",
@@ -88,7 +158,21 @@
     "From concentrate to metal",
     "Smelting and converting separate iron into slag and remove sulphur mainly as sulphur dioxide. The resulting blister copper is further refined and cast into anodes.",
     "In electrorefining, copper dissolves from the anode as ions and deposits as high-purity metal at the cathode. The copper is melted, cast and rolled into rod, then drawn through dies to make electrical wire. Other ores may be leached and the copper recovered directly from solution by electrowinning."
-   ]
+   ],
+   "study": {
+    "ja": [
+     "精鉱から粗銅をつくる",
+     "電解精製で銅の純度を高める",
+     "浮選で銅品位を高めた精鉱を、そのまま電線にできないのはなぜでしょうか。",
+     "浮選で集めたのは銅を含む鉱物です。例えば黄銅鉱には鉄や硫黄も含まれます。製錬で金属の銅を取り出し、さらに精製して電線の原料にします。"
+    ],
+    "en": [
+     "From concentrate to blister copper",
+     "Purifying copper by electrorefining",
+     "Why can’t copper concentrate from flotation be drawn straight into wire?",
+     "Flotation gathers copper-bearing minerals. Chalcopyrite, for instance, also contains iron and sulphur. Smelting and converting produce copper metal, which is then refined for wire production."
+    ]
+   }
   },
   {
    "id": "closure",
@@ -103,7 +187,21 @@
     "What work continues after mining?",
     "Rehabilitation starts during operations. Crews reshape slopes, replace topsoil and restore vegetation where mining is complete. At closure they secure entrances and stabilise waste rock and tailings facilities for the long term.",
     "Exposure of sulphide minerals to water and oxygen can generate acidic drainage that dissolves metals. Monitoring of stream chemistry, flow and ground movement may continue after closure, along with water treatment where needed. Baseline data collected before mining help identify changes."
-   ]
+   ],
+   "study": {
+    "ja": [
+     "採掘跡と堆積場を安定させる",
+     "水質と地盤を見守る",
+     "第3章で調べた開発前の水質を、閉山後にどのように活用できますか。",
+     "同じ地点と時期の記録を比べ、閉山後の水質が開発前の変動範囲に収まっているかを確認します。変化が続くときは流量や上流の観測値も調べ、原因や対策を検討します。"
+    ],
+    "en": [
+     "Stabilising the site",
+     "Monitoring water and ground conditions",
+     "How can the baseline measurements from Chapter 3 help after closure?",
+     "Compare the same locations and seasons to check whether water quality remains within the earlier range. If a change persists, streamflow and upstream records can help determine its cause and the appropriate response."
+    ]
+   }
   }
  ],
  "methods": [

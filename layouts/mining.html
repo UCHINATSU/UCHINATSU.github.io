@@ -2,22 +2,31 @@
 {{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}{{ $root := cond $ja "/" "/en/" }}{{ $book := site.Data.mining }}
 <article class="textbook">
 <section id="contents">
-<h2>{{ .Title }}<small>{{ if $ja }}鉱山工学入門{{ else }}Introduction to mining engineering{{ end }}</small></h2>
+<h2>{{ .Title }}<small>{{ if $ja }}鉱山工学入門　全7章{{ else }}Introduction to mining engineering · 7 chapters{{ end }}</small></h2>
 <div class="book-lead">
 <h3>{{ if $ja }}地中の銅は、どうやって電線になるのか{{ else }}How does copper in rock become wire?{{ end }}</h3>
-<p>{{ if $ja }}銅品位0.5％の鉱石から、銅を1 t取り出すには、どれだけの岩石を掘る必要があるでしょうか。銅鉱山を例に、鉱床を見つけてから金属を取り出し、採掘を終えた土地を管理するまでをたどります。{{ else }}How much rock must we mine to recover one tonne of copper from ore grading 0.5%? Follow a copper project from the search for a deposit to metal production and care of the land after mining.{{ end }}</p>
+<p>{{ if $ja }}銅の含有率が0.5％の鉱石から銅を1 t回収するには、どれだけの岩石を動かす必要があるでしょうか。銅鉱山の例を追いながら、鉱床の形と採掘法の関係を学び、品位と回収率を使って必要な鉱石の量を計算します。{{ else }}How much rock must we mine to recover one tonne of copper from ore grading 0.5%? Follow a copper project to learn how the shape of a deposit affects the mining method and how to calculate ore requirements from grade and recovery.{{ end }}</p>
 </div>
 <nav class="sequence" aria-label="{{ if $ja }}資源開発の流れ{{ else }}Stages of mineral development{{ end }}">
 {{ range $i,$c := $book.chapters }}<a href="#{{ .id }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ index (index . $lang) 0 }}</a>{{ end }}
 </nav>
-<p class="book-note">{{ if $ja }}各工程を選ぶと、その章に移動します。実際には操業中も探査を続け、閉山の計画は開発前から立てます。{{ else }}Select a stage to go to that chapter. Exploration continues during production, and closure planning begins before construction.{{ end }}</p>
+<p class="book-note">{{ if $ja }}各章の最後に確認問題があります。解答を開く前に、自分の言葉で説明してみてください。{{ else }}Each chapter ends with a question. Try explaining your reasoning before revealing the answer.{{ end }}</p>
+<div id="materials" class="course-link">
+<div class="course-type">{{ if $ja }}関連教材{{ else }}Further study{{ end }}<small>{{ if $ja }}日本語・英語{{ else }}日本語 / EN{{ end }}</small></div>
+<div><a href="https://machine-learning-hokkaidouniversity.netlify.app/" target="_blank" rel="noopener noreferrer">{{ if $ja }}機械学習をゼロから ｜ 資源情報学概論{{ else }}Machine Learning from Scratch · Resource Informatics{{ end }} <span aria-hidden="true">↗</span></a>
+<p class="credit">{{ if $ja }}作成者{{ else }}Created by{{ end }}　<b lang="en">Subham Sarkar</b></p>
+<p>{{ if $ja }}鉱山・資源のデータを使って機械学習の基礎を学べます。第1章の探査で集めたデータから、何を予測できるか考えながら取り組んでみてください。{{ else }}Learn the basics of machine learning with mining and resource data. As you work through the material, consider what you might predict from the exploration data in Chapter 1.{{ end }}</p></div>
+</div>
 </section>
-{{ range $i,$c := $book.chapters }}{{ $t := index $c $lang }}
+{{ range $i,$c := $book.chapters }}{{ $t := index $c $lang }}{{ $study := index $c.study $lang }}{{ $num := add 1 $i }}
 <section id="{{ .id }}" class="lesson">
-<h2><span>{{ printf "%02d" (add 1 $i) }}</span>{{ index $t 0 }}<a href="#contents">{{ if $ja }}目次{{ else }}Contents{{ end }} ↑</a></h2>
+<h2><span>{{ if $ja }}第{{ $num }}章{{ else }}Chapter {{ $num }}{{ end }}</span>{{ index $t 0 }}<a href="#contents">{{ if $ja }}目次{{ else }}Contents{{ end }} ↑</a></h2>
 <div class="lesson-body">
 <h3>{{ index $t 1 }}</h3>
-<p>{{ index $t 2 }}</p><p>{{ index $t 3 }}</p>
+{{ range $j := slice 0 1 }}
+<h4 class="unit"><span>{{ $num }}.{{ add $j 1 }}</span>{{ index $study $j }}</h4>
+<p>{{ index $t (add $j 2) }}</p>
+{{ end }}
 {{ if eq .id "exploration" }}
 <figure class="drilling">
 <svg viewBox="0 0 600 187" role="img" aria-label="{{ if $ja }}3本のボーリング孔のうち、AとBが鉱体と交差し、Cでは交差しない地質断面図{{ else }}Drill holes A and B intersect the inferred ore body. C misses it.{{ end }}">
@@ -38,16 +47,60 @@
 </figure>
 {{ else if eq .id "evaluation" }}
 <div class="concept">{{ if $ja }}<b>品位</b>は鉱石に含まれる目的の金属の質量割合です。<br>1,000 kg × 0.5 ÷ 100 ＝ 5 kg{{ else }}<b>Grade</b> is the mass fraction of the target metal in the ore.<br>1,000 kg × 0.5 ÷ 100 = 5 kg{{ end }}</div>
+{{ else if eq .id "development" }}
+<figure class="life-chart">
+<figcaption>{{ if $ja }}図2　鉱山の一生と並行して続く仕事{{ else }}Fig. 2. Overlapping activities in the life of a mine{{ end }}</figcaption>
+<div class="life-stages"><span>{{ if $ja }}開発前{{ else }}Before mining{{ end }}</span><span>{{ if $ja }}操業中{{ else }}Operations{{ end }}</span><span>{{ if $ja }}閉山後{{ else }}After closure{{ end }}</span></div>
+<div class="life-bars">
+<div>{{ if $ja }}探査・鉱床評価{{ else }}Exploration and evaluation{{ end }}</div>
+<div>{{ if $ja }}採掘・選鉱{{ else }}Mining and processing{{ end }}</div>
+<div>{{ if $ja }}閉山計画の作成・見直し{{ else }}Preparing and revising the closure plan{{ end }}</div>
+<div>{{ if $ja }}水質の調査・監視{{ else }}Water quality monitoring{{ end }}</div>
+</div><p class="book-note">{{ if $ja }}操業中も探査を続けることがあります。閉山の計画は開発前から立て、操業中も見直します。帯は作業の時期を示し、実際の年数は鉱山ごとに異なります。{{ else }}Exploration may continue during operations. Closure planning starts early and continues as the mine evolves. Bands indicate phases, not durations.{{ end }}</p>
+</figure>
 {{ else if eq .id "extraction" }}
 <div class="concept">{{ if $ja }}<b>剝土比</b>は、露天掘りで鉱石を採るためにどれだけの土や岩を除くかを示します。質量比で表すと、鉱石1 tを採るのにズリが3 t出る場合は3：1です。運ぶ岩石は合わせて4 tになります。{{ else }}The <b>stripping ratio</b> compares waste removed with ore mined. A mass ratio of 3 to 1 means moving three tonnes of waste for each tonne of ore, or four tonnes in total.{{ end }}</div>
 {{ partial "mining-methods.html" $ }}
 {{ else if eq .id "processing" }}
 {{ partial "mining-calc.html" $ }}
+{{ else if eq .id "refining" }}
+<table class="copper-steps">
+<caption>{{ if $ja }}表1　硫化銅鉱石から電気銅までの変化{{ else }}Table 1. From copper sulphide ore to refined copper{{ end }}</caption>
+<thead><tr><th>{{ if $ja }}工程{{ else }}Stage{{ end }}</th><th>{{ if $ja }}原料{{ else }}Input{{ end }}</th><th>{{ if $ja }}得られるもの{{ else }}Product{{ end }}</th></tr></thead>
+<tbody>
+{{ if $ja }}
+<tr><th>浮遊選鉱</th><td>細かく砕いた鉱石</td><td>銅鉱物を集めた精鉱</td></tr>
+<tr><th>溶錬・転炉工程</th><td>銅精鉱</td><td>鉄や硫黄の大部分を除いた粗銅</td></tr>
+<tr><th>電解精製</th><td>粗銅を精製して鋳造した陽極板</td><td>陰極に析出した電気銅</td></tr>
+{{ else }}
+<tr><th>Flotation</th><td>Finely ground ore</td><td>Copper concentrate</td></tr>
+<tr><th>Smelting and converting</th><td>Concentrate</td><td>Blister copper with most iron and sulphur removed</td></tr>
+<tr><th>Electrorefining</th><td>Anodes cast from fire-refined copper</td><td>High-purity copper on the cathode</td></tr>
+{{ end }}
+</tbody></table>
 {{ else if eq .id "closure" }}
-<div class="concept">{{ if $ja }}<b>冒頭の問いに戻る</b>　銅品位0.5％、選鉱での銅回収率90％なら、精鉱中に銅1 tを回収するための鉱石は約222 tです。剝土比が質量で3：1なら、ズリを含めて動かす量は約889 tです。製錬での損失はここでは考えません。{{ else }}<b>Back to the opening question.</b> With a grade of 0.5% and recovery of 90%, about 222 t of ore yield 1 t of copper in concentrate. At a 3 to 1 stripping ratio, roughly 889 t of rock must be moved. This example excludes smelting and refining losses.{{ end }}</div>
 {{ end }}
+<div class="self-check">
+<h4>{{ if $ja }}第{{ $num }}章の確認問題{{ else }}Chapter {{ $num }} review{{ end }}</h4>
+<p>{{ index $study 2 }}</p>
+<details class="review"><summary>{{ if $ja }}解答・解説{{ else }}Answer and explanation{{ end }}</summary><p>{{ index $study 3 }}</p></details>
+</div>
+</div>
+<nav class="chapter-links" aria-label="{{ if $ja }}第{{ $num }}章の前後{{ else }}Chapter {{ $num }} navigation{{ end }}">
+{{ if gt $i 0 }}{{ $prev := index $book.chapters (sub $i 1) }}<a href="#{{ $prev.id }}">← {{ if $ja }}第{{ $i }}章{{ else }}Ch. {{ $i }}{{ end }}　{{ index (index $prev $lang) 0 }}</a>{{ else }}<a href="#contents">↑ {{ if $ja }}目次{{ else }}Contents{{ end }}</a>{{ end }}
+{{ if lt $num (len $book.chapters) }}{{ $next := index $book.chapters $num }}<a href="#{{ $next.id }}">{{ if $ja }}第{{ add 1 $num }}章{{ else }}Ch. {{ add 1 $num }}{{ end }}　{{ index (index $next $lang) 0 }} →</a>{{ else }}<a href="#worked">{{ if $ja }}総合演習{{ else }}Final exercise{{ end }} →</a>{{ end }}
+</nav></section>
+{{ end }}
+<section id="worked"><h2>{{ if $ja }}総合演習　銅1 tを回収するには{{ else }}Final exercise · Recovering one tonne of copper{{ end }}</h2>
+<div class="lesson-body">
+<p>{{ if $ja }}銅品位0.5％の鉱石を露天掘りで採掘します。選鉱での銅回収率は90％、剝土比は質量で3：1とします。精鉱中に銅を1 t回収するために動かす鉱石とズリの合計を求めましょう。製錬・精製での損失はここでは考えません。{{ else }}An open pit mines ore grading 0.5% copper. Recovery is 90% and the stripping ratio is 3 to 1 by mass. How much rock must be moved to recover one tonne of copper in concentrate? Ignore subsequent smelting and refining losses.{{ end }}</p>
+<ol class="math">
+<li>{{ if $ja }}鉱石1 tから回収できる銅{{ else }}Copper recovered per tonne of ore{{ end }}<span>1,000 kg × 0.005 × 0.90 ＝ 4.5 kg</span></li>
+<li>{{ if $ja }}銅1 tに必要な鉱石{{ else }}Ore needed for 1 t of copper{{ end }}<span>1,000 kg ÷ 4.5 kg/t ≈ 222.2 t</span></li>
+<li>{{ if $ja }}鉱石とズリの合計{{ else }}Ore and waste combined{{ end }}<span>222.2 t × (1 + 3) ≈ 889 t</span></li>
+</ol>
+<p>{{ if $ja }}約889 tのうち、およそ4分の3はズリです。同じ銅品位でも、鉱床の深さや形で剝土比が変わると、運ぶ岩石の量も変わります。{{ else }}About three quarters of the 889 t is waste rock. Even at the same grade, the shape and depth of the deposit can change the stripping ratio and the mass that must be moved.{{ end }}</p>
 </div></section>
-{{ end }}
 <section id="reading">
 <h2>{{ if $ja }}参考資料と関連ページ{{ else }}Further reading{{ end }}</h2>
 <div class="lesson-body">

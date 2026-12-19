@@ -1,6 +1,5 @@
 {{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}{{ $root := cond $ja "/" "/en/" }}
 {{ $s := site.Data.stats }}{{ $t := $s.totals }}{{ $d := site.Data.researchmap }}
-{{ $e := site.Data.explore }}
 {{ $pages := slice
   (slice "metrics" "研究実績" "Research Metrics" "M3 20h18M5 16v-4h3v4m3 0V8h3v8m3 0V4h3v12")
   (slice "network" "共同研究の輪" "Global Network" "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2q-9 10 0 20 9-10 0-20")
@@ -53,12 +52,6 @@
 {{ partial "partners.html" $ }}
 <script defer src="/portal/partners.js?v=1"></script>
 {{ else if eq $i 2 }}
-<section class="stats">
-<h2>{{ if $ja }}増加したキーワードは？{{ else }}Which topics gained ground?{{ end }}</h2>
-<p class="explain">{{ if $ja }}直近の12か月（{{ $e.current }}）とその前の12か月（{{ $e.past }}）を比較し、題名に登場した件数の増加順に並べています。今月と開始月が不明な業績は除きます。{{ else }}Title mentions in {{ $e.current }} compared with {{ $e.past }}, ordered by change. Excludes the current month and records without a start month.{{ end }}</p>
-<table class="rise"><thead><tr><th>{{ if $ja }}テーマ{{ else }}Topic{{ end }}</th><th>{{ if $ja }}前期{{ else }}Prior{{ end }}</th><th>{{ if $ja }}直近{{ else }}Latest{{ end }}</th><th>{{ if $ja }}増減{{ else }}Change{{ end }}</th></tr></thead>
-<tbody>{{ range $e.trends }}<tr><td>{{ index . $lang }}</td><td>{{ .past }}</td><td>{{ .current }}</td><td {{ if gt .delta 0 }}class="up"{{ end }}>{{ if gt .delta 0 }}+{{ end }}{{ .delta }}</td></tr>{{ end }}</tbody></table>
-</section>
 <section class="stats" id="topics">
 <h2>{{ if $ja }}研究キーワードの出現件数{{ else }}Keywords in research titles{{ end }}</h2>
 <p class="explain">{{ if $ja }}論文・MISC・講演・研究課題の計{{ $s.works }}件について、日英の題名に各語や略称が含まれる件数です。同じ業績で同じ語は1回だけ数えます。題名に出ていない研究も<a href="/research/">研究紹介</a>に掲載しています。{{ else }}Each of {{ $s.works }} papers, miscellaneous works, presentations and projects counts once per term if either title includes that term or an abbreviation. See <a href="/en/research/">research themes</a> for topics beyond titles.{{ end }}</p>

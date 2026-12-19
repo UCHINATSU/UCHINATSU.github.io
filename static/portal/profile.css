@@ -264,7 +264,7 @@ footer>span:first-child{width:100%}
 .country-list{display:flex;gap:6px;flex-wrap:wrap}
 .country-list a{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border:1px solid #c3d5e1;border-radius:3px;font-size:13px;line-height:20px;color:#1f537d;min-height:36px}
 .country-list a:hover{background:#eaf4fe;text-decoration:none}
-.country-list [aria-current]{border-color:#23669e;background:#23669e;color:#fff}
+.country-list a[aria-current],.country-list a[aria-current]:hover{border-color:#23669e;background:#23669e;color:#fff}
 .country-list b{font-variant-numeric:tabular-nums}
 .country-results article{margin:13px 0 0;border:1px solid #d2dee8}
 .country-results article h3{background:#f1f6fa;padding:9px 12px;margin:0;border-bottom:1px solid #d2dee8}

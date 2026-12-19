@@ -3,7 +3,6 @@ import json
 import re
 from datetime import date, datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
-from bs4 import BeautifulSoup
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
@@ -33,6 +32,7 @@ def photo(node):
 
 
 def news(html):
+    from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, 'html.parser')
     items = {}
     for li in soup.select('.wp-block-latest-posts__list > li'):

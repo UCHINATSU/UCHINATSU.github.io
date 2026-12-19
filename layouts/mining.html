@@ -77,19 +77,9 @@
 </div>
 <nav class="chapter-links" aria-label="{{ if $ja }}第{{ $num }}章の前後{{ else }}Chapter {{ $num }} navigation{{ end }}">
 {{ if gt $i 0 }}{{ $prev := index $book.chapters (sub $i 1) }}<a href="#{{ $prev.id }}">← {{ if $ja }}第{{ $i }}章{{ else }}Ch. {{ $i }}{{ end }}　{{ index (index $prev $lang) 0 }}</a>{{ else }}<a href="#contents">↑ {{ if $ja }}目次{{ else }}Contents{{ end }}</a>{{ end }}
-{{ if lt $num (len $book.chapters) }}{{ $next := index $book.chapters $num }}<a href="#{{ $next.id }}">{{ if $ja }}第{{ add 1 $num }}章{{ else }}Ch. {{ add 1 $num }}{{ end }}　{{ index (index $next $lang) 0 }} →</a>{{ else }}<a href="#worked">{{ if $ja }}総合演習{{ else }}Final exercise{{ end }} →</a>{{ end }}
+{{ if lt $num (len $book.chapters) }}{{ $next := index $book.chapters $num }}<a href="#{{ $next.id }}">{{ if $ja }}第{{ add 1 $num }}章{{ else }}Ch. {{ add 1 $num }}{{ end }}　{{ index (index $next $lang) 0 }} →</a>{{ else }}<a href="{{ $root }}textbook/">{{ if $ja }}教科書の一覧{{ else }}All books{{ end }} →</a>{{ end }}
 </nav></section>
 {{ end }}
-<section id="worked"><h2>{{ if $ja }}総合演習　銅1 tを回収するには{{ else }}Final exercise · Recovering one tonne of copper{{ end }}</h2>
-<div class="lesson-body">
-<p>{{ if $ja }}銅品位0.5％の鉱石を露天掘りで採掘します。選鉱での銅回収率は90％、剝土比は質量で3：1とします。精鉱中に銅を1 t回収するために動かす鉱石とズリの合計を求めましょう。製錬・精製での損失はここでは考えません。{{ else }}An open pit mines ore grading 0.5% copper. Recovery is 90% and the stripping ratio is 3 to 1 by mass. How much rock must be moved to recover one tonne of copper in concentrate? Ignore subsequent smelting and refining losses.{{ end }}</p>
-<ol class="math">
-<li>{{ if $ja }}鉱石1 tから回収できる銅{{ else }}Copper recovered per tonne of ore{{ end }}<span>1,000 kg × 0.005 × 0.90 ＝ 4.5 kg</span></li>
-<li>{{ if $ja }}銅1 tに必要な鉱石{{ else }}Ore needed for 1 t of copper{{ end }}<span>1,000 kg ÷ 4.5 kg/t ≈ 222.2 t</span></li>
-<li>{{ if $ja }}鉱石とズリの合計{{ else }}Ore and waste combined{{ end }}<span>222.2 t × (1 + 3) ≈ 889 t</span></li>
-</ol>
-<p>{{ if $ja }}約889 tのうち、およそ4分の3はズリです。同じ銅品位でも、鉱床の深さや形で剝土比が変わると、運ぶ岩石の量も変わります。{{ else }}About three quarters of the 889 t is waste rock. Even at the same grade, the shape and depth of the deposit can change the stripping ratio and the mass that must be moved.{{ end }}</p>
-</div></section>
 <section id="reading">
 <h2>{{ if $ja }}参考資料と関連ページ{{ else }}Further reading{{ end }}</h2>
 <div class="lesson-body">

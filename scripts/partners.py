@@ -69,6 +69,8 @@ def aggregate(papers, cache):
     foreign, active, people, abroad = set(), set(), set(), set()
     cites, open_count, first, largest = [], 0, 0, 0
     used = set()
+    papers_per_person = Counter()
+    by_year = defaultdict(set)
     for paper in papers:
         key = doi(paper.get('doi'))
         if key not in records or key in used:
@@ -86,15 +88,28 @@ def aggregate(papers, cache):
         first += int(row['first'])
         largest = max(largest, row['team'])
         people.update(row['people'])
+        papers_per_person.update(set(row['people']))
+        if paper.get('year'):
+            by_year[paper['year']].update(row['people'])
         abroad.update(row['abroad'])
         cites.append(dict(sid=sid,cited=row['cited']))
     n = len(used)
+    previous, timeline = set(), []
+    for year, ids in sorted(by_year.items()):
+        timeline.append(dict(year=year, new=len(ids - previous), returning=len(ids & previous)))
+        previous.update(ids)
+    recurring = sum(count >= 2 for count in papers_per_person.values())
+    collaboration = dict(repeat=recurring,
+                         share=round(100 * recurring / max(len(people),1), 1),
+                         frequent=sum(count >= 5 for count in papers_per_person.values()),
+                         maximum=max(papers_per_person.values(), default=0),
+                         timeline=timeline)
     countries = []
     for cc, ids in sorted(country.items(),key=lambda kv:(-len(kv[1]),kv[0])):
         loc = LOCATIONS.get(cc,dict(ja=cc,en=cc))
         countries.append(dict(code=cc,location=loc,ids=sorted(ids),count=len(ids),
                               institutes=[dict(name=name,count=count) for name,count in inst[cc].most_common()]))
-    return dict(date=cache.get('date',''),n=n,total=len(papers),international=len(foreign),
+    return dict(date=cache.get('date',''),n=n,total=len(papers),collaboration=collaboration,international=len(foreign),
                 percentage=round(len(foreign)*100/max(n,1),1),countries=countries,
                 institutes=len(active),people=len(people),abroad=len(abroad),largest=largest,
                 first=first,oa=open_count,top=sorted(cites,key=lambda item:-item['cited'])[:3])

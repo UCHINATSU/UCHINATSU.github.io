@@ -11,7 +11,7 @@
 <meta name="description" content="{{ index $p.bio $lang | truncate 150 }}">
 {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
 <link rel="icon" href="/portal/mark.svg">
-<link rel="stylesheet" href="/portal/profile.css?v=9">
+<link rel="stylesheet" href="/portal/profile.css?v=10">
 <script defer src="/portal/profile.js?v=6"></script>
 {{ if .Params.research_page }}<link rel="preload" as="image" href="/portal/fieldwork.webp"><link rel="stylesheet" href="/portal/research.css?v=1"><script defer src="/portal/research.js?v=1"></script>{{ end }}
 </head>

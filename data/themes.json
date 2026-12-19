@@ -3,14 +3,14 @@
   "key": "satellite",
   "ja": {
    "title": "スマートマイニング",
-   "body": "鉱山で起きる変化を、現場の判断にどう結びつけるかを研究しています。例えば、鉱石を処理した後の細かな粒子をためる尾鉱ダムでは、衛星レーダーで地表の動きを調べます。変化の大きい場所を絞り込み、次にどこを、どの頻度で観測するかを決める手法を開発しています。",
-   "question": "尾鉱ダムのどこを、いつ観測するか",
+   "body": "スマートマイニングとは、探査から採掘、運搬、選鉱、閉山後の環境管理まで、鉱山の各工程で集めたデータをつなぎ、安全性と生産性を高めながら環境への負荷を減らす取り組みです。例えば、岩石の画像から鉱石の品位を推定し、重機の位置や稼働状況と組み合わせると、どこを掘り、どの鉱石をどこへ運ぶかを判断できます。こうした判断をセンサーやAIで支え、小規模な鉱山でも低コストで導入できる自律型の鉱山開発技術を研究しています。",
+   "question": "鉱山のデータを、掘り方や運び方にどう生かすか",
    "alt": "青緑色の水面と尾鉱ダムの堤体を上空から見た様子"
   },
   "en": {
    "title": "Smart mining",
-   "body": "I study how observations can guide decisions at mines. At dams that store fine particles left over from ore processing, satellite radar reveals subtle ground movement. We use those measurements to identify where to look next and how often to return.",
-   "question": "Where and when should we monitor a tailings dam?",
+   "body": "Smart mining connects data from exploration, extraction, haulage and mineral processing through to environmental monitoring after closure. The aim is to make mining safer and more productive while reducing its environmental impact. For example, combining ore grades estimated from rock images with equipment locations and operating data can help crews decide where to dig and where to send each load. I study how sensors and AI can support these decisions and make autonomous operations affordable for small mines.",
+   "question": "How can mine data guide excavation and haulage?",
    "alt": "Aerial view of a tailings dam and its turquoise pond"
   },
   "refs": [
@@ -21,16 +21,16 @@
     "Smart Mining+"
    ],
    [
-    "papers",
-    "51837007",
-    "衛星レーダーによる尾鉱施設の観測",
-    "Satellite radar monitoring of tailings facilities"
+    "projects",
+    "55685457",
+    "インドとの小規模鉱山の自律化研究",
+    "Low-cost autonomous mining with India"
    ],
    [
     "projects",
-    "52285204",
-    "観測場所と頻度を決める研究",
-    "Adaptive observation planning"
+    "53752586",
+    "アンデス諸国との技術開発",
+    "Joint development with Andean countries"
    ]
   ]
  },

@@ -23,10 +23,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Refresh on schedule, on manual runs and during the first deployment.
+      # Refresh on schedule, on manual runs, on the first deployment, or when explicitly requested.
       - name: Sync from researchmap
         id: sync
-        if: github.event_name != 'push' || hashFiles('data/lastsync.json') == ''
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[sync-researchmap]') || hashFiles('data/lastsync.json') == ''
         continue-on-error: true
         run: python3 scripts/fetch_researchmap.py
 
@@ -61,6 +61,9 @@ jobs:
                   assert f'href=/{lang}news/' in page, (lang, section, 'missing news navigation')
               research = Path('public',lang,'research/index.html').read_text()
               assert 'id=trace' in research and 'fieldwork.webp' in research
+              stats = Path('public',lang,'stats/index.html').read_text()
+              assert 'class=breakdown' not in stats and 'LOTUSは移行前後' not in stats
+              assert 'id=funding' in stats and 'id=connections' in stats
           assert Path('public/portal/fieldwork.webp').stat().st_size > 0
           PYTHON
 

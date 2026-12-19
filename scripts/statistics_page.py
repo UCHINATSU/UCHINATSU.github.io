@@ -2,7 +2,8 @@
 import json
 import re
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
+from itertools import combinations
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
@@ -26,15 +27,26 @@ def stats(data):
              for row in data[category]]
     recent = {}
     keys = dict(zip(('スマートマイニング','エクストリームマイニング','ハイパースペクトル','ミューオン','デジタルツイン','大規模言語モデル','ブロックチェーン'), ('satellite','ocean','spectra','muon','twin','llm','trace')))
+    keywords = defaultdict(list)
     words = []
     for ja, en, pattern in WORDS:
         matches = [row for _, row in works if re.search(pattern, unicodedata.normalize(
             'NFKC', ' '.join(row['title'].values())), re.I)]
+        for row in matches:
+            keywords[row['id']].append((ja, en))
         words.append(dict(ja=ja, en=en, count=len(matches)))
         if ja in keys:
             rows = [dict(category=k, sid=item['id'].split('/')[-1], date=item['start'] or '')
                     for k,item in works if k in ('papers','presentations') and item in matches]
             recent[keys[ja]] = sorted(rows, key=lambda row:row['date'], reverse=True)[:6]
+    groups = defaultdict(list)
+    for category, row in works:
+        for pair in combinations(keywords[row['id']], 2):
+            groups[pair].append(dict(category=category, sid=row['id'].split('/')[-1],
+                                     date=row.get('start') or ''))
+    pairs = [dict(ja=a[0]+' × '+b[0], en=a[1]+' × '+b[1], count=len(items),
+                  items=sorted(items, key=lambda x:x['date'], reverse=True))
+             for (a,b),items in sorted(groups.items(), key=lambda g:-len(g[1]))]
     totals = Counter(pi=0, co=0, other=0, available=0, omitted=0, original=0)
     projects = {item['id'].split('/')[-1]:item for item in data['projects']}
     funding = Counter()
@@ -58,7 +70,7 @@ def stats(data):
     years = sorted({i['year'] for k,i in works if k in ('papers','presentations') and i.get('year')})
     annual = [dict(year=y, papers=sum(i.get('year') == y for i in data['papers']),
                    talks=sum(i.get('year') == y for i in data['presentations'])) for y in years]
-    return dict(recent=recent, words=sorted(words,key=lambda i:-i['count']), totals=dict(totals),
+    return dict(recent=recent, pairs=pairs, words=sorted(words,key=lambda i:-i['count']), totals=dict(totals),
                 funding=[dict(year=y,count=funding[y]) for y in sorted(funding)],
                 annual=annual, works=len(works),
                 peer=sum(bool(p.get('peer_reviewed')) for p in data['papers']))

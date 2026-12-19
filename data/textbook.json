@@ -58,17 +58,7 @@
             "Spectra and the shape of the data",
             "Every pixel holds a spectrum",
             "Materials reflect different fractions of light at different wavelengths. Reflectance as a function of wavelength is called a reflectance spectrum. A hyperspectral image records tens to hundreds of narrow, contiguous bands, giving a three-dimensional data cube: two spatial axes and wavelength. Because each pixel has its own spectrum, the result can be shown as a map of what is where."
-          ],
-          "q": {
-            "ja": [
-              "縦500画素、横500画素、200バンドのデータキューブには、値がいくつ入っていますか。",
-              "500 × 500 × 200 ＝ 5,000万個です。同じ画素数のカラー画像（3バンド）の約67倍で、保存や計算に工夫が必要になります。"
-            ],
-            "en": [
-              "How many values are in a data cube of 500 by 500 pixels and 200 bands?",
-              "500 × 500 × 200 = 50 million. That is about 67 times a colour image of the same size (3 bands), so storage and computation need care."
-            ]
-          }
+          ]
         },
         {
           "id": "minerals",
@@ -81,17 +71,7 @@
             "How minerals are identified",
             "Absorption positions are the clue",
             "Minerals absorb light at particular wavelengths, leaving dips called absorption features in the spectrum. Iron-bearing minerals show features in the visible to near infrared (about 400 to 1,000 nm). In the short-wave infrared (about 1,000 to 2,500 nm), clays and micas absorb near 2,200 nm and carbonates near 2,300 to 2,350 nm. The position, depth and shape of these features are compared with reference spectra to infer the mineral."
-          ],
-          "q": {
-            "ja": [
-              "ある鉱物は2,200 nm付近に吸収を持ちます。可視〜近赤外（400〜1,000 nm）だけを測るカメラで、この特徴を捉えられますか。",
-              "捉えられません。測定範囲の外だからです。調べたい鉱物の吸収がどの波長にあるかによって、使うカメラの波長域を選びます。"
-            ],
-            "en": [
-              "A mineral absorbs near 2,200 nm. Can a camera covering only 400 to 1,000 nm detect this feature?",
-              "No, it lies outside the measured range. The wavelength range of the camera is chosen according to where the target minerals absorb."
-            ]
-          }
+          ]
         },
         {
           "id": "calibration",
@@ -104,17 +84,7 @@
             "Measurement and calibration",
             "Converting camera values to reflectance",
             "Recorded values depend on the illumination and the sensor as well as the sample. To correct for this, we image a white reference panel that reflects almost all light and a dark frame with the light blocked, then compute reflectance = (sample − dark) ÷ (white − dark). Outdoors, sun angle, clouds and atmospheric water vapour also matter. Without consistent calibration, data from different days or cameras cannot be compared."
-          ],
-          "q": {
-            "ja": [
-              "ある波長で、試料の値が2,100、ダークが100、白色板が4,100でした。反射率はいくらですか。",
-              "（2,100 − 100）÷（4,100 − 100）＝ 0.5、つまり50％です。"
-            ],
-            "en": [
-              "At one wavelength the sample reads 2,100, the dark frame 100 and the white panel 4,100. What is the reflectance?",
-              "(2,100 − 100) ÷ (4,100 − 100) = 0.5, or 50%."
-            ]
-          }
+          ]
         },
         {
           "id": "analysis",
@@ -127,17 +97,7 @@
             "Analysis",
             "From spectra to a mineral map",
             "A standard method is the spectral angle mapper (SAM), which treats each spectrum as a vector and compares its angle with reference spectra. The angle is largely insensitive to brightness. Because there are many bands, the information is often condensed with principal component analysis before classification by machine learning. A pixel frequently contains several minerals, in which case their proportions are estimated."
-          ],
-          "q": {
-            "ja": [
-              "同じ鉱物でも、日なたと日陰ではスペクトル全体の明るさが変わります。SAMがこの影響を受けにくいのはなぜですか。",
-              "全体が同じ割合で明るく、または暗くなっても、ベクトルの長さが変わるだけで向きは変わらないからです。SAMは向き（角度）だけを比べます。"
-            ],
-            "en": [
-              "The same mineral is brighter in sunlight than in shade. Why is SAM largely unaffected?",
-              "Scaling the whole spectrum by a constant changes the length of the vector, not its direction. SAM compares direction (angle) only."
-            ]
-          }
+          ]
         }
       ]
     },
@@ -170,17 +130,7 @@
             "What is a muon?",
             "Particles that rain down constantly and pass through rock",
             "When cosmic rays strike the atmosphere, they produce elementary particles called muons. A muon is a heavier relative of the electron, with about 200 times its mass. At ground level, roughly one muon per second passes through an area the size of your palm. Muons are highly penetrating, and energetic ones cross hundreds of metres to more than a kilometre of rock."
-          ],
-          "q": {
-            "ja": [
-              "ミューオンによる観測では、X線撮影と違って線源を用意する必要がありません。なぜですか。",
-              "宇宙線から生まれたミューオンが、自然に、絶えず降り注いでいるからです。観測する側は検出器を置くだけですみます。"
-            ],
-            "en": [
-              "Unlike X-ray imaging, muography needs no artificial source. Why?",
-              "Muons from cosmic rays arrive naturally and continuously. The observer only needs to install a detector."
-            ]
-          }
+          ]
         },
         {
           "id": "principle",
@@ -193,17 +143,7 @@
             "The imaging principle",
             "Fewer muons means more mass in the way",
             "Muons lose energy in matter, and some stop before getting through. The number that survives depends on density multiplied by path length, called opacity or density length. Comparing the count from a given direction with the open sky or with a calculation gives the average density along that direction. A dense ore body lowers the count and a cavity raises it."
-          ],
-          "q": {
-            "ja": [
-              "密度2.7 g/cm³の岩盤100 mは、水（密度1.0 g/cm³）に換算すると何mに相当しますか。",
-              "2.7 × 100 ＝ 270 mです。密度長は、水に換算した厚さ（m.w.e.）で表すことがよくあります。"
-            ],
-            "en": [
-              "How many metres of water (1.0 g/cm³) are equivalent to 100 m of rock with a density of 2.7 g/cm³?",
-              "2.7 × 100 = 270 m. Density length is often expressed in metres water equivalent (m.w.e.)."
-            ]
-          }
+          ]
         },
         {
           "id": "detector",
@@ -216,17 +156,7 @@
             "Detectors and surveys",
             "Where to put the detector and how long to wait",
             "Muons come from above, so the detector must sit lower than the target: at the foot of a mountain, or in a tunnel or borehole in a mine. Detectors include scintillators, gas detectors and nuclear emulsion films. Several layers record where each muon passed, giving its direction of arrival. Thicker rock lets fewer muons through, so a survey can take weeks to months."
-          ],
-          "q": {
-            "ja": [
-              "地表に置いた検出器で、その真下にある鉱体を調べられますか。",
-              "調べられません。ミューオンは上から下へ進むので、検出器は対象の下か、斜め下に置く必要があります。地下の対象には坑道やボーリング孔を使います。"
-            ],
-            "en": [
-              "Can a detector on the surface image an ore body directly beneath it?",
-              "No. Muons travel downward, so the detector must be below or diagonally below the target. Underground targets are surveyed from tunnels or boreholes."
-            ]
-          }
+          ]
         },
         {
           "id": "applications",
@@ -239,17 +169,7 @@
             "Applications and limits",
             "What it does well, and how it combines with other methods",
             "Muography has been used to study the interior of volcanoes, unknown spaces inside pyramids, cavities such as old mine workings, and ore bodies denser than their host rock. It measures average density along a path and cannot identify minerals. A single viewpoint does not fix the position in depth, so three-dimensional models need observations from several positions. Results are interpreted together with drilling, gravity surveys and other data."
-          ],
-          "q": {
-            "ja": [
-              "密度2.7 g/cm³の岩盤の中に、同じ大きさの「空洞」と「密度3.0 g/cm³の鉱体」があります。どちらが見つけやすいでしょうか。",
-              "空洞です。周囲との密度の差は、空洞では2.7 g/cm³、鉱体では0.3 g/cm³です。ミューオンの数の変化は、空洞のほうがずっと大きくなります。"
-            ],
-            "en": [
-              "Inside rock of 2.7 g/cm³ are a cavity and an ore body of 3.0 g/cm³, both the same size. Which is easier to detect?",
-              "The cavity. Its density contrast with the rock is 2.7 g/cm³, against 0.3 g/cm³ for the ore body, so it changes the muon count far more."
-            ]
-          }
+          ]
         }
       ]
     },
@@ -282,17 +202,7 @@
             "The mechanism",
             "Predicting the next word",
             "An LLM splits text into units called tokens and computes the probability of the next token from those before it. Trained on this task with very large amounts of text, it picks up grammar, knowledge and context-appropriate wording. The core technology is the Transformer, which uses an attention mechanism to learn which words in the text to focus on. An answer is generated each time, not looked up from memory."
-          ],
-          "q": {
-            "ja": [
-              "同じ質問をしても、LLMの答えの言い回しが毎回少し変わることがあります。なぜでしょうか。",
-              "次のトークンを確率に基づいて選んでいるからです。最も確率の高い候補だけでなく、ほかの候補が選ばれることもあります。"
-            ],
-            "en": [
-              "The same question can produce slightly different wording each time. Why?",
-              "The next token is chosen according to probabilities. Candidates other than the most likely one are sometimes selected."
-            ]
-          }
+          ]
         },
         {
           "id": "limits",
@@ -305,17 +215,7 @@
             "Strengths and weaknesses",
             "Fluent is not the same as correct",
             "LLMs are good at summarising, translating, organising text and drafting code. Asked about things they have not learned, or about precise figures, they may write false statements that sound convincing. This is called hallucination. Their training data also stop at a certain date. Natural-sounding text is no evidence that the content is right."
-          ],
-          "q": {
-            "ja": [
-              "LLMにある鉱山の昨年の生産量を尋ねたら、具体的な数値が返ってきました。そのまま報告書に書いてよいですか。",
-              "いけません。数値は生成されたもので、誤りや古い情報の可能性があります。統計や企業の公表資料など、元の資料で確かめます。"
-            ],
-            "en": [
-              "You ask an LLM for a mine's production last year and it returns a specific number. Can it go straight into a report?",
-              "No. The number was generated and may be wrong or out of date. Check it against the original source, such as official statistics or company disclosures."
-            ]
-          }
+          ]
         },
         {
           "id": "grounding",
@@ -328,17 +228,7 @@
             "Grounding in documents",
             "Answering from your own files",
             "Documents such as mine reports and safety regulations are not part of the model's training. Relevant passages are therefore retrieved from the documents and passed to the model together with the question. This is called retrieval-augmented generation (RAG). Asking for the supporting passage lets a person check the original. For calculations, having the model write and run a program is more reliable than asking it for the answer directly."
-          ],
-          "q": {
-            "ja": [
-              "RAGを使えば、答えの誤りはなくなるでしょうか。",
-              "なくなりません。検索で関係のない箇所を拾ったり、渡した文書を読み違えたりすることがあります。根拠の箇所を表示させ、人が確認できるようにしておきます。"
-            ],
-            "en": [
-              "Does RAG eliminate wrong answers?",
-              "No. Retrieval can return irrelevant passages, and the model can misread what it is given. Show the supporting passage so that a person can verify it."
-            ]
-          }
+          ]
         },
         {
           "id": "practice",
@@ -351,17 +241,7 @@
             "Using LLMs at work",
             "People remain responsible for decisions",
             "When input is sent to an external service, take care with unpublished exploration data and contract information. For decisions on safety or investment, treat LLM output as one input, with the decision made by a qualified, accountable person. Before deployment, measure accuracy on questions whose answers you already know. This shows which tasks can be delegated."
-          ],
-          "q": {
-            "ja": [
-              "LLMを業務に入れる前に、自分たちの質問集で正答率を測るのはなぜですか。",
-              "一般的な評判からは、自分たちの文書や用語でどの程度正しく答えるかが分からないからです。測っておけば、任せられる作業と、人が確認すべき作業を分けられます。"
-            ],
-            "en": [
-              "Why measure accuracy on your own question set before adopting an LLM?",
-              "General reputation does not tell you how well it handles your documents and terminology. Measuring lets you separate tasks that can be delegated from those a person must check."
-            ]
-          }
+          ]
         }
       ]
     },
@@ -394,17 +274,7 @@
             "The mechanism",
             "Everyone holds the same ledger",
             "A blockchain is a ledger in which records are grouped into blocks and linked in time order. Each block contains a value, called a hash, computed from the previous block. Several participants hold copies of the ledger, and new records are added only after agreement by a defined procedure. Records can be shared without relying on a single administrator."
-          ],
-          "q": {
-            "ja": [
-              "台帳の写しを多くの参加者が持つことには、どんな利点がありますか。",
-              "一人が自分の写しを書き換えても、ほかの写しと食い違うので発覚します。また、1か所の故障や不正で記録が失われにくくなります。"
-            ],
-            "en": [
-              "What is the advantage of many participants holding copies of the ledger?",
-              "If one participant alters their copy, it no longer matches the others and the change is exposed. Records are also less likely to be lost through a single failure or fraud."
-            ]
-          }
+          ]
         },
         {
           "id": "hash",
@@ -417,17 +287,7 @@
             "Hashes",
             "Why alterations show up",
             "A hash function computes a fixed-length value from any data. The same data always give the same value, and changing a single character gives a completely different one. Altering a past block changes its hash, which then no longer matches the value recorded in the next block. Documents such as assay certificates are commonly stored elsewhere, with only their hash recorded on the ledger."
-          ],
-          "q": {
-            "ja": [
-              "分析証明書のハッシュ値を台帳に記録しました。後で証明書の品位の数字を1か所だけ書き換えると、どうなりますか。",
-              "書き換えた証明書から計算したハッシュ値が、台帳の値と一致しなくなります。書き換えがあったことが分かります。"
-            ],
-            "en": [
-              "The hash of an assay certificate is on the ledger. What happens if one grade figure in the certificate is later changed?",
-              "The hash computed from the altered certificate no longer matches the ledger, revealing that it was changed."
-            ]
-          }
+          ]
         },
         {
           "id": "traceability",
@@ -440,17 +300,7 @@
             "Mineral traceability",
             "Recording every handover from mine to product",
             "For tin, tantalum, tungsten, gold, cobalt and other minerals, buyers are expected to source responsibly, avoiding links to conflict and child labour. At each handover (shipment from the mine, transport, receipt at the smelter) the record states who transferred how much and when. If the records connect, a product can be traced back to the mine. A difficulty particular to minerals is that material from several mines is mixed at the smelter."
-          ],
-          "q": {
-            "ja": [
-              "製錬所で、2つの鉱山の精鉱を混ぜて溶かしました。できた金属の1本1本が、どちらの鉱山のものかを特定できますか。",
-              "物としては特定できません。そのため、受け入れた量と出荷した量の収支を記録して管理する方法（マスバランス）などが使われます。"
-            ],
-            "en": [
-              "A smelter melts concentrates from two mines together. Can each bar of metal be assigned to one mine?",
-              "Not physically. Approaches such as mass balance are used instead, recording the quantities received and shipped."
-            ]
-          }
+          ]
         },
         {
           "id": "limits",
@@ -463,17 +313,7 @@
             "Limits",
             "A ledger does not guarantee that the first entry is true",
             "A blockchain protects data after they are recorded. If the origin or quantity entered at the start is false, it is preserved as false. The physical material must therefore be tied to the record. Seals, tags and on-site audits are used, and research is under way on verifying origin from the chemical composition and spectral characteristics of ore. Success depends on the design of the process, including who enters data and who verifies them, as much as on the technology."
-          ],
-          "q": {
-            "ja": [
-              "別の鉱山の鉱石に、認証済みの鉱山のタグを付けて出荷しました。ブロックチェーンはこの不正を防げますか。",
-              "台帳だけでは防げません。記録そのものは正しい手順で追加されるからです。現物の分析による産地の確認、生産量と出荷量の照合、監査を組み合わせます。"
-            ],
-            "en": [
-              "Ore from another mine is shipped with the tag of a certified mine. Can blockchain prevent this fraud?",
-              "Not by itself, because the record is added by the correct procedure. It must be combined with analysis of the material to check its origin, reconciliation of production and shipment volumes, and audits."
-            ]
-          }
+          ]
         }
       ],
       "links": [

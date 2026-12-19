@@ -11,7 +11,6 @@
 <nav class="sequence" aria-label="{{ if $ja }}資源開発の流れ{{ else }}Stages of mineral development{{ end }}">
 {{ range $i,$c := $book.chapters }}<a href="#{{ .id }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ index (index . $lang) 0 }}</a>{{ end }}
 </nav>
-<p class="book-note">{{ if $ja }}各章の最後に確認問題があります。解答を開く前に、自分の言葉で説明してみてください。{{ else }}Each chapter ends with a question. Try explaining your reasoning before revealing the answer.{{ end }}</p>
 </section>
 {{ range $i,$c := $book.chapters }}{{ $t := index $c $lang }}{{ $study := index $c.study $lang }}{{ $num := add 1 $i }}
 <section id="{{ .id }}" class="lesson">
@@ -75,11 +74,6 @@
 </tbody></table>
 {{ else if eq .id "closure" }}
 {{ end }}
-<div class="self-check">
-<h4>{{ if $ja }}第{{ $num }}章の確認問題{{ else }}Chapter {{ $num }} review{{ end }}</h4>
-<p>{{ index $study 2 }}</p>
-<details class="review"><summary>{{ if $ja }}解答・解説{{ else }}Answer and explanation{{ end }}</summary><p>{{ index $study 3 }}</p></details>
-</div>
 </div>
 <nav class="chapter-links" aria-label="{{ if $ja }}第{{ $num }}章の前後{{ else }}Chapter {{ $num }} navigation{{ end }}">
 {{ if gt $i 0 }}{{ $prev := index $book.chapters (sub $i 1) }}<a href="#{{ $prev.id }}">← {{ if $ja }}第{{ $i }}章{{ else }}Ch. {{ $i }}{{ end }}　{{ index (index $prev $lang) 0 }}</a>{{ else }}<a href="#contents">↑ {{ if $ja }}目次{{ else }}Contents{{ end }}</a>{{ end }}

@@ -5,7 +5,7 @@
 <h2>{{ .Title }}<small>{{ if $ja }}全{{ len $books }}冊{{ else }}{{ len $books }} books{{ end }}</small></h2>
 <div class="book-lead">
 <h3>{{ if $ja }}資源を探す、掘る、確かめるための基礎{{ else }}Foundations for finding, mining and verifying resources{{ end }}</h3>
-<p>{{ if $ja }}鉱山工学の基礎と、資源の現場で使う計測・情報技術を、科目ごとに1冊ずつ解説します。どの本も、身近な問いから始めて、章の最後の確認問題で理解を確かめる構成です。興味のある本から読んでください。{{ else }}One book per subject, covering the basics of mining engineering and the sensing and information technologies used in the field. Each book starts from a concrete question and ends every chapter with a review question. Start with whichever interests you.{{ end }}</p>
+<p>{{ if $ja }}鉱山工学の基礎と、資源の現場で使う計測・情報技術を、科目ごとに1冊ずつ解説します。どの本も、身近な問いから始めます。興味のある本から読んでください。{{ else }}One book per subject, covering the basics of mining engineering and the sensing and information technologies used in the field. Each book starts from a concrete question. Start with whichever interests you.{{ end }}</p>
 </div>
 <div class="books">
 {{ range $i, $book := $books }}{{ $b := index $book $lang }}{{ $chapters := cond (eq $book.id "mining") site.Data.mining.chapters $book.chapters }}

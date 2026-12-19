@@ -1,7 +1,6 @@
 {{ $ja := eq .Language.Lang "ja" }}{{ $root := cond $ja "/" "/en/" }}
+{{ partial "explore/impact.html" . }}
 <section class="stats">
-<div class="visits">{{ if $ja }}サイト全体の累計訪問回数{{ else }}Total site visits{{ end }} <strong data-visits>…</strong></div>
-<p class="explain">{{ if $ja }}同じタブでページを移動しても1回と数えます。再訪を含みます。{{ else }}Page changes within a tab session count as one visit. Repeat visits are included.{{ end }}</p>
 <h3>{{ if $ja }}よく選ばれた研究テーマ{{ else }}Most selected research themes{{ end }}</h3>
 <p class="explain">{{ if $ja }}2026年12月19日以降、<a href="/research/#themes">研究紹介の目次</a>で選ばれた回数を集計します。同じタブでの同じテーマの選択は1回までです。{{ else }}Counts from the <a href="/en/research/#themes">research menu</a> since 19 December 2026, once per theme per tab session.{{ end }}</p>
 <p id="rank-state" role="status">{{ if $ja }}集計を取得中…{{ else }}Checking counts…{{ end }}</p>

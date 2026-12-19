@@ -1,0 +1,110 @@
+{
+  "social": {
+    "x": {
+      "count": 140,
+      "profile": "https://x.com/NOkadamining",
+      "source": "https://www.sotwe.com/NOkadamining?lang=en",
+      "date": "2026-12",
+      "kind": "third_party"
+    },
+    "linkedin": {
+      "count": 268,
+      "profile": "https://www.linkedin.com/in/natsuo-okada-04247535a/",
+      "source": "https://jp.linkedin.com/in/natsuo-okada-04247535a/ja",
+      "date": "2026-09",
+      "kind": "search_cache"
+    }
+  },
+  "papers": {
+    "10.1007/s42797-025-00125-2": {
+      "publisher": {
+        "kind": "springer",
+        "source": "https://link.springer.com/article/10.1007/s42797-025-00125-2/metrics",
+        "date": "2026-12-20",
+        "accesses": "216",
+        "score": 0
+      }
+    },
+    "10.1007/s42452-025-06796-7": {
+      "publisher": {
+        "kind": "springer",
+        "source": "https://link.springer.com/article/10.1007/s42452-025-06796-7/metrics",
+        "date": "2026-12-20",
+        "accesses": "1,256",
+        "mendeley": 6
+      }
+    },
+    "10.1007/s10163-024-02080-9": {
+      "publisher": {
+        "kind": "springer",
+        "source": "https://link.springer.com/article/10.1007/s10163-024-02080-9/metrics",
+        "date": "2026-12-20",
+        "accesses": "615",
+        "score": 0
+      },
+      "repository": {
+        "source": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/96053/",
+        "date": "2026-09-06",
+        "views": 190,
+        "pdf": 121
+      }
+    },
+    "10.1007/s42452-024-05888-0": {
+      "publisher": {
+        "kind": "springer",
+        "source": "https://link.springer.com/article/10.1007/s42452-024-05888-0/metrics",
+        "date": "2026-12-20",
+        "accesses": "12k",
+        "mendeley": 111
+      }
+    },
+    "10.1080/17480930.2026.2632872": {
+      "publisher": {
+        "kind": "taylor",
+        "source": "https://www.tandfonline.com/action/showAxaArticles?journalCode=nsme20",
+        "date": "2026-12",
+        "views": 111,
+        "score": 0
+      }
+    },
+    "10.1080/17480930.2024.2410041": {
+      "publisher": {
+        "kind": "taylor",
+        "source": "https://www.tandfonline.com/doi/full/10.1080/17480930.2024.2410041",
+        "date": "2026-10",
+        "views": 280,
+        "score": 0
+      },
+      "repository": {
+        "source": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/96199/",
+        "date": "2026-09-29",
+        "views": 143,
+        "pdf": 228
+      }
+    },
+    "10.1080/17480930.2024.2360743": {
+      "publisher": {
+        "kind": "taylor",
+        "source": "https://www.tandfonline.com/toc/nsme20/38/10",
+        "date": "2026-11",
+        "views": 276,
+        "score": 0
+      },
+      "repository": {
+        "source": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/95379/",
+        "date": "2026-05-20",
+        "views": 81,
+        "pdf": 133
+      }
+    },
+    "10.1080/17480930.2022.2051135": {
+      "publisher": {
+        "kind": "taylor",
+        "source": "https://www.tandfonline.com/doi/full/10.1080/17480930.2022.2051135",
+        "date": "2026-12",
+        "views": 396,
+        "score": 0
+      }
+    }
+  }
+}

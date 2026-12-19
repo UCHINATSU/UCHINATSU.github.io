@@ -1,0 +1,48 @@
+{{ $ja := eq .Language.Lang "ja" }}
+{{ $lang := cond $ja "ja" "en" }}
+{{ $impact := site.Data.impact }}
+{{ $papers := where site.Data.researchmap.papers "doi" "ne" "" }}
+<section class="stats impact-reach" id="social-reach">
+<h2>{{ if $ja }}SNS・サイトへの反響{{ else }}Social media and website reach{{ end }}</h2>
+<div class="reach-grid">
+{{ range slice (slice "x" "X (@NOkadamining)") (slice "linkedin" "LinkedIn") }}
+{{ $social := index $impact.social (index . 0) }}
+<div class="reach-card"><a href="{{ $social.profile }}">{{ index . 1 }} ↗</a>
+<strong>{{ if isset $social "count" }}{{ lang.FormatNumberCustom 0 $social.count }}{{ else }}—{{ end }}</strong><small>{{ if $ja }}フォロワー{{ else }}Followers{{ end }}</small>
+<a class="reach-source" href="{{ $social.source }}">{{ if eq $social.kind "third_party" }}{{ if $ja }}外部集計の参考値{{ else }}Third-party snapshot{{ end }}{{ else }}{{ if $ja }}検索キャッシュ{{ else }}Search snapshot{{ end }}{{ end }} · {{ $social.date }}</a></div>
+{{ end }}
+<div class="reach-card"><span>{{ if $ja }}サイトへの累計訪問{{ else }}Total website visits{{ end }}</span><strong data-visits>…</strong><small>{{ if $ja }}訪問回数{{ else }}Visits{{ end }}</small><span class="reach-source">{{ if $ja }}リアルタイム集計{{ else }}Live counter{{ end }}</span></div>
+</div>
+<p class="explain">{{ if $ja }}SNSは公開時点の参考値で、リアルタイムではありません。訪問回数は同じタブでのページ移動を1回とし、再訪を含みます。{{ else }}Follower counts are public snapshots, not live counts. Website visits count once per tab session and include repeat visits.{{ end }}</p>
+</section>
+<section class="stats impact-papers" id="impact">
+<h2>{{ if $ja }}論文への社会的な反響{{ else }}Societal impact of publications{{ end }}</h2>
+<p class="explain">{{ if $ja }}DOIのある論文{{ len $papers }}件が対象。<a href="https://www.altmetric.com/">Altmetric</a>のスコアとニュース・SNS・政策文書などの言及内訳は公式バッジから確認できます。Mendeleyの読者数はスコアに含まれません。閲覧数、ダウンロード関連指標は計測元ごとに異なるため合算しません。— は未取得・非公開を示し、0件とは異なります。{{ else }}{{ len $papers }} publications with DOIs. Official <a href="https://www.altmetric.com/">Altmetric</a> badges show the attention score and available breakdown of mentions in news, social media, policy documents and more. Mendeley readership does not contribute to the score. Usage measures differ by provider and are not summed. — denotes unavailable data, not zero.{{ end }}</p>
+<div class="impact-list">
+{{ range $papers }}
+{{ $data := index $impact.papers (lower .doi) | default dict }}
+{{ $pub := $data.publisher | default dict }}
+{{ $res := $data.repository | default dict }}
+<article class="impact-paper">
+<div class="impact-paper-title"><a href="https://doi.org/{{ .doi }}">{{ index .title $lang | default .title.en }}</a><small>{{ .year }} · {{ index .venue $lang | default .venue.en }}</small></div>
+<div class="impact-paper-metrics">
+<div class="impact-alt"><span class="impact-label">Altmetric {{ if $ja }}スコア・言及{{ else }}score & mentions{{ end }}</span>
+<div class="altmetric-embed" data-doi="{{ .doi }}" data-badge-type="medium-donut" data-badge-details="right" data-badge-popover="right" data-condensed="true"></div>
+<span class="impact-alt-fallback">{{ if isset $pub "score" }}{{ $pub.score }} <small>({{ if $ja }}公開統計{{ else }}snapshot{{ end }})</small>{{ else }}—{{ end }}</span>
+</div>
+<div class="impact-value"><span class="impact-label">{{ if $ja }}閲覧数{{ else }}Article views{{ end }}</span><b>{{ if isset $pub "views" }}{{ lang.FormatNumberCustom 0 $pub.views }}{{ else if isset $res "views" }}{{ lang.FormatNumberCustom 0 $res.views }}{{ else }}—{{ end }}</b><small>{{ if isset $pub "views" }}Taylor &amp; Francis{{ else if isset $res "views" }}HUSCAP{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
+<div class="impact-value"><span class="impact-label">{{ if $ja }}PDF閲覧・ダウンロード{{ else }}PDF views/downloads{{ end }}</span><b>{{ if isset $res "pdf" }}{{ lang.FormatNumberCustom 0 $res.pdf }}{{ else }}—{{ end }}</b><small>{{ if isset $res "pdf" }}HUSCAP{{ else }}{{ if $ja }}未取得{{ else }}Unavailable{{ end }}{{ end }}</small></div>
+<div class="impact-value"><span class="impact-label">{{ if $ja }}Mendeley読者{{ else }}Mendeley readers{{ end }}</span><b>{{ if isset $pub "mendeley" }}{{ lang.FormatNumberCustom 0 $pub.mendeley }}{{ else }}—{{ end }}</b><small>{{ if isset $pub "mendeley" }}{{ if $ja }}公開統計{{ else }}Public metrics{{ end }}{{ else }}{{ if $ja }}バッジも参照{{ else }}See badge if available{{ end }}{{ end }}</small></div>
+</div>
+<div class="impact-sources">
+{{ with $pub.source }}<a href="{{ . }}">{{ if eq $pub.kind "springer" }}Springer Nature{{ else }}Taylor &amp; Francis{{ end }} ↗</a> <span>{{ $pub.date }}{{ if eq $pub.kind "taylor" }} · {{ if $ja }}検索時点の参考値{{ else }}Search snapshot{{ end }}{{ end }}</span>{{ with $pub.accesses }}<span class="impact-combined">{{ if $ja }}閲覧・DL合算（Accesses）{{ else }}Combined views/downloads (Accesses){{ end }}: <b>{{ . }}</b></span>{{ end }}{{ end }}
+{{ with $res.source }}<a href="{{ . }}">HUSCAP ↗</a> <span>{{ $res.date }}{{ if isset $pub "views" }} · {{ if $ja }}アイテム閲覧{{ else }}Item views{{ end }} {{ $res.views }}{{ end }}</span>{{ end }}
+{{ if not $data }}<span>{{ if $ja }}出版社・リポジトリの数値未取得{{ else }}Publisher/repository usage not yet available{{ end }}</span>{{ end }}
+</div>
+</article>
+{{ end }}
+</div>
+<p class="explain">{{ if $ja }}Springer NatureのAccessesは閲覧とダウンロードを合わせた概数です。HUSCAPのPDF閲覧・DLはファイル閲覧回数であり、ダウンロードのみの件数ではありません。公式バッジが表示されない論文はAltmetricの数値が未取得の場合があります。{{ else }}Springer Nature Accesses are approximate combined views and downloads. HUSCAP PDF views/downloads measure file access, not downloads alone. A missing official badge may indicate unavailable Altmetric data.{{ end }}</p>
+</section>
+<script defer src="/portal/impact.js?v=1"></script>
+<script defer src="https://embed.altmetric.com/assets/embed.js"></script>

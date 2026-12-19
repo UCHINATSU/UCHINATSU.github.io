@@ -110,6 +110,12 @@ def main():
         except Exception as error:
             print(f'[updates] {key}: retaining cached copy ({error})')
 
+    try:
+        from fetch_impact import refresh
+        refresh(DATA, fetch)
+    except Exception as error:
+        print(f'[impact] retaining cached copy ({error})')
+
 
 if __name__ == '__main__':
     main()

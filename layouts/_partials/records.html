@@ -22,6 +22,7 @@
 {{ else }}
 {{ with index .authors $lang }}<div class="authors">{{ . }}</div>{{ end }}
 <div class="detail">{{ index .venue $lang }} {{ with .volume }}{{ . }}{{ end }}{{ with .number }}({{ . }}){{ end }} {{ with .page_start }}{{ . }}{{ end }}{{ if and .page_end (ne .page_start .page_end) }}–{{ .page_end }}{{ end }}
+{{ if eq $key "academic" }}{{ with index .role $lang }}<span class="role">{{ . }}</span>{{ end }}{{ end }}
 {{ if eq $key "projects" }}{{ with index .desc $lang }}{{ . }}{{ end }}
 {{ with index .role $lang }}<span class="role">{{ . }}</span>{{ end }}
 {{ if not (isset . "total_cost") }}<span class="unknown">{{ if $ja }}配分額の記載なし{{ else }}Amount not listed{{ end }}</span>{{ end }}{{ end }}

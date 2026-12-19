@@ -190,6 +190,7 @@ SECTION_MAP = {
     "committee_memberships": "committees",
     "association_memberships": "memberships",
     "teaching_experience": "teaching",
+    "academic_contribution": "academic",
     "social_contribution": "social",
     "media_coverage": "media",
     "research_interests": "keywords",
@@ -208,12 +209,14 @@ TYPE_TITLE = {
     "committee_memberships": ["committee_name"],
     "association_memberships": ["academic_society_name", "association"],
     "teaching_experience": ["subject_name", "subject"],
+    "academic_contribution": ["academic_contribution_title", "title"],
     "social_contribution": ["social_contribution_title", "title", "event"],
     "media_coverage": ["media_coverage_title", "title"],
 }
 
 # 役割コード → 表示名
 ROLE_MAP = {
+    "supervision": ("監修", "Supervision"),
     "principal_investigator": ("研究代表者", "Principal investigator"),
     "co_investigator": ("研究分担者", "Co-investigator"),
     "collaborator": ("連携研究者", "Collaborator"),
@@ -246,6 +249,7 @@ TYPE_VENUE = {
     "committee_memberships": ["association", "organizer"],
     "association_memberships": [],
     "teaching_experience": ["institution_name", "institution"],
+    "academic_contribution": ["promoter", "organizer"],
     "social_contribution": ["promoter", "organizer"],
     "media_coverage": ["publisher", "program_title", "media_name"],
 }
@@ -335,8 +339,9 @@ def norm_item(rmtype, item, member):
     desc = ml(item.get("description") or item.get("job") or item.get("section") or item.get("department"))
     # 役割は公開元の登録値を使用
     role = {"ja": "", "en": ""}
-    if item.get("social_contribution_roles"):
-        labels = [role_label(r) for r in item["social_contribution_roles"]]
+    roles = item.get("academic_contribution_roles") or item.get("social_contribution_roles")
+    if roles:
+        labels = [role_label(r) for r in roles]
         role = {"ja": "、".join(x["ja"] for x in labels), "en": ", ".join(x["en"] for x in labels)}
 
     # 研究課題: 制度名・種目・課題番号・予算額を詳細行に

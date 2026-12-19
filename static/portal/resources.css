@@ -1,0 +1,65 @@
+.resources{color:#283c50;font-variant-numeric:tabular-nums;line-height:1.6}
+.inner .resources section{padding:0;border:1px solid #d5e1e9}
+.resources section h2{color:#fff;font-weight:500;background:linear-gradient(110deg,#18395e,#16566a);line-height:1.55;gap:11px;padding:12px 16px}
+.resources h2 span,.resources h2 a{font-size:14px;color:#a0ece2}
+.resources h2 a{margin-left:auto;padding:0 7px;font-size:18px}
+.resources #res-top h2{background:#f3f7f9;color:#163a61}
+.res-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#dce6ed;border-bottom:1px solid #dce6ed}
+.res-nav a{display:flex;align-items:center;gap:10px;background:#fff;padding:14px;color:#174b75}
+.res-nav a:hover{background:#eff8fa}
+.res-nav span{font-size:12px;font-weight:600;color:#11736c}
+.resources p{padding:14px 16px}
+.resources p a,.resources td a{text-decoration:underline;color:#1d6193}
+.resources .src{font-size:12.5px;color:#4b6274;line-height:1.7}
+.resources summary{background:#fff;line-height:1.5;min-height:48px}
+.resources summary:hover,.resources details[open] summary{background:#f4fafa}
+.res-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 15px;align-items:start}
+.res-prices details{border:1px solid #d4e2e6;border-radius:5px;overflow:hidden}
+.res-prices summary{display:grid;grid-template-columns:auto 1fr auto 10px;gap:7px;color:#244360;padding:12px;line-height:1.4}
+.res-prices summary:after{grid-column:4;grid-row:1}
+.res-prices .metal{padding:3px 4px;min-width:28px;background:#ddefef;font-size:13px;text-align:center;border-radius:3px;color:#0c6962;font-weight:600}
+.res-prices .change{font-size:12px;color:#91442e}
+.res-prices .rise-m{color:#11665f}
+.res-prices .quote,.res-prices svg{grid-column:1/-1}
+.res-prices .quote{font-size:21px;font-weight:500;color:#11385d}
+.quote small{font-weight:400;font-size:12px;color:#546f82}
+.res-prices svg{width:100%;overflow:visible}
+.res-prices details div{display:flex;justify-content:space-between;border-top:1px solid #e6edf1;padding:5px 11px;font-size:12px}
+.scroller{width:100%;overflow:auto}
+.resources table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:right}
+.resources th,.resources td{padding:9px 12px;border-bottom:1px solid #e1e8ee;font-weight:400}
+.resources th:first-child{text-align:left;color:#17496d}
+.resources thead th{font-size:13px;color:#465c72;background:#eaf1f5}
+.resources tbody tr:nth-child(even){background:#f7fafc}
+.resources tbody tr:hover{background:#edf7f5}
+.resources td.ratio{color:#066759;font-weight:600}
+.trade{border-top:1px solid #e0e7eb}
+.trade summary{gap:6px;color:#1e4569}
+.trade summary span{margin-left:auto;font-weight:400;color:#0d6963}
+.trade summary:after{margin-left:10px;flex:none}
+.trade p{font-size:13px;padding:10px 16px}
+.trade div{display:grid;grid-template-columns:30% 1fr 60px;gap:10px;align-items:center;padding:4px 16px;font-size:13px}
+.trade div:last-child{padding-bottom:15px}
+.trade b{text-align:right;font-weight:500}
+.trade meter{border:0;appearance:none;width:100%;height:11px;background:#eef2f6}
+.trade meter::-webkit-meter-bar{background:#eef2f6;border:0;border-radius:0}
+.trade meter::-webkit-meter-optimum-value{background:#217d80}
+.trade meter::-moz-meter-bar{background:#217d80}
+.elements{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0 16px}
+.elements div{line-height:1.4;padding:10px 4px;text-align:center;border-radius:4px;border:1px solid #cddfe9;font-size:12px;background:#f4f9fc}
+.elements strong{display:block;color:#0b6d6b;font-size:18px;margin-bottom:4px}
+@media(max-width:1020px){.res-prices{grid-template-columns:repeat(2,minmax(0,1fr))}.elements{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:580px){
+.res-nav{grid-template-columns:1fr 1fr}.res-nav a{font-size:13px;padding:10px;gap:5px}
+.res-prices{padding:0 10px;gap:7px;grid-template-columns:1fr}
+.res-prices summary{grid-template-columns:auto 1fr auto 14px;gap:4px 8px;padding:9px 12px}
+.res-prices svg{grid-column:3/5;width:91px;grid-row:2}
+.res-prices .quote{grid-column:1/3;font-size:16px}
+.elements{grid-template-columns:repeat(3,1fr);padding:0 9px}
+.resources table{font-size:12px}
+.resources th,.resources td{padding:8px}
+.resources tr th:first-child{position:sticky;left:0;background:#edf4f8;box-shadow:1px 0 #dae4eb}
+.trade summary{display:grid;grid-template-columns:1fr auto;padding:10px 12px}
+.trade summary span{grid-row:2;margin:0;font-size:13px}
+.trade summary:after{grid-column:2;grid-row:1/3}
+}

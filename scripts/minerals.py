@@ -89,8 +89,9 @@ def supply(name):
             line=next(x.strip() for x in raw.splitlines() if re.search(r'World total *\(rounded\)',x,re.I))
             if name=='lithium':
                 # Superscript 8 sits on a line above the totals in MCS 2026.
-                chunk=raw[raw.index(line):][:265]
-                numbers=re.findall(r'(?<!\d)\d{1,3}(?:,\d{3})+(?!\d)',chunk)
+                chunk=raw[raw.index(line):][:440].split('World Resources')[0]
+                print('[supply] Li row',' '.join(chunk.split())[:135])
+                numbers=re.findall(r'\d{1,5}(?:,\d{3})+',chunk)
                 if len(numbers)>=3: line=' '.join(numbers[:3])
             print('[supply]',name,edition,line)
             assert str(edition-1) in raw and 'reserves' in raw.lower()

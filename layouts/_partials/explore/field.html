@@ -1,0 +1,8 @@
+{{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}
+<section class="stats" id="fieldwork">
+<h2>{{ if $ja }}現地調査を行った国{{ else }}Fieldwork countries{{ end }} <span class="count">{{ len site.Data.fieldwork }}</span></h2>
+<svg viewBox="0 0 720 290" class="field-map" role="img" aria-label="{{ if $ja }}研究で訪れた国を示す世界地図{{ else }}Countries visited for fieldwork{{ end }}"><image href="/portal/world.svg" width="720" height="290"/>
+{{ range site.Data.fieldwork }}<path d="{{ .path }}" data-shape="{{ .code }}"><title>{{ index . $lang }}</title></path>{{ end }}</svg>
+<div class="countries">{{ range site.Data.fieldwork }}<button type="button" data-field="{{ .code }}" aria-pressed="false">{{ index . $lang }}</button>{{ end }}</div>
+<p class="explain">{{ if $ja }}本人が現地で研究調査を行った国を緑色で示しています。国名を選ぶと該当国がオレンジ色に変わります。{{ else }}Green indicates countries where I conducted fieldwork. Select a country to highlight it in orange.{{ end }}　<a href="https://www.naturalearthdata.com/">Natural Earth</a></p>
+</section>

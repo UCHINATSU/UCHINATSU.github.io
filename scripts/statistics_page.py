@@ -18,6 +18,8 @@ WORDS = [
     ('リモートセンシング','Remote sensing',r'リモートセンシング|remote sensing'),
     ('人工知能','Artificial intelligence',r'人工知能|artificial intelligence|\bai\b|AI[をにがとでの・]'),
     ('ブロックチェーン','Blockchain',r'ブロックチェーン|blockchain'),
+    ('海洋研究','Marine research',r'海洋|噴火湾|水産|ホタテ|海流|funka bay|marine|ocean|scallop|eelgrass'),
+    ('XR','Extended reality',r'\b(?:XR|AR|VR|MR)\b|virtual reality|augmented reality|metaverse|メタバース|仮想現実|拡張現実'),
     ('地下水','Groundwater',r'地下水|ground[ -]?water'),
 ]
 
@@ -26,7 +28,7 @@ def stats(data):
     works = [(category, row) for category in ('papers','misc','presentations','projects')
              for row in data[category]]
     recent = {}
-    keys = dict(zip(('スマートマイニング','エクストリームマイニング','ハイパースペクトル','ミューオン','デジタルツイン','大規模言語モデル','ブロックチェーン'), ('satellite','ocean','spectra','muon','twin','llm','trace')))
+    keys = dict(zip(('スマートマイニング','エクストリームマイニング','ハイパースペクトル','ミューオン','デジタルツイン','大規模言語モデル','ブロックチェーン','海洋研究','XR'), ('satellite','ocean','spectra','muon','twin','llm','trace','marine','xr')))
     keywords = defaultdict(list)
     words = []
     for ja, en, pattern in WORDS:

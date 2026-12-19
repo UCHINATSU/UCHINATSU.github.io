@@ -1,0 +1,14 @@
+{{ $ja := eq .Language.Lang "ja" }}{{ $m := site.Data.explore.media }}
+<section class="stats"><h2>{{ if $ja }}メディア掲載とプレスリリース{{ else }}Media appearances and press releases{{ end }}</h2>
+<div class="metrics">
+<a href="{{ if not $ja }}/en{{ end }}/media/">{{ if $ja }}掲載総数{{ else }}All coverage{{ end }}<b>{{ $m.total }}</b></a>
+<div>{{ if $ja }}掲載元{{ else }}Publishers{{ end }}<b>{{ $m.outlets }}</b></div>
+<div>{{ if $ja }}記事{{ else }}Articles{{ end }}<b>{{ $m.articles }}</b></div>
+<div>{{ if $ja }}プレスリリース{{ else }}Press releases{{ end }}<b>{{ $m.releases }}</b></div>
+</div>
+<p class="explain">{{ if $ja }}「メディア報道」に登録された掲載記録を集計しました。掲載元は登録名称ごとに数え、記事とプレスリリースは題名に種類が明記されたものを数えています。{{ else }}Counts use registered publisher names. Articles and press releases are counted when the record title specifies the type.{{ end }}</p>
+<h3>{{ if $ja }}年別の掲載件数{{ else }}Items by year{{ end }}</h3>
+{{ partial "bars.html" (dict "items" $m.annual "kind" "media" "lang" .Language.Lang) }}
+<h3>{{ if $ja }}最近のメディア発信{{ else }}Latest coverage{{ end }}</h3>
+<ul class="partner-papers">{{ range first 4 site.Data.researchmap.media }}{{ $r := . }}{{ with site.GetPage (printf "/records/media/%s" (partial "record-slug.html" .id)) }}<li><time>{{ $r.year }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}</ul>
+</section>

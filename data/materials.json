@@ -1,0 +1,16 @@
+{
+"metals":{
+"copper":["銅","Copper","Cu"],"aluminum":["アルミニウム","Aluminium","Al"],"lead":["鉛","Lead","Pb"],"zinc":["亜鉛","Zinc","Zn"],"tin":["スズ","Tin","Sn"],"nickel":["ニッケル","Nickel","Ni"],"gold":["金","Gold","Au"],"silver":["銀","Silver","Ag"],"platinum":["白金","Platinum","Pt"],"lithium":["リチウム","Lithium","Li"],"graphite":["黒鉛","Graphite","C"],"cobalt":["コバルト","Cobalt","Co"],"rare-earths":["レアアース","Rare earths","REE"]},
+"goods":{
+"260300":["銅鉱・精鉱","Copper ores and concentrates"],
+"260400":["ニッケル鉱・精鉱","Nickel ores and concentrates"],
+"260700":["鉛鉱・精鉱","Lead ores and concentrates"],
+"260800":["亜鉛鉱・精鉱","Zinc ores and concentrates"],
+"260600":["アルミニウム鉱・精鉱","Aluminium ores and concentrates"],
+"260111":["鉄鉱・精鉱（非凝結）","Iron ores, non-agglomerated"],
+"283691":["炭酸リチウム","Lithium carbonate"],
+"250410":["天然黒鉛（粉状・フレーク状）","Natural graphite powder or flakes"]},
+"countries":{"China":"中国","Madagascar":"マダガスカル","Sri Lanka":"スリランカ","Indonesia":"インドネシア","Brazil":"ブラジル","Australia":"オーストラリア","Canada":"カナダ","South Africa":"南アフリカ","Peru":"ペルー","Chile":"チリ","Papua New Guinea":"パプアニューギニア","United States":"米国","New Caledonia":"ニューカレドニア","Philippines":"フィリピン","Guyana":"ガイアナ","Spain":"スペイン","Turkey":"トルコ","Mexico":"メキシコ","Bolivia":"ボリビア","Argentina":"アルゼンチン","Germany":"ドイツ","Korea, Rep.":"韓国"},
+"critical":{
+"マンガン":["Mn","Manganese"],"ニッケル":["Ni","Nickel"],"クロム":["Cr","Chromium"],"タングステン":["W","Tungsten"],"モリブデン":["Mo","Molybdenum"],"コバルト":["Co","Cobalt"],"ニオブ":["Nb","Niobium"],"タンタル":["Ta","Tantalum"],"アンチモン":["Sb","Antimony"],"リチウム":["Li","Lithium"],"ボロン":["B","Boron"],"チタン":["Ti","Titanium"],"バナジウム":["V","Vanadium"],"ストロンチウム":["Sr","Strontium"],"希土類金属":["REE","Rare earths"],"白金族":["PGM","Platinum group"],"ベリリウム":["Be","Beryllium"],"ガリウム":["Ga","Gallium"],"ゲルマニウム":["Ge","Germanium"],"セレン":["Se","Selenium"],"ルビジウム":["Rb","Rubidium"],"ジルコニウム":["Zr","Zirconium"],"インジウム":["In","Indium"],"テルル":["Te","Tellurium"],"セシウム":["Cs","Caesium"],"バリウム":["Ba","Barium"],"ハフニウム":["Hf","Hafnium"],"レニウム":["Re","Rhenium"],"タリウム":["Tl","Thallium"],"ビスマス":["Bi","Bismuth"],"グラファイト":["C","Graphite"],"フッ素":["F","Fluorine"],"マグネシウム":["Mg","Magnesium"],"シリコン":["Si","Silicon"],"リン":["P","Phosphorus"],"ウラン":["U","Uranium"]
+}}

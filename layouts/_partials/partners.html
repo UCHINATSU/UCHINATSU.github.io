@@ -52,18 +52,6 @@
 </div>
 <p class="explain data-note">OpenAlex · {{ $p.date }}　{{ if $ja }}登録論文{{ $p.total }}件中、DOIと著者を照合できた{{ $p.n }}件を集計。出版時に海外機関の所属を記載した共著者がいる論文を国際共著とし、日本との兼任も含めます。複数国にまたがる論文は各国で1件、全体では1件です。地図の点は国の代表位置です。{{ else }}{{ $p.n }} of {{ $p.total }} papers matched by DOI and author. A paper counts once overall and once per country if a co-author listed a non-Japanese institution, including dual affiliations. Points represent countries.{{ end }} <a href="https://www.naturalearthdata.com/">Natural Earth</a></p>
 {{ end }}
-{{ $international := where $d.projects "international" true }}
-{{ with $international }}
-<h3>{{ if $ja }}国際共同研究として登録された課題{{ else }}Projects designated as international collaborations{{ end }}</h3>
-<ul class="collab-projects">
-{{ range . }}
-{{ $id := partial "record-slug.html" .id }}
-<li><span>{{ .start }}{{ with .end }} – {{ . }}{{ end }}</span>
-{{ if eq $id "55685457" }}<strong>{{ if $ja }}インド · インド工科大学カラグプル校{{ else }}India · Indian Institute of Technology Kharagpur{{ end }}</strong>{{ end }}
-{{ if eq $id "53752586" }}<strong>{{ if $ja }}チリ・エクアドル・ペルー{{ else }}Chile, Ecuador and Peru{{ end }}</strong>{{ end }}
-<a href="{{ $root }}records/projects/{{ $id }}/">{{ index .title $lang }}</a></li>
-{{ end }}</ul>
-{{ end }}
 </section>
 {{ if $p.n }}
 <section class="stats" id="authors">
@@ -84,17 +72,3 @@
 </ul>
 </section>
 {{ end }}
-{{ with site.Data.explore.stars }}
-<section class="stats">
-<h2>{{ if $ja }}共著者の星座{{ else }}Co-author constellation{{ end }}</h2>
-<div class="orbit">
-<svg viewBox="0 0 600 250" preserveAspectRatio="none" aria-hidden="true">
-<g fill="none" stroke="#9acada" stroke-opacity=".26" stroke-dasharray="3 6"><ellipse cx="300" cy="125" rx="192" ry="87"/><ellipse cx="300" cy="125" rx="253" ry="114"/></g>
-{{ range $i,$v := . }}{{ $xy := index (slice (slice 120 60) (slice 480 60) (slice 100 180) (slice 500 180) (slice 300 213)) $i }}
-<path d="M300 125L{{ index $xy 0 }} {{ index $xy 1 }}" stroke="#6ad8d3" stroke-width="{{ add 1 (div .count 5) }}" opacity=".7"/>
-{{ end }}</svg>
-<strong>{{ if $ja }}岡田 夏男{{ else }}Natsuo Okada{{ end }}</strong>
-{{ range . }}<a href="{{ $root }}coauthors/{{ .slug }}/">{{ index . $lang }}<b>{{ .count }}{{ if $ja }}本{{ else }} papers{{ end }}</b></a>{{ end }}
-</div>
-<p class="explain">{{ if $ja }}共著者一覧に掲載した方との共著論文数を線の太さで表しました。名前を選ぶと一緒に書いた論文が開きます。{{ else }}Thicker lines indicate more papers with the featured co-authors. Select a name to see the papers.{{ end }}</p>
-</section>{{ end }}

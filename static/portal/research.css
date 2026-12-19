@@ -50,3 +50,5 @@ button.photo:hover span{background:#163e68}
 .recent li{display:block}
 .gallery-controls{padding:9px 6px;gap:6px}
 }
+
+.shot8:before,.shot9:before{background-image:url(ocean-xr.webp);background-size:100% 200%}.shot9{--row:100%}

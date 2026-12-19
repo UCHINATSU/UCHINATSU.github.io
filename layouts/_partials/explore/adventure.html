@@ -3,7 +3,7 @@
 (slice 79 48 "宇宙" "Space" "構想" "Concept" "試料を繰り返し採れない天体で、反射光から資源を探せるか。" "Could reflected light reveal resources on worlds we can rarely sample?" "ocean" "" )
 (slice 265 109 "上空" "Air" "ゴビ砂漠" "Gobi Desert" "ドローンと衛星の画像を組み合わせて、リチウム鉱石を探します。" "Drone and satellite images guide the search for lithium ore." "ocean" "presentations/50940463")
 (slice 135 181 "地表" "Land" "鉱山" "Mine site" "手頃な機材で鉱山の操業を自律化するには、どの情報を測ればよいでしょうか。" "What measurements could make autonomous mining affordable?" "satellite" "projects/53752586")
-(slice 471 204 "海洋" "Sea" "噴火湾" "Funka Bay" "海流モデルと練習船うしお丸の観測記録から、湾内の環境を再現します。" "A digital model combines current simulations and data from the training ship Ushio-maru." "twin" "projects/52142181")
+(slice 471 204 "海洋" "Sea" "噴火湾" "Funka Bay" "海流モデルと練習船うしお丸の観測記録から、湾内の環境を再現します。" "A digital model combines current simulations and data from the training ship Ushio-maru." "marine" "projects/52142181")
 (slice 93 286 "岩盤" "Rock" "ミューオン" "Muons" "山を通り抜けた粒子の数から、内部の密度分布を調べます。" "Particles that pass through a mountain reveal differences in rock density." "muon" "")
 (slice 305 307 "坑道" "Tunnel" "石灰石鉱山" "Limestone mine" "坑道の三次元モデルと大規模言語モデルを結び、必要な観測記録を探します。" "A language model helps locate records in a 3D model of a mine." "llm" "presentations/54964235")
 (slice 521 336 "深海" "Seabed" "構想" "Concept" "水圧が高く光の届かない深海で、海底資源の分布をどう捉えるか。" "How could we map resources on a dark, high-pressure seabed?" "ocean" "") }}
@@ -48,9 +48,3 @@
 <p>{{ index $v (cond $ja 6 7) }}</p><a href="{{ $root }}research/#{{ index $v 8 }}">{{ if $ja }}研究紹介{{ else }}Research theme{{ end }} →</a>
 {{ with index $v 9 }}{{ with site.GetPage (print "/records/" .) }}<a href="{{ .RelPermalink }}">{{ if $ja }}関連業績{{ else }}Related work{{ end }} →</a>{{ end }}{{ end }}</article>{{ end }}
 </div></section>
-{{ with site.Data.stats.pairs }}
-<section class="stats"><h2>{{ if $ja }}研究の鉱脈図{{ else }}Research veins{{ end }}</h2>
-<p class="explain">{{ if $ja }}同じ題名に現れたキーワードをつないでいます。鉱石の数字は業績数です。鉱脈を選ぶと、対応する業績一覧が開きます。{{ else }}Each vein joins two terms in the same title. Select a vein to open the matching records.{{ end }}</p>
-<div class="veins">{{ range $i,$pair := . }}
-<a href="#pair-{{ .count }}-{{ $i }}"><span>{{ index (split (index . (cond $ja "ja" "en")) " × ") 0 }}</span><b style="--size:{{ add 24 (math.Min 15 (mul 1.5 .count)) }}px">{{ .count }}</b><span>{{ index (split (index . (cond $ja "ja" "en")) " × ") 1 }}</span></a>
-{{ end }}</div></section>{{ end }}

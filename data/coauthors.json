@@ -1,7 +1,32 @@
 [
- {"slug":"yoko-ohtomo","ja":"大友 陽子","en":"Yoko Ohtomo","pattern":"Yoko Ohtomo|Yoko Otomo|大友\\s*陽子"},
- {"slug":"youhei-kawamura","ja":"川村 洋平","en":"Youhei Kawamura","pattern":"Youhei Kawamura|川村\\s*洋平"},
- {"slug":"takahiko-arima","ja":"有馬 孝彦","en":"Takahiko Arima","pattern":"Takahiko Arima|有馬\\s*孝彦"},
- {"slug":"yewuhalashet-fissha","ja":"Yewuhalashet Fissha","en":"Yewuhalashet Fissha","pattern":"Yewuhalashet Fissha"},
- {"slug":"hajime-ikeda","ja":"池田 啓","en":"Hajime Ikeda","pattern":"Hajime Ikeda|池田\\s*啓"}
+ {
+  "slug": "youhei-kawamura",
+  "ja": "川村 洋平",
+  "en": "Youhei Kawamura",
+  "pattern": "Youhei Kawamura|川村\\s*洋平"
+ },
+ {
+  "slug": "yoko-ohtomo",
+  "ja": "大友 陽子",
+  "en": "Yoko Ohtomo",
+  "pattern": "Yoko Ohtomo|Yoko Otomo|大友\\s*陽子"
+ },
+ {
+  "slug": "takahiko-arima",
+  "ja": "有馬 孝彦",
+  "en": "Takahiko Arima",
+  "pattern": "Takahiko Arima|有馬\\s*孝彦"
+ },
+ {
+  "slug": "yewuhalashet-fissha",
+  "ja": "Yewuhalashet Fissha",
+  "en": "Yewuhalashet Fissha",
+  "pattern": "Yewuhalashet Fissha"
+ },
+ {
+  "slug": "hajime-ikeda",
+  "ja": "池田 啓",
+  "en": "Hajime Ikeda",
+  "pattern": "Hajime Ikeda|池田\\s*啓"
+ }
 ]

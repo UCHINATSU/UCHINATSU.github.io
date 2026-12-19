@@ -212,5 +212,69 @@
     "Collaboration with Ethiopia"
    ]
   ]
+ },
+ {
+  "key": "marine",
+  "ja": {
+   "title": "海洋研究",
+   "question": "噴火湾のホタテの幼生は、どこへ流れるのか",
+   "body": "北海道の噴火湾では、海流モデルと練習船「うしお丸」の観測データを組み合わせ、海の状態をコンピューター上に再現しています。ホタテの幼生がいつ、どの海域に運ばれるかを推定するほか、赤潮の予測や海中での漁具の動きの解析に取り組み、漁業者の判断に役立つ海洋デジタルツインを研究しています。",
+   "alt": "山々に囲まれた湾を航行する海洋観測船"
+  },
+  "en": {
+   "title": "Marine research",
+   "question": "Where do scallop larvae drift in Funka Bay?",
+   "body": "We combine ocean circulation models with observations from the training ship Ushio-maru to recreate conditions in Funka Bay, Hokkaido. This marine digital twin helps us study how currents carry scallop larvae, forecast red tides and analyse the movement of fishing gear to support decisions in coastal fisheries.",
+   "alt": "An oceanographic research vessel in a mountain-lined bay"
+  },
+  "refs": [
+   [
+    "projects",
+    "55050716",
+    "噴火湾デジタルツインの構築",
+    "A digital twin of Funka Bay"
+   ],
+   [
+    "presentations",
+    "55186028",
+    "赤潮・漁具・ホタテ幼生への応用",
+    "Applications in fisheries"
+   ],
+   [
+    "projects",
+    "52142181",
+    "海流モデルと船舶観測",
+    "Ocean models and ship observations"
+   ]
+  ]
+ },
+ {
+  "key": "xr",
+  "ja": {
+   "title": "XR（拡張現実・仮想現実など）",
+   "question": "離れた場所から、同じ地層を見て議論できるか",
+   "body": "地質図や柱状図だけでは、地層の傾きや坑道との位置関係を思い描きにくいことがあります。そこで、VR（仮想現実）を使って地質情報を立体的に見渡し、複数の人が異なる視点から同じ場所を確認できる仕組みを研究しています。仮想空間を共有する技術を、現地に集まりにくい実習や遠隔モニタリングに生かす方法も検討しています。",
+   "alt": "XRヘッドセットを使って三次元地質モデルを確認する研究者"
+  },
+  "en": {
+   "title": "Extended reality (XR)",
+   "question": "Can people in different places examine the same rock layers?",
+   "body": "The relationship between inclined strata and tunnels can be difficult to infer from maps and borehole logs. Our work on virtual reality (VR) explores how people in different locations can examine the same 3D geological model from different viewpoints. We also investigate shared virtual spaces for practical education and remote monitoring.",
+   "alt": "Exploring a 3D geological model with an XR headset"
+  },
+  "refs": [
+   [
+    "projects",
+    "41284706",
+    "VRによる双方向型地質情報基盤",
+    "An interactive VR geology platform"
+   ],
+   [
+    "presentations",
+    "50940428",
+    "メタバースを活用した教育と遠隔監視",
+    "Virtual learning and remote monitoring"
+   ]
+  ]
  }
 ]

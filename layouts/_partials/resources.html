@@ -1,0 +1,68 @@
+{{ $ja := eq .Language.Lang "ja" }}{{ $i := cond $ja 0 1 }}
+{{ $r := site.Data.minerals }}{{ $names := site.Data.materials }}{{ $p := $r.prices.world }}
+{{ $nav := slice (slice "prices" "金属価格" "Metal prices") (slice "reserves" "埋蔵量" "Reserves") (slice "production" "鉱種別生産" "Mine output") (slice "demand" "将来の需要" "Future demand") (slice "trade" "日本の輸入先" "Japan’s imports") (slice "critical" "日本の重要鉱物" "Critical minerals in Japan") }}
+<div class="resources">
+<section id="res-top">
+<h2>{{ .Title }}</h2>
+<nav class="res-nav" aria-label="{{ .Title }}">{{ range $j,$v := $nav }}<a href="#{{ index $v 0 }}"><span>{{ printf "%02d" (add $j 1) }}</span>{{ index $v (add $i 1) }}</a>{{ end }}</nav>
+<p>{{ if $ja }}世界の鉱物資源と日本の調達先を、公表資料から毎日確認しています。項目ごとに公表時期が異なり、更新できない場合は直前のデータを表示します。{{ else }}Public data are checked daily. Release schedules vary by source. The last valid data stay visible if a source is unavailable.{{ end }}</p>
+</section>
+{{ range $j,$v := $nav }}
+<section id="{{ index $v 0 }}">
+<h2><span>{{ printf "%02d" (add $j 1) }}</span>{{ index $v (add $i 1) }}<a href="#res-top" aria-label="{{ if $ja }}目次へ{{ else }}Contents{{ end }}">↑</a></h2>
+{{ if eq $j 0 }}
+<p>{{ $p.period }}　{{ if $ja }}月平均価格（米ドル）と前月比。折れ線は各金属の直近12か月の推移です。金属を選ぶと月別の価格が開きます。{{ else }}Monthly averages in USD with month-on-month changes. Each chart spans 12 months on its own scale. Select a metal for monthly values.{{ end }}</p>
+<div class="res-prices">
+{{ range $n := slice "Copper" "Aluminum" "Nickel" "Zinc" "Lead" "Tin" "Gold" "Silver" "Platinum" }}
+{{ $metal := index $names.metals (lower $n) }}{{ $a := index $p.series $n }}{{ $last := index $a 11 }}{{ $pct := mul 100 (sub (div (float $last) (index $a 10)) 1) }}
+{{ $unit := cond (in (slice "Gold" "Silver" "Platinum") $n) "troy oz" "t" }}
+{{ $min := index (sort $a) 0 }}{{ $max := index (sort $a) 11 }}
+<details><summary><span class="metal">{{ index $metal 2 }}</span><strong>{{ index $metal $i }}</strong>
+<span class="change {{ if ge $pct 0 }}rise-m{{ end }}">{{ printf "%+.1f" $pct }}%</span>
+<span class="quote">{{ lang.FormatNumberCustom 2 $last }} <small>USD/{{ $unit }}</small></span>
+<svg viewBox="0 0 220 49" aria-hidden="true"><path d="M0 44H220M0 24H220M0 4H220" stroke="#e2edf1" fill="none"/>
+<polyline points="{{ range $k,$v := $a }}{{ mul 20 $k }},{{ sub 44 (mul 40 (div (float (sub $v $min)) (math.Max 0.01 (sub $max $min)))) }} {{ end }}" stroke="#117871" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg>
+</summary>
+{{ range $k,$v := $a }}<div><time>{{ index $p.months $k }}</time><b>{{ lang.FormatNumberCustom 2 $v }}</b></div>{{ end }}
+</details>
+{{ end }}</div>
+<p class="src"><a href="{{ $p.url }}">World Bank · Pink Sheet (xlsx)</a>　{{ if $ja }}金・銀・白金はトロイオンス当たり、その他はトン当たり。最終取得{{ else }}Gold, silver and platinum per troy ounce, others per metric tonne. Retrieved{{ end }} {{ $p.checked }}</p>
+{{ else if or (eq $j 1) (eq $j 2) }}
+{{ $res := eq $j 1 }}
+<p>{{ if $res }}{{ if $ja }}世界の埋蔵量は公表時点の条件で経済的に採掘できると見積もられた量です。価格や技術、探鉱によって変わります。表中の「&gt;」は示した数量を超えることを表します。{{ else }}World reserves are estimated to be economically extractable under current conditions. A &gt; sign indicates a lower bound.{{ end }}
+{{ else }}{{ if $ja }}世界の鉱山生産量を前年と比較しています。各鉱種の数値を選ぶと、米国地質調査所の国別統計を確認できます。{{ else }}Estimated world mine output compared with the prior year. Select the output for country tables from USGS.{{ end }}{{ end }}</p>
+<div class="scroller"><table><thead><tr><th>{{ if $ja }}鉱種{{ else }}Mineral{{ end }}</th>
+{{ if $res }}<th>{{ if $ja }}資料年版{{ else }}Edition{{ end }}</th><th>{{ if $ja }}世界埋蔵量{{ else }}World reserves{{ end }} (t)</th>
+{{ else }}<th>{{ if $ja }}年{{ else }}Year{{ end }}</th><th>{{ if $ja }}前年{{ else }}Prior{{ end }} (t)</th><th>{{ if $ja }}推計{{ else }}Estimate{{ end }} (t)</th><th>{{ if $ja }}前年比{{ else }}Change{{ end }}</th>{{ end }}</tr></thead>
+<tbody>{{ range $k := slice "copper" "zinc" "lead" "nickel" "lithium" "cobalt" "graphite" "rare-earths" "tin" "silver" "gold" }}{{ with index $r.supply $k }}
+<tr><th>{{ index (index $names.metals $k) $i }}</th>{{ if $res }}<td>{{ add (int .period) 1 }}</td><td><a href="{{ .url }}">{{ if .floor }}&gt; {{ end }}{{ lang.FormatNumberCustom 0 .reserves }}</a></td>
+{{ else }}<td>{{ .period }}</td><td>{{ lang.FormatNumberCustom 0 .prior }}</td><td><a href="{{ .url }}">{{ lang.FormatNumberCustom 0 .production }}</a></td><td>{{ printf "%+.1f" (mul 100 (sub (div (float .production) .prior) 1)) }}%</td>{{ end }}</tr>
+{{ end }}{{ end }}</tbody></table></div>
+<p class="src"><a href="https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries">USGS · Mineral Commodity Summaries</a>　{{ if $ja }}単位はトン。レアアースは酸化物換算、黒鉛は天然。{{ if not $res }}リチウムの世界生産量は米国分を除きます。{{ end }}{{ else }}Metric tonnes. Rare earths in oxide equivalent. Natural graphite. {{ if not $res }}Lithium mine output excludes the United States.{{ end }}{{ end }}</p>
+{{ else if eq $j 3 }}
+{{ $d := $r.demand.steps }}
+<p>{{ if $ja }}国際エネルギー機関（IEA）の公表政策シナリオ（STEPS）でみた世界の年間総需要です。{{ $d.base }}年を基準に、各年の見通しを千トン単位で比較できます。{{ else }}Annual world demand in thousand tonnes under the IEA Stated Policies Scenario (STEPS), compared with {{ $d.base }}.{{ end }}</p>
+<div class="scroller"><table><thead><tr><th>{{ if $ja }}鉱種{{ else }}Mineral{{ end }}</th><th>{{ $d.base }}</th><th>2030</th><th>2035</th><th>2040</th><th>2050</th><th>{{ if $ja }}2050年の倍率{{ else }}2050 / base{{ end }}</th></tr></thead>
+<tbody>{{ range $key := slice "lithium" "nickel" "cobalt" "copper" "graphite" "rare-earths" }}{{ $series := index $d.values $key }}
+<tr><th>{{ index (index $names.metals $key) $i }}</th>
+{{ range slice $d.base "2030" "2035" "2040" "2050" }}{{ $n := index $series . }}<td>{{ lang.FormatNumberCustom (cond (eq (float (int $n)) (float $n)) 0 1) $n }}</td>{{ end }}
+<td class="ratio">{{ printf "%.2f" (div (float (index $series "2050")) (index $series $d.base)) }}×</td></tr>{{ end }}</tbody></table></div>
+<p class="src"><a href="https://www.iea.org/data-and-statistics/data-tools/critical-minerals-data-explorer">IEA · Critical Minerals Dataset {{ $d.period }}</a> · <a href="{{ $d.url }}">PVPC.info</a>　{{ if $ja }}黒鉛は天然と人造の合計、レアアースは磁石用、リチウムは純分。リサイクル分も含む総需要で、上の鉱山生産量とは集計範囲が異なります。{{ else }}Includes natural and synthetic graphite, magnet rare earths and elemental lithium. Total demand includes secondary supply and differs in scope from mine production.{{ end }}　{{ $d.checked }}</p>
+{{ else if eq $j 4 }}
+<p>{{ if $ja }}日本の輸入額に占める相手国・地域の割合です。品目名を開くと、上位5か国・地域までの内訳を確認できます。{{ else }}Shares of Japan’s import value by partner. Expand a product for up to five leading suppliers.{{ end }}</p>
+{{ range $k := slice "260300" "260111" "260400" "260800" "260700" "260600" "283691" "250410" }}
+{{ with index $r.imports $k }}{{ $top := index .origins 0 }}
+<details class="trade" {{ if eq $k "260300" }}open{{ end }}>
+<summary><strong>{{ index (index $names.goods $k) $i }}</strong><span>{{ if $ja }}{{ default $top.country (index $names.countries $top.country) }}{{ else }}{{ $top.country }}{{ end }}　{{ $top.share }}%</span></summary>
+<p>{{ .period }} · <a href="{{ .url }}">HS {{ $k }}</a>　{{ if $ja }}日本の輸入総額{{ else }}Total imports{{ end }}　{{ lang.FormatNumberCustom 2 (div (float .total) 1000) }} {{ if $ja }}百万米ドル{{ else }}million USD{{ end }}</p>
+{{ range .origins }}<div><span>{{ if $ja }}{{ default .country (index $names.countries .country) }}{{ else }}{{ .country }}{{ end }}</span><meter min="0" max="100" value="{{ .share }}" aria-hidden="true"></meter><b>{{ .share }}%</b></div>{{ end }}
+</details>
+{{ end }}{{ end }}
+<p class="src"><a href="https://wits.worldbank.org/">World Bank WITS · UN Comtrade</a>　{{ if $ja }}HS番号から品目別の原表を開けます。輸入相手国と鉱石の採掘国は一致しない場合があります。{{ else }}HS codes link to source tables. Trading partners may differ from mining locations.{{ end }}</p>
+{{ else }}
+{{ $crit := $r.critical.japan }}
+<p>{{ if $ja }}経済安全保障推進法施行令第1条に掲げられた金属鉱産物を、希土類金属や白金族などのグループを含む{{ len $crit.items }}区分で示しています。{{ else }}The {{ len $crit.items }} categories of mineral products designated under Article 1 of Japan’s Economic Security Promotion Act Enforcement Order include groups such as rare earths and platinum group metals.{{ end }}</p>
+<div class="elements">{{ range $crit.items }}{{ $name := . }}{{ with index $names.critical $name }}<div><strong>{{ index . 0 }}</strong>{{ if $ja }}{{ $name }}{{ else }}{{ index . 1 }}{{ end }}</div>{{ else }}<div>{{ $name }}</div>{{ end }}{{ end }}</div>
+<p class="src"><a href="{{ $crit.url }}">{{ if $ja }}e-Gov法令検索 · 施行令第1条{{ else }}e-Gov · Article 1{{ end }}</a>　{{ if $ja }}確認日{{ else }}Checked{{ end }} {{ $crit.checked }}</p>
+{{ end }}</section>
+{{ end }}</div>

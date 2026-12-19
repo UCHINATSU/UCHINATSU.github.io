@@ -6,9 +6,8 @@
   (slice "network" "共同研究の輪" "Global Network" "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2q-9 10 0 20 9-10 0-20")
   (slice "trends" "研究の動向" "Research Trends" "M2 18l7-8 5 4 8-10m-7 0h7v7")
   (slice "adventure" "研究の冒険" "Research Adventure" "M1 20 10 4l5 9 3-5 5 12ZM6 12l4-2 4 2")
-  (slice "achievements" "達成記録" "Achievements" "M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 4v5m-5 0h10")
+  (slice "media-stats" "メディア発信" "Media coverage" "M3 4h14v16H3zM17 8h4v12h-4M6 8h8M6 12h8M6 16h5")
   (slice "facts" "研究の豆知識" "Fun Facts" "M8 18h8m-7 4h6m-6-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7")
-  (slice "interactive" "研究ガチャ・診断" "Interactive" "M2 9l5-6h10l5 6-10 12ZM2 9h20M7 3l5 18 5-18")
   (slice "visitors" "訪問者と人気研究" "Visitors" "M1 12Q12-5 23 12 12 29 1 12ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0") }}
 <section class="stats" id="directory">
 <h2>{{ .Title }}</h2>
@@ -62,32 +61,9 @@
 {{ partial "bars.html" (dict "items" $s.funding "kind" "yen" "lang" $lang) }}
 </section>
 {{ else if eq $i 1 }}
+{{ partial "explore/field.html" $ }}
 {{ partial "partners.html" $ }}
 <script defer src="/portal/partners.js?v=1"></script>
-<section class="stats" id="connections">
-<h2>{{ if $ja }}共著の広がりと継続{{ else }}New and returning co-authors{{ end }}</h2>
-{{ $p := site.Data.partners }}
-{{ if $p.people }}
-{{ with $p.collaboration }}
-<div class="metrics">
-<div>{{ if $ja }}2本以上を共著{{ else }}2+ shared papers{{ end }}<b>{{ .repeat }}{{ if $ja }}<small> 人</small>{{ end }}</b></div>
-<div>{{ if $ja }}全共著者に占める割合{{ else }}Share with 2+ papers{{ end }}<b>{{ .share }}%</b></div>
-<div>{{ if $ja }}5本以上を共著{{ else }}5+ shared papers{{ end }}<b>{{ .frequent }}{{ if $ja }}<small> 人</small>{{ end }}</b></div>
-<div>{{ if $ja }}同じ人との最多共著数{{ else }}Most with one person{{ end }}<b>{{ .maximum }}{{ if $ja }}<small> 本</small>{{ end }}</b></div>
-</div>
-<p class="explain">{{ if $ja }}OpenAlexと照合した論文{{ $p.n }}本の共著者{{ $p.people }}人を対象に、同じ相手と何本の論文を発表したかを集計しました。本人を除き、著者IDごとに1人と数えています。{{ else }}Based on {{ $p.people }} distinct co-authors on {{ $p.n }} papers matched to OpenAlex. Each author ID is counted once, excluding Natsuo Okada.{{ end }}</p>
-{{ with .timeline }}
-<h3>{{ if $ja }}その年に初めて共著した人と、前年以前にも共著した人{{ else }}Co-authors by publication year{{ end }}</h3>
-{{ $max := 1 }}{{ range . }}{{ $max = math.Max $max (add .new .returning) }}{{ end }}
-<div class="annual">
-<div class="arow legend"><span>{{ if $ja }}年{{ else }}Year{{ end }}</span><span></span><span>{{ if $ja }}初回{{ else }}New{{ end }}</span><span>{{ if $ja }}継続{{ else }}Prior{{ end }}</span></div>
-{{ range . }}
-<div class="arow"><span>{{ .year }}</span><div aria-hidden="true"><i style="width:{{ mul 100 (div (float .new) $max) }}%"></i><i style="width:{{ mul 100 (div (float .returning) $max) }}%"></i></div><span>{{ .new }}</span><span>{{ .returning }}</span></div>
-{{ end }}</div>
-<p class="explain">{{ if $ja }}年内に複数の論文を共著した人も、その年に1人と数えます。照合できた論文がある年だけを表示しています。{{ else }}Each person counts once per year. Prior means a shared paper in an earlier year. Only years with matched publications are shown.{{ end }}</p>
-{{ end }}{{ end }}
-{{ else }}<p class="explain">{{ if $ja }}共著者を確認できる論文はまだありません。{{ else }}No matched co-author data yet.{{ end }}</p>{{ end }}
-</section>
 {{ else if eq $i 2 }}
 <section class="stats">
 <h2>{{ if $ja }}増加したキーワードは？{{ else }}Which topics gained ground?{{ end }}</h2>

@@ -52,52 +52,52 @@
    "url": "https://pvpc.info/analisis/minerales-criticos-energias-limpias/",
    "values": {
     "cobalt": {
-     "2025": 259.0,
-     "2030": 298.0,
-     "2035": 322.0,
-     "2040": 334.0,
-     "2045": 368.0,
-     "2050": 389.0
+     "2025": 259,
+     "2030": 298,
+     "2035": 322,
+     "2040": 334,
+     "2045": 368,
+     "2050": 389
     },
     "copper": {
-     "2025": 27775.0,
-     "2030": 31370.0,
-     "2035": 33522.0,
-     "2040": 34984.0,
-     "2045": 36579.0,
-     "2050": 37572.0
+     "2025": 27775,
+     "2030": 31370,
+     "2035": 33522,
+     "2040": 34984,
+     "2045": 36579,
+     "2050": 37572
     },
     "graphite": {
-     "2025": 5779.0,
-     "2030": 8650.0,
-     "2035": 10756.0,
-     "2040": 10947.0,
-     "2045": 9539.0,
-     "2050": 9856.0
+     "2025": 5779,
+     "2030": 8650,
+     "2035": 10756,
+     "2040": 10947,
+     "2045": 9539,
+     "2050": 9856
     },
     "lithium": {
-     "2025": 275.0,
-     "2030": 476.0,
-     "2035": 717.0,
-     "2040": 932.0,
-     "2045": 1068.0,
-     "2050": 1122.0
+     "2025": 275,
+     "2030": 476,
+     "2035": 717,
+     "2040": 932,
+     "2045": 1068,
+     "2050": 1122
     },
     "nickel": {
-     "2025": 3532.0,
-     "2030": 4464.0,
-     "2035": 5292.0,
-     "2040": 5832.0,
-     "2045": 6250.0,
-     "2050": 6509.0
+     "2025": 3532,
+     "2030": 4464,
+     "2035": 5292,
+     "2040": 5832,
+     "2045": 6250,
+     "2050": 6509
     },
     "rare-earths": {
      "2025": 92.6,
-     "2030": 116.0,
-     "2035": 131.0,
-     "2040": 140.0,
-     "2045": 153.0,
-     "2050": 167.0
+     "2030": 116,
+     "2035": 131,
+     "2040": 140,
+     "2045": 153,
+     "2050": 167
     }
    }
   }
@@ -124,7 +124,7 @@
     {
      "amount": 1006.36,
      "country": "Indonesia",
-     "share": 2.0
+     "share": 2
     },
     {
      "amount": 941.12,
@@ -169,6 +169,39 @@
    "total": 8772783.53,
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260111"
   },
+  "260200": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 93176.84,
+     "country": "South Africa",
+     "share": 61.4
+    },
+    {
+     "amount": 46360.71,
+     "country": "Gabon",
+     "share": 30.6
+    },
+    {
+     "amount": 11708.99,
+     "country": "Australia",
+     "share": 7.7
+    },
+    {
+     "amount": 341.59,
+     "country": "India",
+     "share": 0.2
+    },
+    {
+     "amount": 88.49,
+     "country": "France",
+     "share": 0.1
+    }
+   ],
+   "period": "2025",
+   "total": 151714.42,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260200"
+  },
   "260300": {
    "checked": "2026-12-19",
    "origins": [
@@ -208,17 +241,17 @@
     {
      "amount": 49503.84,
      "country": "New Caledonia",
-     "share": 88.0
+     "share": 88
     },
     {
      "amount": 6721.9,
      "country": "Philippines",
-     "share": 12.0
+     "share": 12
     },
     {
      "amount": 6.02,
      "country": "United States",
-     "share": 0.0
+     "share": 0
     }
    ],
    "period": "2025",
@@ -319,6 +352,306 @@
    "total": 718623.38,
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260800"
   },
+  "261390": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 1583.84,
+     "country": "United States",
+     "share": 96.8
+    },
+    {
+     "amount": 50.67,
+     "country": "Austria",
+     "share": 3.1
+    },
+    {
+     "amount": 2.1,
+     "country": "Chile",
+     "share": 0.1
+    }
+   ],
+   "period": "2025",
+   "total": 1636.6,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/261390"
+  },
+  "2701": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 14859158.01,
+     "country": "Australia",
+     "share": 66.7
+    },
+    {
+     "amount": 3356169.31,
+     "country": "Indonesia",
+     "share": 15.1
+    },
+    {
+     "amount": 1511505.26,
+     "country": "United States",
+     "share": 6.8
+    },
+    {
+     "amount": 1445319.57,
+     "country": "Canada",
+     "share": 6.5
+    },
+    {
+     "amount": 456336.1,
+     "country": "South Africa",
+     "share": 2.0
+    }
+   ],
+   "period": "2025",
+   "total": 22271067.91,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/2701"
+  },
+  "270111": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 452607.74,
+     "country": "Australia",
+     "share": 70.8
+    },
+    {
+     "amount": 69549.37,
+     "country": "Vietnam",
+     "share": 10.9
+    },
+    {
+     "amount": 48861.59,
+     "country": "China",
+     "share": 7.6
+    },
+    {
+     "amount": 32414.1,
+     "country": "United States",
+     "share": 5.1
+    },
+    {
+     "amount": 20673.4,
+     "country": "Colombia",
+     "share": 3.2
+    }
+   ],
+   "period": "2025",
+   "total": 639146.18,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/270111"
+  },
+  "270112": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 14350972.83,
+     "country": "Australia",
+     "share": 69.1
+    },
+    {
+     "amount": 2872005.79,
+     "country": "Indonesia",
+     "share": 13.8
+    },
+    {
+     "amount": 1417624.9,
+     "country": "Canada",
+     "share": 6.8
+    },
+    {
+     "amount": 1202452.72,
+     "country": "United States",
+     "share": 5.8
+    },
+    {
+     "amount": 456336.1,
+     "country": "South Africa",
+     "share": 2.2
+    }
+   ],
+   "period": "2025",
+   "total": 20776293.12,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/270112"
+  },
+  "270119": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 484163.51,
+     "country": "Indonesia",
+     "share": 56.6
+    },
+    {
+     "amount": 276638.44,
+     "country": "United States",
+     "share": 32.3
+    },
+    {
+     "amount": 55577.44,
+     "country": "Australia",
+     "share": 6.5
+    },
+    {
+     "amount": 27694.67,
+     "country": "Canada",
+     "share": 3.2
+    },
+    {
+     "amount": 11463.66,
+     "country": "Russian Federation",
+     "share": 1.3
+    }
+   ],
+   "period": "2025",
+   "total": 855622.37,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/270119"
+  },
+  "270120": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 6.25,
+     "country": "China",
+     "share": 100.0
+    }
+   ],
+   "period": "2025",
+   "total": 6.25,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/270120"
+  },
+  "270900": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 27775651.98,
+     "country": "United Arab Emirates",
+     "share": 43.3
+    },
+    {
+     "amount": 25381786.55,
+     "country": "Saudi Arabia",
+     "share": 39.5
+    },
+    {
+     "amount": 3894831.13,
+     "country": "Kuwait",
+     "share": 6.1
+    },
+    {
+     "amount": 2689838.59,
+     "country": "Qatar",
+     "share": 4.2
+    },
+    {
+     "amount": 2444145.61,
+     "country": "United States",
+     "share": 3.8
+    }
+   ],
+   "period": "2025",
+   "total": 64219597.24,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/270900"
+  },
+  "280530": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 131973.86,
+     "country": "Vietnam",
+     "share": 52.3
+    },
+    {
+     "amount": 86770.45,
+     "country": "China",
+     "share": 34.4
+    },
+    {
+     "amount": 33187.59,
+     "country": "Thailand",
+     "share": 13.1
+    },
+    {
+     "amount": 261.59,
+     "country": "United States",
+     "share": 0.1
+    },
+    {
+     "amount": 213.72,
+     "country": "Philippines",
+     "share": 0.1
+    }
+   ],
+   "period": "2025",
+   "total": 252453.18,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/280530"
+  },
+  "282200": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 8389.46,
+     "country": "Finland",
+     "share": 43.1
+    },
+    {
+     "amount": 6732.18,
+     "country": "China",
+     "share": 34.6
+    },
+    {
+     "amount": 2567.45,
+     "country": "Belgium",
+     "share": 13.2
+    },
+    {
+     "amount": 1025.05,
+     "country": "Other Asia, nes",
+     "share": 5.3
+    },
+    {
+     "amount": 735.91,
+     "country": "United Kingdom",
+     "share": 3.8
+    }
+   ],
+   "period": "2025",
+   "total": 19468.85,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/282200"
+  },
+  "282520": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 157901.44,
+     "country": "China",
+     "share": 47.5
+    },
+    {
+     "amount": 116405.71,
+     "country": "United States",
+     "share": 35.0
+    },
+    {
+     "amount": 51917.97,
+     "country": "Chile",
+     "share": 15.6
+    },
+    {
+     "amount": 3298.83,
+     "country": "Korea, Rep.",
+     "share": 1.0
+    },
+    {
+     "amount": 2658.2,
+     "country": "Australia",
+     "share": 0.8
+    }
+   ],
+   "period": "2025",
+   "total": 332192.89,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/282520"
+  },
   "283691": {
    "checked": "2026-12-19",
    "origins": [
@@ -351,11 +684,111 @@
    "period": "2025",
    "total": 156756.76,
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/283691"
+  },
+  "284610": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 34358.37,
+     "country": "France",
+     "share": 64.4
+    },
+    {
+     "amount": 11957.06,
+     "country": "China",
+     "share": 22.4
+    },
+    {
+     "amount": 4667.96,
+     "country": "Other Asia, nes",
+     "share": 8.8
+    },
+    {
+     "amount": 2132.59,
+     "country": "Estonia",
+     "share": 4.0
+    },
+    {
+     "amount": 116.1,
+     "country": "Korea, Rep.",
+     "share": 0.2
+    }
+   ],
+   "period": "2025",
+   "total": 53332.57,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/284610"
+  },
+  "284690": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 94490.47,
+     "country": "China",
+     "share": 86.7
+    },
+    {
+     "amount": 2960.01,
+     "country": "Italy",
+     "share": 2.7
+    },
+    {
+     "amount": 2023.94,
+     "country": "Austria",
+     "share": 1.9
+    },
+    {
+     "amount": 1974.49,
+     "country": "India",
+     "share": 1.8
+    },
+    {
+     "amount": 1715.99,
+     "country": "Philippines",
+     "share": 1.6
+    }
+   ],
+   "period": "2025",
+   "total": 108996.31,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/284690"
+  },
+  "810110": {
+   "checked": "2026-12-20",
+   "origins": [
+    {
+     "amount": 7288.21,
+     "country": "China",
+     "share": 55.5
+    },
+    {
+     "amount": 2194.55,
+     "country": "Germany",
+     "share": 16.7
+    },
+    {
+     "amount": 2059.61,
+     "country": "Luxembourg",
+     "share": 15.7
+    },
+    {
+     "amount": 1263.39,
+     "country": "United States",
+     "share": 9.6
+    },
+    {
+     "amount": 148.81,
+     "country": "Canada",
+     "share": 1.1
+    }
+   ],
+   "period": "2025",
+   "total": 13137.57,
+   "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/810110"
   }
  },
  "prices": {
   "world": {
    "checked": "2026-12-19",
+   "fx": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
    "months": [
     "2025-12",
     "2026-01",
@@ -371,6 +804,20 @@
     "2026-11"
    ],
    "period": "2026-11",
+   "rates": [
+    155.863964,
+    156.717278,
+    155.154616,
+    158.676109,
+    159.064181,
+    158.238808,
+    160.724301,
+    162.506092,
+    158.801365,
+    156.388,
+    157.934059,
+    159.005075
+   ],
    "series": {
     "Aluminum": [
      2876,
@@ -499,7 +946,135 @@
      3735
     ]
    },
-   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "yen": {
+    "Aluminum": [
+     448264.76,
+     492405.69,
+     475548.9,
+     535214.52,
+     572631.05,
+     580103.47,
+     552730.87,
+     513681.76,
+     516263.24,
+     513421.8,
+     483436.15,
+     491802.7
+    ],
+    "Copper": [
+     1836856.82,
+     2039205.22,
+     2009407.43,
+     1988052.97,
+     2060040.21,
+     2143028.18,
+     2178135.73,
+     2200820.0,
+     2274988.35,
+     2263559.91,
+     2291307.33,
+     2084397.53
+    ],
+    "Gold": [
+     671617.82,
+     744877.22,
+     778876.17,
+     770531.19,
+     750942.0,
+     725841.41,
+     679542.34,
+     661887.31,
+     700472.82,
+     675439.77,
+     648319.31,
+     607558.39
+    ],
+    "Lead": [
+     302376.09,
+     312650.97,
+     297431.4,
+     297993.73,
+     306993.87,
+     315053.47,
+     312769.49,
+     299336.22,
+     294576.53,
+     292914.72,
+     293757.35,
+     292092.32
+    ],
+    "Nickel": [
+     2319879.24,
+     2784709.31,
+     2664470.22,
+     2709553.24,
+     2857110.82,
+     2975839.02,
+     2826819.01,
+     2705888.94,
+     2660081.67,
+     2552877.71,
+     2437870.13,
+     2487793.4
+    ],
+    "Platinum": [
+     295050.48,
+     381449.85,
+     331565.41,
+     324651.32,
+     322582.16,
+     316161.14,
+     277410.14,
+     263584.88,
+     282666.43,
+     278996.19,
+     256011.11,
+     225946.21
+    ],
+    "Silver": [
+     9710.32,
+     14433.66,
+     12707.16,
+     12360.87,
+     12072.97,
+     12342.63,
+     10720.31,
+     9555.36,
+     10385.61,
+     10102.66,
+     9002.24,
+     7536.84
+    ],
+    "Tin": [
+     6424712.6,
+     7763460.52,
+     7555098.87,
+     7509188.18,
+     7763286.42,
+     8475745.27,
+     8524334.75,
+     8608110.2,
+     8795213.6,
+     8399912.26,
+     8164559.11,
+     7020233.07
+    ],
+    "Zinc": [
+     493777.04,
+     503532.61,
+     515733.94,
+     504907.38,
+     535091.9,
+     550987.53,
+     568803.3,
+     584859.43,
+     615355.29,
+     628836.15,
+     602992.24,
+     593883.96
+    ]
+   }
   }
  },
  "supply": {

@@ -3,14 +3,14 @@
   "key": "satellite",
   "ja": {
    "title": "スマートマイニング",
-   "body": "スマートマイニングとは、探査から採掘、運搬、選鉱、閉山後の環境管理まで、鉱山の各工程で集めたデータをつなぎ、安全性と生産性を高めながら環境への負荷を減らす取り組みです。例えば、岩石の画像から鉱石の品位を推定し、重機の位置や稼働状況と組み合わせると、どこを掘り、どの鉱石をどこへ運ぶかを判断できます。こうした判断をセンサーやAIで支え、小規模な鉱山でも低コストで導入できる自律型の鉱山開発技術を研究しています。",
-   "question": "鉱山のデータを、掘り方や運び方にどう生かすか",
+   "body": "スマートマイニングとは、鉱山工学にセンサー、通信、AI、自動制御などの情報技術を組み合わせ、鉱山の安全性と生産性を高め、環境への負荷を減らす取り組みです。探査、採掘、運搬、選鉱から閉山後の環境管理までを対象とします。現場の状態を計測し、データを分析して、その結果を作業の判断や機械の制御に生かすことが基本です。",
+   "question": "スマートマイニングとは何か",
    "alt": "青緑色の水面と尾鉱ダムの堤体を上空から見た様子"
   },
   "en": {
    "title": "Smart mining",
-   "body": "Smart mining connects data from exploration, extraction, haulage and mineral processing through to environmental monitoring after closure. The aim is to make mining safer and more productive while reducing its environmental impact. For example, combining ore grades estimated from rock images with equipment locations and operating data can help crews decide where to dig and where to send each load. I study how sensors and AI can support these decisions and make autonomous operations affordable for small mines.",
-   "question": "How can mine data guide excavation and haulage?",
+   "body": "Smart mining combines mining engineering with sensing, communications, AI and automated control to improve safety and productivity and reduce environmental impacts. It spans exploration, extraction, haulage and processing through to environmental management after closure. The basic principle is to measure conditions in the field, analyse the data and use the results to guide decisions and control equipment.",
+   "question": "What is smart mining?",
    "alt": "Aerial view of a tailings dam and its turquoise pond"
   },
   "refs": [
@@ -217,17 +217,23 @@
   "key": "marine",
   "ja": {
    "title": "海洋研究",
-   "question": "噴火湾のホタテの幼生は、どこへ流れるのか",
-   "body": "北海道の噴火湾では、海流モデルと練習船「うしお丸」の観測データを組み合わせ、海の状態をコンピューター上に再現しています。ホタテの幼生がいつ、どの海域に運ばれるかを推定するほか、赤潮の予測や海中での漁具の動きの解析に取り組み、漁業者の判断に役立つ海洋デジタルツインを研究しています。",
+   "question": "鉱山から出た粉じんや排水は、海のどこまで届くのか",
+   "body": "沿岸の採石場から風で運ばれた粉じんは、海面に落ちた後も海流によって移動します。大気中の拡散と海中の輸送を一続きで捉えることで、採石場から離れた海域への影響も調べられます。鉱山排水を含め、資源開発が沿岸環境に及ぼす影響を評価し、どこで水質を監視し、どのような対策を取るべきかを考える研究です。北海道の噴火湾では、船舶観測と海流モデルを組み合わせた海洋デジタルツインの構築にも取り組んでいます。",
    "alt": "山々に囲まれた湾を航行する海洋観測船"
   },
   "en": {
    "title": "Marine research",
-   "question": "Where do scallop larvae drift in Funka Bay?",
-   "body": "We combine ocean circulation models with observations from the training ship Ushio-maru to recreate conditions in Funka Bay, Hokkaido. This marine digital twin helps us study how currents carry scallop larvae, forecast red tides and analyse the movement of fishing gear to support decisions in coastal fisheries.",
+   "question": "How far do mine dust and wastewater travel at sea?",
+   "body": "Wind carries dust from coastal quarries to the sea, where currents transport it further. Linking atmospheric dispersion and ocean transport helps us assess impacts beyond the immediate area of a quarry. We study how mineral development, including mine drainage, affects coastal waters and how to choose monitoring sites and mitigation measures. In Funka Bay, Hokkaido, we also combine ship observations and ocean circulation models to build a marine digital twin.",
    "alt": "An oceanographic research vessel in a mountain-lined bay"
   },
   "refs": [
+   [
+    "misc",
+    "54332609",
+    "採石場の粉じんと大気・海洋輸送",
+    "Atmospheric and ocean transport of quarry dust"
+   ],
    [
     "projects",
     "55050716",

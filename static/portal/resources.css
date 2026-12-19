@@ -63,3 +63,14 @@
 .trade summary span{grid-row:2;margin:0;font-size:13px}
 .trade summary:after{grid-column:2;grid-row:1/3}
 }
+.resources h3{font-size:15px;color:#193d64;background:#eef5f8;border-left:4px solid #177c77;margin:8px 0 0;padding:10px 14px}
+.resources .scope{padding:10px 16px;color:#496173;font-size:13px}
+.trade-links{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 9px}
+.trade-links a{color:#18596a;padding:5px 9px;border:1px solid #bbd8dc;font-size:13px;border-radius:4px}
+.trade-links a:hover{background:#eef8fb}
+.elements a{text-decoration:underline;color:#205d85}
+.resources .ree{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
+.resources .ree div{background:#f0f9f7}
+.resources .quote small{white-space:nowrap}
+@media(max-width:580px){.res-prices .quote{font-size:15px}.res-prices .quote small{font-size:11px}.resources .ree{grid-template-columns:repeat(auto-fit,minmax(98px,1fr))}.trade summary strong{overflow-wrap:anywhere}}
+@media(max-width:370px){.res-prices svg{width:62px}}

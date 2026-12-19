@@ -4,10 +4,17 @@
 <section class="overview">
 <h2>{{ .Title }}</h2>
 <div class="statement">
-<p>{{ index site.Data.profile.bio $lang }}</p>
+{{ $position := index site.Data.position $lang }}
+<div><h3>{{ $position.title }}</h3><p>{{ $position.lead }}</p></div>
 <button type="button" class="photo shot0" data-caption="{{ $intro }}" aria-label="{{ if $ja }}拡大{{ else }}Enlarge{{ end }} · {{ $intro }}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
 </div>
 <p class="image-note">{{ $notice }}</p>
+<div class="position-tools"><a href="#themes">{{ if $ja }}研究テーマ一覧へ{{ else }}Skip to research themes{{ end }} ↓</a>
+<button hidden id="read-all" aria-controls="position" type="button" data-open="{{ if $ja }}全文を読む{{ else }}Read all{{ end }}" data-close="{{ if $ja }}すべて閉じる{{ else }}Close all{{ end }}"></button></div>
+<div id="position">{{ range $i,$c := $position.chapters }}
+<details id="position-{{ add $i 1 }}"><summary><span>{{ add $i 1 }}.</span>{{ index $c 0 }}</summary>
+{{ range after 1 $c }}<p>{{ . }}</p>{{ end }}</details>
+{{ end }}</div>
 <nav class="topics" id="themes" aria-label="{{ if $ja }}研究テーマを選択{{ else }}Choose a research topic{{ end }}">
 {{ range $i, $theme := site.Data.themes }}<a href="#{{ .key }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ (index . $lang).title }}</a>{{ end }}
 </nav>

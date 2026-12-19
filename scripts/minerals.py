@@ -1,6 +1,7 @@
 """Pull public mineral statistics. Keep the previous snapshot for each series on failure."""
 import json, re, io, subprocess, datetime as dt
 from collections import defaultdict
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -25,6 +26,32 @@ def fetch(url):
 
 def html(url):
     return BeautifulSoup(fetch(url).decode('utf-8','replace'),'html.parser')
+
+FX = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml'
+
+
+def with_yen(prices, xml):
+    # EUR crosses on each ECB business day, then a mean for the metal's month.
+    days = defaultdict(dict)
+    for row in ET.fromstring(xml).iter():
+        day = row.get('time','')
+        month = day[:7]
+        if month not in prices['months']: continue
+        fx = {e.get('currency'):float(e.get('rate')) for e in row if e.get('currency') in ('USD','JPY')}
+        if len(fx)==2 and fx['USD']>0:
+            value = fx['JPY']/fx['USD']
+            if 30 < value < 500: days[month][day]=value
+    rates=[]
+    for month in prices['months']:
+        values=days[month]
+        if len(values)<16 or int(max(values)[-2:])<25:
+            raise ValueError('Incomplete ECB rates for '+month)
+        rates.append(round(sum(values.values())/len(values),6))
+    prices.update(fx=FX, rates=rates,
+                  yen={name:[round(usd*rate,2) for usd,rate in zip(series,rates)]
+                       for name,series in prices['series'].items()})
+    return prices
+
 
 def prices():
     url=PINK
@@ -53,8 +80,11 @@ def prices():
             if all(isinstance(row[i],(float,int)) and row[i]>0 for i in cols.values()):
                 values.append((date.replace('M','-'),{n:round(row[i],2) for n,i in cols.items()}))
     assert len(cols)==9 and len(values)>=12,(cols,len(values))
-    return dict(period=values[-1][0],url=url,months=[d for d,v in values[-12:]],
+    snapshot=dict(period=values[-1][0],url=url,months=[d for d,v in values[-12:]],
                 series={n:[v[n] for d,v in values[-12:]] for n in names})
+
+    return with_yen(snapshot, fetch(FX))
+
 
 def trade(code):
     for y in [YEAR-1,YEAR-2]:
@@ -151,7 +181,8 @@ def designated():
 def main():
     data=json.loads(OUT.read_text()) if OUT.exists() else {}
     tasks=[('prices','world',prices,()),('critical','japan',designated,()),('demand','steps',demand,())]
-    for group,fn,keys in [('imports',trade,['260300','260400','260800','260700','260111','260600','283691','250410']),
+    goods=json.loads((OUT.parent/'materials.json').read_text())['goods']
+    for group,fn,keys in [('imports',trade,goods),
                           ('supply',supply,LIMITS)]:
         tasks.extend((group,k,fn,(k,)) for k in keys)
     def get(task):

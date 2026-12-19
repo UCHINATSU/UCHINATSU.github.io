@@ -1,5 +1,5 @@
 #directory,.chapter{--deep:#173e66;--sea:#137972;--mist:#eef6f8;--gold:#ffcb75}
-.directory{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#dbe5ee}
+.directory{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#dbe5ee}
 .directory a{background:white;display:grid;grid-template-columns:1fr auto;color:#21486d;padding:13px 16px;gap:8px 4px}
 .directory a:hover{background:#edf7fa}
 .directory svg{fill:none;stroke:#197b7b;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
@@ -126,4 +126,4 @@
 .countries button:before{display:inline-block;content:"";width:9px;height:9px;margin-right:6px;background:#14877a;border-radius:2px}
 .countries button[aria-pressed=true]{border-color:#cb7d34;background:#fff4e4;color:#753a07}
 .countries button[aria-pressed=true]:before{background:#ed882b}
-.directory a:last-child{grid-column:span 2}
+@media(max-width:1000px){.directory{grid-template-columns:1fr 1fr}.directory a:last-child{grid-column:span 2}}

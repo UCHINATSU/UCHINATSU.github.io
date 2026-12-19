@@ -321,3 +321,10 @@ footer>span:first-child{width:100%}
 @media(max-width:610px){.home-tools{margin-top:7px;gap:4px}.home-tools a{padding:4px 7px;font-size:12px}.cover:has(.home-tools){align-items:flex-start}}
 
 @media(max-width:800px){#index nav a:last-child:nth-child(odd){grid-column:1/-1}}
+.labnews ul li{display:block;padding:0}
+.labnews ul a.news-item:not(h2 a){display:flex;gap:18px;align-items:center;text-decoration:none;padding:13px 0}
+.labnews .news-item img{width:104px;aspect-ratio:1;height:auto;object-fit:cover;border-radius:4px;flex:none}
+.news-item time{display:block;margin-bottom:5px}
+.news-item span[lang]{text-decoration:underline;text-underline-offset:3px}
+.labnews .news-item:hover{background:#f6fafc}
+@media(max-width:600px){.labnews ul a.news-item:not(h2 a){gap:12px;align-items:start}.labnews .news-item img{width:78px}.news-item time{margin-bottom:3px}}

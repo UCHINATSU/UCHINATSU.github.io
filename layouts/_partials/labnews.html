@@ -1,9 +1,11 @@
 {{ $ja := eq .Language.Lang "ja" }}
-{{ $list := site.Data.labnews }}
+{{ $list := where site.Data.labnews "bodyMatch" "岡田" }}
 <section class="labnews">
 <h2>{{ if $ja }}お知らせ{{ else }}Lab news{{ end }} <span class="count">{{ len $list }}</span></h2>
-<p class="source"><a href="https://resource-management.eng.hokudai.ac.jp/jpn/notification.html">{{ if $ja }}北海道大学 資源マネージメント研究室{{ else }}Resource Management Laboratory, Hokkaido University (in Japanese){{ end }} ↗</a></p>
+<p class="source"><a href="https://resource-management.eng.hokudai.ac.jp/jpn/notification.html">{{ if $ja }}北海道大学 資源マネージメント研究室{{ else }}Resource Management Laboratory, Hokkaido University (in Japanese){{ end }} ↗</a><br>{{ if $ja }}研究室のお知らせから、本文に「岡田」とある記事を掲載しています。写真は各記事の掲載画像です。{{ else }}Articles whose body mentions 岡田 (Okada). Photographs are from the laboratory’s announcements.{{ end }}</p>
 <ul>{{ range $list }}
-<li><time datetime="{{ .date }}">{{ replace .date "-" "/" }}</time><a lang="ja" href="{{ .url }}">{{ .title }}</a></li>
+<li><a class="news-item" href="{{ .url }}">
+{{ with .image }}<img src="{{ . }}" width="104" height="104" loading="lazy" decoding="async" alt="">{{ end }}
+<span><time datetime="{{ .date }}">{{ replace .date "-" "/" }}</time><span lang="ja">{{ .title }}</span></span></a></li>
 {{ end }}</ul>
 </section>

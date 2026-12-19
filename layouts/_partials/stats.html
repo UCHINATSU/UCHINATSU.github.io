@@ -5,9 +5,7 @@
   (slice "metrics" "研究実績" "Research Metrics" "M3 20h18M5 16v-4h3v4m3 0V8h3v8m3 0V4h3v12")
   (slice "network" "共同研究の輪" "Global Network" "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2q-9 10 0 20 9-10 0-20")
   (slice "trends" "研究の動向" "Research Trends" "M2 18l7-8 5 4 8-10m-7 0h7v7")
-  (slice "adventure" "研究の冒険" "Research Adventure" "M1 20 10 4l5 9 3-5 5 12ZM6 12l4-2 4 2")
   (slice "media-stats" "メディア発信" "Media coverage" "M3 4h14v16H3zM17 8h4v12h-4M6 8h8M6 12h8M6 16h5")
-  (slice "facts" "研究の豆知識" "Fun Facts" "M8 18h8m-7 4h6m-6-7c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7")
   (slice "visitors" "訪問者と人気研究" "Visitors" "M1 12Q12-5 23 12 12 29 1 12ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0") }}
 <section class="stats" id="directory">
 <h2>{{ .Title }}</h2>
@@ -75,23 +73,6 @@
 <h2>{{ if $ja }}研究キーワードの出現件数{{ else }}Keywords in research titles{{ end }}</h2>
 <p class="explain">{{ if $ja }}論文・MISC・講演・研究課題の計{{ $s.works }}件について、日英の題名に各語や略称が含まれる件数です。同じ業績で同じ語は1回だけ数えます。題名に出ていない研究も<a href="/research/">研究紹介</a>に掲載しています。{{ else }}Each of {{ $s.works }} papers, miscellaneous works, presentations and projects counts once per term if either title includes that term or an abbreviation. See <a href="/en/research/">research themes</a> for topics beyond titles.{{ end }}</p>
 {{ partial "bars.html" (dict "items" $s.words "kind" "words" "lang" $lang) }}
-</section>
-<section class="stats" id="pairs">
-<h2>{{ if $ja }}研究テーマの組み合わせ{{ else }}Research topics that appear together{{ end }}</h2>
-<p class="explain">{{ if $ja }}論文・MISC・講演・研究課題の計{{ $s.works }}件を対象に、日英の題名に両方のキーワードが登場する業績を数えました。1件に3語以上ある場合は、該当する組み合わせごとに1件と数えます。組み合わせを選ぶと、その業績を新しい順に表示します。{{ else }}Each pair counts once per record across {{ $s.works }} papers, miscellaneous works, presentations and projects. A record can contribute to several pairs. Select a pair to see matching titles, newest first.{{ end }}</p>
-{{ with $s.pairs }}
-{{ $max := (index . 0).count }}
-{{ range $pairIndex,$group := . }}
-<details class="pair" id="pair-{{ .count }}-{{ $pairIndex }}">
-<summary><span>{{ index . $lang }}</span><meter aria-hidden="true" min="0" max="{{ $max }}" value="{{ .count }}"></meter><b>{{ .count }}{{ if $ja }}件{{ end }}</b></summary>
-<ul class="partner-papers">
-{{ range .items }}{{ $row := . }}
-{{ with site.GetPage (printf "/records/%s/%s" .category .sid) }}
-<li><time>{{ substr $row.date 0 4 }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-{{ end }}{{ end }}
-</ul>
-</details>
-{{ end }}{{ end }}
 </section>
 {{ else }}
 {{ partial (printf "explore/%s.html" (index $v 0)) $ }}

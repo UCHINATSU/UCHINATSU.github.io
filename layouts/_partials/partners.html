@@ -53,22 +53,3 @@
 <p class="explain data-note">OpenAlex · {{ $p.date }}　{{ if $ja }}登録論文{{ $p.total }}件中、DOIと著者を照合できた{{ $p.n }}件を集計。出版時に海外機関の所属を記載した共著者がいる論文を国際共著とし、日本との兼任も含めます。複数国にまたがる論文は各国で1件、全体では1件です。地図の点は国の代表位置です。{{ else }}{{ $p.n }} of {{ $p.total }} papers matched by DOI and author. A paper counts once overall and once per country if a co-author listed a non-Japanese institution, including dual affiliations. Points represent countries.{{ end }} <a href="https://www.naturalearthdata.com/">Natural Earth</a></p>
 {{ end }}
 </section>
-{{ if $p.n }}
-<section class="stats" id="authors">
-<h2>{{ if $ja }}論文の著者と公開状況{{ else }}Authorship and access{{ end }}</h2>
-<div class="metrics">
-<div>{{ if $ja }}筆頭著者の論文{{ else }}First-author papers{{ end }}<b>{{ $p.first }}</b></div>
-<div>{{ if $ja }}オープンアクセス{{ else }}Open access{{ end }}<b>{{ $p.oa }}<small> / {{ $p.n }}</small></b></div>
-<div>{{ if $ja }}共著者数{{ else }}Co-authors{{ end }}<b>{{ $p.people }}</b></div>
-<div>{{ if $ja }}海外所属の共著者{{ else }}Affiliated abroad{{ end }}<b>{{ $p.abroad }}</b></div>
-</div>
-<p class="explain">{{ if $ja }}照合した{{ $p.n }}件の論文のうち、最も大きな研究チームは著者{{ $p.largest }}人です。共著者は本人を除き、OpenAlexの著者IDごとに1人と数えています。ID未付与の著者は人数に含みません。{{ else }}The largest team among the {{ $p.n }} matched papers has {{ $p.largest }} authors. Co-author counts exclude Natsuo Okada and authors without OpenAlex IDs. Each ID counts once.{{ end }}</p>
-<h3>{{ if $ja }}被引用数の多い論文{{ else }}Most cited papers{{ end }}</h3>
-<ul class="partner-papers most-cited">
-{{ range $p.top }}{{ $w := . }}
-{{ with site.GetPage (printf "/records/papers/%s" .sid) }}
-<li><span>{{ $w.cited }}{{ if $ja }}回{{ else }} cites{{ end }}</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-{{ end }}{{ end }}
-</ul>
-</section>
-{{ end }}

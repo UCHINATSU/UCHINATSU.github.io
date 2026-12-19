@@ -11,12 +11,12 @@
 <meta name="description" content="{{ index $p.bio $lang | truncate 150 }}">
 {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
 <link rel="icon" href="/portal/mark.svg">
-<link rel="stylesheet" href="/portal/profile.css?v=12">
+<link rel="stylesheet" href="/portal/profile.css?v=13">
 <script defer src="/portal/profile.js?v=7"></script>
-{{ if .Params.research_page }}<link rel="preload" as="image" href="/portal/fieldwork.webp"><link rel="stylesheet" href="/portal/research.css?v=2"><script defer src="/portal/research.js?v=1"></script>{{ end }}
-{{ if .Params.stats_page }}<link rel="stylesheet" href="/portal/discover.css?v=2"><script defer src="/portal/discover.js?v=2"></script>{{ end }}
+{{ if .Params.research_page }}<link rel="preload" as="image" href="/portal/fieldwork.webp"><link rel="stylesheet" href="/portal/research.css?v=3"><script defer src="/portal/research.js?v=2"></script>{{ end }}
+{{ if .Params.stats_page }}<link rel="stylesheet" href="/portal/discover.css?v=3"><script defer src="/portal/discover.js?v=3"></script>{{ end }}
 {{ if or .Params.stats_page .Params.research_page }}<script defer src="/portal/ranking.js?v=1"></script>{{ end }}
-{{ if .Params.resources_page }}<link rel="stylesheet" href="/portal/resources.css?v=1">{{ end }}
+{{ if .Params.resources_page }}<link rel="stylesheet" href="/portal/resources.css?v=2">{{ end }}
 </head>
 <body id="top">
 <a class="skip" href="#main">{{ if $ja }}本文へ{{ else }}Skip to content{{ end }}</a>

@@ -52,3 +52,15 @@ button.photo:hover span{background:#163e68}
 }
 
 .shot8:before,.shot9:before{background-image:url(ocean-xr.webp);background-size:100% 200%}.shot9{--row:100%}
+.statement h3{font-size:18px;margin-bottom:9px}
+.position-tools{display:flex;justify-content:space-between;align-items:center;padding:0 20px 12px;gap:8px;font-size:13px}
+.position-tools a{color:#235884;text-decoration:underline}
+.position-tools button{font:inherit;border:1px solid #7bb2b0;color:#07665e;border-radius:4px;padding:7px 15px;background:#f4fbfb}
+#position details{border:0;border-top:1px solid #dce6ed}
+#position summary{padding:12px 20px;line-height:1.55;color:#193f65;min-height:45px;background:white}
+#position summary span{font-weight:600;color:#137873;min-width:18px;font-variant-numeric:tabular-nums}
+#position summary:after{flex:none}
+#position summary:hover,#position details[open] summary{background:#f2f8fa}
+#position p{margin:14px 24px 18px 48px;line-height:1.95;max-width:46em}
+@media(max-width:650px){#position summary{padding:11px 14px;gap:6px}#position p{margin:12px 14px 16px}.position-tools{padding:0 14px 11px}}
+@media print{.position-tools{display:none}#position details::details-content{content-visibility:visible}#position details p{display:block}}

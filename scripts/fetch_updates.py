@@ -2,7 +2,8 @@
 import json
 import re
 from datetime import date, datetime, timedelta, timezone
-from html.parser import HTMLParser
+from concurrent.futures import ThreadPoolExecutor
+from bs4 import BeautifulSoup
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
@@ -18,56 +19,61 @@ def fetch(url):
         return resp.read(5_000_000).decode('utf-8')
 
 
-class NewsParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.link = None
-        self.parts = []
-        self.items = {}
+def lab_url(raw, prefix):
+    if not raw:
+        return ''
+    link = urlsplit(urljoin(LAB, raw))
+    if link.netloc != urlsplit(LAB).netloc or link.scheme not in ('http', 'https') or not link.path.startswith(prefix):
+        return ''
+    return link._replace(scheme="https", fragment="").geturl()
 
-    def handle_starttag(self, tag, attrs):
-        if tag == 'a':
-            self.finish()
-            href = dict(attrs).get('href') or ''
-            url = urljoin(LAB, href)
-            parsed = urlsplit(url)
-            if (parsed.hostname == urlsplit(LAB).hostname and parsed.scheme in ('http', 'https')
-                    and parsed.path.startswith('/jpn/') and not parsed.fragment):
-                self.link = parsed._replace(scheme='https').geturl()
 
-    def handle_data(self, text):
-        if self.link:
-            self.parts.append(text)
-
-    def handle_endtag(self, tag):
-        if tag in ("time", "li"):
-            self.finish()
-
-    def finish(self):
-        if self.link:
-            line = ' '.join(''.join(self.parts).split())
-            m = re.search(r'(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*$', line)
-            if m and len(line[:m.start()].strip()) >= 3:
-                day = date(*map(int, m.groups())).isoformat()
-                self.items[self.link] = dict(date=day, title=line[:m.start()].strip(), url=self.link)
-        self.link = None
-        self.parts = []
+def photo(node):
+    return lab_url(node.get('src'), '/jpn/wp-content/uploads/') if node else ''
 
 
 def news(html):
-    parser = NewsParser()
-    parser.feed(html)
-    parser.finish()
-    if len(parser.items) < 5:
-        raise ValueError(f'only {len(parser.items)} dated items')
-    return sorted(parser.items.values(), key=lambda item: item['date'], reverse=True)[:100]
+    soup = BeautifulSoup(html, 'html.parser')
+    items = {}
+    for li in soup.select('.wp-block-latest-posts__list > li'):
+        anchor = li.select_one('a[href]')
+        time = li.select_one('time[datetime]')
+        if not anchor or not time: continue
+        url = lab_url(anchor['href'], '/jpn/')
+        if not url or not url.endswith('.html'): continue
+        day = date.fromisoformat(time['datetime'][:10])
+        items[url] = dict(url=url, date=day.isoformat(), title=anchor.get_text(strip=True),
+                          image=photo(li.select_one('.wp-block-latest-posts__featured-image img')))
+    if len(items)<5: raise ValueError('missing announcements list')
+    file = DATA / 'labnews.json'
+    old = {x['url']:x for x in json.loads(file.read_text()) if x.get('bodyMatch')=='岡田'} if file.exists() else {}
+    def detail(row):
+        try:
+            page = BeautifulSoup(fetch(row['url']), 'html.parser')
+            body = page.select_one('article .post_content:not(.p-toc)')
+            if not body: raise ValueError('article body not found')
+            for el in body.select('script,style,nav,aside,.p-toc,.p-postList,.p-authorBox,.p-articleFoot'):
+                el.decompose()
+            if '岡田' not in re.sub(r'\s+', '', body.get_text()):
+                return None
+            row['bodyMatch']='岡田'
+            row['image']=row['image'] or photo(page.select_one('article .p-articleThumb img')) or photo(body.select_one('img'))
+            return row
+        except Exception as e:
+            print('[news] article unavailable',row['url'],str(e)[:100])
+            return old.get(row['url'])
+    with ThreadPoolExecutor(3) as pool:
+        matched = [item for item in pool.map(detail,items.values()) if item]
+    print('[news] checked',len(items),'matched',len(matched),'images',sum(bool(x.get('image')) for x in matched))
+    if not matched: raise ValueError('no verified articles')
+    return sorted(matched,key=lambda x:x['date'],reverse=True)
 
 
 def save(key, rows):
     file = DATA / (key + '.json')
     if file.exists():
         old = json.loads(file.read_text(encoding='utf-8'))
-        if old and rows[0]['date'] < old[0]['date']:
+        if key != 'labnews' and old and rows[0]['date'] < old[0]['date']:
             raise ValueError('older feed')
     tmp = file.with_suffix('.tmp')
     tmp.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

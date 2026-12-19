@@ -1,16 +1,512 @@
 {
-"metals":{
-"copper":["銅","Copper","Cu"],"aluminum":["アルミニウム","Aluminium","Al"],"lead":["鉛","Lead","Pb"],"zinc":["亜鉛","Zinc","Zn"],"tin":["スズ","Tin","Sn"],"nickel":["ニッケル","Nickel","Ni"],"gold":["金","Gold","Au"],"silver":["銀","Silver","Ag"],"platinum":["白金","Platinum","Pt"],"lithium":["リチウム","Lithium","Li"],"graphite":["黒鉛","Graphite","C"],"cobalt":["コバルト","Cobalt","Co"],"rare-earths":["レアアース","Rare earths","REE"]},
-"goods":{
-"260300":["銅鉱・精鉱","Copper ores and concentrates"],
-"260400":["ニッケル鉱・精鉱","Nickel ores and concentrates"],
-"260700":["鉛鉱・精鉱","Lead ores and concentrates"],
-"260800":["亜鉛鉱・精鉱","Zinc ores and concentrates"],
-"260600":["アルミニウム鉱・精鉱","Aluminium ores and concentrates"],
-"260111":["鉄鉱・精鉱（非凝結）","Iron ores, non-agglomerated"],
-"283691":["炭酸リチウム","Lithium carbonate"],
-"250410":["天然黒鉛（粉状・フレーク状）","Natural graphite powder or flakes"]},
-"countries":{"China":"中国","Madagascar":"マダガスカル","Sri Lanka":"スリランカ","Indonesia":"インドネシア","Brazil":"ブラジル","Australia":"オーストラリア","Canada":"カナダ","South Africa":"南アフリカ","Peru":"ペルー","Chile":"チリ","Papua New Guinea":"パプアニューギニア","United States":"米国","New Caledonia":"ニューカレドニア","Philippines":"フィリピン","Guyana":"ガイアナ","Spain":"スペイン","Turkey":"トルコ","Mexico":"メキシコ","Bolivia":"ボリビア","Argentina":"アルゼンチン","Germany":"ドイツ","Korea, Rep.":"韓国"},
-"critical":{
-"マンガン":["Mn","Manganese"],"ニッケル":["Ni","Nickel"],"クロム":["Cr","Chromium"],"タングステン":["W","Tungsten"],"モリブデン":["Mo","Molybdenum"],"コバルト":["Co","Cobalt"],"ニオブ":["Nb","Niobium"],"タンタル":["Ta","Tantalum"],"アンチモン":["Sb","Antimony"],"リチウム":["Li","Lithium"],"ボロン":["B","Boron"],"チタン":["Ti","Titanium"],"バナジウム":["V","Vanadium"],"ストロンチウム":["Sr","Strontium"],"希土類金属":["REE","Rare earths"],"白金族":["PGM","Platinum group"],"ベリリウム":["Be","Beryllium"],"ガリウム":["Ga","Gallium"],"ゲルマニウム":["Ge","Germanium"],"セレン":["Se","Selenium"],"ルビジウム":["Rb","Rubidium"],"ジルコニウム":["Zr","Zirconium"],"インジウム":["In","Indium"],"テルル":["Te","Tellurium"],"セシウム":["Cs","Caesium"],"バリウム":["Ba","Barium"],"ハフニウム":["Hf","Hafnium"],"レニウム":["Re","Rhenium"],"タリウム":["Tl","Thallium"],"ビスマス":["Bi","Bismuth"],"グラファイト":["C","Graphite"],"フッ素":["F","Fluorine"],"マグネシウム":["Mg","Magnesium"],"シリコン":["Si","Silicon"],"リン":["P","Phosphorus"],"ウラン":["U","Uranium"]
-}}
+ "metals": {
+  "copper": [
+   "銅",
+   "Copper",
+   "Cu"
+  ],
+  "aluminum": [
+   "アルミニウム",
+   "Aluminium",
+   "Al"
+  ],
+  "lead": [
+   "鉛",
+   "Lead",
+   "Pb"
+  ],
+  "zinc": [
+   "亜鉛",
+   "Zinc",
+   "Zn"
+  ],
+  "tin": [
+   "スズ",
+   "Tin",
+   "Sn"
+  ],
+  "nickel": [
+   "ニッケル",
+   "Nickel",
+   "Ni"
+  ],
+  "gold": [
+   "金",
+   "Gold",
+   "Au"
+  ],
+  "silver": [
+   "銀",
+   "Silver",
+   "Ag"
+  ],
+  "platinum": [
+   "白金",
+   "Platinum",
+   "Pt"
+  ],
+  "lithium": [
+   "リチウム",
+   "Lithium",
+   "Li"
+  ],
+  "graphite": [
+   "黒鉛",
+   "Graphite",
+   "C"
+  ],
+  "cobalt": [
+   "コバルト",
+   "Cobalt",
+   "Co"
+  ],
+  "rare-earths": [
+   "レアアース",
+   "Rare earths",
+   "REE"
+  ]
+ },
+ "goods": {
+  "260300": [
+   "銅鉱・精鉱",
+   "Copper ores and concentrates"
+  ],
+  "260400": [
+   "ニッケル鉱・精鉱",
+   "Nickel ores and concentrates"
+  ],
+  "260700": [
+   "鉛鉱・精鉱",
+   "Lead ores and concentrates"
+  ],
+  "260800": [
+   "亜鉛鉱・精鉱",
+   "Zinc ores and concentrates"
+  ],
+  "260600": [
+   "アルミニウム鉱・精鉱",
+   "Aluminium ores and concentrates"
+  ],
+  "260111": [
+   "鉄鉱・精鉱（非凝結）",
+   "Iron ores, non-agglomerated"
+  ],
+  "283691": [
+   "炭酸リチウム",
+   "Lithium carbonate"
+  ],
+  "250410": [
+   "天然黒鉛（粉状・フレーク状）",
+   "Natural graphite powder or flakes"
+  ],
+  "270900": [
+   "石油（原油）",
+   "Petroleum, crude"
+  ],
+  "2701": [
+   "石炭（練炭等を含む合計）",
+   "Coal, including briquettes"
+  ],
+  "270112": [
+   "瀝青炭（石炭）",
+   "Bituminous coal"
+  ],
+  "270111": [
+   "無煙炭（石炭）",
+   "Anthracite"
+  ],
+  "270119": [
+   "その他の石炭（非凝結）",
+   "Other coal, not agglomerated"
+  ],
+  "270120": [
+   "練炭等（石炭）",
+   "Briquettes and similar coal fuels"
+  ],
+  "280530": [
+   "希土類金属（Sc・Yを含む、レアアース）",
+   "Rare-earth metals, including Sc and Y"
+  ],
+  "284610": [
+   "セリウム化合物（レアアース）",
+   "Cerium compounds (rare earths)"
+  ],
+  "284690": [
+   "セリウム以外の希土類化合物（レアアース）",
+   "Other rare-earth compounds, including Sc and Y"
+  ],
+  "282200": [
+   "コバルトの酸化物・水酸化物等",
+   "Cobalt oxides and hydroxides, including commercial oxides"
+  ],
+  "282520": [
+   "酸化リチウム・水酸化リチウム",
+   "Lithium oxide and hydroxide"
+  ],
+  "810110": [
+   "タングステン粉",
+   "Tungsten powder"
+  ],
+  "261390": [
+   "モリブデン鉱・精鉱（未焙焼）",
+   "Molybdenum ores, not roasted"
+  ],
+  "260200": [
+   "マンガン鉱・精鉱",
+   "Manganese ores and concentrates"
+  ]
+ },
+ "countries": {
+  "China": "中国",
+  "Madagascar": "マダガスカル",
+  "Sri Lanka": "スリランカ",
+  "Indonesia": "インドネシア",
+  "Brazil": "ブラジル",
+  "Australia": "オーストラリア",
+  "Canada": "カナダ",
+  "South Africa": "南アフリカ",
+  "Peru": "ペルー",
+  "Chile": "チリ",
+  "Papua New Guinea": "パプアニューギニア",
+  "United States": "米国",
+  "New Caledonia": "ニューカレドニア",
+  "Philippines": "フィリピン",
+  "Guyana": "ガイアナ",
+  "Spain": "スペイン",
+  "Turkey": "トルコ",
+  "Mexico": "メキシコ",
+  "Bolivia": "ボリビア",
+  "Argentina": "アルゼンチン",
+  "Germany": "ドイツ",
+  "Korea, Rep.": "韓国",
+  "Vietnam": "ベトナム",
+  "Thailand": "タイ",
+  "France": "フランス",
+  "Other Asia, nes": "その他アジア（未分類）",
+  "Estonia": "エストニア",
+  "United Arab Emirates": "アラブ首長国連邦",
+  "Saudi Arabia": "サウジアラビア",
+  "Kuwait": "クウェート",
+  "Qatar": "カタール",
+  "Italy": "イタリア",
+  "Austria": "オーストリア",
+  "India": "インド",
+  "Colombia": "コロンビア",
+  "Finland": "フィンランド",
+  "Belgium": "ベルギー",
+  "United Kingdom": "英国",
+  "Russian Federation": "ロシア",
+  "Luxembourg": "ルクセンブルク",
+  "Gabon": "ガボン",
+  "Norway": "ノルウェー",
+  "Malaysia": "マレーシア",
+  "Netherlands": "オランダ",
+  "Singapore": "シンガポール",
+  "Oman": "オマーン",
+  "Bahrain": "バーレーン",
+  "Iraq": "イラク",
+  "Ecuador": "エクアドル",
+  "Kazakhstan": "カザフスタン",
+  "Mongolia": "モンゴル",
+  "Ukraine": "ウクライナ",
+  "Sweden": "スウェーデン",
+  "Denmark": "デンマーク",
+  "Nigeria": "ナイジェリア",
+  "Angola": "アンゴラ",
+  "Mozambique": "モザンビーク",
+  "Zambia": "ザンビア",
+  "Egypt": "エジプト",
+  "Venezuela": "ベネズエラ",
+  "Portugal": "ポルトガル",
+  "New Zealand": "ニュージーランド",
+  "Poland": "ポーランド",
+  "Israel": "イスラエル",
+  "Ireland": "アイルランド",
+  "Morocco": "モロッコ",
+  "Pakistan": "パキスタン",
+  "Other Europe, nes": "その他欧州（未分類）",
+  "Switzerland": "スイス",
+  "Hong Kong, China": "香港"
+ },
+ "critical": {
+  "マンガン": [
+   "Mn",
+   "Manganese"
+  ],
+  "ニッケル": [
+   "Ni",
+   "Nickel"
+  ],
+  "クロム": [
+   "Cr",
+   "Chromium"
+  ],
+  "タングステン": [
+   "W",
+   "Tungsten"
+  ],
+  "モリブデン": [
+   "Mo",
+   "Molybdenum"
+  ],
+  "コバルト": [
+   "Co",
+   "Cobalt"
+  ],
+  "ニオブ": [
+   "Nb",
+   "Niobium"
+  ],
+  "タンタル": [
+   "Ta",
+   "Tantalum"
+  ],
+  "アンチモン": [
+   "Sb",
+   "Antimony"
+  ],
+  "リチウム": [
+   "Li",
+   "Lithium"
+  ],
+  "ボロン": [
+   "B",
+   "Boron"
+  ],
+  "チタン": [
+   "Ti",
+   "Titanium"
+  ],
+  "バナジウム": [
+   "V",
+   "Vanadium"
+  ],
+  "ストロンチウム": [
+   "Sr",
+   "Strontium"
+  ],
+  "希土類金属": [
+   "REE",
+   "Rare earths"
+  ],
+  "白金族": [
+   "PGM",
+   "Platinum group"
+  ],
+  "ベリリウム": [
+   "Be",
+   "Beryllium"
+  ],
+  "ガリウム": [
+   "Ga",
+   "Gallium"
+  ],
+  "ゲルマニウム": [
+   "Ge",
+   "Germanium"
+  ],
+  "セレン": [
+   "Se",
+   "Selenium"
+  ],
+  "ルビジウム": [
+   "Rb",
+   "Rubidium"
+  ],
+  "ジルコニウム": [
+   "Zr",
+   "Zirconium"
+  ],
+  "インジウム": [
+   "In",
+   "Indium"
+  ],
+  "テルル": [
+   "Te",
+   "Tellurium"
+  ],
+  "セシウム": [
+   "Cs",
+   "Caesium"
+  ],
+  "バリウム": [
+   "Ba",
+   "Barium"
+  ],
+  "ハフニウム": [
+   "Hf",
+   "Hafnium"
+  ],
+  "レニウム": [
+   "Re",
+   "Rhenium"
+  ],
+  "タリウム": [
+   "Tl",
+   "Thallium"
+  ],
+  "ビスマス": [
+   "Bi",
+   "Bismuth"
+  ],
+  "グラファイト": [
+   "C",
+   "Graphite"
+  ],
+  "フッ素": [
+   "F",
+   "Fluorine"
+  ],
+  "マグネシウム": [
+   "Mg",
+   "Magnesium"
+  ],
+  "シリコン": [
+   "Si",
+   "Silicon"
+  ],
+  "リン": [
+   "P",
+   "Phosphorus"
+  ],
+  "ウラン": [
+   "U",
+   "Uranium"
+  ]
+ },
+ "groups": [
+  [
+   "レアアース",
+   "Rare earths",
+   [
+    "280530",
+    "284610",
+    "284690"
+   ]
+  ],
+  [
+   "レアメタルの主な品目",
+   "Selected rare metals",
+   [
+    "283691",
+    "282520",
+    "282200",
+    "260400",
+    "810110",
+    "260200",
+    "261390"
+   ]
+  ],
+  [
+   "石油・石炭",
+   "Petroleum and coal",
+   [
+    "270900",
+    "2701",
+    "270112",
+    "270111",
+    "270119",
+    "270120"
+   ]
+  ],
+  [
+   "その他の鉱石・黒鉛",
+   "Other ores and graphite",
+   [
+    "260300",
+    "260111",
+    "260800",
+    "260700",
+    "260600",
+    "250410"
+   ]
+  ]
+ ],
+ "ree": [
+  [
+   "Sc",
+   "スカンジウム",
+   "Scandium"
+  ],
+  [
+   "Y",
+   "イットリウム",
+   "Yttrium"
+  ],
+  [
+   "La",
+   "ランタン",
+   "Lanthanum"
+  ],
+  [
+   "Ce",
+   "セリウム",
+   "Cerium"
+  ],
+  [
+   "Pr",
+   "プラセオジム",
+   "Praseodymium"
+  ],
+  [
+   "Nd",
+   "ネオジム",
+   "Neodymium"
+  ],
+  [
+   "Pm",
+   "プロメチウム",
+   "Promethium"
+  ],
+  [
+   "Sm",
+   "サマリウム",
+   "Samarium"
+  ],
+  [
+   "Eu",
+   "ユウロピウム",
+   "Europium"
+  ],
+  [
+   "Gd",
+   "ガドリニウム",
+   "Gadolinium"
+  ],
+  [
+   "Tb",
+   "テルビウム",
+   "Terbium"
+  ],
+  [
+   "Dy",
+   "ジスプロシウム",
+   "Dysprosium"
+  ],
+  [
+   "Ho",
+   "ホルミウム",
+   "Holmium"
+  ],
+  [
+   "Er",
+   "エルビウム",
+   "Erbium"
+  ],
+  [
+   "Tm",
+   "ツリウム",
+   "Thulium"
+  ],
+  [
+   "Yb",
+   "イッテルビウム",
+   "Ytterbium"
+  ],
+  [
+   "Lu",
+   "ルテチウム",
+   "Lutetium"
+  ]
+ ]
+}

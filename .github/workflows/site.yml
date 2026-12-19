@@ -32,7 +32,9 @@ jobs:
 
       - name: Update lab announcements and OpenAlex
         if: steps.sync.outcome != 'skipped'
-        run: python3 scripts/fetch_updates.py
+        run: |
+          python3 -m pip install -q beautifulsoup4==4.13.4
+          python3 scripts/fetch_updates.py
 
       - name: Update mineral statistics
         if: steps.sync.outcome != 'skipped'
@@ -75,8 +77,9 @@ jobs:
               stats = Path('public',lang,'stats/index.html').read_text()
               assert 'class=breakdown' not in stats and 'LOTUSは移行前後' not in stats
               assert 'data-visits' in home and 'x.com/NOkadamining' in home
-              assert stats.count('class=chapter ') == 7
-              assert 'id=visitors' in stats and 'id=adventure' in stats
+              assert stats.count('class=chapter ') == 5
+              assert 'id=visitors' in stats and all('id='+x not in stats for x in ('adventure','facts','pairs','authors'))
+              assert research.count('<details id=position-') == 7
               assert 'id=funding' in stats and 'id=connections' not in stats
               assert 'id=fieldwork' in stats and 'id=media-stats' in stats
               assert 'id=marine' in research and 'id=xr' in research and 'wc-wrap' not in research

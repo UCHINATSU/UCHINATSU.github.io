@@ -1,0 +1,72 @@
+{
+ "ja": {
+  "title": "私の研究の立場",
+  "lead": "私は、資源を安定して確保するための鉱山技術を研究しています。AIやセンシングによって鉱山の安全性と効率を高めるスマートマイニングを軸に、近年はその技術を地下深部や海底へ展開するエクストリームマイニングにも取り組んでいます。ここでは、その背景と私の考えを述べます。",
+  "chapters": [
+   [
+    "資源確保と日本の安全保障",
+    "日本は金属資源のほぼ全量を輸入に頼っています。脱炭素化に伴い、銅、ニッケル、レアアースなどの需要は世界的に増えていますが、生産は一部の国に集中しており、輸出規制などによって供給が途絶えるおそれがあります。一方、国内では鉱山の閉山が進み、鉱山技術者も、技術者を育てる教育の場も減りました。資源を安定して確保するには、調達先を多角化するとともに、資源開発の技術と人材を国内に維持する必要があります。"
+   ],
+   [
+    "資源の枯渇と極端な環境での開発",
+    "地表近くの高品位な鉱床は開発が進み、鉱石の品位は低下しています。そのため、ヒ素などの有害元素を含む鉱石や、地下深部の鉱床も開発の対象になっています。南鳥島沖の水深約6000mの海底にあるレアアース泥のように、人が立ち入れない場所の資源にも期待が寄せられています。こうした資源は、人が現場で判断し作業する従来の方法では開発できません。"
+   ],
+   [
+    "スマートマイニング",
+    "スマートマイニングは、鉱山工学に情報技術を組み合わせる取り組みです。私は、ハイパースペクトルカメラとAIによる鉱物の識別、衛星データによる尾鉱ダムの変位監視、鉱山を仮想空間に再現するデジタルツインの構築などを進めています。いずれも、熟練者の経験に頼ってきた判断をデータに基づく判断に置き換え、危険な作業を減らすことが目的です。"
+   ],
+   [
+    "エクストリームマイニング",
+    "地下深部や海底など、人が近づけない環境での資源開発を、私たちはエクストリームマイニングと名付けました。こうした環境では、現場の状況を遠隔で把握し、機械に自律的に作業させる必要があります。その基盤になるのが、スマートマイニングのセンシング、AI、デジタルツインの技術です。私はスマートマイニングの研究を続けながら、これらの技術を極端な環境に適用する研究を進めています。"
+   ],
+   [
+    "学際性：A melting pot of academic disciplines",
+    "鉱山工学は、業界では a melting pot of academic disciplines と言われています。探査には地質学、掘削には土木工学と機械工学、選鉱には化学、操業計画には情報学と経済学が必要です。閉山後の環境対策まで含めると、関連する分野はさらに広がります。",
+    "私の研究には、トンネル、海洋、医学に関するものがあります。一見すると鉱山とは関係がなさそうですが、いずれも鉱山とつながっています。トンネルの掘削は、岩盤を発破で掘り進める点で鉱山と共通の技術です。海洋の研究は、鉱山から発生する粉じんや排水が海域に及ぼす影響を評価するためのものです。医学の研究は、鉱害による健康被害を把握するためのものです。"
+   ],
+   [
+    "社会実装",
+    "鉱山工学は実学です。論文の発表は重要ですが、私は技術が現場で使われることを特に重視しています。世界の鉱山では現在も年間1万人以上が事故で亡くなっているとされ、技術の導入は人命に関わります。そのため、海外の省庁や大学と連携するとともに、企業と共同で技術開発を行い、現場への導入を進めています。"
+   ],
+   [
+    "国際連携",
+    "日本が必要とする資源は海外にあり、資源国との信頼関係が欠かせません。私はインド、中南米、アフリカ、アジアの大学と共同研究を行い、学生や研究者を受け入れています。日本の技術を現地の鉱山の安全と環境対策に役立て、現地の技術者を育てることが、長期的な資源の確保につながると考えています。"
+   ]
+  ]
+ },
+ "en": {
+  "title": "My approach to mining research",
+  "lead": "I develop mining technologies to help secure a reliable supply of resources. My work centres on smart mining, which uses AI and sensing to make mines safer and more efficient. In recent years I have also worked on extreme mining, extending these technologies deep underground and to the seabed. Here I explain why I pursue this work.",
+  "chapters": [
+   [
+    "Mineral supplies and Japan’s security",
+    "Japan imports nearly all the metals it needs. As economies decarbonise, global demand for copper, nickel and rare earths is growing. Production is concentrated in a few countries, leaving supplies vulnerable to export restrictions. Mine closures in Japan have also reduced the number of mining engineers and opportunities to train them. Securing supplies requires Japan to diversify its sources while retaining mining expertise and training engineers at home."
+   ],
+   [
+    "Resource depletion and mining in extreme environments",
+    "As high-grade deposits near the surface have been worked, ore grades have declined. Miners are turning to deeper deposits and ores containing harmful elements such as arsenic. There is also interest in resources beyond human reach, including rare-earth-rich mud some 6,000 metres below the sea surface off Minamitorishima Island. Conventional methods that rely on people making decisions and doing the work on site cannot reach these deposits."
+   ],
+   [
+    "Smart mining",
+    "Smart mining brings information technology into mining engineering. I use hyperspectral cameras and AI to identify minerals, satellite data to monitor movement in tailings dams and digital twins to recreate mines in virtual space. In each case, the aim is to use data for decisions that have traditionally relied on experienced operators and to reduce hazardous work."
+   ],
+   [
+    "Extreme mining",
+    "We use the term extreme mining for resource development in places that people cannot readily reach, such as deep underground and on the seabed. Operators need to assess conditions remotely and machines must work autonomously. I continue to study the sensing, AI and digital twin technologies that underpin smart mining and investigate how to adapt them to these environments."
+   ],
+   [
+    "A melting pot of academic disciplines",
+    "People in the industry describe mining engineering as a melting pot of academic disciplines. Exploration requires geology, excavation draws on civil and mechanical engineering, mineral processing calls for chemistry, and mine planning uses informatics and economics. Managing the environment after closure brings in still more fields.",
+    "My research on tunnels, oceans and medicine also connects to mining. Tunnelling and mining share techniques for blasting through rock. My marine research examines how mine dust and wastewater affect coastal waters. My medical research investigates the health impacts of mining pollution."
+   ],
+   [
+    "Putting research into practice",
+    "Mining engineering is an applied discipline. Publishing papers matters to me, and I place particular importance on seeing technologies used in the field. More than 10,000 people are thought to die in mining accidents worldwide each year. Technology can help save lives. I work with government agencies and universities abroad and develop technologies jointly with companies to bring them into use at mines."
+   ],
+   [
+    "International collaboration",
+    "Japan relies on resources from abroad, which makes trust with producing countries essential. I collaborate with universities in India, Latin America, Africa and elsewhere in Asia, and host students and researchers. I believe that using Japanese technology to improve mine safety and environmental protection while training local engineers helps secure resources over the long term."
+   ]
+  ]
+ }
+}

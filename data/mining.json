@@ -16,14 +16,14 @@
    ],
    "study": {
     "ja": [
-     "探査範囲を絞り込む",
-     "ボーリングで地下を確かめる",
+     "鉱床と探査手法",
+     "ボーリング調査",
      "図1で、鉱体の右端をもっと正確に知るには、次の孔をどこに掘ればよいでしょうか。",
      "BとCの間が候補です。Bでは銅を含む区間があり、Cでは確認できません。例えば中間に孔を掘ると、その結果に応じて、境界を探す範囲をさらに絞り込めます。"
     ],
     "en": [
-     "Narrowing the search",
-     "Testing the ground by drilling",
+     "Deposits and exploration methods",
+     "Drilling",
      "In Figure 1, where would you drill next to locate the right-hand edge of the ore body?",
      "Between B and C. Hole B intersects mineralisation and C does not. A hole halfway between them would help narrow down the interval containing the boundary."
     ]
@@ -45,14 +45,14 @@
    ],
    "study": {
     "ja": [
-     "鉱石の量と品位を推定する",
-     "資源量から埋蔵量を見積もる",
+     "鉱石量と品位の推定",
+     "資源量と埋蔵量",
      "銅品位0.8％の鉱石が250 tあります。含まれる銅は何トンでしょうか。",
      "250 t × 0.008 ＝ 2 tです。これは鉱石中に含まれる銅の量です。実際に取り出せる量を知るには、第5章で扱う回収率が必要です。"
     ],
     "en": [
-     "Estimating tonnage and grade",
-     "From resources to reserves",
+     "Tonnage and grade estimation",
+     "Resources and reserves",
      "How much copper is contained in 250 t of ore grading 0.8%?",
      "250 t × 0.008 = 2 t of contained copper. To estimate how much copper reaches the concentrate, we also need the recovery introduced in Chapter 5."
     ]
@@ -74,14 +74,14 @@
    ],
    "study": {
     "ja": [
-     "事業の実現可能性を調べる",
-     "鉱床に到達する道をつくる",
+     "事業可能性調査",
+     "開発工事",
      "操業を始める前に河川の水質を測るのはなぜでしょうか。",
      "開発前の水質が比較の基準になるからです。雨の多い時期と少ない時期の違いも記録しておくと、操業中や閉山後に観測した変化を解釈する手掛かりになります。"
     ],
     "en": [
-     "Testing feasibility",
-     "Building access to the deposit",
+     "Feasibility study",
+     "Mine construction",
      "Why measure stream water quality before operations begin?",
      "These measurements establish a baseline. Recording the differences between wet and dry periods also helps interpret changes during operations and after closure."
     ]
@@ -103,14 +103,14 @@
    ],
    "study": {
     "ja": [
-     "露天掘りと坑内掘りを比べる",
-     "鉱石とズリを分ける",
+     "露天掘りと坑内掘り",
+     "鉱石とズリ",
      "同じ炭層を掘るのに、場所によって採掘法が変わるのはなぜでしょうか。",
      "地表に近い部分では、炭層を覆う土や岩を取り除いて採ることができます。山の下まで同じ炭層が続く場合、取り除く岩の量が増え、坑道から炭層に届く方が有利になることがあります。"
     ],
     "en": [
-     "Comparing surface and underground mining",
-     "Separating ore from waste rock",
+     "Surface and underground mining",
+     "Ore and waste rock",
      "Why might miners use different methods along the same coal seam?",
      "Where cover is thin, removing it to expose the coal can be practical. Beneath a hill the same seam has much more rock above it, so reaching it through tunnels may be more economical."
     ]
@@ -132,13 +132,13 @@
    ],
    "study": {
     "ja": [
-     "鉱物を分離する",
-     "精鉱と尾鉱に分ける",
+     "鉱物の分離",
+     "精鉱と尾鉱",
      "例題で鉱石の量と品位、回収率を固定し、精鉱の銅品位だけを25％から30％に上げると、何が変わるでしょうか。",
      "回収した銅の量は4.5 tのままです。精鉱の質量は4.5 t ÷ 0.30 ＝ 15 tになり、元の18 tから3 t減ります。上のスライダーで確かめてください。"
     ],
     "en": [
-     "Liberating and separating minerals",
+     "Liberation and separation",
      "Concentrate and tailings",
      "In the example, what changes if the concentrate grade rises from 25% to 30% while feed tonnage, feed grade and recovery stay fixed?",
      "The concentrate still contains 4.5 t of copper. Its total mass falls from 18 t to 4.5 t ÷ 0.30 = 15 t. Try this with the sliders above."
@@ -161,14 +161,14 @@
    ],
    "study": {
     "ja": [
-     "精鉱から粗銅をつくる",
-     "電解精製で銅の純度を高める",
+     "製錬",
+     "電解精製",
      "浮選で銅品位を高めた精鉱を、そのまま電線にできないのはなぜでしょうか。",
      "浮選で集めたのは銅を含む鉱物です。例えば黄銅鉱には鉄や硫黄も含まれます。製錬で金属の銅を取り出し、さらに精製して電線の原料にします。"
     ],
     "en": [
-     "From concentrate to blister copper",
-     "Purifying copper by electrorefining",
+     "Smelting",
+     "Electrorefining",
      "Why can’t copper concentrate from flotation be drawn straight into wire?",
      "Flotation gathers copper-bearing minerals. Chalcopyrite, for instance, also contains iron and sulphur. Smelting and converting produce copper metal, which is then refined for wire production."
     ]
@@ -190,14 +190,14 @@
    ],
    "study": {
     "ja": [
-     "採掘跡と堆積場を安定させる",
-     "水質と地盤を見守る",
+     "採掘跡と堆積場の安定化",
+     "水質と地盤の監視",
      "第3章で調べた開発前の水質を、閉山後にどのように活用できますか。",
      "同じ地点と時期の記録を比べ、閉山後の水質が開発前の変動範囲に収まっているかを確認します。変化が続くときは流量や上流の観測値も調べ、原因や対策を検討します。"
     ],
     "en": [
-     "Stabilising the site",
-     "Monitoring water and ground conditions",
+     "Site stabilisation",
+     "Water and ground monitoring",
      "How can the baseline measurements from Chapter 3 help after closure?",
      "Compare the same locations and seasons to check whether water quality remains within the earlier range. If a change persists, streamflow and upstream records can help determine its cause and the appropriate response."
     ]

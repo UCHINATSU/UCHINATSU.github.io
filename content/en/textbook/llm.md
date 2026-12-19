@@ -1,6 +1,6 @@
 ---
 title: "Large language models"
-description: "From next-token prediction to strengths, weaknesses and grounding answers in your own documents."
+description: "How language models work, their capabilities and limitations, retrieval-augmented generation, and use in practice."
 layout: book
 book: llm
 textbook_page: true

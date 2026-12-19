@@ -1,6 +1,6 @@
 {{ $ja := eq .Language.Lang "ja" }}
 <div id="balance">
-<h3>{{ if $ja }}例題　鉱石から何トンの精鉱ができるか{{ else }}Worked example · How much concentrate?{{ end }}</h3>
+<h3>{{ if $ja }}例題　精鉱量の計算{{ else }}Worked example · Concentrate tonnage{{ end }}</h3>
 <p>{{ if $ja }}乾燥した鉱石1,000 tを選鉱する例です。回収率は、鉱石に含まれる銅のうち精鉱に移る割合です。{{ else }}Start with 1,000 dry tonnes of ore. Recovery is the fraction of the copper in the feed that reports to the concentrate.{{ end }}</p>
 <div id="adjust" hidden>
 {{ range $r := slice (slice "grade" "鉱石の銅品位" "Feed grade" 0.1 2 0.1 0.5) (slice "recovery" "銅の回収率" "Recovery" 50 100 1 90) (slice "quality" "精鉱の銅品位" "Concentrate grade" 15 40 1 25) }}

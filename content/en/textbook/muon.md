@@ -1,6 +1,6 @@
 ---
 title: "Muography"
-description: "How counting muons from cosmic rays reveals density inside mountains and mines."
+description: "Properties of muons, the principle of muography, detectors and surveys, and applications and limitations."
 layout: book
 book: muon
 textbook_page: true

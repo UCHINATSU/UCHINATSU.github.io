@@ -1,8 +1,8 @@
 {{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}
 <div class="methods">
-<h4 class="unit"><span>4.3</span>{{ if $ja }}採掘現場で繰り返す作業{{ else }}The mining cycle{{ end }}</h4>
+<h4 class="unit"><span>4.3</span>{{ if $ja }}採掘サイクル{{ else }}The mining cycle{{ end }}</h4>
 <p>{{ if $ja }}硬い岩盤を掘る鉱山では、岩に孔をあける「穿孔」、岩を割る「発破」、割れた岩を重機ですくう「積込み」、トラックなどによる「運搬」を繰り返します。比較的軟らかい石炭などでは、採炭機で削りながらベルトコンベヤーで連続的に運ぶこともできます。{{ else }}A typical hard-rock mining cycle involves drilling, blasting to fragment rock, loading and hauling. In softer materials such as coal, machines may cut the seam directly and feed a belt conveyor for continuous transport.{{ end }}</p>
-<h4 class="unit"><span>4.4</span>{{ if $ja }}断面で比べる8つの採掘法{{ else }}Eight mining methods in cross-section{{ end }}</h4>
+<h4 class="unit"><span>4.4</span>{{ if $ja }}主な採掘法{{ else }}Principal mining methods{{ end }}</h4>
 <p class="key">{{ if $ja }}図3　採掘法の模式図（縮尺は図ごとに異なります）。{{ else }}Fig. 3. Schematic sections, not to scale.{{ end }}
 <span><i></i>{{ if $ja }}鉱石{{ else }}Ore{{ end }}</span><span><i></i>{{ if $ja }}石炭{{ else }}Coal{{ end }}</span><span><i></i>{{ if $ja }}空間{{ else }}Opening{{ end }}</span></p>
 <div id="selectors" hidden role="group" aria-label="{{ if $ja }}採掘法を絞り込む{{ else }}Filter methods{{ end }}">

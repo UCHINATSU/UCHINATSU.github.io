@@ -4,8 +4,8 @@
 <section id="contents">
 <h2>{{ .Title }}<small>{{ if $ja }}全{{ len $books }}冊{{ else }}{{ len $books }} books{{ end }}</small></h2>
 <div class="book-lead">
-<h3>{{ if $ja }}資源を探す、掘る、確かめるための基礎{{ else }}Foundations for finding, mining and verifying resources{{ end }}</h3>
-<p>{{ if $ja }}鉱山工学の基礎と、資源の現場で使う計測・情報技術を、科目ごとに1冊ずつ解説します。どの本も、身近な問いから始めます。興味のある本から読んでください。{{ else }}One book per subject, covering the basics of mining engineering and the sensing and information technologies used in the field. Each book starts from a concrete question. Start with whichever interests you.{{ end }}</p>
+<h3>{{ if $ja }}はじめに{{ else }}Introduction{{ end }}</h3>
+<p>{{ if $ja }}鉱山工学の基礎と、資源分野で用いる計測・情報技術を、科目ごとに解説します。{{ else }}These textbooks cover the basics of mining engineering and the sensing and information technologies used in the resources sector, one subject per book.{{ end }}</p>
 </div>
 <div class="books">
 {{ range $i, $book := $books }}{{ $b := index $book $lang }}{{ $chapters := cond (eq $book.id "mining") site.Data.mining.chapters $book.chapters }}
@@ -14,7 +14,7 @@
 <strong>{{ $b.title }}{{ if $book.external }} <span aria-hidden="true">↗</span>{{ end }}</strong>
 <small>{{ $b.sub }}</small>
 <p>{{ $b.desc }}</p>
-{{ if $book.external }}<span class="book-chapters">{{ if $ja }}外部サイト　作成者{{ else }}External site · Created by{{ end }}　<b lang="en">{{ $book.credit }}</b></span>{{ else }}<span class="book-chapters">{{ if $ja }}全{{ len $chapters }}章{{ else }}{{ len $chapters }} chapters{{ end }}　{{ range $j, $c := $chapters }}{{ if $j }} · {{ end }}{{ index (index $c $lang) 0 }}{{ end }}</span>{{ end }}
+{{ if $book.external }}<span class="book-chapters">{{ if $ja }}外部サイト　作成者{{ else }}External site · Created by{{ end }}　<b lang="en">{{ $book.credit }}</b></span>{{ else }}<span class="book-chapters">{{ if $ja }}全{{ len $chapters }}章{{ else }}{{ len $chapters }} chapters{{ end }}　{{ range $j, $c := $chapters }}{{ if $j }} · {{ end }}{{ $c := index $c $lang }}{{ if eq $book.id "mining" }}{{ index $c 0 }}{{ else }}{{ $c.title }}{{ end }}{{ end }}</span>{{ end }}
 </a>
 {{ end }}
 </div>

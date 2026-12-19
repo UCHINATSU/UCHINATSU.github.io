@@ -6,24 +6,25 @@
 <section id="contents">
 <h2>{{ $b.title }}<small>{{ $b.sub }}{{ if $ja }}　全{{ len $chapters }}章{{ else }} · {{ len $chapters }} chapters{{ end }}</small></h2>
 <div class="book-lead">
-<h3>{{ $b.lead_h }}</h3>
-<p>{{ $b.lead_p }}</p>
+<h3>{{ if $ja }}はじめに{{ else }}Introduction{{ end }}</h3>
+<p>{{ $b.lead }}</p>
 </div>
 <nav class="steps" aria-label="{{ if $ja }}目次{{ else }}Contents{{ end }}">
-{{ range $i, $c := $chapters }}<a href="#{{ .id }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ index (index . $lang) 0 }}</a>{{ end }}
+{{ range $i, $c := $chapters }}<a href="#{{ .id }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ (index . $lang).title }}</a>{{ end }}
 </nav>
 </section>
 {{ range $i, $c := $chapters }}{{ $t := index $c $lang }}{{ $num := add 1 $i }}
 <section id="{{ .id }}" class="lesson">
-<h2><span>{{ if $ja }}第{{ $num }}章{{ else }}Chapter {{ $num }}{{ end }}</span>{{ index $t 0 }}<a href="#contents">{{ if $ja }}目次{{ else }}Contents{{ end }} ↑</a></h2>
+<h2><span>{{ if $ja }}第{{ $num }}章{{ else }}Chapter {{ $num }}{{ end }}</span>{{ $t.title }}<a href="#contents">{{ if $ja }}目次{{ else }}Contents{{ end }} ↑</a></h2>
 <div class="lesson-body">
-<h3>{{ index $t 1 }}</h3>
-<p>{{ index $t 2 }}</p>
-{{ with .code }}<pre class="code" translate="no"><code>{{ . }}</code></pre>{{ end }}
+{{ range $j, $u := $t.units }}
+<h4 class="unit"><span>{{ $num }}.{{ add $j 1 }}</span>{{ index $u 0 }}</h4>
+<p>{{ index $u 1 }}</p>
+{{ end }}
 </div>
 <nav class="chapter-links" aria-label="{{ if $ja }}第{{ $num }}章の前後{{ else }}Chapter {{ $num }} navigation{{ end }}">
-{{ if gt $i 0 }}{{ $prev := index $chapters (sub $i 1) }}<a href="#{{ $prev.id }}">← {{ if $ja }}第{{ $i }}章{{ else }}Ch. {{ $i }}{{ end }}　{{ index (index $prev $lang) 0 }}</a>{{ else }}<a href="#contents">↑ {{ if $ja }}目次{{ else }}Contents{{ end }}</a>{{ end }}
-{{ if lt $num (len $chapters) }}{{ $next := index $chapters $num }}<a href="#{{ $next.id }}">{{ if $ja }}第{{ add 1 $num }}章{{ else }}Ch. {{ add 1 $num }}{{ end }}　{{ index (index $next $lang) 0 }} →</a>{{ else }}<a href="{{ $root }}textbook/">{{ if $ja }}教科書の一覧{{ else }}All books{{ end }} →</a>{{ end }}
+{{ if gt $i 0 }}{{ $prev := index $chapters (sub $i 1) }}<a href="#{{ $prev.id }}">← {{ if $ja }}第{{ $i }}章{{ else }}Ch. {{ $i }}{{ end }}　{{ (index $prev $lang).title }}</a>{{ else }}<a href="#contents">↑ {{ if $ja }}目次{{ else }}Contents{{ end }}</a>{{ end }}
+{{ if lt $num (len $chapters) }}{{ $next := index $chapters $num }}<a href="#{{ $next.id }}">{{ if $ja }}第{{ add 1 $num }}章{{ else }}Ch. {{ add 1 $num }}{{ end }}　{{ (index $next $lang).title }} →</a>{{ else }}<a href="{{ $root }}textbook/">{{ if $ja }}教科書の一覧{{ else }}All books{{ end }} →</a>{{ end }}
 </nav></section>
 {{ end }}
 {{ with $book.links }}

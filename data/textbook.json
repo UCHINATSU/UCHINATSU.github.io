@@ -6,12 +6,12 @@
       "ja": {
         "title": "資源開発",
         "sub": "鉱山工学入門",
-        "desc": "鉱床を探し、鉱石から金属を取り出すまで。銅鉱山を例に、探査から閉山後の管理までをたどります。"
+        "desc": "銅鉱山を例に、探査、鉱床評価、開発、採掘、選鉱、製錬、閉山までの流れを解説します。"
       },
       "en": {
         "title": "Mineral development",
         "sub": "Introduction to mining engineering",
-        "desc": "From finding a deposit to producing metal. Follow a copper project from exploration to mine closure."
+        "desc": "The stages of mineral development from exploration to mine closure, using a copper mine as an example."
       }
     },
     {
@@ -21,12 +21,12 @@
       "ja": {
         "title": "資源情報学のPython",
         "sub": "機械学習をゼロから ｜ 資源情報学概論",
-        "desc": "鉱山・資源のデータを使って、機械学習の基礎をPythonで学べる外部の教材です。"
+        "desc": "鉱山・資源のデータを用いた機械学習の基礎を扱う外部教材です。"
       },
       "en": {
         "title": "Python for resource informatics",
         "sub": "Machine Learning from Scratch · Resource Informatics",
-        "desc": "An external course for learning the basics of machine learning in Python with mining and resource data."
+        "desc": "An external course on the basics of machine learning using mining and resource data."
       }
     },
     {
@@ -34,70 +34,132 @@
       "path": "textbook/hyperspectral/",
       "ja": {
         "title": "ハイパースペクトルイメージング",
-        "sub": "光で鉱物を見分ける",
-        "desc": "数百の波長で撮る画像から、目では区別できない鉱物を見分ける仕組みと手順を学びます。",
-        "lead_h": "見た目が同じ白い岩石を、光で見分けられるか",
-        "lead_p": "人の目やふつうのカメラは、光を赤・緑・青の3つに分けて見ています。ハイパースペクトルカメラは数百の波長に分けて測るので、色では区別できない鉱物の違いが分かります。"
+        "sub": "基礎と鉱物同定",
+        "desc": "反射スペクトルの基礎、鉱物の分光特性、計測と補正、解析手法を解説します。",
+        "lead": "本書では、ハイパースペクトルイメージングの基礎を解説します。反射スペクトルとデータの構造、鉱物の分光特性、計測と補正、解析手法の順に扱います。"
       },
       "en": {
         "title": "Hyperspectral imaging",
-        "sub": "Identifying minerals with light",
-        "desc": "How images taken in hundreds of wavelengths reveal minerals the eye cannot tell apart, and how the data are processed.",
-        "lead_h": "Can light distinguish two white rocks that look the same?",
-        "lead_p": "Our eyes and ordinary cameras split light into red, green and blue. A hyperspectral camera measures hundreds of wavelengths, revealing differences between minerals that colour cannot show."
+        "sub": "Fundamentals and mineral identification",
+        "desc": "Reflectance spectra, spectral properties of minerals, measurement and calibration, and analysis methods.",
+        "lead": "This book introduces hyperspectral imaging. It covers reflectance spectra and data structure, the spectral properties of minerals, measurement and calibration, and analysis methods."
       },
       "chapters": [
         {
           "id": "spectrum",
-          "ja": [
-            "スペクトルとデータの形",
-            "1画素に1本のスペクトルが入っている",
-            "物質は、波長ごとに光を反射する割合が違います。波長に対する反射率の並びを反射スペクトルといいます。ハイパースペクトル画像は、狭い波長帯を切れ目なく数十から数百並べて撮った画像で、縦・横・波長の3次元のデータ（データキューブ）になります。画素ごとにスペクトルを取り出せるので、どこに何があるかを地図のように示せます。"
-          ],
-          "en": [
-            "Spectra and the shape of the data",
-            "Every pixel holds a spectrum",
-            "Materials reflect different fractions of light at different wavelengths. Reflectance as a function of wavelength is called a reflectance spectrum. A hyperspectral image records tens to hundreds of narrow, contiguous bands, giving a three-dimensional data cube: two spatial axes and wavelength. Because each pixel has its own spectrum, the result can be shown as a map of what is where."
-          ]
+          "ja": {
+            "title": "反射スペクトルとデータ構造",
+            "units": [
+              [
+                "反射スペクトル",
+                "物質は、波長ごとに光を反射する割合が違います。波長に対する反射率の並びを反射スペクトルといいます。"
+              ],
+              [
+                "ハイパースペクトル画像",
+                "ハイパースペクトル画像は、狭い波長帯を切れ目なく数十から数百並べて撮った画像で、縦・横・波長の3次元のデータ（データキューブ）になります。画素ごとにスペクトルを取り出せるので、どこに何があるかを地図のように示せます。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Reflectance spectra and data structure",
+            "units": [
+              [
+                "Reflectance spectra",
+                "Materials reflect different fractions of light at different wavelengths. Reflectance as a function of wavelength is called a reflectance spectrum."
+              ],
+              [
+                "Hyperspectral images",
+                "A hyperspectral image records tens to hundreds of narrow, contiguous bands, giving a three-dimensional data cube: two spatial axes and wavelength. Because each pixel has its own spectrum, the result can be shown as a map of what is where."
+              ]
+            ]
+          }
         },
         {
           "id": "minerals",
-          "ja": [
-            "鉱物を見分ける仕組み",
-            "吸収の位置が鉱物の手掛かりになる",
-            "鉱物は特定の波長の光を吸収し、スペクトルにくぼみ（吸収帯）ができます。可視から近赤外（およそ400〜1,000 nm）には、鉄を含む鉱物の特徴が現れます。短波長赤外（およそ1,000〜2,500 nm）では、粘土鉱物や雲母が2,200 nm付近に、炭酸塩鉱物が2,300〜2,350 nm付近に吸収を示します。吸収の位置、深さ、形を既知のスペクトルと比べて鉱物を推定します。"
-          ],
-          "en": [
-            "How minerals are identified",
-            "Absorption positions are the clue",
-            "Minerals absorb light at particular wavelengths, leaving dips called absorption features in the spectrum. Iron-bearing minerals show features in the visible to near infrared (about 400 to 1,000 nm). In the short-wave infrared (about 1,000 to 2,500 nm), clays and micas absorb near 2,200 nm and carbonates near 2,300 to 2,350 nm. The position, depth and shape of these features are compared with reference spectra to infer the mineral."
-          ]
+          "ja": {
+            "title": "鉱物の分光特性",
+            "units": [
+              [
+                "吸収帯",
+                "鉱物は特定の波長の光を吸収し、スペクトルにくぼみ（吸収帯）ができます。吸収の位置、深さ、形を既知のスペクトルと比べて鉱物を推定します。"
+              ],
+              [
+                "波長域と鉱物",
+                "可視から近赤外（およそ400〜1,000 nm）には、鉄を含む鉱物の特徴が現れます。短波長赤外（およそ1,000〜2,500 nm）では、粘土鉱物や雲母が2,200 nm付近に、炭酸塩鉱物が2,300〜2,350 nm付近に吸収を示します。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Spectral properties of minerals",
+            "units": [
+              [
+                "Absorption features",
+                "Minerals absorb light at particular wavelengths, leaving dips called absorption features in the spectrum. The position, depth and shape of these features are compared with reference spectra to infer the mineral."
+              ],
+              [
+                "Wavelength ranges and minerals",
+                "Iron-bearing minerals show features in the visible to near infrared (about 400 to 1,000 nm). In the short-wave infrared (about 1,000 to 2,500 nm), clays and micas absorb near 2,200 nm and carbonates near 2,300 to 2,350 nm."
+              ]
+            ]
+          }
         },
         {
           "id": "calibration",
-          "ja": [
-            "計測と補正",
-            "カメラの値を反射率に直す",
-            "カメラが記録する値には、試料の性質だけでなく、照明の強さやセンサの特性も含まれます。そこで、光をほぼすべて反射する白色板と、光を遮った状態（ダーク）を撮り、反射率 ＝（試料 − ダーク）÷（白色板 − ダーク）で補正します。屋外では、太陽の高さ、雲、大気中の水蒸気も影響します。補正をそろえないと、別の日や別のカメラのデータを比べられません。"
-          ],
-          "en": [
-            "Measurement and calibration",
-            "Converting camera values to reflectance",
-            "Recorded values depend on the illumination and the sensor as well as the sample. To correct for this, we image a white reference panel that reflects almost all light and a dark frame with the light blocked, then compute reflectance = (sample − dark) ÷ (white − dark). Outdoors, sun angle, clouds and atmospheric water vapour also matter. Without consistent calibration, data from different days or cameras cannot be compared."
-          ]
+          "ja": {
+            "title": "計測と補正",
+            "units": [
+              [
+                "反射率への変換",
+                "カメラが記録する値には、試料の性質だけでなく、照明の強さやセンサの特性も含まれます。そこで、光をほぼすべて反射する白色板と、光を遮った状態（ダーク）を撮り、反射率 ＝（試料 − ダーク）÷（白色板 − ダーク）で補正します。"
+              ],
+              [
+                "屋外計測の影響要因",
+                "屋外では、太陽の高さ、雲、大気中の水蒸気も影響します。補正をそろえないと、別の日や別のカメラのデータを比べられません。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Measurement and calibration",
+            "units": [
+              [
+                "Conversion to reflectance",
+                "Recorded values depend on the illumination and the sensor as well as the sample. To correct for this, we image a white reference panel that reflects almost all light and a dark frame with the light blocked, then compute reflectance = (sample − dark) ÷ (white − dark)."
+              ],
+              [
+                "Factors in outdoor measurement",
+                "Outdoors, sun angle, clouds and atmospheric water vapour also matter. Without consistent calibration, data from different days or cameras cannot be compared."
+              ]
+            ]
+          }
         },
         {
           "id": "analysis",
-          "ja": [
-            "解析",
-            "スペクトルから鉱物の地図を作る",
-            "代表的な方法に、スペクトルをベクトルとみなし、既知のスペクトルとの角度を比べるスペクトル角マッパー（SAM）があります。角度は明るさの違いに左右されにくいのが利点です。バンド数が多いので、主成分分析などで情報をまとめてから機械学習で分類することもよく行います。1画素に複数の鉱物が混ざることも多く、その場合は混合の割合を推定します。"
-          ],
-          "en": [
-            "Analysis",
-            "From spectra to a mineral map",
-            "A standard method is the spectral angle mapper (SAM), which treats each spectrum as a vector and compares its angle with reference spectra. The angle is largely insensitive to brightness. Because there are many bands, the information is often condensed with principal component analysis before classification by machine learning. A pixel frequently contains several minerals, in which case their proportions are estimated."
-          ]
+          "ja": {
+            "title": "解析手法",
+            "units": [
+              [
+                "スペクトル角マッパー",
+                "代表的な方法に、スペクトルをベクトルとみなし、既知のスペクトルとの角度を比べるスペクトル角マッパー（SAM）があります。角度は明るさの違いに左右されにくいのが利点です。"
+              ],
+              [
+                "次元削減と分類",
+                "バンド数が多いので、主成分分析などで情報をまとめてから機械学習で分類することもよく行います。1画素に複数の鉱物が混ざることも多く、その場合は混合の割合を推定します。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Analysis methods",
+            "units": [
+              [
+                "Spectral angle mapper",
+                "A standard method is the spectral angle mapper (SAM), which treats each spectrum as a vector and compares its angle with reference spectra. The angle is largely insensitive to brightness."
+              ],
+              [
+                "Dimensionality reduction and classification",
+                "Because there are many bands, the information is often condensed with principal component analysis before classification by machine learning. A pixel frequently contains several minerals, in which case their proportions are estimated."
+              ]
+            ]
+          }
         }
       ]
     },
@@ -106,70 +168,132 @@
       "path": "textbook/muon/",
       "ja": {
         "title": "ミューオン探査",
-        "sub": "宇宙線で地下を透視する",
-        "desc": "宇宙から降り注ぐミューオンを数えて、山や鉱山の内部の密度を調べる方法を学びます。",
-        "lead_h": "山を壊さずに、中の密度を知るには",
-        "lead_p": "宇宙線から生まれるミューオンは、厚い岩盤も通り抜けます。通り抜けた数を数えると、レントゲン写真のように、山や鉱山の内部の密度の違いを調べられます。"
+        "sub": "ミュオグラフィの原理と応用",
+        "desc": "ミューオンの性質、ミュオグラフィの原理、検出器と観測、応用と限界を解説します。",
+        "lead": "本書では、宇宙線ミューオンを用いて地下の密度分布を調べるミュオグラフィを解説します。ミューオンの性質、透視の原理、検出器と観測、応用と限界の順に扱います。"
       },
       "en": {
         "title": "Muography",
-        "sub": "Seeing underground with cosmic rays",
-        "desc": "How counting muons from cosmic rays reveals density inside mountains and mines.",
-        "lead_h": "How can we learn the density inside a mountain without breaking it open?",
-        "lead_p": "Muons produced by cosmic rays pass through thick rock. Counting how many get through reveals density differences inside a mountain or a mine, much like an X-ray image."
+        "sub": "Principles and applications",
+        "desc": "Properties of muons, the principle of muography, detectors and surveys, and applications and limitations.",
+        "lead": "This book introduces muography, which uses cosmic-ray muons to investigate density distribution underground. It covers the properties of muons, the imaging principle, detectors and surveys, and applications and limitations."
       },
       "chapters": [
         {
           "id": "particle",
-          "ja": [
-            "ミューオンとは",
-            "空から絶えず降ってくる、岩を通り抜ける粒子",
-            "宇宙線が大気にぶつかると、ミューオンという素粒子が生まれます。電子の仲間で、質量は電子の約200倍です。地上では、手のひらほどの面積を毎秒1個程度が通過しています。物質を通り抜ける力が強く、エネルギーの高いものは数百メートルから1 kmを超える岩盤を通過します。"
-          ],
-          "en": [
-            "What is a muon?",
-            "Particles that rain down constantly and pass through rock",
-            "When cosmic rays strike the atmosphere, they produce elementary particles called muons. A muon is a heavier relative of the electron, with about 200 times its mass. At ground level, roughly one muon per second passes through an area the size of your palm. Muons are highly penetrating, and energetic ones cross hundreds of metres to more than a kilometre of rock."
-          ]
+          "ja": {
+            "title": "ミューオンの性質",
+            "units": [
+              [
+                "宇宙線とミューオン",
+                "宇宙線が大気にぶつかると、ミューオンという素粒子が生まれます。電子の仲間で、質量は電子の約200倍です。地上では、手のひらほどの面積を毎秒1個程度が通過しています。"
+              ],
+              [
+                "透過力",
+                "物質を通り抜ける力が強く、エネルギーの高いものは数百メートルから1 kmを超える岩盤を通過します。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Properties of muons",
+            "units": [
+              [
+                "Cosmic rays and muons",
+                "When cosmic rays strike the atmosphere, they produce elementary particles called muons. A muon is a heavier relative of the electron, with about 200 times its mass. At ground level, roughly one muon per second passes through an area the size of your palm."
+              ],
+              [
+                "Penetrating power",
+                "Muons are highly penetrating, and energetic ones cross hundreds of metres to more than a kilometre of rock."
+              ]
+            ]
+          }
         },
         {
           "id": "principle",
-          "ja": [
-            "透視の原理",
-            "数が減った方向には、重いものがある",
-            "ミューオンは物質の中でエネルギーを失い、途中で止まるものが出ます。通り抜ける数は、経路に沿った「密度 × 長さ」（密度長）で決まります。ある方向から届くミューオンの数を、遮るもののない空の方向や計算値と比べると、その方向の平均の密度が分かります。密度の高い鉱体があれば数は減り、空洞があれば増えます。"
-          ],
-          "en": [
-            "The imaging principle",
-            "Fewer muons means more mass in the way",
-            "Muons lose energy in matter, and some stop before getting through. The number that survives depends on density multiplied by path length, called opacity or density length. Comparing the count from a given direction with the open sky or with a calculation gives the average density along that direction. A dense ore body lowers the count and a cavity raises it."
-          ]
+          "ja": {
+            "title": "ミュオグラフィの原理",
+            "units": [
+              [
+                "密度長",
+                "ミューオンは物質の中でエネルギーを失い、途中で止まるものが出ます。通り抜ける数は、経路に沿った「密度 × 長さ」（密度長）で決まります。"
+              ],
+              [
+                "密度の推定",
+                "ある方向から届くミューオンの数を、遮るもののない空の方向や計算値と比べると、その方向の平均の密度が分かります。密度の高い鉱体があれば数は減り、空洞があれば増えます。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Principle of muography",
+            "units": [
+              [
+                "Density length",
+                "Muons lose energy in matter, and some stop before getting through. The number that survives depends on density multiplied by path length, called opacity or density length."
+              ],
+              [
+                "Density estimation",
+                "Comparing the count from a given direction with the open sky or with a calculation gives the average density along that direction. A dense ore body lowers the count and a cavity raises it."
+              ]
+            ]
+          }
         },
         {
           "id": "detector",
-          "ja": [
-            "検出器と観測",
-            "どこに置き、どれだけ待つか",
-            "ミューオンは上から来るので、検出器は調べたい対象より低い位置に置きます。山なら麓、鉱山なら坑道やボーリング孔の中です。検出器にはシンチレータ、ガス検出器、原子核乾板などがあり、複数の層で通過位置を記録して、飛んできた方向を求めます。岩盤が厚いほど届く数が減るので、数週間から数か月の観測が必要になることがあります。"
-          ],
-          "en": [
-            "Detectors and surveys",
-            "Where to put the detector and how long to wait",
-            "Muons come from above, so the detector must sit lower than the target: at the foot of a mountain, or in a tunnel or borehole in a mine. Detectors include scintillators, gas detectors and nuclear emulsion films. Several layers record where each muon passed, giving its direction of arrival. Thicker rock lets fewer muons through, so a survey can take weeks to months."
-          ]
+          "ja": {
+            "title": "検出器と観測",
+            "units": [
+              [
+                "検出器の設置位置",
+                "ミューオンは上から来るので、検出器は調べたい対象より低い位置に置きます。山なら麓、鉱山なら坑道やボーリング孔の中です。"
+              ],
+              [
+                "検出器の種類と観測期間",
+                "検出器にはシンチレータ、ガス検出器、原子核乾板などがあり、複数の層で通過位置を記録して、飛んできた方向を求めます。岩盤が厚いほど届く数が減るので、数週間から数か月の観測が必要になることがあります。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Detectors and surveys",
+            "units": [
+              [
+                "Detector placement",
+                "Muons come from above, so the detector must sit lower than the target: at the foot of a mountain, or in a tunnel or borehole in a mine."
+              ],
+              [
+                "Detector types and survey duration",
+                "Detectors include scintillators, gas detectors and nuclear emulsion films. Several layers record where each muon passed, giving its direction of arrival. Thicker rock lets fewer muons through, so a survey can take weeks to months."
+              ]
+            ]
+          }
         },
         {
           "id": "applications",
-          "ja": [
-            "応用と限界",
-            "得意なことと、ほかの探査との組み合わせ",
-            "火山の内部構造、ピラミッド内部の未知の空間、古い坑道などの空洞、周囲より密度の高い鉱体の調査に使われています。分かるのは経路に沿った平均の密度で、鉱物の種類は分かりません。1か所の観測では奥行き方向の位置が決まらないので、複数の位置から観測して立体的に推定します。ボーリングや重力探査など、ほかのデータと組み合わせて解釈します。"
-          ],
-          "en": [
-            "Applications and limits",
-            "What it does well, and how it combines with other methods",
-            "Muography has been used to study the interior of volcanoes, unknown spaces inside pyramids, cavities such as old mine workings, and ore bodies denser than their host rock. It measures average density along a path and cannot identify minerals. A single viewpoint does not fix the position in depth, so three-dimensional models need observations from several positions. Results are interpreted together with drilling, gravity surveys and other data."
-          ]
+          "ja": {
+            "title": "応用と限界",
+            "units": [
+              [
+                "応用例",
+                "火山の内部構造、ピラミッド内部の未知の空間、古い坑道などの空洞、周囲より密度の高い鉱体の調査に使われています。"
+              ],
+              [
+                "限界と他手法との併用",
+                "分かるのは経路に沿った平均の密度で、鉱物の種類は分かりません。1か所の観測では奥行き方向の位置が決まらないので、複数の位置から観測して立体的に推定します。ボーリングや重力探査など、ほかのデータと組み合わせて解釈します。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Applications and limitations",
+            "units": [
+              [
+                "Applications",
+                "Muography has been used to study the interior of volcanoes, unknown spaces inside pyramids, cavities such as old mine workings, and ore bodies denser than their host rock."
+              ],
+              [
+                "Limitations and integration with other methods",
+                "It measures average density along a path and cannot identify minerals. A single viewpoint does not fix the position in depth, so three-dimensional models need observations from several positions. Results are interpreted together with drilling, gravity surveys and other data."
+              ]
+            ]
+          }
         }
       ]
     },
@@ -178,70 +302,132 @@
       "path": "textbook/llm/",
       "ja": {
         "title": "大規模言語モデル",
-        "sub": "仕組みと、資源分野での使い方",
-        "desc": "文章の続きを予測する仕組みから、得意と不得意、手元の資料に基づいて答えさせる方法までを学びます。",
-        "lead_h": "もっともらしい文章は、なぜ作れて、なぜ間違うのか",
-        "lead_p": "大規模言語モデル（LLM）は、文章の続きを予測する仕組みです。仕組みを知ると、任せてよいことと、人が確かめるべきことの境目が見えてきます。資源・鉱山の仕事での使い方を考えます。"
+        "sub": "基礎と資源分野への応用",
+        "desc": "言語モデルの仕組み、能力と限界、検索拡張生成、業務での利用を解説します。",
+        "lead": "本書では、大規模言語モデル（LLM）の基礎と、資源分野での利用を解説します。仕組み、能力と限界、検索拡張生成、業務での利用の順に扱います。"
       },
       "en": {
         "title": "Large language models",
-        "sub": "How they work and how to use them in the resources sector",
-        "desc": "From next-token prediction to strengths, weaknesses and grounding answers in your own documents.",
-        "lead_h": "Why can a model write plausible text, and why does it get things wrong?",
-        "lead_p": "A large language model (LLM) predicts how text continues. Knowing the mechanism shows where it can be trusted and where a person must check. This book looks at its use in mining and resources work."
+        "sub": "Fundamentals and applications in the resources sector",
+        "desc": "How language models work, their capabilities and limitations, retrieval-augmented generation, and use in practice.",
+        "lead": "This book introduces large language models (LLMs) and their use in the resources sector. It covers how they work, their capabilities and limitations, retrieval-augmented generation, and use in practice."
       },
       "chapters": [
         {
           "id": "mechanism",
-          "ja": [
-            "仕組み",
-            "次に来る言葉を予測する",
-            "LLMは文章をトークンという単位に区切り、それまでの並びから、次に来るトークンの確率を計算します。大量の文章でこの予測を学習すると、文法や知識、文脈に応じた言い回しが身につきます。中心となる技術はTransformerで、文中のどの言葉に注目するかを学習する注意機構を使います。答えは記憶から検索したものではなく、その都度生成したものです。"
-          ],
-          "en": [
-            "The mechanism",
-            "Predicting the next word",
-            "An LLM splits text into units called tokens and computes the probability of the next token from those before it. Trained on this task with very large amounts of text, it picks up grammar, knowledge and context-appropriate wording. The core technology is the Transformer, which uses an attention mechanism to learn which words in the text to focus on. An answer is generated each time, not looked up from memory."
-          ]
+          "ja": {
+            "title": "言語モデルの仕組み",
+            "units": [
+              [
+                "トークンと次トークン予測",
+                "LLMは文章をトークンという単位に区切り、それまでの並びから、次に来るトークンの確率を計算します。大量の文章でこの予測を学習すると、文法や知識、文脈に応じた言い回しが身につきます。"
+              ],
+              [
+                "Transformerと生成",
+                "中心となる技術はTransformerで、文中のどの言葉に注目するかを学習する注意機構を使います。答えは記憶から検索したものではなく、その都度生成したものです。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "How language models work",
+            "units": [
+              [
+                "Tokens and next-token prediction",
+                "An LLM splits text into units called tokens and computes the probability of the next token from those before it. Trained on this task with very large amounts of text, it picks up grammar, knowledge and context-appropriate wording."
+              ],
+              [
+                "The Transformer and generation",
+                "The core technology is the Transformer, which uses an attention mechanism to learn which words in the text to focus on. An answer is generated each time, not looked up from memory."
+              ]
+            ]
+          }
         },
         {
           "id": "limits",
-          "ja": [
-            "得意と不得意",
-            "流暢さと正しさは別のもの",
-            "要約、翻訳、文章の整理、プログラムの下書きは得意です。一方、学習していないことや細かい数値を尋ねられると、事実でない内容をもっともらしく書くことがあります。これをハルシネーションといいます。また、学習データにはある時点までの情報しか含まれません。文章が自然であることは、内容が正しいことの証拠になりません。"
-          ],
-          "en": [
-            "Strengths and weaknesses",
-            "Fluent is not the same as correct",
-            "LLMs are good at summarising, translating, organising text and drafting code. Asked about things they have not learned, or about precise figures, they may write false statements that sound convincing. This is called hallucination. Their training data also stop at a certain date. Natural-sounding text is no evidence that the content is right."
-          ]
+          "ja": {
+            "title": "能力と限界",
+            "units": [
+              [
+                "得意な作業",
+                "要約、翻訳、文章の整理、プログラムの下書きは得意です。大量の文章から学習した言い回しや知識をもとに、文脈に沿った文章を生成できるためです。"
+              ],
+              [
+                "ハルシネーションと知識の時点",
+                "学習していないことや細かい数値を尋ねられると、事実でない内容をもっともらしく書くことがあります。これをハルシネーションといいます。また、学習データにはある時点までの情報しか含まれません。文章が自然であることは、内容が正しいことの証拠になりません。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Capabilities and limitations",
+            "units": [
+              [
+                "Capabilities",
+                "LLMs are good at summarising, translating, organising text and drafting code. They can generate text that fits the context, drawing on the wording and knowledge learned from large amounts of text."
+              ],
+              [
+                "Hallucination and knowledge cutoff",
+                "Asked about things they have not learned, or about precise figures, they may write false statements that sound convincing. This is called hallucination. Their training data also stop at a certain date. Natural-sounding text is no evidence that the content is right."
+              ]
+            ]
+          }
         },
         {
           "id": "grounding",
-          "ja": [
-            "資料に基づかせる",
-            "手元の文書を読ませて答えさせる",
-            "鉱山の報告書や保安規程のような手元の文書は、モデルの学習には含まれていません。そこで、質問に関係する部分を文書から検索し、質問と一緒にモデルへ渡します。この方法を検索拡張生成（RAG）といいます。答えの根拠となった箇所を示させれば、人が元の文書で確認できます。計算は、モデルに直接答えさせるより、プログラムを書かせて実行するほうが確実です。"
-          ],
-          "en": [
-            "Grounding in documents",
-            "Answering from your own files",
-            "Documents such as mine reports and safety regulations are not part of the model's training. Relevant passages are therefore retrieved from the documents and passed to the model together with the question. This is called retrieval-augmented generation (RAG). Asking for the supporting passage lets a person check the original. For calculations, having the model write and run a program is more reliable than asking it for the answer directly."
-          ]
+          "ja": {
+            "title": "検索拡張生成",
+            "units": [
+              [
+                "RAGの仕組み",
+                "鉱山の報告書や保安規程のような手元の文書は、モデルの学習には含まれていません。そこで、質問に関係する部分を文書から検索し、質問と一緒にモデルへ渡します。この方法を検索拡張生成（RAG）といいます。"
+              ],
+              [
+                "根拠の提示と計算",
+                "答えの根拠となった箇所を示させれば、人が元の文書で確認できます。計算は、モデルに直接答えさせるより、プログラムを書かせて実行するほうが確実です。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Retrieval-augmented generation",
+            "units": [
+              [
+                "How RAG works",
+                "Documents such as mine reports and safety regulations are not part of the model's training. Relevant passages are therefore retrieved from the documents and passed to the model together with the question. This is called retrieval-augmented generation (RAG)."
+              ],
+              [
+                "Citing sources and calculation",
+                "Asking for the supporting passage lets a person check the original. For calculations, having the model write and run a program is more reliable than asking it for the answer directly."
+              ]
+            ]
+          }
         },
         {
           "id": "practice",
-          "ja": [
-            "現場で使う",
-            "判断の責任は人が持つ",
-            "入力した情報が外部のサービスに送られる場合は、未公開の探査データや契約情報の扱いに注意します。保安や投資に関わる判断では、LLMの出力は材料の一つにとどめ、資格と責任を持つ人が決めます。導入の前に、答えが分かっている質問を用意して、どの程度正しく答えるかを測っておくと、任せられる範囲を決められます。"
-          ],
-          "en": [
-            "Using LLMs at work",
-            "People remain responsible for decisions",
-            "When input is sent to an external service, take care with unpublished exploration data and contract information. For decisions on safety or investment, treat LLM output as one input, with the decision made by a qualified, accountable person. Before deployment, measure accuracy on questions whose answers you already know. This shows which tasks can be delegated."
-          ]
+          "ja": {
+            "title": "業務での利用",
+            "units": [
+              [
+                "情報の取り扱いと判断の責任",
+                "入力した情報が外部のサービスに送られる場合は、未公開の探査データや契約情報の扱いに注意します。保安や投資に関わる判断では、LLMの出力は材料の一つにとどめ、資格と責任を持つ人が決めます。"
+              ],
+              [
+                "導入前の評価",
+                "導入の前に、答えが分かっている質問を用意して、どの程度正しく答えるかを測っておくと、任せられる範囲を決められます。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Use in practice",
+            "units": [
+              [
+                "Data handling and responsibility",
+                "When input is sent to an external service, take care with unpublished exploration data and contract information. For decisions on safety or investment, treat LLM output as one input, with the decision made by a qualified, accountable person."
+              ],
+              [
+                "Evaluation before deployment",
+                "Before deployment, measure accuracy on questions whose answers you already know. This shows which tasks can be delegated."
+              ]
+            ]
+          }
         }
       ]
     },
@@ -250,70 +436,132 @@
       "path": "textbook/blockchain/",
       "ja": {
         "title": "ブロックチェーン",
-        "sub": "鉱物の来歴を記録する",
-        "desc": "書き換えにくい台帳の仕組みと、鉱山から製品までの鉱物の流れを追跡する方法、その限界を学びます。",
-        "lead_h": "この金属がどの鉱山から来たかを、どうやって示すか",
-        "lead_p": "鉱物は、鉱山から製品になるまでに多くの会社の手を渡ります。ブロックチェーンは、その記録を後から書き換えにくくする技術です。できることと、できないことを整理します。"
+        "sub": "基礎と鉱物トレーサビリティ",
+        "desc": "ブロックチェーンの仕組み、ハッシュ関数、鉱物のトレーサビリティ、限界と運用を解説します。",
+        "lead": "本書では、ブロックチェーンの基礎と、鉱物のトレーサビリティへの応用を解説します。仕組み、ハッシュ関数、鉱物のトレーサビリティ、限界と運用の順に扱います。"
       },
       "en": {
         "title": "Blockchain",
-        "sub": "Recording where minerals come from",
-        "desc": "How a tamper-evident ledger works, how it traces minerals from mine to product, and where its limits lie.",
-        "lead_h": "How can we show which mine this metal came from?",
-        "lead_p": "Minerals pass through many companies between the mine and the final product. Blockchain is a technology that makes those records hard to alter afterwards. This book sets out what it can and cannot do."
+        "sub": "Fundamentals and mineral traceability",
+        "desc": "How a blockchain works, hash functions, mineral traceability, and limitations and operation.",
+        "lead": "This book introduces blockchain and its application to mineral traceability. It covers how a blockchain works, hash functions, mineral traceability, and limitations and operation."
       },
       "chapters": [
         {
           "id": "ledger",
-          "ja": [
-            "仕組み",
-            "みんなで同じ台帳を持つ",
-            "ブロックチェーンは、取引の記録をブロックにまとめ、時間の順につないだ台帳です。各ブロックは、前のブロックの内容から計算した値（ハッシュ値）を含みます。台帳の写しを複数の参加者が持ち、新しい記録は決められた手順で合意してから追加します。特定の管理者だけに頼らずに、記録を共有できます。"
-          ],
-          "en": [
-            "The mechanism",
-            "Everyone holds the same ledger",
-            "A blockchain is a ledger in which records are grouped into blocks and linked in time order. Each block contains a value, called a hash, computed from the previous block. Several participants hold copies of the ledger, and new records are added only after agreement by a defined procedure. Records can be shared without relying on a single administrator."
-          ]
+          "ja": {
+            "title": "ブロックチェーンの仕組み",
+            "units": [
+              [
+                "ブロックと台帳",
+                "ブロックチェーンは、取引の記録をブロックにまとめ、時間の順につないだ台帳です。各ブロックは、前のブロックの内容から計算した値（ハッシュ値）を含みます。"
+              ],
+              [
+                "分散管理と合意",
+                "台帳の写しを複数の参加者が持ち、新しい記録は決められた手順で合意してから追加します。特定の管理者だけに頼らずに、記録を共有できます。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "How a blockchain works",
+            "units": [
+              [
+                "Blocks and the ledger",
+                "A blockchain is a ledger in which records are grouped into blocks and linked in time order. Each block contains a value, called a hash, computed from the previous block."
+              ],
+              [
+                "Distributed copies and consensus",
+                "Several participants hold copies of the ledger, and new records are added only after agreement by a defined procedure. Records can be shared without relying on a single administrator."
+              ]
+            ]
+          }
         },
         {
           "id": "hash",
-          "ja": [
-            "ハッシュ",
-            "書き換えるとすぐ分かる理由",
-            "ハッシュ関数は、どんなデータからも決まった長さの値を計算します。同じデータからは必ず同じ値が出て、1文字でも変えるとまったく違う値になります。過去のブロックを書き換えるとハッシュ値が変わり、次のブロックに記録された値と合わなくなります。分析証明書などの文書は、本体を別に保管し、ハッシュ値だけを台帳に記録する方法がよく使われます。"
-          ],
-          "en": [
-            "Hashes",
-            "Why alterations show up",
-            "A hash function computes a fixed-length value from any data. The same data always give the same value, and changing a single character gives a completely different one. Altering a past block changes its hash, which then no longer matches the value recorded in the next block. Documents such as assay certificates are commonly stored elsewhere, with only their hash recorded on the ledger."
-          ]
+          "ja": {
+            "title": "ハッシュ関数",
+            "units": [
+              [
+                "ハッシュ関数の性質",
+                "ハッシュ関数は、どんなデータからも決まった長さの値を計算します。同じデータからは必ず同じ値が出て、1文字でも変えるとまったく違う値になります。"
+              ],
+              [
+                "改ざんの検知",
+                "過去のブロックを書き換えるとハッシュ値が変わり、次のブロックに記録された値と合わなくなります。分析証明書などの文書は、本体を別に保管し、ハッシュ値だけを台帳に記録する方法がよく使われます。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Hash functions",
+            "units": [
+              [
+                "Properties of hash functions",
+                "A hash function computes a fixed-length value from any data. The same data always give the same value, and changing a single character gives a completely different one."
+              ],
+              [
+                "Tamper detection",
+                "Altering a past block changes its hash, which then no longer matches the value recorded in the next block. Documents such as assay certificates are commonly stored elsewhere, with only their hash recorded on the ledger."
+              ]
+            ]
+          }
         },
         {
           "id": "traceability",
-          "ja": [
-            "鉱物のトレーサビリティ",
-            "鉱山から製品まで、受け渡しを記録する",
-            "スズ、タンタル、タングステン、金、コバルトなどでは、紛争や児童労働に関わらない調達（責任ある鉱物調達）が求められています。鉱山からの出荷、輸送、製錬所での受け入れといった受け渡しのたびに、誰が、いつ、どれだけ渡したかを記録します。記録がつながっていれば、製品から鉱山までさかのぼれます。製錬で複数の鉱山の原料が混ざる点が、鉱物ならではの難しさです。"
-          ],
-          "en": [
-            "Mineral traceability",
-            "Recording every handover from mine to product",
-            "For tin, tantalum, tungsten, gold, cobalt and other minerals, buyers are expected to source responsibly, avoiding links to conflict and child labour. At each handover (shipment from the mine, transport, receipt at the smelter) the record states who transferred how much and when. If the records connect, a product can be traced back to the mine. A difficulty particular to minerals is that material from several mines is mixed at the smelter."
-          ]
+          "ja": {
+            "title": "鉱物のトレーサビリティ",
+            "units": [
+              [
+                "責任ある鉱物調達",
+                "スズ、タンタル、タングステン、金、コバルトなどでは、紛争や児童労働に関わらない調達（責任ある鉱物調達）が求められています。"
+              ],
+              [
+                "受け渡しの記録",
+                "鉱山からの出荷、輸送、製錬所での受け入れといった受け渡しのたびに、誰が、いつ、どれだけ渡したかを記録します。記録がつながっていれば、製品から鉱山までさかのぼれます。製錬で複数の鉱山の原料が混ざる点が、鉱物ならではの難しさです。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Mineral traceability",
+            "units": [
+              [
+                "Responsible mineral sourcing",
+                "For tin, tantalum, tungsten, gold, cobalt and other minerals, buyers are expected to source responsibly, avoiding links to conflict and child labour."
+              ],
+              [
+                "Chain-of-custody records",
+                "At each handover (shipment from the mine, transport, receipt at the smelter) the record states who transferred how much and when. If the records connect, a product can be traced back to the mine. A difficulty particular to minerals is that material from several mines is mixed at the smelter."
+              ]
+            ]
+          }
         },
         {
           "id": "limits",
-          "ja": [
-            "限界",
-            "台帳は、最初の入力が正しいことまでは保証しない",
-            "ブロックチェーンが守るのは、記録された後のデータです。最初に入力された産地や量が偽りであれば、偽りのまま保存されます。そのため、現物と記録を結びつける工夫が必要です。封印やタグ、現地の監査に加えて、鉱石の化学組成やスペクトルの特徴から産地を確かめる研究も進んでいます。技術だけでなく、誰が入力し、誰が確認するかという運用の設計が成否を分けます。"
-          ],
-          "en": [
-            "Limits",
-            "A ledger does not guarantee that the first entry is true",
-            "A blockchain protects data after they are recorded. If the origin or quantity entered at the start is false, it is preserved as false. The physical material must therefore be tied to the record. Seals, tags and on-site audits are used, and research is under way on verifying origin from the chemical composition and spectral characteristics of ore. Success depends on the design of the process, including who enters data and who verifies them, as much as on the technology."
-          ]
+          "ja": {
+            "title": "限界と運用",
+            "units": [
+              [
+                "入力情報の真正性",
+                "ブロックチェーンが守るのは、記録された後のデータです。最初に入力された産地や量が偽りであれば、偽りのまま保存されます。"
+              ],
+              [
+                "現物との照合と運用設計",
+                "そのため、現物と記録を結びつける工夫が必要です。封印やタグ、現地の監査に加えて、鉱石の化学組成やスペクトルの特徴から産地を確かめる研究も進んでいます。技術だけでなく、誰が入力し、誰が確認するかという運用の設計が成否を分けます。"
+              ]
+            ]
+          },
+          "en": {
+            "title": "Limitations and operation",
+            "units": [
+              [
+                "Authenticity of input data",
+                "A blockchain protects data after they are recorded. If the origin or quantity entered at the start is false, it is preserved as false."
+              ],
+              [
+                "Linking material to records and process design",
+                "The physical material must therefore be tied to the record. Seals, tags and on-site audits are used, and research is under way on verifying origin from the chemical composition and spectral characteristics of ore. Success depends on the design of the process, including who enters data and who verifies them, as much as on the technology."
+              ]
+            ]
+          }
         }
       ],
       "links": [

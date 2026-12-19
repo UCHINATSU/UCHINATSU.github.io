@@ -1,6 +1,6 @@
 ---
 title: "Hyperspectral imaging"
-description: "How images taken in hundreds of wavelengths reveal minerals the eye cannot tell apart, and how the data are processed."
+description: "Reflectance spectra, spectral properties of minerals, measurement and calibration, and analysis methods."
 layout: book
 book: hyperspectral
 textbook_page: true

@@ -5,8 +5,8 @@
 <section id="contents">
 <h2>{{ .Title }}<small>{{ if $ja }}鉱山工学入門　全7章{{ else }}Introduction to mining engineering · 7 chapters{{ end }}</small></h2>
 <div class="book-lead">
-<h3>{{ if $ja }}地中の銅は、どうやって電線になるのか{{ else }}How does copper in rock become wire?{{ end }}</h3>
-<p>{{ if $ja }}銅の含有率が0.5％の鉱石から銅を1 t回収するには、どれだけの岩石を動かす必要があるでしょうか。銅鉱山の例を追いながら、鉱床の形と採掘法の関係を学び、品位と回収率を使って必要な鉱石の量を計算します。{{ else }}How much rock must we mine to recover one tonne of copper from ore grading 0.5%? Follow a copper project to learn how the shape of a deposit affects the mining method and how to calculate ore requirements from grade and recovery.{{ end }}</p>
+<h3>{{ if $ja }}はじめに{{ else }}Introduction{{ end }}</h3>
+<p>{{ if $ja }}本書では、銅鉱山を例に、探査から閉山後の管理までの資源開発の流れを解説します。鉱床の形と採掘法の関係、品位と回収率による鉱石量の計算も扱います。{{ else }}This book describes the stages of mineral development, from exploration to post-closure management, using a copper mine as an example. It also covers the relationship between deposit geometry and mining method, and the calculation of ore requirements from grade and recovery.{{ end }}</p>
 </div>
 <nav class="sequence" aria-label="{{ if $ja }}資源開発の流れ{{ else }}Stages of mineral development{{ end }}">
 {{ range $i,$c := $book.chapters }}<a href="#{{ .id }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ index (index . $lang) 0 }}</a>{{ end }}
@@ -16,7 +16,6 @@
 <section id="{{ .id }}" class="lesson">
 <h2><span>{{ if $ja }}第{{ $num }}章{{ else }}Chapter {{ $num }}{{ end }}</span>{{ index $t 0 }}<a href="#contents">{{ if $ja }}目次{{ else }}Contents{{ end }} ↑</a></h2>
 <div class="lesson-body">
-<h3>{{ index $t 1 }}</h3>
 {{ range $j := slice 0 1 }}
 <h4 class="unit"><span>{{ $num }}.{{ add $j 1 }}</span>{{ index $study $j }}</h4>
 <p>{{ index $t (add $j 2) }}</p>
@@ -43,7 +42,7 @@
 <div class="concept">{{ if $ja }}<b>品位</b>は鉱石に含まれる目的の金属の質量割合です。<br>1,000 kg × 0.5 ÷ 100 ＝ 5 kg{{ else }}<b>Grade</b> is the mass fraction of the target metal in the ore.<br>1,000 kg × 0.5 ÷ 100 = 5 kg{{ end }}</div>
 {{ else if eq .id "development" }}
 <figure class="life-chart">
-<figcaption>{{ if $ja }}図2　鉱山の一生と並行して続く仕事{{ else }}Fig. 2. Overlapping activities in the life of a mine{{ end }}</figcaption>
+<figcaption>{{ if $ja }}図2　鉱山のライフサイクルと各作業の時期{{ else }}Fig. 2. Activities over the life of a mine{{ end }}</figcaption>
 <div class="life-stages"><span>{{ if $ja }}開発前{{ else }}Before mining{{ end }}</span><span>{{ if $ja }}操業中{{ else }}Operations{{ end }}</span><span>{{ if $ja }}閉山後{{ else }}After closure{{ end }}</span></div>
 <div class="life-bars">
 <div>{{ if $ja }}探査・鉱床評価{{ else }}Exploration and evaluation{{ end }}</div>

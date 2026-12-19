@@ -1,6 +1,6 @@
 ---
 title: "ハイパースペクトルイメージング"
-description: "数百の波長で撮る画像から、目では区別できない鉱物を見分ける仕組みと手順を学びます。"
+description: "反射スペクトルの基礎、鉱物の分光特性、計測と補正、解析手法を解説します。"
 layout: book
 book: hyperspectral
 textbook_page: true

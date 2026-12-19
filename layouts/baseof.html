@@ -11,8 +11,8 @@
 <meta name="description" content="{{ index $p.bio $lang | truncate 150 }}">
 {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
 <link rel="icon" href="/portal/mark.svg">
-<link rel="stylesheet" href="/portal/profile.css?v=2">
-<script defer src="/portal/profile.js?v=2"></script>
+<link rel="stylesheet" href="/portal/profile.css?v=3">
+<script defer src="/portal/profile.js?v=3"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">{{ if $ja }}本文へ{{ else }}Skip to content{{ end }}</a>
@@ -21,7 +21,6 @@
 <div class="cap">
 <a class="brand" href="{{ $root }}"><img src="/portal/mark.svg" width="38" height="36" alt="">Natsuo Okada</a>
 <div class="tools">
-<a class="source" href="https://researchmap.jp/okada_n">researchmap<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 4h7v7m0-7L9 15m1-10H4v15h15v-6"/></svg></a>
 <svg class="globe" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
 {{ range .AllTranslations }}<a class="language" lang="{{ .Language.Lang }}" href="{{ .RelPermalink }}" {{ if eq .Language.Lang $lang }}aria-current="page"{{ end }}>{{ if eq .Language.Lang "ja" }}日本語{{ else }}English{{ end }}</a>{{ end }}
 </div>
@@ -44,7 +43,7 @@
 {{ $key := index . 0 }}
 {{ if or (eq $key "basic") (index site.Data.researchmap $key) }}
 {{ $url := cond (eq $key "basic") $root (print $root $key "/") }}
-<a href="{{ $url }}" {{ if eq $.RelPermalink $url }}aria-current="page"{{ end }}>{{ if eq $key "basic" }}{{ if $ja }}ホーム{{ else }}Home{{ end }}{{ else }}{{ if $ja }}{{ index . 1 }}{{ else }}{{ index . 2 }}{{ end }}{{ end }}</a>
+<a href="{{ $url }}" {{ if or (eq $.RelPermalink $url) (eq $.Params.category $key) }}aria-current="page"{{ end }}>{{ if eq $key "basic" }}{{ if $ja }}ホーム{{ else }}Home{{ end }}{{ else }}{{ if $ja }}{{ index . 1 }}{{ else }}{{ index . 2 }}{{ end }}{{ end }}</a>
 {{ end }}{{ end }}
 </nav>
 </details>
@@ -54,27 +53,25 @@
 <details id="index" open>
 <summary>{{ if $ja }}メニュー{{ else }}Menu{{ end }}</summary>
 <nav>
-<a href="{{ $root }}" {{ if or .IsHome .Params.rmkey }}aria-current="location"{{ end }}>{{ if $ja }}マイポータル{{ else }}My portal{{ end }}</a>
+<a href="{{ $root }}" {{ if or .IsHome .Params.rmkey .Params.category }}aria-current="location"{{ end }}>{{ if $ja }}マイポータル{{ else }}My portal{{ end }}</a>
 <a href="{{ $root }}research/" {{ if .Params.research_page }}aria-current="location"{{ end }}>{{ if $ja }}研究内容{{ else }}Research{{ end }}</a>
 <a href="{{ $root }}news/" {{ if eq .Section "news" }}aria-current="location"{{ end }}>{{ if $ja }}お知らせ{{ else }}News{{ end }}</a>
 {{ with site.Data.activities }}<a href="{{ $root }}activities/">{{ if $ja }}活動記録{{ else }}Activities{{ end }}</a>{{ end }}
-<a class="out" href="https://researchmap.jp/okada_n/research_blogs">{{ if $ja }}研究ブログ{{ else }}Research blog{{ end }}</a>
-<a class="out" href="https://researchmap.jp/okada_n/published_works">{{ if $ja }}資料公開{{ else }}Published materials{{ end }}</a>
 </nav></details>
 <details id="coauthors" open>
 <summary>{{ if $ja }}共著者の一覧{{ else }}Coauthors{{ end }}</summary>
 <div class="people">
-{{ range slice (slice "ohtomonaga" "大友 陽子" "Yoko Ohtomo" "Yoko Ohtomo|Yoko Otomo|大友\\s*陽子") (slice "read0065289" "川村 洋平" "Youhei Kawamura" "Youhei Kawamura|川村\\s*洋平") (slice "takahikoarima" "有馬 孝彦" "Takahiko Arima" "Takahiko Arima|有馬\\s*孝彦") (slice "yewuhalashet-fissha" "Yewuhalashet Fissha" "Yewuhalashet Fissha" "Yewuhalashet Fissha") (slice "hajime-ikeda" "池田 啓" "Hajime Ikeda" "Hajime Ikeda|池田\\s*啓") }}
-{{ $num := 0 }}{{ $pat := index . 3 }}
+{{ range site.Data.coauthors }}
+{{ $num := 0 }}{{ $pat := .pattern }}
 {{ range site.Data.researchmap.papers }}{{ if findRE $pat (print .authors.ja " " .authors.en) }}{{ $num = add $num 1 }}{{ end }}{{ end }}
-{{ if $num }}<a href="https://researchmap.jp/{{ index . 0 }}"><span>{{ if $ja }}{{ index . 1 }}{{ else }}{{ index . 2 }}{{ end }}</span><small>{{ if $ja }}共著論文 {{ $num }}件{{ else }}{{ $num }} {{ if eq $num 1 }}paper{{ else }}papers{{ end }}{{ end }}</small></a>{{ end }}
+{{ if $num }}<a href="{{ $root }}coauthors/{{ .slug }}/"><span>{{ index . $lang }}</span><small>{{ if $ja }}共著論文 {{ $num }}件{{ else }}{{ $num }} {{ if eq $num 1 }}paper{{ else }}papers{{ end }}{{ end }}</small></a>{{ end }}
 {{ end }}
 </div>
 </details>
 </aside>
-<main id="main" class="{{ if and (not .IsHome) (not .Params.rmkey) }}inner{{ end }}">{{ block "main" . }}{{ end }}</main>
+<main id="main" class="{{ if and (not .IsHome) (not .Params.rmkey) (not .Params.category) }}inner{{ end }}">{{ block "main" . }}{{ end }}</main>
 </div>
-<footer><span>© {{ now.Year }} Natsuo Okada <span id="vcount" hidden></span></span><a href="https://researchmap.jp/okada_n">{{ if $ja }}研究者情報の出典{{ else }}Source{{ end }}　researchmap</a><a href="#top">{{ if $ja }}ページ上部へ{{ else }}Back to top{{ end }}</a></footer>
+<footer><span>© {{ now.Year }} Natsuo Okada <span id="vcount" hidden></span></span><span>{{ if $ja }}研究者情報の出典{{ else }}Source{{ end }}　researchmap</span><a href="#top">{{ if $ja }}ページ上部へ{{ else }}Back to top{{ end }}</a></footer>
 </div>
 </body>
 </html>

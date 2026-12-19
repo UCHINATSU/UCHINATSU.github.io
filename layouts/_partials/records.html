@@ -1,19 +1,21 @@
 {{ $lang := .lang }}{{ $ja := eq $lang "ja" }}{{ $key := .key }}{{ $title := .title }}{{ $home := .home }}
-{{ with index site.Data.researchmap $key }}
+{{ $root := cond $ja "/" "/en/" }}
+{{ $items := index site.Data.researchmap $key }}{{ if isset . "items" }}{{ $items = .items }}{{ end }}
+{{ with $items }}
 <section id="{{ $key }}">
 <h2>{{ if $home }}<a href="{{ print (cond $ja "/" "/en/") $key "/" }}">{{ $title }}</a>{{ else }}{{ $title }}{{ end }} <span class="count">{{ len . }}</span></h2>
 {{ if eq $key "keywords" }}
-<div class="keywords">{{ range . }}<a href="https://researchmap.jp/okada_n/research_interests">{{ index . $lang }}</a>{{ end }}</div>
+<div class="keywords">{{ range $i,$v := . }}{{ if $home }}<a href="{{ $root }}keywords/#keyword-{{ $i }}">{{ index . $lang }}</a>{{ else }}<span id="keyword-{{ $i }}">{{ index . $lang }}</span>{{ end }}{{ end }}</div>
 {{ else if eq $key "fields" }}
-<ul class="fields">{{ range . }}<li><a href="https://researchmap.jp/okada_n/research_areas">{{ index . $lang }}</a></li>{{ end }}</ul>
+<ul class="fields">{{ range $i,$v := . }}<li id="field-{{ $i }}">{{ if $home }}<a href="{{ $root }}fields/#field-{{ $i }}">{{ index . $lang }}</a>{{ else }}{{ index . $lang }}{{ end }}</li>{{ end }}</ul>
 {{ else }}
 {{ $long := gt (len .) 6 }}
 {{ if $long }}<div class="filter" data-home="{{ $home }}" hidden><input type="search" placeholder="{{ if $ja }}{{ $title }}を検索{{ else }}Search {{ $title }}{{ end }}" aria-label="{{ $title }}"><output aria-live="polite"></output></div>{{ end }}
 <ul class="records" id="list-{{ $key }}">
 {{ range . }}
-{{ $link := replace .id "https://api.researchmap.jp/" "https://researchmap.jp/" }}
+{{ $id := partial "record-slug.html" .id }}{{ $link := print $root "records/" $key "/" $id "/" }}
 {{ $period := in (slice "career" "education" "committees" "memberships" "teaching") $key }}
-<li class="{{ if or $period (eq $key "awards") }}period{{ end }}">
+<li id="item-{{ $id }}" class="{{ if or $period (eq $key "awards") }}period{{ end }}">
 {{ if or $period (eq $key "awards") }}<time>{{ partial "fmtdate.html" (dict "lang" $lang "d" .start) }}{{ if $period }} – {{ if .end }}{{ partial "fmtdate.html" (dict "lang" $lang "d" .end) }}{{ else if $ja }}現在{{ else }}Present{{ end }}{{ end }}</time>{{ end }}
 <div>
 <a class="record-title" href="{{ $link }}">{{ index .title $lang }}</a>
@@ -25,7 +27,7 @@
 <time>{{ .start }}{{ if and .end (ne .start .end) (ne $key "presentations") }} – {{ .end }}{{ end }}</time>
 {{ if .peer_reviewed }}<span class="badge">{{ if $ja }}査読有り{{ else }}Peer reviewed{{ end }}</span>{{ end }}
 {{ if .invited }}<span class="badge">{{ if $ja }}招待有り{{ else }}Invited{{ end }}</span>{{ end }}
-{{ with .doi }}<a href="https://doi.org/{{ . }}">DOI</a>{{ else }}{{ with .url }}<a href="{{ . }}">{{ if $ja }}関連リンク{{ else }}Link{{ end }}</a>{{ end }}{{ end }}
+{{ with .doi }}<a href="https://doi.org/{{ . }}">DOI</a>{{ else }}{{ with .url }}{{ if and (findRE "^https?://" .) (not (strings.Contains (lower .) "researchmap.jp")) }}<a href="{{ . }}">{{ if $ja }}関連リンク{{ else }}Link{{ end }}</a>{{ end }}{{ end }}{{ end }}
 </div>{{ end }}
 </div></li>
 {{ end }}</ul>

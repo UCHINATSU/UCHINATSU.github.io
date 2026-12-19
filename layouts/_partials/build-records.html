@@ -1,0 +1,14 @@
+{{ $lang := site.Language.Lang }}
+{{ range $key, $items := site.Data.researchmap }}
+  {{ if not (in (slice "keywords" "fields") $key) }}
+    {{ range $i, $r := $items }}
+      {{ $link := printf "records/%s/%s" $key (partial "record-slug.html" $r.id) }}
+      {{ $meta := dict "category" $key "position" $i }}
+      {{ $.AddPage (dict "path" $link "title" (index $r.title $lang) "layout" "record" "params" $meta) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ range $i, $person := site.Data.coauthors }}
+  {{ $link := print "coauthors/" $person.slug }}
+  {{ $.AddPage (dict "path" $link "title" (index $person $lang) "layout" "coauthor" "params" (dict "person" $i "category" "papers")) }}
+{{ end }}

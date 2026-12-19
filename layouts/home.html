@@ -12,11 +12,11 @@
 {{ with $p.email }}<dt>{{ if $ja }}連絡先{{ else }}Email{{ end }}</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd>{{ end }}
 {{ with $p.erad }}<dt>{{ if $ja }}研究者番号{{ else }}Researcher No.{{ end }}</dt><dd><a href="https://nrid.nii.ac.jp/nrid/10000{{ . }}/">{{ . }}</a></dd>{{ end }}
 {{ with $p.links.orcid }}<dt>ORCID iD</dt><dd><a href="{{ . }}"><i class="orcid">iD</i>{{ replace . "https://orcid.org/" "" }}</a></dd>{{ end }}
-{{ with $p.rmid }}<dt>researchmap{{ if $ja }}会員ID{{ else }} ID{{ end }}</dt><dd><a href="https://researchmap.jp/okada_n">{{ . }}</a></dd>{{ end }}
+{{ with $p.rmid }}<dt>researchmap{{ if $ja }}会員ID{{ else }} ID{{ end }}</dt><dd>{{ . }}</dd>{{ end }}
 </dl>
 <dl>
 <dt>{{ if $ja }}外部リンク{{ else }}Links{{ end }}</dt>
-<dd class="links">{{ with $p.lab }}{{ with index . $lang }}<a href="{{ . }}">{{ if $ja }}資源マネージメント研究室{{ else }}Resource Management Laboratory{{ end }}</a>{{ end }}{{ end }}{{ with $p.links.x }}<a href="{{ . }}">X</a>{{ end }}{{ with $p.links.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}</dd>
+<dd class="links">{{ with $p.lab }}{{ with index . $lang }}{{ if not (strings.Contains (lower .) "researchmap.jp") }}<a href="{{ . }}">{{ if $ja }}資源マネージメント研究室{{ else }}Resource Management Laboratory{{ end }}</a>{{ end }}{{ end }}{{ end }}{{ with $p.links.x }}<a href="{{ . }}">X</a>{{ end }}{{ with $p.links.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}</dd>
 </dl>
 {{ with index $p.bio $lang }}<p class="bio">{{ . }}</p>{{ end }}
 </div>

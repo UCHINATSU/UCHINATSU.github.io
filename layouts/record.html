@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}
+{{ $key := .Params.category }}{{ $data := index site.Data.researchmap $key }}
+{{ $r := index $data .Params.position }}
+{{ $category := "" }}
+{{ range .Store.Get "sections" }}{{ if eq (index . 0) $key }}{{ $category = cond $ja (index . 1) (index . 2) }}{{ end }}{{ end }}
+{{ $path := print (cond $ja "/" "/en/") $key "/" }}
+<section class="record">
+<h2><a href="{{ $path }}">{{ $category }}</a></h2>
+<article>
+<h3>{{ index $r.title $lang }}</h3>
+<dl>
+{{ with $r.start }}
+<dt>{{ if $ja }}{{ if in (slice "papers" "misc" "media") $key }}掲載日{{ else if eq $key "presentations" }}発表日{{ else if eq $key "awards" }}受賞年月{{ else }}期間{{ end }}{{ else }}Date{{ end }}</dt>
+<dd>{{ . }}{{ if and $r.end (ne $r.end .) }} – {{ $r.end }}{{ else if and (not $r.end) (in (slice "career" "education" "committees" "memberships" "teaching") $key) }} – {{ if $ja }}現在{{ else }}Present{{ end }}{{ end }}</dd>
+{{ end }}
+{{ with index $r.authors $lang }}
+<dt>{{ if eq $key "projects" }}{{ if $ja }}研究者{{ else }}Investigators{{ end }}{{ else if eq $key "presentations" }}{{ if $ja }}発表者{{ else }}Presenters{{ end }}{{ else if eq $key "awards" }}{{ if $ja }}受賞者{{ else }}Recipients{{ end }}{{ else }}{{ if $ja }}著者{{ else }}Authors{{ end }}{{ end }}</dt>
+<dd>{{ . }}</dd>{{ end }}
+{{ with index $r.venue $lang }}
+<dt>{{ if in (slice "papers" "misc" "media") $key }}{{ if $ja }}掲載誌・媒体{{ else }}Publication{{ end }}{{ else if eq $key "presentations" }}{{ if $ja }}会議名{{ else }}Event{{ end }}{{ else }}{{ if $ja }}機関・団体{{ else }}Organization{{ end }}{{ end }}</dt><dd>{{ . }}</dd>{{ end }}
+{{ if or $r.volume $r.number $r.page_start }}
+<dt>{{ if $ja }}巻・号・ページ{{ else }}Volume, issue, pages{{ end }}</dt>
+<dd>{{ $r.volume }}{{ with $r.number }}({{ . }}){{ end }} {{ $r.page_start }}{{ if and $r.page_end (ne $r.page_end $r.page_start) }}–{{ $r.page_end }}{{ end }}</dd>{{ end }}
+{{ if or $r.peer_reviewed $r.invited }}<dt>{{ if $ja }}区分{{ else }}Type{{ end }}</dt><dd>{{ if $r.peer_reviewed }}{{ if $ja }}査読有り{{ else }}Peer reviewed{{ end }}{{ end }} {{ if $r.invited }}{{ if $ja }}招待有り{{ else }}Invited{{ end }}{{ end }}</dd>{{ end }}
+{{ with index $r.role $lang }}<dt>{{ if $ja }}役割{{ else }}Role{{ end }}</dt><dd>{{ . }}</dd>{{ end }}
+{{ with index $r.desc $lang }}<dt>{{ if $ja }}詳細{{ else }}Details{{ end }}</dt><dd>{{ . }}</dd>{{ end }}
+{{ with $r.doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}">{{ . }}</a></dd>{{ end }}
+{{ with $r.url }}{{ if and (not (strings.Contains (lower .) "researchmap.jp")) (not (and $r.doi (strings.Contains . $r.doi))) (findRE "^https?://" .) }}<dt>{{ if $ja }}関連リンク{{ else }}Related link{{ end }}</dt><dd><a href="{{ . }}">{{ . }}</a></dd>{{ end }}{{ end }}
+</dl>
+<a class="back-list" href="{{ $path }}#item-{{ partial "record-slug.html" $r.id }}">{{ if $ja }}{{ $category }}の一覧に戻る{{ else }}Back to {{ $category }}{{ end }}</a>
+</article>
+</section>
+{{ end }}

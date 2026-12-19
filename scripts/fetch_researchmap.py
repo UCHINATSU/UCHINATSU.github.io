@@ -688,22 +688,36 @@ def main():
             root_primary = j
         root_graph = j.get("@graph") or []
 
-        # 種別ごとに全件取得(rootは件数上限で切れるため)。失敗した種別はrootの内容で代用
+        # 不完全な応答で保存済みの一覧を上書きしない。
+        if not j.get("family_name") or not j.get("given_name"):
+            raise ValueError("氏名を取得できませんでした。前回のデータを保持します。")
+        previous_path = DATA / "researchmap.json"
+        previous = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.exists() else {}
+        # 未掲載の種別を空欄にする前に専用エンドポイントで確認する。
         full_graph = []
         for rmtype in SECTION_MAP:
             sec = next((s for s in root_graph if s.get("@type") == rmtype), None)
             items = (sec or {}).get("items") or []
-            if len(items) >= 20 or (sec and int(sec.get("total_items") or 0) > len(items)):
+            if not items and previous.get(SECTION_MAP[rmtype]):
+                confirmed = fetch_all_items(member, rmtype)
+                if confirmed is None:
+                    raise ValueError(f"{rmtype} を確認できません。前回のデータを保持します。")
+                items = confirmed
+            elif len(items) >= 20 or (sec and int(sec.get("total_items") or 0) > len(items)):
                 full = fetch_all_items(member, rmtype)
                 if not full or len(full) < int(sec.get("total_items") or 0) or not {i["@id"] for i in items}.issubset({i["@id"] for i in full}):
                     raise ValueError(f"{rmtype} の全件取得に失敗しました。前回のデータを保持します。")
                 items = full
+            if not isinstance(items, list) or any(not x.get("@id") for x in items):
+                raise ValueError(f"{rmtype} の応答形式が不正です。")
             items = [i for i in items if i.get("display","disclosed") == "disclosed"]
             full_graph.append({"@type": rmtype, "items": items})
             if items and rmtype not in raw_samples:
                 raw_samples[rmtype] = items[0]
             print(f"[info] {member}/{rmtype}: {len(items)} 件")
 
+        if not any(sec["items"] for sec in full_graph):
+            raise ValueError("業績データが空のため更新を中止します。")
         data = normalize(full_graph, member)
         for k, v in data.items():
             if k in ("keywords", "fields"):

@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ $person := index site.Data.coauthors .Params.person }}
+{{ $matches := slice }}
+{{ range site.Data.researchmap.papers }}
+  {{ if findRE $person.pattern (print .authors.ja " " .authors.en) }}{{ $matches = $matches | append . }}{{ end }}
+{{ end }}
+{{ $ja := eq .Language.Lang "ja" }}
+{{ $title := cond $ja (printf "%s との共著論文" $person.ja) (printf "Papers with %s" $person.en) }}
+{{ partial "records.html" (dict "key" "papers" "lang" .Language.Lang "title" $title "home" false "items" $matches) }}
+{{ end }}

@@ -1,8 +1,19 @@
 {{ define "main" }}
 {{- $lang := .Language.Lang -}}
-<h2 class="page-title">{{ .Title }}</h2>
+{{ $ja := eq $lang "ja" }}
+<h2 class="page-title">{{ if eq .Section "records" }}{{ if $ja }}研究者情報{{ else }}Researcher profile{{ end }}{{ else if eq .Section "coauthors" }}{{ if $ja }}共著者の一覧{{ else }}Coauthors{{ end }}{{ else }}{{ .Title }}{{ end }}</h2>
 
-{{- if eq .Section "news" }}
+{{ if eq .Section "records" }}
+  {{ range .Store.Get "sections" }}
+    {{ $key := index . 0 }}
+    {{ with index site.Data.researchmap $key }}
+      {{ $section := site.GetPage (print "/" $key) }}
+      {{ with $section }}<p class="news-item"><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>{{ len (index site.Data.researchmap $key) }}</span></p>{{ end }}
+    {{ end }}
+  {{ end }}
+{{ else if eq .Section "coauthors" }}
+  {{ range .RegularPages }}<p class="news-item"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+{{- else if eq .Section "news" }}
   <section style="margin-top:20px;">
     {{- range .RegularPages.ByDate.Reverse }}
       {{ partial "newsitem.html" . }}

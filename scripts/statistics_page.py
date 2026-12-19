@@ -25,16 +25,16 @@ def stats(data):
     works = [(category, row) for category in ('papers','misc','presentations','projects')
              for row in data[category]]
     recent = {}
-    keys = ('satellite','ocean','spectra','muon','twin','llm')
+    keys = dict(zip(('スマートマイニング','エクストリームマイニング','ハイパースペクトル','ミューオン','デジタルツイン','大規模言語モデル','ブロックチェーン'), ('satellite','ocean','spectra','muon','twin','llm','trace')))
     words = []
-    for index,(ja, en, pattern) in enumerate(WORDS):
+    for ja, en, pattern in WORDS:
         matches = [row for _, row in works if re.search(pattern, unicodedata.normalize(
             'NFKC', ' '.join(row['title'].values())), re.I)]
         words.append(dict(ja=ja, en=en, count=len(matches)))
-        if index < len(keys):
+        if ja in keys:
             rows = [dict(category=k, sid=item['id'].split('/')[-1], date=item['start'] or '')
                     for k,item in works if k in ('papers','presentations') and item in matches]
-            recent[keys[index]] = sorted(rows, key=lambda row:row['date'], reverse=True)[:6]
+            recent[keys[ja]] = sorted(rows, key=lambda row:row['date'], reverse=True)[:6]
     totals = Counter(pi=0, co=0, other=0, available=0, omitted=0, original=0)
     projects = {item['id'].split('/')[-1]:item for item in data['projects']}
     funding = Counter()

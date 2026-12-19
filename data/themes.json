@@ -3,11 +3,15 @@
   "key": "satellite",
   "ja": {
    "title": "スマートマイニング",
-   "body": "鉱山で起きる変化を、現場の判断にどう結びつけるかを研究しています。例えば、鉱石を処理した後の細かな粒子をためる尾鉱ダムでは、衛星レーダーで地表の動きを調べます。変化の大きい場所を絞り込み、次にどこを、どの頻度で観測するかを決める手法を開発しています。"
+   "body": "鉱山で起きる変化を、現場の判断にどう結びつけるかを研究しています。例えば、鉱石を処理した後の細かな粒子をためる尾鉱ダムでは、衛星レーダーで地表の動きを調べます。変化の大きい場所を絞り込み、次にどこを、どの頻度で観測するかを決める手法を開発しています。",
+   "question": "尾鉱ダムのどこを、いつ観測するか",
+   "alt": "青緑色の水面と尾鉱ダムの堤体を上空から見た様子"
   },
   "en": {
    "title": "Smart mining",
-   "body": "I study how observations can guide decisions at mines. At dams that store fine particles left over from ore processing, satellite radar reveals subtle ground movement. We use those measurements to identify where to look next and how often to return."
+   "body": "I study how observations can guide decisions at mines. At dams that store fine particles left over from ore processing, satellite radar reveals subtle ground movement. We use those measurements to identify where to look next and how often to return.",
+   "question": "Where and when should we monitor a tailings dam?",
+   "alt": "Aerial view of a tailings dam and its turquoise pond"
   },
   "refs": [
    [
@@ -34,11 +38,15 @@
   "key": "ocean",
   "ja": {
    "title": "エクストリームマイニング",
-   "body": "地下深部や深海、宇宙では、現場に何度も足を運んで試料を採ることが難しくなります。こうした極限環境で資源を探し、開発するために、離れた場所から得た観測データで地質や鉱物をどこまで推定できるかを考えています。モンゴルのゴビ砂漠でのリチウム鉱石探査は、ドローンと衛星の画像を組み合わせた例です。"
+   "body": "地下深部や深海、宇宙では、現場に何度も足を運んで試料を採ることが難しくなります。こうした極限環境で資源を探し、開発するために、離れた場所から得た観測データで地質や鉱物をどこまで推定できるかを考えています。モンゴルのゴビ砂漠でのリチウム鉱石探査は、ドローンと衛星の画像を組み合わせた例です。",
+   "question": "人が近づきにくい場所で、どう資源を探すか",
+   "alt": "乾燥地の岩山を上空から調べる観測ドローン"
   },
   "en": {
    "title": "Extreme mining",
-   "body": "Deep underground, on the seafloor or in space, repeated sampling can be difficult. I study what remote observations can tell us about geology and mineral resources. One example is the use of drone and satellite imagery to explore for lithium ore in the Gobi Desert in Mongolia."
+   "body": "Deep underground, on the seafloor or in space, repeated sampling can be difficult. I study what remote observations can tell us about geology and mineral resources. One example is the use of drone and satellite imagery to explore for lithium ore in the Gobi Desert in Mongolia.",
+   "question": "How can we explore places that are hard to reach?",
+   "alt": "A survey drone above a rocky desert"
   },
   "refs": [
    [
@@ -59,11 +67,15 @@
   "key": "spectra",
   "ja": {
    "title": "ハイパースペクトル",
-   "body": "一見よく似た岩石でも、含まれる鉱物によって、どの波長の光をどれだけ反射するかが変わります。ハイパースペクトルカメラは、画像の一点ごとに、この違いを細かく記録します。私は、鉱石やボーリングで採取した岩石の画像を機械学習で解析し、ヒ素を含む鉱物の分布を調べています。現場での選別を速めるため、判別に必要な波長をどこまで絞れるかも検討しています。同じ分光技術を北海道沿岸のアマモ場の調査にも応用しています。"
+   "body": "一見よく似た岩石でも、含まれる鉱物によって、どの波長の光をどれだけ反射するかが変わります。ハイパースペクトルカメラは、画像の一点ごとに、この違いを細かく記録します。私は、鉱石やボーリングで採取した岩石の画像を機械学習で解析し、ヒ素を含む鉱物の分布を調べています。現場での選別を速めるため、判別に必要な波長をどこまで絞れるかも検討しています。同じ分光技術を北海道沿岸のアマモ場の調査にも応用しています。",
+   "question": "よく似た鉱石を、光で見分けられるか",
+   "alt": "分光カメラで円柱状の岩石試料を計測する様子"
   },
   "en": {
    "title": "Hyperspectral imaging",
-   "body": "Rocks that look alike can reflect light differently at particular wavelengths. A hyperspectral camera records this pattern at each point in an image. I use machine learning to identify arsenic-bearing minerals in ore and drill cores. I also study which wavelengths are essential for the task, so that sorting equipment can make decisions more quickly. We also apply spectral imaging to eelgrass beds along the coast of Hokkaido."
+   "body": "Rocks that look alike can reflect light differently at particular wavelengths. A hyperspectral camera records this pattern at each point in an image. I use machine learning to identify arsenic-bearing minerals in ore and drill cores. I also study which wavelengths are essential for the task, so that sorting equipment can make decisions more quickly. We also apply spectral imaging to eelgrass beds along the coast of Hokkaido.",
+   "question": "Can light distinguish similar-looking ores?",
+   "alt": "A spectral camera scanning drill cores"
   },
   "refs": [
    [
@@ -96,11 +108,15 @@
   "key": "muon",
   "ja": {
    "title": "ミューオン",
-   "body": "山の内部を、岩盤を掘り進めずに調べる方法を研究しています。宇宙線が大気に衝突して生まれるミューオンは、厚い岩盤も通り抜ける粒子です。通り道にある物質の密度が高いほど、また距離が長いほど、到達する粒子は少なくなります。方向ごとの粒子数と地形を照らし合わせ、岩盤内部の密度の違いを画像にするのがミュオグラフィです。"
+   "body": "山の内部を、岩盤を掘り進めずに調べる方法を研究しています。宇宙線が大気に衝突して生まれるミューオンは、厚い岩盤も通り抜ける粒子です。通り道にある物質の密度が高いほど、また距離が長いほど、到達する粒子は少なくなります。方向ごとの粒子数と地形を照らし合わせ、岩盤内部の密度の違いを画像にするのがミュオグラフィです。",
+   "question": "山を掘らずに、岩盤の内部を見るには",
+   "alt": "岩盤に囲まれた坑道内のミューオン検出器"
   },
   "en": {
    "title": "Muon imaging",
-   "body": "How can we look inside a mountain without excavating it? Muons produced when cosmic rays interact with the atmosphere can pass through thick rock. Fewer arrive along paths through denser or thicker material. Comparing counts from different directions with the terrain helps us map density contrasts inside rock. This imaging method is called muography."
+   "body": "How can we look inside a mountain without excavating it? Muons produced when cosmic rays interact with the atmosphere can pass through thick rock. Fewer arrive along paths through denser or thicker material. Comparing counts from different directions with the terrain helps us map density contrasts inside rock. This imaging method is called muography.",
+   "question": "How can we see inside a mountain without digging?",
+   "alt": "A muon detector inside a rock tunnel"
   },
   "refs": []
  },
@@ -108,11 +124,15 @@
   "key": "twin",
   "ja": {
    "title": "デジタルツイン",
-   "body": "鉱山が操業を終えた後も、地下水の動きは周辺の環境に影響します。地表の起伏、地下の地層、地下水の観測結果を同じ座標で重ね、実際の鉱山をコンピューター上に再現する「デジタルツイン」を構築しています。地表からは見えない地下の構造を、現場の担当者がさまざまな角度から確かめ、管理方法を検討できるようにすることが目標です。北海道の噴火湾では、海の状態を再現し、赤潮やホタテの幼生の移動を調べています。"
+   "body": "鉱山が操業を終えた後も、地下水の動きは周辺の環境に影響します。地表の起伏、地下の地層、地下水の観測結果を同じ座標で重ね、実際の鉱山をコンピューター上に再現する「デジタルツイン」を構築しています。地表からは見えない地下の構造を、現場の担当者がさまざまな角度から確かめ、管理方法を検討できるようにすることが目標です。北海道の噴火湾では、海の状態を再現し、赤潮やホタテの幼生の移動を調べています。",
+   "question": "閉山後の地下水はどこへ流れるか",
+   "alt": "地形と地下の地層を重ねた鉱山の三次元モデル"
   },
   "en": {
    "title": "Digital twins",
-   "body": "Groundwater can continue to affect the surrounding environment after mining ends. We bring topography, geological layers and groundwater observations into a shared three-dimensional model of the site, known as a digital twin. The goal is to let people managing a closed mine examine hidden structures from different angles and compare management options. In Funka Bay, we use a marine digital twin to study red tides and the movement of scallop larvae."
+   "body": "Groundwater can continue to affect the surrounding environment after mining ends. We bring topography, geological layers and groundwater observations into a shared three-dimensional model of the site, known as a digital twin. The goal is to let people managing a closed mine examine hidden structures from different angles and compare management options. In Funka Bay, we use a marine digital twin to study red tides and the movement of scallop larvae.",
+   "question": "Where does groundwater flow after a mine closes?",
+   "alt": "A 3D mine model showing terrain and subsurface layers"
   },
   "refs": [
    [
@@ -139,11 +159,15 @@
   "key": "llm",
   "ja": {
    "title": "大規模言語モデル",
-   "body": "坑内掘りの石灰石鉱山を対象に、大規模言語モデル（LLM）と鉱山のデジタルツインを組み合わせる研究をしています。例えば「この坑道の近くにどんな観測記録があるか」という質問から、対応する場所やデータを探すことを想定しています。回答の根拠を元の記録や三次元モデルに戻って確かめられる仕組みを目指しています。"
+   "body": "坑内掘りの石灰石鉱山を対象に、大規模言語モデル（LLM）と鉱山のデジタルツインを組み合わせる研究をしています。例えば「この坑道の近くにどんな観測記録があるか」という質問から、対応する場所やデータを探すことを想定しています。回答の根拠を元の記録や三次元モデルに戻って確かめられる仕組みを目指しています。",
+   "question": "坑道について質問すると、どの記録が見つかるか",
+   "alt": "坑道の三次元データを表示した現場の端末"
   },
   "en": {
    "title": "Large language models",
-   "body": "I study how large language models can work with a digital twin of an underground limestone mine. A question such as “What observations were made near this tunnel?” could help locate the relevant records. The goal is to let users check the answer against the original measurements and the 3D model."
+   "body": "I study how large language models can work with a digital twin of an underground limestone mine. A question such as “What observations were made near this tunnel?” could help locate the relevant records. The goal is to let users check the answer against the original measurements and the 3D model.",
+   "question": "Can a question lead us to the right mine records?",
+   "alt": "A field computer displaying a 3D tunnel survey"
   },
   "refs": [
    [
@@ -151,6 +175,41 @@
     "54964235",
     "石灰石鉱山でのLLMとデジタルツインの連携",
     "Connecting a mine digital twin to an LLM"
+   ]
+  ]
+ },
+ {
+  "key": "trace",
+  "ja": {
+   "title": "ブロックチェーン",
+   "body": "製品に使われている銅が、どの鉱山で採掘され、どのような環境管理のもとで生産されたかを、後から確かめるには何が必要でしょうか。採掘や検査の記録を鉱山会社、検証機関、規制当局が共有し、誰がいつ記録を加えたかをたどれる仕組みを研究しています。記録の変更を検出できるブロックチェーンを活用し、責任ある鉱物調達を支えることが目標です。",
+   "question": "鉱物がたどった道をどう確かめるか",
+   "alt": "鉱石試料に付けた識別コードを読み取る様子"
+  },
+  "en": {
+   "title": "Blockchain",
+   "body": "Where did the copper in a product come from, and what environmental checks took place at the mine? I study how mine operators, independent verifiers and regulators can share records of extraction and inspection. A permissioned blockchain can help identify who added each record, when it was added and whether it was later altered. The goal is to support responsible mineral sourcing.",
+   "question": "Can we trace a mineral back to its source?",
+   "alt": "Scanning the identification code on an ore sample"
+  },
+  "refs": [
+   [
+    "projects",
+    "51162102",
+    "責任ある鉱物調達のための技術開発",
+    "Responsible mineral sourcing"
+   ],
+   [
+    "presentations",
+    "55546491",
+    "環境管理の記録を共有する仕組み",
+    "Sharing environmental records"
+   ],
+   [
+    "media",
+    "52285302",
+    "エチオピアとの共同研究",
+    "Collaboration with Ethiopia"
    ]
   ]
  }

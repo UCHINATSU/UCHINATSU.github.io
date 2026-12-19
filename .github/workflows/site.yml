@@ -55,8 +55,13 @@ jobs:
           from pathlib import Path
           for lang in ('', 'en/'):
               home = Path('public',lang,'index.html').read_text()
-              assert 'id=basic' in home and 'labnews' not in home and '/news/' not in home
-              assert Path('public',lang,'stats/index.html').is_file()
+              assert 'id=basic' in home and 'labnews' not in home
+              for section in ('', 'research/', 'stats/', 'news/'):
+                  page = Path('public',lang,section,'index.html').read_text()
+                  assert f'href=/{lang}news/' in page, (lang, section, 'missing news navigation')
+              research = Path('public',lang,'research/index.html').read_text()
+              assert 'id=trace' in research and 'fieldwork.webp' in research
+          assert Path('public/portal/fieldwork.webp').stat().st_size > 0
           PYTHON
 
       - name: Commit changes

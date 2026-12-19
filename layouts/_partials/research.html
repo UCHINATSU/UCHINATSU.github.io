@@ -1,33 +1,40 @@
 {{- $lang := .Language.Lang -}}{{- $ja := eq $lang "ja" -}}
+{{- $notice := cond $ja "画像はすべてAIで作成した研究のイメージです。" "All images are AI-generated illustrations of the research." -}}
+{{- $intro := cond $ja "朝日を受ける露天掘り鉱山" "An open-pit mine at sunrise" -}}
 <section class="overview">
 <h2>{{ .Title }}</h2>
 <div class="statement">
-<p>{{ if $ja }}鉱山で集めたデータから、岩石の中身や地下水の流れをどう読み取るか。鉱山工学と情報科学を組み合わせ、資源探査から閉山後の環境管理までを研究しています。{{ else }}I combine mining engineering and information science to study mineral resources, mining operations and the environment after closure.{{ end }}</p>
-<nav class="topics">{{ range site.Data.themes }}<a href="#{{ .key }}">{{ (index . $lang).title }}</a>{{ end }}</nav>
+<p>{{ index site.Data.profile.bio $lang }}</p>
+<button type="button" class="photo shot0" data-caption="{{ $intro }}" aria-label="{{ if $ja }}拡大{{ else }}Enlarge{{ end }} · {{ $intro }}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
 </div>
+<p class="image-note">{{ $notice }}</p>
+<nav class="topics" id="themes" aria-label="{{ if $ja }}研究テーマを選択{{ else }}Choose a research topic{{ end }}">
+{{ range $i, $theme := site.Data.themes }}<a href="#{{ .key }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ (index . $lang).title }}</a>{{ end }}
+</nav>
 </section>
 <section class="themes">
 <h2>{{ if $ja }}主な研究テーマ{{ else }}Research themes{{ end }}</h2>
-{{ range site.Data.themes }}
+{{ range $i, $theme := site.Data.themes }}
 {{ $text := index . $lang }}
 <article id="{{ .key }}" class="theme">
-<img class="diagram" src="/portal/{{ .key }}.svg" width="164" height="108" alt="">
-<div>
-<h3>{{ $text.title }}</h3>
+<button type="button" class="photo shot{{ add $i 1 }}" data-caption="{{ $text.alt }}" aria-label="{{ if $ja }}拡大{{ else }}Enlarge{{ end }} · {{ $text.alt }}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
+<div class="topic-copy">
+<h3><span>{{ printf "%02d" (add 1 $i) }}</span>{{ $text.title }}</h3>
+<p class="question">{{ $text.question }}</p>
 <p>{{ $text.body }}</p>
-<div class="references">
+</div>
+<div class="topic-bottom">
 {{ $known := slice }}
-{{ range .refs }}
+{{ with .refs }}<div class="references">
+{{ range . }}
   {{ $known = $known | append (index . 1) }}
   {{ $ref := . }}{{ $category := index . 0 }}
   {{ with site.GetPage (printf "/records/%s/%s" $category (index . 1)) }}
     <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ if $ja }}{{ index $ref 2 }}{{ else }}{{ index $ref 3 }}{{ end }}</a>
   {{ end }}
-{{ end }}
-</div>
-{{ $recent := index site.Data.stats.recent .key }}
+{{ end }}</div>{{ end }}
 {{ $others := slice }}
-{{ range $recent }}{{ if not (in $known .sid) }}{{ $others = $others | append . }}{{ end }}{{ end }}
+{{ range index site.Data.stats.recent .key }}{{ if not (in $known .sid) }}{{ $others = $others | append . }}{{ end }}{{ end }}
 {{ with first 2 $others }}
 <ul class="recent">
 {{ range . }}{{ $row := . }}
@@ -36,7 +43,17 @@
 {{ end }}{{ end }}
 </ul>
 {{ end }}
+<a class="return-topics" href="#themes">↑ {{ if $ja }}テーマ一覧{{ else }}All themes{{ end }}</a>
 </div>
 </article>
 {{ end }}
 </section>
+<dialog id="gallery" aria-labelledby="gallery-caption">
+<div class="photo" id="gallery-photo"></div>
+<div class="gallery-controls">
+<button type="button" id="previous" aria-label="{{ if $ja }}前の画像{{ else }}Previous image{{ end }}">‹</button>
+<div aria-live="polite"><p id="gallery-caption"></p><small>{{ $notice }}</small></div>
+<button type="button" id="next" aria-label="{{ if $ja }}次の画像{{ else }}Next image{{ end }}">›</button>
+</div>
+<button type="button" id="gallery-close" autofocus aria-label="{{ if $ja }}閉じる{{ else }}Close{{ end }}">×</button>
+</dialog>

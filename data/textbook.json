@@ -16,133 +16,18 @@
     },
     {
       "id": "python",
-      "path": "textbook/python/",
+      "external": "https://machine-learning-hokkaidouniversity.netlify.app/",
+      "credit": "Subham Sarkar",
       "ja": {
         "title": "資源情報学のPython",
-        "sub": "データを読む・描く・予測する",
-        "desc": "ボーリングデータを例に、表の読み込みから作図、機械学習の入口までをPythonでたどります。",
-        "lead_h": "長さの違う3つの区間から、平均品位を正しく出せますか",
-        "lead_p": "資源のデータは、深さや位置と結びついています。表を読み、図にし、予測に使うまでを、ボーリングデータを例にPythonでたどります。"
+        "sub": "機械学習をゼロから ｜ 資源情報学概論",
+        "desc": "鉱山・資源のデータを使って、機械学習の基礎をPythonで学べる外部の教材です。"
       },
       "en": {
         "title": "Python for resource informatics",
-        "sub": "Read, plot and predict with data",
-        "desc": "Use drill-hole data to learn Python, from reading tables and plotting to a first look at machine learning.",
-        "lead_h": "Can you calculate the average grade of three intervals of different lengths?",
-        "lead_p": "Resource data are tied to depth and location. Using drill-hole data, this book follows the path from reading a table to plotting it and using it for prediction in Python."
-      },
-      "chapters": [
-        {
-          "id": "tools",
-          "ja": [
-            "Pythonと道具",
-            "なぜ資源のデータにPythonを使うのか",
-            "Pythonには、数値計算のNumPy、表を扱うpandas、作図のMatplotlib、機械学習のscikit-learnといった公開ライブラリがそろっています。表計算ソフトの手作業と違い、処理をコードとして残せるので、データが増えたときも、ほかの人が確かめるときも、同じ手順を再現できます。最初は、Jupyter Notebookのように1行ずつ実行して結果を見られる環境で始めるのが簡単です。"
-          ],
-          "en": [
-            "Python and its tools",
-            "Why use Python for resource data?",
-            "Python has open libraries for numerical computing (NumPy), tables (pandas), plotting (Matplotlib) and machine learning (scikit-learn). Unlike manual work in a spreadsheet, the processing is kept as code, so the same steps can be repeated when the data grow or when someone else checks the result. An environment such as Jupyter Notebook, where you run one line at a time and see the output, is an easy place to start."
-          ],
-          "q": {
-            "ja": [
-              "表計算ソフトで手作業した集計と、コードで書いた集計。後から検証しやすいのはどちらで、なぜでしょうか。",
-              "コードです。どのデータにどの計算をしたかが文字として残り、同じデータで実行すれば同じ結果になります。手作業は操作の記録が残りにくく、途中の誤りを見つけにくくなります。"
-            ],
-            "en": [
-              "A summary made by hand in a spreadsheet, and one written as code. Which is easier to verify later, and why?",
-              "The code. It records which calculation was applied to which data, and running it on the same data gives the same result. Manual steps leave little record, so mistakes along the way are harder to find."
-            ]
-          }
-        },
-        {
-          "id": "tables",
-          "ja": [
-            "表データを読む",
-            "区間ごとの品位から平均品位を求める",
-            "ボーリングの分析値は、区間の開始深度、終了深度、品位が1行ずつ並ぶ表になります。区間の長さがそろっていないときは、単純な平均ではなく、長さで重みをつけた平均を使います。pandasでは、列どうしの計算を1行で書けます。"
-          ],
-          "en": [
-            "Reading tables",
-            "From interval grades to an average grade",
-            "Drill-hole assays form a table with one row per interval: start depth, end depth and grade. When the intervals differ in length, use a length-weighted average instead of a simple mean. In pandas, a calculation between columns takes one line."
-          ],
-          "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"from_m\": [0, 10, 25],\n    \"to_m\":   [10, 25, 40],\n    \"cu_pct\": [0.2, 0.8, 0.5],\n})\ndf[\"length\"] = df[\"to_m\"] - df[\"from_m\"]\n\nsimple = df[\"cu_pct\"].mean()\nweighted = (df[\"cu_pct\"] * df[\"length\"]).sum() / df[\"length\"].sum()\n\nprint(round(simple, 2))    # 0.5\nprint(round(weighted, 2))  # 0.54",
-          "q": {
-            "ja": [
-              "上の例では、単純平均は0.50％、長さの加重平均は0.54％でした。なぜ差が出るのでしょうか。",
-              "品位0.2％の区間は10 mで、ほかの2区間（各15 m）より短いからです。単純平均は短い区間も同じ1件として数えるので、低品位の区間の影響が実際より大きく出ます。"
-            ],
-            "en": [
-              "In the example, the simple mean is 0.50% and the length-weighted average is 0.54%. Why do they differ?",
-              "The 0.2% interval is 10 m long, shorter than the other two (15 m each). A simple mean counts every interval equally, so the short low-grade interval has more influence than it should."
-            ]
-          }
-        },
-        {
-          "id": "plots",
-          "ja": [
-            "図と位置",
-            "数値を図にして、空間の広がりを見る",
-            "品位を深さに対して描くと、高品位の区間がひと目で分かります。孔の位置（座標）と組み合わせれば、平面図や断面図で分布を見られます。孔と孔の間は測っていないので、近くの値を重く見る逆距離加重法や、クリギングなどの方法で推定します。図に描いた分布のうち、どこが実測でどこが推定かを区別することが大切です。"
-          ],
-          "en": [
-            "Plots and location",
-            "Turning numbers into pictures of space",
-            "Plotting grade against depth shows high-grade intervals at a glance. Combined with hole coordinates, the data can be viewed in plan and section. The ground between holes has not been measured, so values there are estimated with methods such as inverse distance weighting, which gives nearby samples more weight, or kriging. Always distinguish which parts of a map are measured and which are estimated."
-          ],
-          "q": {
-            "ja": [
-              "2本の孔の中間地点の品位を推定しました。この値を実測値と同じように扱ってよいでしょうか。",
-              "いいえ。推定値は周りの実測値と推定の方法から計算したもので、不確かさがあります。一般に、孔から離れるほど不確かさは大きくなります。"
-            ],
-            "en": [
-              "You estimated the grade halfway between two holes. Can you treat it like a measured value?",
-              "No. An estimate is calculated from nearby measurements and a chosen method, and it carries uncertainty. In general the uncertainty grows with distance from the holes."
-            ]
-          }
-        },
-        {
-          "id": "ml",
-          "ja": [
-            "機械学習の入口",
-            "予測の精度を、正しく確かめる",
-            "scikit-learnを使うと、岩石の種類の分類や品位の予測のモデルを数行で作れます。難しいのは精度の確かめ方です。モデルは、学習に使っていないデータで評価します。資源のデータは近い場所どうしで値が似るので、試料をばらばらに分けると、すぐ隣の試料で答え合わせをすることになり、精度が高く見えすぎます。孔や区域ごとに分けて評価します。"
-          ],
-          "en": [
-            "A first look at machine learning",
-            "Checking prediction accuracy properly",
-            "With scikit-learn, a model that classifies rock types or predicts grade takes only a few lines. The hard part is checking how good it is. A model must be evaluated on data it was not trained on. Resource data from nearby locations are similar, so a random split tests the model on the neighbours of its training samples and makes it look better than it is. Split by drill hole or by area instead."
-          ],
-          "q": {
-            "ja": [
-              "同じ孔の試料を学習用と評価用にランダムに分けたところ、正解率は95％でした。別の孔でも同じ精度が出るといえますか。",
-              "いえません。同じ孔の隣り合う試料は性質が似ているので、評価が甘くなります。孔ごとに学習用と評価用を分けて確かめる必要があります。"
-            ],
-            "en": [
-              "Samples from the same hole were split at random into training and test sets, and accuracy was 95%. Can you expect the same in another hole?",
-              "No. Adjacent samples in one hole are similar, so the test is too easy. Hold out whole holes for testing to get a realistic figure."
-            ]
-          }
-        }
-      ],
-      "links": [
-        {
-          "url": "https://machine-learning-hokkaidouniversity.netlify.app/",
-          "ja": "機械学習をゼロから ｜ 資源情報学概論（作成者 Subham Sarkar）",
-          "en": "Machine Learning from Scratch · Resource Informatics (created by Subham Sarkar)"
-        },
-        {
-          "url": "https://pandas.pydata.org/docs/getting_started/index.html",
-          "ja": "pandas 入門ガイド（英語）",
-          "en": "pandas · Getting started"
-        },
-        {
-          "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
-          "ja": "scikit-learn 交差検証（英語）",
-          "en": "scikit-learn · Cross-validation"
-        }
-      ]
+        "sub": "Machine Learning from Scratch · Resource Informatics",
+        "desc": "An external course for learning the basics of machine learning in Python with mining and resource data."
+      }
     },
     {
       "id": "hyperspectral",

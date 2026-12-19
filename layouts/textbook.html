@@ -9,12 +9,12 @@
 </div>
 <div class="books">
 {{ range $i, $book := $books }}{{ $b := index $book $lang }}{{ $chapters := cond (eq $book.id "mining") site.Data.mining.chapters $book.chapters }}
-<a class="book" href="{{ $root }}{{ $book.path }}">
+<a class="book" {{ with $book.external }}href="{{ . }}" target="_blank" rel="noopener noreferrer"{{ else }}href="{{ $root }}{{ $book.path }}"{{ end }}>
 <span class="book-no">{{ printf "%02d" (add 1 $i) }}</span>
-<strong>{{ $b.title }}</strong>
+<strong>{{ $b.title }}{{ if $book.external }} <span aria-hidden="true">↗</span>{{ end }}</strong>
 <small>{{ $b.sub }}</small>
 <p>{{ $b.desc }}</p>
-<span class="book-chapters">{{ if $ja }}全{{ len $chapters }}章{{ else }}{{ len $chapters }} chapters{{ end }}　{{ range $j, $c := $chapters }}{{ if $j }} · {{ end }}{{ index (index $c $lang) 0 }}{{ end }}</span>
+{{ if $book.external }}<span class="book-chapters">{{ if $ja }}外部サイト　作成者{{ else }}External site · Created by{{ end }}　<b lang="en">{{ $book.credit }}</b></span>{{ else }}<span class="book-chapters">{{ if $ja }}全{{ len $chapters }}章{{ else }}{{ len $chapters }} chapters{{ end }}　{{ range $j, $c := $chapters }}{{ if $j }} · {{ end }}{{ index (index $c $lang) 0 }}{{ end }}</span>{{ end }}
 </a>
 {{ end }}
 </div>

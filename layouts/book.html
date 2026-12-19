@@ -18,14 +18,25 @@
 <h2><span>{{ if $ja }}第{{ $num }}章{{ else }}Chapter {{ $num }}{{ end }}</span>{{ $t.title }}<a href="#contents">{{ if $ja }}目次{{ else }}Contents{{ end }} ↑</a></h2>
 <div class="lesson-body">
 {{ range $j, $u := $t.units }}
-<h4 class="unit"><span>{{ $num }}.{{ add $j 1 }}</span>{{ index $u 0 }}</h4>
-<p>{{ index $u 1 }}</p>
+<h4 class="unit"><span>{{ $num }}.{{ add $j 1 }}</span>{{ $u.h }}</h4>
+{{ range $u.p }}{{ if strings.HasPrefix . "$ " }}<p class="formula" translate="no">{{ strings.TrimPrefix "$ " . }}</p>{{ else }}<p>{{ . }}</p>{{ end }}{{ end }}
+{{ with $u.table }}<div class="table-wrap"><table class="copper-steps studies"><caption>{{ .caption }}</caption><thead><tr>{{ range .head }}<th>{{ . }}</th>{{ end }}</tr></thead><tbody>{{ range .rows }}<tr>{{ range $k, $v := . }}{{ if $k }}<td>{{ $v }}</td>{{ else }}<th>{{ $v }}</th>{{ end }}{{ end }}</tr>{{ end }}</tbody></table></div>{{ end }}
 {{ end }}
 </div>
 <nav class="chapter-links" aria-label="{{ if $ja }}第{{ $num }}章の前後{{ else }}Chapter {{ $num }} navigation{{ end }}">
 {{ if gt $i 0 }}{{ $prev := index $chapters (sub $i 1) }}<a href="#{{ $prev.id }}">← {{ if $ja }}第{{ $i }}章{{ else }}Ch. {{ $i }}{{ end }}　{{ (index $prev $lang).title }}</a>{{ else }}<a href="#contents">↑ {{ if $ja }}目次{{ else }}Contents{{ end }}</a>{{ end }}
 {{ if lt $num (len $chapters) }}{{ $next := index $chapters $num }}<a href="#{{ $next.id }}">{{ if $ja }}第{{ add 1 $num }}章{{ else }}Ch. {{ add 1 $num }}{{ end }}　{{ (index $next $lang).title }} →</a>{{ else }}<a href="{{ $root }}textbook/">{{ if $ja }}教科書の一覧{{ else }}All books{{ end }} →</a>{{ end }}
 </nav></section>
+{{ end }}
+{{ with $book.refs }}
+<section id="references">
+<h2>{{ if $ja }}参考文献{{ else }}References{{ end }}</h2>
+<div class="lesson-body">
+<ul class="refs">
+{{ range . }}{{ $key := index . 0 }}{{ $doi := index . 1 }}{{ range where site.Data.researchmap.papers "doi" $doi }}<li><b>{{ $key }}</b>　{{ index .authors "en" }}. {{ index .title "en" }}. <i>{{ index .venue "en" }}</i>. <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .doi }}</a></li>{{ end }}{{ end }}
+{{ with $book.thesis }}<li><b>{{ index . $lang }}</b>　{{ if $ja }}岡田夏男{{ else }}Natsuo Okada{{ end }}. {{ .title }}. <i>{{ index .venue $lang }}</i>. <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ strings.TrimPrefix "https://" .url }}</a></li>{{ end }}
+</ul>
+</div></section>
 {{ end }}
 {{ with $book.links }}
 <section id="reading">

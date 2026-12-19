@@ -34,134 +34,526 @@
       "path": "textbook/hyperspectral/",
       "ja": {
         "title": "ハイパースペクトルイメージング",
-        "sub": "基礎と鉱物同定",
-        "desc": "反射スペクトルの基礎、鉱物の分光特性、計測と補正、解析手法を解説します。",
-        "lead": "本書では、ハイパースペクトルイメージングの基礎を解説します。反射スペクトルとデータの構造、鉱物の分光特性、計測と補正、解析手法の順に扱います。"
+        "sub": "鉱物同定と品位推定への応用",
+        "desc": "分光計測の基礎、計測系と前処理、分類、定量、波長選択、現場への展開を、著者らの研究結果に基づいて解説します。",
+        "lead": "本書では、可視・近赤外域（400〜1,000 nm）のハイパースペクトルイメージングを、鉱物の同定と品位推定に用いる方法を解説します。分光計測の基礎、計測系と前処理、分類、定量、波長選択、現場への展開の順に扱います。数値と事例は、巻末の参考文献に挙げた著者らの論文と学位論文に基づきます。"
       },
       "en": {
         "title": "Hyperspectral imaging",
-        "sub": "Fundamentals and mineral identification",
-        "desc": "Reflectance spectra, spectral properties of minerals, measurement and calibration, and analysis methods.",
-        "lead": "This book introduces hyperspectral imaging. It covers reflectance spectra and data structure, the spectral properties of minerals, measurement and calibration, and analysis methods."
+        "sub": "Application to mineral identification and grade estimation",
+        "desc": "Fundamentals of spectral measurement, acquisition and preprocessing, classification, quantification, band selection and field deployment, based on the authors' research.",
+        "lead": "This book describes how hyperspectral imaging in the visible and near infrared (400 to 1,000 nm) is used for mineral identification and grade estimation. It covers the fundamentals of spectral measurement, acquisition and preprocessing, classification, quantification, band selection and field deployment. Figures and examples are drawn from the authors' papers and doctoral thesis listed in the references."
       },
       "chapters": [
         {
-          "id": "spectrum",
+          "id": "basics",
           "ja": {
-            "title": "反射スペクトルとデータ構造",
+            "title": "分光計測の基礎",
             "units": [
-              [
-                "反射スペクトル",
-                "物質は、波長ごとに光を反射する割合が違います。波長に対する反射率の並びを反射スペクトルといいます。"
-              ],
-              [
-                "ハイパースペクトル画像",
-                "ハイパースペクトル画像は、狭い波長帯を切れ目なく数十から数百並べて撮った画像で、縦・横・波長の3次元のデータ（データキューブ）になります。画素ごとにスペクトルを取り出せるので、どこに何があるかを地図のように示せます。"
-              ]
+              {
+                "h": "反射率とデータキューブ",
+                "p": [
+                  "ハイパースペクトル画像は、空間2次元と波長1次元からなる3次元のデータ（データキューブ）で、各画素が連続した反射スペクトルを持ちます。本書の例で用いるカメラ（Specim IQ）は、400〜1,000 nmを204バンドで記録し、1回の撮像で512 × 512 × 204、約5,350万個の値が得られます。"
+                ]
+              },
+              {
+                "h": "波長分解能とサンプリング間隔",
+                "p": [
+                  "204バンドで600 nmの範囲を覆うので、サンプリング間隔は約3 nmです。一方、1バンドが実際に感度を持つ幅（半値全幅）は約7 nmで、隣り合うバンドは互いに重なっています。このため、隣接バンドの値は強く相関し、データの実質的な次元はバンド数よりずっと小さくなります。第5章の波長選択は、この冗長性を利用します。"
+                ]
+              },
+              {
+                "h": "波長域と吸収の起源",
+                "p": [
+                  "可視・近赤外域（VNIR、400〜1,000 nm）の吸収は、主に電子の遷移によります。鉄を含む鉱物では、Fe²⁺、Fe³⁺の結晶場遷移や電荷移動が吸収帯をつくります。希土類元素は4f電子の遷移による鋭い吸収を示し、モナザイトではNd³⁺に由来する吸収が580、740、800、870 nm付近に現れます（Muacanhia et al., 2025）。短波長赤外域（SWIR、1,000〜2,500 nm）の吸収は、OH基、水、炭酸イオンの振動の倍音や結合音によるもので、粘土鉱物や炭酸塩鉱物の同定に使われます。",
+                  "硫化鉱物の多くは不透明で、VNIRには明瞭な吸収帯が少なく、スペクトル全体の反射率と傾きの違いが識別の手掛かりになります。黄銅鉱と黄鉄鉱の平均スペクトルのコサイン類似度は0.9996で、VNIRだけでは分離が難しい組み合わせです（岡田, 2025）。対象とする鉱物の吸収がどの波長域にあるかが、カメラの選定を決めます。"
+                ]
+              }
             ]
           },
           "en": {
-            "title": "Reflectance spectra and data structure",
+            "title": "Fundamentals of spectral measurement",
             "units": [
-              [
-                "Reflectance spectra",
-                "Materials reflect different fractions of light at different wavelengths. Reflectance as a function of wavelength is called a reflectance spectrum."
-              ],
-              [
-                "Hyperspectral images",
-                "A hyperspectral image records tens to hundreds of narrow, contiguous bands, giving a three-dimensional data cube: two spatial axes and wavelength. Because each pixel has its own spectrum, the result can be shown as a map of what is where."
-              ]
+              {
+                "h": "Reflectance and the data cube",
+                "p": [
+                  "A hyperspectral image is a three-dimensional data cube with two spatial axes and one spectral axis, in which every pixel holds a contiguous reflectance spectrum. The camera used in the examples in this book (Specim IQ) records 400 to 1,000 nm in 204 bands, and a single capture yields 512 × 512 × 204, or about 53.5 million, values."
+                ]
+              },
+              {
+                "h": "Spectral resolution and sampling interval",
+                "p": [
+                  "With 204 bands covering 600 nm, the sampling interval is about 3 nm. The width over which one band is actually sensitive (full width at half maximum) is about 7 nm, so adjacent bands overlap. Values in neighbouring bands are therefore strongly correlated, and the effective dimensionality of the data is far lower than the number of bands. Band selection in Chapter 5 exploits this redundancy."
+                ]
+              },
+              {
+                "h": "Wavelength ranges and the origin of absorption",
+                "p": [
+                  "Absorption in the visible and near infrared (VNIR, 400 to 1,000 nm) arises mainly from electronic transitions. In iron-bearing minerals, crystal-field transitions of Fe²⁺ and Fe³⁺ and charge transfer produce absorption features. Rare earth elements show sharp features from 4f electron transitions; in monazite, features attributed to Nd³⁺ appear near 580, 740, 800 and 870 nm (Muacanhia et al., 2025). Absorption in the short-wave infrared (SWIR, 1,000 to 2,500 nm) comes from overtones and combinations of vibrations of hydroxyl groups, water and carbonate ions, and is used to identify clay and carbonate minerals.",
+                  "Most sulphide minerals are opaque and have few distinct absorption features in the VNIR, so differences in overall reflectance and spectral slope are the main clue. The cosine similarity between the mean spectra of chalcopyrite and pyrite is 0.9996, a pair that is difficult to separate with VNIR alone (Okada, 2025). The wavelength range in which the target minerals absorb determines the choice of camera."
+                ]
+              }
             ]
           }
         },
         {
-          "id": "minerals",
+          "id": "acquisition",
           "ja": {
-            "title": "鉱物の分光特性",
+            "title": "計測系と前処理",
             "units": [
-              [
-                "吸収帯",
-                "鉱物は特定の波長の光を吸収し、スペクトルにくぼみ（吸収帯）ができます。吸収の位置、深さ、形を既知のスペクトルと比べて鉱物を推定します。"
-              ],
-              [
-                "波長域と鉱物",
-                "可視から近赤外（およそ400〜1,000 nm）には、鉄を含む鉱物の特徴が現れます。短波長赤外（およそ1,000〜2,500 nm）では、粘土鉱物や雲母が2,200 nm付近に、炭酸塩鉱物が2,300〜2,350 nm付近に吸収を示します。"
-              ]
+              {
+                "h": "撮像方式と照明",
+                "p": [
+                  "多くのハイパースペクトルカメラは、1ラインずつ分光して走査するラインスキャン方式です。Specim IQでは1回の撮像に約1分かかります。光源には、400〜1,000 nmを連続的に覆うハロゲンランプを使います。蛍光灯やLEDは発光する波長が限られ、この範囲を覆えません。室内実験では、暗室で複数の方向から照射し、試料の影を抑えます（Okada et al., 2020）。"
+                ]
+              },
+              {
+                "h": "反射率への変換",
+                "p": [
+                  "センサの出力は、照明の分光分布とセンサの感度を含みます。白色基準板の値 W(λ) と、遮光時の値 D(λ) を用いて、試料の値 S(λ) を相対反射率に変換します。",
+                  "$ R(λ) = ( S(λ) − D(λ) ) / ( W(λ) − D(λ) )",
+                  "白色基準板と試料は、同じ照明条件と同じ距離で撮影します。条件が異なると、反射率の絶対値に系統的な誤差が生じます。"
+                ]
+              },
+              {
+                "h": "空間平均と使用する波長範囲",
+                "p": [
+                  "画素ごとのスペクトルにはランダムなノイズが含まれます。N画素を平均すると、信号対雑音比はおよそ√N倍になります。Okada et al.（2020）は、32 × 32画素のブロックを平均して1本のスペクトルとし、これを学習データの1件としています。平均するほど空間分解能は下がるので、対象の粒子や組織の大きさに合わせてブロックの大きさを決めます。",
+                  "センサの感度と光源の強度は波長範囲の両端で下がり、ノイズが増えます。重鉱物砂の研究では、450〜950 nmだけを解析に用いています（Muacanhia et al., 2025）。"
+                ]
+              },
+              {
+                "h": "粒径の影響",
+                "p": [
+                  "同じ鉱物でも、粒径によってスペクトルは変わります。細粒では表面での散乱が増えて反射率が上がり、粗粒では粒子内部での吸収と粒子間の影によって反射率が下がります。重鉱物砂では、150〜300 μmの粒径で分類精度が最も高くなりました（Muacanhia et al., 2025）。逆に、この性質を使うと粒径そのものを推定できます。赤鉄鉱を0.5〜1.0 cm、100 μm未満、20 μm未満の3つの粒径に分けた試料は、92.3％の精度で識別されました（Okada et al., 2020）。学習データと測定対象の粒径をそろえることが必要です。"
+                ]
+              }
             ]
           },
           "en": {
-            "title": "Spectral properties of minerals",
+            "title": "Acquisition and preprocessing",
             "units": [
-              [
-                "Absorption features",
-                "Minerals absorb light at particular wavelengths, leaving dips called absorption features in the spectrum. The position, depth and shape of these features are compared with reference spectra to infer the mineral."
-              ],
-              [
-                "Wavelength ranges and minerals",
-                "Iron-bearing minerals show features in the visible to near infrared (about 400 to 1,000 nm). In the short-wave infrared (about 1,000 to 2,500 nm), clays and micas absorb near 2,200 nm and carbonates near 2,300 to 2,350 nm."
-              ]
+              {
+                "h": "Imaging method and illumination",
+                "p": [
+                  "Most hyperspectral cameras are line scanners that disperse one line at a time. A capture with the Specim IQ takes about one minute. Halogen lamps are used because they emit continuously from 400 to 1,000 nm, whereas fluorescent and LED sources emit over limited wavelengths and do not cover this range. In laboratory experiments the sample is lit from several directions in a dark room to suppress shadows (Okada et al., 2020)."
+                ]
+              },
+              {
+                "h": "Conversion to reflectance",
+                "p": [
+                  "Sensor output includes the spectral distribution of the illumination and the sensitivity of the sensor. Using the value of a white reference panel W(λ) and a dark frame D(λ), the sample value S(λ) is converted to relative reflectance.",
+                  "$ R(λ) = ( S(λ) − D(λ) ) / ( W(λ) − D(λ) )",
+                  "The white reference and the sample are imaged under the same illumination and at the same distance. Otherwise a systematic error appears in absolute reflectance."
+                ]
+              },
+              {
+                "h": "Spatial averaging and the wavelength range used",
+                "p": [
+                  "The spectrum of each pixel contains random noise. Averaging N pixels improves the signal-to-noise ratio by roughly √N. Okada et al. (2020) averaged blocks of 32 × 32 pixels into one spectrum and used each as one training sample. Because averaging lowers spatial resolution, the block size is chosen to suit the size of the particles or textures of interest.",
+                  "Sensor sensitivity and lamp intensity fall at both ends of the wavelength range, increasing noise. In the heavy mineral sand study, only 450 to 950 nm was analysed (Muacanhia et al., 2025)."
+                ]
+              },
+              {
+                "h": "Effect of grain size",
+                "p": [
+                  "The spectrum of a mineral changes with grain size. Fine grains scatter more light at their surfaces and reflect more, while coarse grains reflect less because of absorption within grains and shadowing between them. For heavy mineral sands, classification accuracy was highest at 150 to 300 μm (Muacanhia et al., 2025). Conversely, this property allows grain size itself to be estimated: hematite prepared in three size classes (0.5 to 1.0 cm, under 100 μm and under 20 μm) was distinguished with 92.3% accuracy (Okada et al., 2020). The grain size of the training data should match that of the material to be measured."
+                ]
+              }
             ]
           }
         },
         {
-          "id": "calibration",
+          "id": "classification",
           "ja": {
-            "title": "計測と補正",
+            "title": "分類",
             "units": [
-              [
-                "反射率への変換",
-                "カメラが記録する値には、試料の性質だけでなく、照明の強さやセンサの特性も含まれます。そこで、光をほぼすべて反射する白色板と、光を遮った状態（ダーク）を撮り、反射率 ＝（試料 − ダーク）÷（白色板 − ダーク）で補正します。"
-              ],
-              [
-                "屋外計測の影響要因",
-                "屋外では、太陽の高さ、雲、大気中の水蒸気も影響します。補正をそろえないと、別の日や別のカメラのデータを比べられません。"
-              ]
+              {
+                "h": "スペクトル類似度",
+                "p": [
+                  "既知のスペクトル r と測定スペクトル s のなす角を類似度とする方法が、スペクトル角マッパー（SAM）です。",
+                  "$ θ = arccos( s·r / ( ‖s‖ ‖r‖ ) )",
+                  "角度は全体の明るさの定数倍に影響されないので、照明の強弱や影に対して頑健です。ただし、吸収帯に乏しく形の似たスペクトルどうしは角度がほとんど開かず、SAMでは分離できません。このような場合に機械学習による分類を用います。"
+                ]
+              },
+              {
+                "h": "機械学習モデル",
+                "p": [
+                  "1画素（または1ブロック）のスペクトルを、バンド数を次元とする特徴ベクトルとして扱います。よく使われるのは、サポートベクターマシン（SVM）、二次判別分析（QDA）、全結合型のニューラルネットワーク、波長方向に畳み込む1次元畳み込みニューラルネットワーク（1D-CNN）です。Okada et al.（2020）の1D-CNNは、1 × 3の畳み込み、バッチ正規化、ReLU、最大プーリングを重ね、全結合層とソフトマックス層で分類する構成です。",
+                  "赤鉄鉱（3粒径）、方鉛鉱、黄銅鉱の5クラスの分類では、RGB画像を用いた転移学習の精度が4割程度にとどまったのに対し、ハイパースペクトルデータを用いた1D-CNNは91.9％でした（Okada et al., 2020）。"
+                ]
+              },
+              {
+                "h": "モデルの比較",
+                "p": [
+                  "データ量が限られる場合、深いモデルが常に有利とは限りません。公開ベンチマーク（Indian Pines、Salinas、Pavia University、Botswana）による比較では、幅の広い浅いニューラルネットワークの平均精度が95.71％で最も高く、調整していない1D-CNNは75.56％でした（岡田, 2025）。重鉱物砂の分類でも、SVMが97.07％、ニューラルネットワークが96.40％、1D-CNNが87.86％でした（Muacanhia et al., 2025）。閃亜鉛鉱、黄鉄鉱、黄銅鉱、方鉛鉱の分類では、33種類のモデルのうち28種類が90％を超えています（Okada et al., 2024c）。まず計算の軽いモデルを広く比較し、そのうえで深層学習の導入を検討する手順が合理的です。"
+                ]
+              },
+              {
+                "h": "評価上の注意",
+                "p": [
+                  "同じ試料の画素をランダムに学習用と評価用に分けると、隣り合う画素が両方に入り、精度が過大に評価されます。試料や撮像の単位で分割することが望まれます。また、背景などの画素数が多いクラスがあると、全体の正解率は高く出ます。重鉱物砂の例では、SVMの正解率は97.07％ですが、F1値は86.85％です（Muacanhia et al., 2025）。正解率とあわせて、クラスごとの適合率と再現率を確認します。",
+                  "誤分類の原因を調べるには、モデルがどの波長を根拠にしたかを可視化するGrad-CAMなどの手法が使えます。Okada et al.（2020）では、波長範囲の両端や短波長側への依存が見られ、ノイズの大きい帯域の扱いが課題として示されました。"
+                ]
+              }
             ]
           },
           "en": {
-            "title": "Measurement and calibration",
+            "title": "Classification",
             "units": [
-              [
-                "Conversion to reflectance",
-                "Recorded values depend on the illumination and the sensor as well as the sample. To correct for this, we image a white reference panel that reflects almost all light and a dark frame with the light blocked, then compute reflectance = (sample − dark) ÷ (white − dark)."
-              ],
-              [
-                "Factors in outdoor measurement",
-                "Outdoors, sun angle, clouds and atmospheric water vapour also matter. Without consistent calibration, data from different days or cameras cannot be compared."
-              ]
+              {
+                "h": "Spectral similarity",
+                "p": [
+                  "The spectral angle mapper (SAM) uses the angle between a reference spectrum r and a measured spectrum s as the measure of similarity.",
+                  "$ θ = arccos( s·r / ( ‖s‖ ‖r‖ ) )",
+                  "The angle is unaffected by a constant scaling of brightness, making it robust to illumination strength and shadow. Spectra with few absorption features and similar shapes, however, differ by almost no angle and cannot be separated by SAM. Machine-learning classification is used in such cases."
+                ]
+              },
+              {
+                "h": "Machine-learning models",
+                "p": [
+                  "The spectrum of a pixel (or block) is treated as a feature vector whose dimension is the number of bands. Common models are support vector machines (SVM), quadratic discriminant analysis (QDA), fully connected neural networks and one-dimensional convolutional neural networks (1D-CNN) that convolve along the wavelength axis. The 1D-CNN of Okada et al. (2020) stacks 1 × 3 convolutions, batch normalisation, ReLU and max pooling, followed by fully connected and softmax layers.",
+                  "In a five-class problem (hematite in three grain sizes, galena and chalcopyrite), transfer learning on RGB images reached only about 40% accuracy, whereas the 1D-CNN on hyperspectral data reached 91.9% (Okada et al., 2020)."
+                ]
+              },
+              {
+                "h": "Comparison of models",
+                "p": [
+                  "When data are limited, deeper models are not always better. In a comparison on public benchmarks (Indian Pines, Salinas, Pavia University and Botswana), a wide shallow neural network had the highest mean accuracy at 95.71%, against 75.56% for an untuned 1D-CNN (Okada, 2025). For heavy mineral sands, accuracy was 97.07% for SVM, 96.40% for a neural network and 87.86% for a 1D-CNN (Muacanhia et al., 2025). In classifying sphalerite, pyrite, chalcopyrite and galena, 28 of 33 models exceeded 90% (Okada et al., 2024c). A reasonable procedure is to compare computationally light models broadly first and then consider deep learning."
+                ]
+              },
+              {
+                "h": "Notes on evaluation",
+                "p": [
+                  "Splitting pixels of the same sample at random into training and test sets places neighbouring pixels in both, which overestimates accuracy. Splitting by sample or by capture is preferable. Classes with many pixels, such as background, also inflate overall accuracy. In the heavy mineral sand example, SVM accuracy is 97.07% but the F1 score is 86.85% (Muacanhia et al., 2025). Per-class precision and recall should be checked alongside accuracy.",
+                  "To investigate misclassification, methods such as Grad-CAM visualise which wavelengths a model relied on. Okada et al. (2020) found reliance on both ends of the wavelength range and on short wavelengths, pointing to the handling of noisy bands as an issue."
+                ]
+              }
             ]
           }
         },
         {
-          "id": "analysis",
+          "id": "quantification",
           "ja": {
-            "title": "解析手法",
+            "title": "定量",
             "units": [
-              [
-                "スペクトル角マッパー",
-                "代表的な方法に、スペクトルをベクトルとみなし、既知のスペクトルとの角度を比べるスペクトル角マッパー（SAM）があります。角度は明るさの違いに左右されにくいのが利点です。"
-              ],
-              [
-                "次元削減と分類",
-                "バンド数が多いので、主成分分析などで情報をまとめてから機械学習で分類することもよく行います。1画素に複数の鉱物が混ざることも多く、その場合は混合の割合を推定します。"
-              ]
+              {
+                "h": "混合スペクトルと回帰",
+                "p": [
+                  "1画素に複数の鉱物が含まれるとき、スペクトルを各鉱物のスペクトル（端成分）eᵢ の重ね合わせで表すのが線形混合モデルです。",
+                  "$ r(λ) = Σ aᵢ eᵢ(λ) + ε,　Σ aᵢ = 1,　aᵢ ≥ 0",
+                  "面積的に分かれて分布する場合はこのモデルがよく成り立ちます。粉体のように粒子が密に混ざる場合は、光が複数の粒子で散乱されるため、混合比とスペクトルの関係は非線形になります。そこで、濃度が既知の試料から回帰モデルを学習します。方鉛鉱と石英を質量比10％刻みで混合した試料では、1D-CNNによる回帰の二乗平均平方根誤差は約7.8 wt％でした（Okada et al., 2024c）。同じ考え方は、鉄鉱石の品位推定（Owada et al., 2026）や、鉱物単体分離分析（MLA）に代わる鉱物組成の推定（Nozaki et al., 2026）にも適用されています。"
+                ]
+              },
+              {
+                "h": "低品位成分の推定",
+                "p": [
+                  "硫砒銅鉱を含む銅鉱石を石英で希釈し、ヒ素品位を0.02〜0.31 wt％とした粉末試料（品位はICP発光分光分析で決定）では、1D-CNNによる区分のテスト精度は90.1％でした。誤分類の多くは、品位の近い試料どうしで起きています（岡田, 2025）。",
+                  "ただし、モデルが重視した波長は430、700、900 nm付近で、ヒ素鉱物に固有の吸収ではなく、希釈に伴う反射強度の違いを捉えていた可能性が指摘されています（岡田, 2025）。微量成分の推定では、精度の数値だけでなく、識別の根拠が鉱物学的に説明できるかを確かめる必要があります。"
+                ]
+              },
+              {
+                "h": "間接的な指標の利用",
+                "p": [
+                  "微量の有害元素は、それ自体の吸収としてはスペクトルに現れにくく、母岩や共存する鉱物を介して間接的に推定することになります。泥岩と凝灰岩のボーリングコアを対象とした研究では、スペクトルのみを用いたCNNの精度は40〜70％でしたが、地質区分の情報を加えると80％を超えました（Takizawa et al., 2025）。スペクトル以外の地質情報を組み合わせることが有効です。"
+                ]
+              }
             ]
           },
           "en": {
-            "title": "Analysis methods",
+            "title": "Quantification",
             "units": [
-              [
-                "Spectral angle mapper",
-                "A standard method is the spectral angle mapper (SAM), which treats each spectrum as a vector and compares its angle with reference spectra. The angle is largely insensitive to brightness."
-              ],
-              [
-                "Dimensionality reduction and classification",
-                "Because there are many bands, the information is often condensed with principal component analysis before classification by machine learning. A pixel frequently contains several minerals, in which case their proportions are estimated."
-              ]
+              {
+                "h": "Mixed spectra and regression",
+                "p": [
+                  "When a pixel contains several minerals, the linear mixing model expresses its spectrum as a combination of the spectra of each mineral (endmembers) eᵢ.",
+                  "$ r(λ) = Σ aᵢ eᵢ(λ) + ε,   Σ aᵢ = 1,   aᵢ ≥ 0",
+                  "The model holds well when minerals occupy separate areas. In intimate mixtures such as powders, light is scattered by several grains, and the relationship between mixing ratio and spectrum becomes non-linear. A regression model is therefore trained on samples of known concentration. For galena and quartz mixed in 10% steps by mass, regression with a 1D-CNN gave a root mean square error of about 7.8 wt% (Okada et al., 2024c). The same approach has been applied to iron ore grade estimation (Owada et al., 2026) and to estimating mineral composition as an alternative to mineral liberation analysis (MLA) (Nozaki et al., 2026)."
+                ]
+              },
+              {
+                "h": "Estimating low-grade components",
+                "p": [
+                  "For powdered samples of enargite-bearing copper ore diluted with quartz to arsenic grades of 0.02 to 0.31 wt% (determined by ICP optical emission spectrometry), a 1D-CNN classified grade with a test accuracy of 90.1%. Most misclassifications occurred between samples of similar grade (Okada, 2025).",
+                  "The wavelengths the model weighted most were near 430, 700 and 900 nm, however, and it has been pointed out that the model may have captured differences in reflectance caused by dilution, not absorption specific to arsenic minerals (Okada, 2025). When estimating trace components, it is necessary to confirm that the basis of discrimination can be explained mineralogically, in addition to the accuracy figure."
+                ]
+              },
+              {
+                "h": "Use of indirect indicators",
+                "p": [
+                  "Trace hazardous elements rarely appear in the spectrum as absorption of their own and must be estimated indirectly through the host rock and coexisting minerals. In a study of mudstone and tuff drill cores, a CNN using spectra alone reached 40 to 70% accuracy, which rose above 80% when geological classification was added (Takizawa et al., 2025). Combining spectra with other geological information is effective."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "bands",
+          "ja": {
+            "title": "波長選択とマルチスペクトル化",
+            "units": [
+              {
+                "h": "目的",
+                "p": [
+                  "ハイパースペクトルカメラは、1回の撮像に約60秒かかり、データは1枚あたり約300 MBになります。ベルトコンベア上の鉱石を連続的に選別する用途には向きません。識別に必要な少数の波長だけを撮るマルチスペクトルカメラに置き換えると、データは約3 MBになり、撮像は数秒で済みます。ハイパースペクトルカメラは、波長の選定とモデルの学習に使います（Okada et al., 2024a）。"
+                ]
+              },
+              {
+                "h": "近傍成分分析による波長選択",
+                "p": [
+                  "近傍成分分析（NCA）は、各バンドに重みをかけた距離のもとで、1件抜き交差検証による近傍法の正解確率が最大になるように、重みを学習する方法です。正則化項によって、識別に寄与しないバンドの重みは0に近づきます。ヒ素を含む銅鉱石の例では、488〜547 nm、752〜782 nm、929〜958 nmの重みがほぼ0になり、少数のバンドに重みが集中しました（Okada et al., 2024a）。第1章で述べたバンド間の相関が、この結果の背景にあります。"
+                ]
+              },
+              {
+                "h": "バンド数と精度",
+                "p": [
+                  "NCAで選んだバンドだけを使って33種類の分類器を比較した結果、8バンド以上で91.9％以上の精度が得られ、204バンドすべてを使った場合と同等でした。5バンドを下回ると精度は大きく低下します。MRMR、カイ二乗検定、分散分析、Kruskal–Wallis検定、ReliefFによる選択と比べると、4〜10バンドの範囲ではNCAが最も高い精度を示しました。他の方法は、ノイズの大きい波長範囲の両端を選びやすい傾向がありました（Okada et al., 2024a）。",
+                  "この結果は、均一な照明のもとで、単一の産地の粉末試料から得られたものです。照明が変動する現場での頑健性と、別の鉱石への適用は検証されていません。"
+                ]
+              }
+            ]
+          },
+          "en": {
+            "title": "Band selection and multispectral imaging",
+            "units": [
+              {
+                "h": "Purpose",
+                "p": [
+                  "A hyperspectral camera takes about 60 seconds per capture and produces about 300 MB per image, which is unsuitable for continuously sorting ore on a conveyor belt. Replacing it with a multispectral camera that records only the few wavelengths needed for discrimination reduces the data to about 3 MB and the capture to a few seconds. The hyperspectral camera is used to select wavelengths and train models (Okada et al., 2024a)."
+                ]
+              },
+              {
+                "h": "Band selection by neighbourhood component analysis",
+                "p": [
+                  "Neighbourhood component analysis (NCA) learns a weight for each band so as to maximise the leave-one-out probability of correct nearest-neighbour classification under the weighted distance. A regularisation term drives the weights of bands that do not contribute towards zero. For arsenic-bearing copper ore, weights were close to zero at 488 to 547 nm, 752 to 782 nm and 929 to 958 nm, and concentrated in a small number of bands (Okada et al., 2024a). The correlation between bands described in Chapter 1 underlies this result."
+                ]
+              },
+              {
+                "h": "Number of bands and accuracy",
+                "p": [
+                  "When 33 classifiers were compared using only NCA-selected bands, accuracy of 91.9% or more was obtained with eight or more bands, equivalent to using all 204. Accuracy fell sharply below five bands. Compared with selection by MRMR, the chi-square test, ANOVA, the Kruskal–Wallis test and ReliefF, NCA gave the highest accuracy in the range of 4 to 10 bands. The other methods tended to select the noisy ends of the wavelength range (Okada et al., 2024a).",
+                  "These results were obtained under uniform illumination with powdered samples from a single source. Robustness under variable illumination on site and applicability to other ores have not been verified."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "deployment",
+          "ja": {
+            "title": "実装と現場への展開",
+            "units": [
+              {
+                "h": "解析ソフトウェア",
+                "p": [
+                  "ハイパースペクトルデータの解析は、データの読み込み、領域の指定とラベル付け、モデルの学習、画像全体への適用、評価という手順を踏みます。APiS（AI Powered intelligence Spectrum analyser）は、この手順をプログラムを書かずに実行できるMATLABベースのアプリケーションで、可視化、学習、セグメンテーション、テストの4つのモジュールからなります。34種類の分類モデルと27種類の回帰モデルを選択でき、使用する波長範囲、平均化するブロックの大きさ、マルチスペクトルとして扱うバンドを指定できます（Okada et al., 2024b, 2024c）。"
+                ]
+              },
+              {
+                "h": "異なる高度のデータの統合",
+                "p": [
+                  "広域の汚染監視では、空間分解能と波長分解能の異なるデータを組み合わせます。秋田県の休廃止鉱山を対象とした研究では、地上のハイパースペクトル画像（高度1 m、204バンド）、ドローンのマルチスペクトル画像（高度50 m、5バンド、450〜840 nm）、衛星のマルチスペクトル画像（AVNIR-2、4バンド）を統合しています（Okada et al., 2024d; 岡田, 2025）。",
+                  "斜めから撮影した画像は、カメラの角度から求めた射影変換で真上から見た画像に直します。画像間の位置合わせは、4組以上の対応点から相似変換（回転、平行移動、等方的な拡大縮小）を求め、全バンドに同じ変換を適用します。高度と解像度の差が大きい画像の間では、特徴点の自動検出（SURF）は機能せず、対応点は手動で選んでいます。ドローン画像約4,000枚からStructure from Motionで作成した3次元モデルが、統合の基盤になります（岡田, 2025）。"
+                ]
+              },
+              {
+                "h": "研究事例の一覧",
+                "p": [
+                  "本書で引用した研究の対象と結果を表1にまとめます。いずれも室内または限られた現場での結果で、試料の産地、粒径、照明条件が変わったときの精度は別途検証が必要です。花崗岩の風化度の評価（Kim et al., 2022）のように、岩盤の評価にも適用されています。"
+                ],
+                "table": {
+                  "caption": "表1　ハイパースペクトルイメージングによる研究事例",
+                  "head": [
+                    "対象",
+                    "課題",
+                    "手法",
+                    "主な結果",
+                    "文献"
+                  ],
+                  "rows": [
+                    [
+                      "赤鉄鉱、方鉛鉱、黄銅鉱",
+                      "鉱物種と粒径の分類",
+                      "1D-CNN",
+                      "5クラスで91.9％",
+                      "Okada et al., 2020"
+                    ],
+                    [
+                      "硫砒銅鉱を含む銅鉱石",
+                      "ヒ素品位の区分、波長選択",
+                      "NCA、分類器33種",
+                      "8バンド以上で91.9％以上",
+                      "Okada et al., 2024a"
+                    ],
+                    [
+                      "閃亜鉛鉱、黄鉄鉱、黄銅鉱、方鉛鉱",
+                      "鉱物種の分類",
+                      "分類器33種、1D-CNN",
+                      "28種が90％超",
+                      "Okada et al., 2024c"
+                    ],
+                    [
+                      "方鉛鉱と石英の混合粉末",
+                      "濃度の推定",
+                      "回帰、1D-CNN",
+                      "RMSE 約7.8 wt％",
+                      "Okada et al., 2024c"
+                    ],
+                    [
+                      "重鉱物砂（モナザイトほか）",
+                      "鉱物種の分類",
+                      "SVM、NN、1D-CNN",
+                      "SVM 97.07％、1D-CNN 87.86％",
+                      "Muacanhia et al., 2025"
+                    ],
+                    [
+                      "泥岩、凝灰岩のコア",
+                      "ヒ素を含む区間の検出",
+                      "CNN、地質区分の併用",
+                      "80％超",
+                      "Takizawa et al., 2025"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          "en": {
+            "title": "Implementation and field deployment",
+            "units": [
+              {
+                "h": "Analysis software",
+                "p": [
+                  "Hyperspectral analysis proceeds through loading data, defining and labelling regions, training a model, applying it to whole images and evaluating the result. APiS (AI Powered intelligence Spectrum analyser) is a MATLAB-based application that runs this procedure without programming and consists of four modules: visualisation, learning, segmentation and test. It offers 34 classification and 27 regression models and lets the user specify the wavelength range, the averaging block size and the bands to be treated as multispectral (Okada et al., 2024b, 2024c)."
+                ]
+              },
+              {
+                "h": "Integrating data from different altitudes",
+                "p": [
+                  "Wide-area pollution monitoring combines data of different spatial and spectral resolution. A study of a closed mine in Akita Prefecture integrated ground hyperspectral images (1 m altitude, 204 bands), drone multispectral images (50 m altitude, 5 bands, 450 to 840 nm) and satellite multispectral images (AVNIR-2, 4 bands) (Okada et al., 2024d; Okada, 2025).",
+                  "Oblique images are converted to a nadir view by a projective transformation derived from the camera angle. Images are registered by estimating a similarity transformation (rotation, translation and isotropic scaling) from at least four pairs of control points and applying it to all bands. Between images with large differences in altitude and resolution, automatic feature detection (SURF) did not work and control points were selected manually. A three-dimensional model built by Structure from Motion from about 4,000 drone images serves as the base for integration (Okada, 2025)."
+                ]
+              },
+              {
+                "h": "Summary of studies",
+                "p": [
+                  "Table 1 summarises the studies cited in this book. All results were obtained in the laboratory or at limited field sites, and accuracy under different sample sources, grain sizes and illumination needs separate verification. The method has also been applied to rock mass assessment, such as evaluating the degree of weathering of granite (Kim et al., 2022)."
+                ],
+                "table": {
+                  "caption": "Table 1. Studies using hyperspectral imaging",
+                  "head": [
+                    "Material",
+                    "Task",
+                    "Method",
+                    "Main result",
+                    "Reference"
+                  ],
+                  "rows": [
+                    [
+                      "Hematite, galena, chalcopyrite",
+                      "Mineral type and grain size classification",
+                      "1D-CNN",
+                      "91.9% for five classes",
+                      "Okada et al., 2020"
+                    ],
+                    [
+                      "Enargite-bearing copper ore",
+                      "Arsenic grade classification, band selection",
+                      "NCA, 33 classifiers",
+                      "91.9% or more with eight or more bands",
+                      "Okada et al., 2024a"
+                    ],
+                    [
+                      "Sphalerite, pyrite, chalcopyrite, galena",
+                      "Mineral classification",
+                      "33 classifiers, 1D-CNN",
+                      "28 models above 90%",
+                      "Okada et al., 2024c"
+                    ],
+                    [
+                      "Galena–quartz powder mixtures",
+                      "Concentration estimation",
+                      "Regression, 1D-CNN",
+                      "RMSE about 7.8 wt%",
+                      "Okada et al., 2024c"
+                    ],
+                    [
+                      "Heavy mineral sand (monazite and others)",
+                      "Mineral classification",
+                      "SVM, NN, 1D-CNN",
+                      "SVM 97.07%, 1D-CNN 87.86%",
+                      "Muacanhia et al., 2025"
+                    ],
+                    [
+                      "Mudstone and tuff cores",
+                      "Detection of arsenic-bearing intervals",
+                      "CNN with geological classification",
+                      "Above 80%",
+                      "Takizawa et al., 2025"
+                    ]
+                  ]
+                }
+              }
             ]
           }
         }
-      ]
+      ],
+      "refs": [
+        [
+          "Okada et al., 2020",
+          "10.3390/min10090809"
+        ],
+        [
+          "Okada et al., 2021",
+          "10.2473/journalofmmij.137.1"
+        ],
+        [
+          "Kim et al., 2022",
+          "10.1080/17480930.2022.2051135"
+        ],
+        [
+          "Okada et al., 2024a",
+          "10.1038/s41598-024-62166-0"
+        ],
+        [
+          "Okada et al., 2024b",
+          "10.1080/17480930.2024.2360743"
+        ],
+        [
+          "Okada et al., 2024c",
+          "10.1080/17480930.2024.2410041"
+        ],
+        [
+          "Okada et al., 2024d",
+          "10.1007/s10163-024-02080-9"
+        ],
+        [
+          "Muacanhia et al., 2025",
+          "10.3390/min15101015"
+        ],
+        [
+          "Takizawa et al., 2025",
+          "10.1016/j.gsme.2025.09.004"
+        ],
+        [
+          "Owada et al., 2026",
+          "10.1109/tgrs.2026.3659086"
+        ],
+        [
+          "Nozaki et al., 2026",
+          "10.1080/17480930.2026.2632872"
+        ]
+      ],
+      "thesis": {
+        "ja": "岡田, 2025",
+        "en": "Okada, 2025",
+        "url": "https://hdl.handle.net/2115/95072",
+        "title": "環境調和型鉱山操業におけるハイパースペクトルイメージングと機械学習を用いた重金属鉱物検出に関する研究",
+        "venue": {
+          "ja": "北海道大学 博士論文",
+          "en": "Doctoral thesis, Hokkaido University (in Japanese)"
+        }
+      }
     },
     {
       "id": "muon",
@@ -184,27 +576,35 @@
           "ja": {
             "title": "ミューオンの性質",
             "units": [
-              [
-                "宇宙線とミューオン",
-                "宇宙線が大気にぶつかると、ミューオンという素粒子が生まれます。電子の仲間で、質量は電子の約200倍です。地上では、手のひらほどの面積を毎秒1個程度が通過しています。"
-              ],
-              [
-                "透過力",
-                "物質を通り抜ける力が強く、エネルギーの高いものは数百メートルから1 kmを超える岩盤を通過します。"
-              ]
+              {
+                "h": "宇宙線とミューオン",
+                "p": [
+                  "宇宙線が大気にぶつかると、ミューオンという素粒子が生まれます。電子の仲間で、質量は電子の約200倍です。地上では、手のひらほどの面積を毎秒1個程度が通過しています。"
+                ]
+              },
+              {
+                "h": "透過力",
+                "p": [
+                  "物質を通り抜ける力が強く、エネルギーの高いものは数百メートルから1 kmを超える岩盤を通過します。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "Properties of muons",
             "units": [
-              [
-                "Cosmic rays and muons",
-                "When cosmic rays strike the atmosphere, they produce elementary particles called muons. A muon is a heavier relative of the electron, with about 200 times its mass. At ground level, roughly one muon per second passes through an area the size of your palm."
-              ],
-              [
-                "Penetrating power",
-                "Muons are highly penetrating, and energetic ones cross hundreds of metres to more than a kilometre of rock."
-              ]
+              {
+                "h": "Cosmic rays and muons",
+                "p": [
+                  "When cosmic rays strike the atmosphere, they produce elementary particles called muons. A muon is a heavier relative of the electron, with about 200 times its mass. At ground level, roughly one muon per second passes through an area the size of your palm."
+                ]
+              },
+              {
+                "h": "Penetrating power",
+                "p": [
+                  "Muons are highly penetrating, and energetic ones cross hundreds of metres to more than a kilometre of rock."
+                ]
+              }
             ]
           }
         },
@@ -213,27 +613,35 @@
           "ja": {
             "title": "ミュオグラフィの原理",
             "units": [
-              [
-                "密度長",
-                "ミューオンは物質の中でエネルギーを失い、途中で止まるものが出ます。通り抜ける数は、経路に沿った「密度 × 長さ」（密度長）で決まります。"
-              ],
-              [
-                "密度の推定",
-                "ある方向から届くミューオンの数を、遮るもののない空の方向や計算値と比べると、その方向の平均の密度が分かります。密度の高い鉱体があれば数は減り、空洞があれば増えます。"
-              ]
+              {
+                "h": "密度長",
+                "p": [
+                  "ミューオンは物質の中でエネルギーを失い、途中で止まるものが出ます。通り抜ける数は、経路に沿った「密度 × 長さ」（密度長）で決まります。"
+                ]
+              },
+              {
+                "h": "密度の推定",
+                "p": [
+                  "ある方向から届くミューオンの数を、遮るもののない空の方向や計算値と比べると、その方向の平均の密度が分かります。密度の高い鉱体があれば数は減り、空洞があれば増えます。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "Principle of muography",
             "units": [
-              [
-                "Density length",
-                "Muons lose energy in matter, and some stop before getting through. The number that survives depends on density multiplied by path length, called opacity or density length."
-              ],
-              [
-                "Density estimation",
-                "Comparing the count from a given direction with the open sky or with a calculation gives the average density along that direction. A dense ore body lowers the count and a cavity raises it."
-              ]
+              {
+                "h": "Density length",
+                "p": [
+                  "Muons lose energy in matter, and some stop before getting through. The number that survives depends on density multiplied by path length, called opacity or density length."
+                ]
+              },
+              {
+                "h": "Density estimation",
+                "p": [
+                  "Comparing the count from a given direction with the open sky or with a calculation gives the average density along that direction. A dense ore body lowers the count and a cavity raises it."
+                ]
+              }
             ]
           }
         },
@@ -242,27 +650,35 @@
           "ja": {
             "title": "検出器と観測",
             "units": [
-              [
-                "検出器の設置位置",
-                "ミューオンは上から来るので、検出器は調べたい対象より低い位置に置きます。山なら麓、鉱山なら坑道やボーリング孔の中です。"
-              ],
-              [
-                "検出器の種類と観測期間",
-                "検出器にはシンチレータ、ガス検出器、原子核乾板などがあり、複数の層で通過位置を記録して、飛んできた方向を求めます。岩盤が厚いほど届く数が減るので、数週間から数か月の観測が必要になることがあります。"
-              ]
+              {
+                "h": "検出器の設置位置",
+                "p": [
+                  "ミューオンは上から来るので、検出器は調べたい対象より低い位置に置きます。山なら麓、鉱山なら坑道やボーリング孔の中です。"
+                ]
+              },
+              {
+                "h": "検出器の種類と観測期間",
+                "p": [
+                  "検出器にはシンチレータ、ガス検出器、原子核乾板などがあり、複数の層で通過位置を記録して、飛んできた方向を求めます。岩盤が厚いほど届く数が減るので、数週間から数か月の観測が必要になることがあります。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "Detectors and surveys",
             "units": [
-              [
-                "Detector placement",
-                "Muons come from above, so the detector must sit lower than the target: at the foot of a mountain, or in a tunnel or borehole in a mine."
-              ],
-              [
-                "Detector types and survey duration",
-                "Detectors include scintillators, gas detectors and nuclear emulsion films. Several layers record where each muon passed, giving its direction of arrival. Thicker rock lets fewer muons through, so a survey can take weeks to months."
-              ]
+              {
+                "h": "Detector placement",
+                "p": [
+                  "Muons come from above, so the detector must sit lower than the target: at the foot of a mountain, or in a tunnel or borehole in a mine."
+                ]
+              },
+              {
+                "h": "Detector types and survey duration",
+                "p": [
+                  "Detectors include scintillators, gas detectors and nuclear emulsion films. Several layers record where each muon passed, giving its direction of arrival. Thicker rock lets fewer muons through, so a survey can take weeks to months."
+                ]
+              }
             ]
           }
         },
@@ -271,27 +687,35 @@
           "ja": {
             "title": "応用と限界",
             "units": [
-              [
-                "応用例",
-                "火山の内部構造、ピラミッド内部の未知の空間、古い坑道などの空洞、周囲より密度の高い鉱体の調査に使われています。"
-              ],
-              [
-                "限界と他手法との併用",
-                "分かるのは経路に沿った平均の密度で、鉱物の種類は分かりません。1か所の観測では奥行き方向の位置が決まらないので、複数の位置から観測して立体的に推定します。ボーリングや重力探査など、ほかのデータと組み合わせて解釈します。"
-              ]
+              {
+                "h": "応用例",
+                "p": [
+                  "火山の内部構造、ピラミッド内部の未知の空間、古い坑道などの空洞、周囲より密度の高い鉱体の調査に使われています。"
+                ]
+              },
+              {
+                "h": "限界と他手法との併用",
+                "p": [
+                  "分かるのは経路に沿った平均の密度で、鉱物の種類は分かりません。1か所の観測では奥行き方向の位置が決まらないので、複数の位置から観測して立体的に推定します。ボーリングや重力探査など、ほかのデータと組み合わせて解釈します。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "Applications and limitations",
             "units": [
-              [
-                "Applications",
-                "Muography has been used to study the interior of volcanoes, unknown spaces inside pyramids, cavities such as old mine workings, and ore bodies denser than their host rock."
-              ],
-              [
-                "Limitations and integration with other methods",
-                "It measures average density along a path and cannot identify minerals. A single viewpoint does not fix the position in depth, so three-dimensional models need observations from several positions. Results are interpreted together with drilling, gravity surveys and other data."
-              ]
+              {
+                "h": "Applications",
+                "p": [
+                  "Muography has been used to study the interior of volcanoes, unknown spaces inside pyramids, cavities such as old mine workings, and ore bodies denser than their host rock."
+                ]
+              },
+              {
+                "h": "Limitations and integration with other methods",
+                "p": [
+                  "It measures average density along a path and cannot identify minerals. A single viewpoint does not fix the position in depth, so three-dimensional models need observations from several positions. Results are interpreted together with drilling, gravity surveys and other data."
+                ]
+              }
             ]
           }
         }
@@ -318,27 +742,35 @@
           "ja": {
             "title": "言語モデルの仕組み",
             "units": [
-              [
-                "トークンと次トークン予測",
-                "LLMは文章をトークンという単位に区切り、それまでの並びから、次に来るトークンの確率を計算します。大量の文章でこの予測を学習すると、文法や知識、文脈に応じた言い回しが身につきます。"
-              ],
-              [
-                "Transformerと生成",
-                "中心となる技術はTransformerで、文中のどの言葉に注目するかを学習する注意機構を使います。答えは記憶から検索したものではなく、その都度生成したものです。"
-              ]
+              {
+                "h": "トークンと次トークン予測",
+                "p": [
+                  "LLMは文章をトークンという単位に区切り、それまでの並びから、次に来るトークンの確率を計算します。大量の文章でこの予測を学習すると、文法や知識、文脈に応じた言い回しが身につきます。"
+                ]
+              },
+              {
+                "h": "Transformerと生成",
+                "p": [
+                  "中心となる技術はTransformerで、文中のどの言葉に注目するかを学習する注意機構を使います。答えは記憶から検索したものではなく、その都度生成したものです。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "How language models work",
             "units": [
-              [
-                "Tokens and next-token prediction",
-                "An LLM splits text into units called tokens and computes the probability of the next token from those before it. Trained on this task with very large amounts of text, it picks up grammar, knowledge and context-appropriate wording."
-              ],
-              [
-                "The Transformer and generation",
-                "The core technology is the Transformer, which uses an attention mechanism to learn which words in the text to focus on. An answer is generated each time, not looked up from memory."
-              ]
+              {
+                "h": "Tokens and next-token prediction",
+                "p": [
+                  "An LLM splits text into units called tokens and computes the probability of the next token from those before it. Trained on this task with very large amounts of text, it picks up grammar, knowledge and context-appropriate wording."
+                ]
+              },
+              {
+                "h": "The Transformer and generation",
+                "p": [
+                  "The core technology is the Transformer, which uses an attention mechanism to learn which words in the text to focus on. An answer is generated each time, not looked up from memory."
+                ]
+              }
             ]
           }
         },
@@ -347,27 +779,35 @@
           "ja": {
             "title": "能力と限界",
             "units": [
-              [
-                "得意な作業",
-                "要約、翻訳、文章の整理、プログラムの下書きは得意です。大量の文章から学習した言い回しや知識をもとに、文脈に沿った文章を生成できるためです。"
-              ],
-              [
-                "ハルシネーションと知識の時点",
-                "学習していないことや細かい数値を尋ねられると、事実でない内容をもっともらしく書くことがあります。これをハルシネーションといいます。また、学習データにはある時点までの情報しか含まれません。文章が自然であることは、内容が正しいことの証拠になりません。"
-              ]
+              {
+                "h": "得意な作業",
+                "p": [
+                  "要約、翻訳、文章の整理、プログラムの下書きは得意です。大量の文章から学習した言い回しや知識をもとに、文脈に沿った文章を生成できるためです。"
+                ]
+              },
+              {
+                "h": "ハルシネーションと知識の時点",
+                "p": [
+                  "学習していないことや細かい数値を尋ねられると、事実でない内容をもっともらしく書くことがあります。これをハルシネーションといいます。また、学習データにはある時点までの情報しか含まれません。文章が自然であることは、内容が正しいことの証拠になりません。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "Capabilities and limitations",
             "units": [
-              [
-                "Capabilities",
-                "LLMs are good at summarising, translating, organising text and drafting code. They can generate text that fits the context, drawing on the wording and knowledge learned from large amounts of text."
-              ],
-              [
-                "Hallucination and knowledge cutoff",
-                "Asked about things they have not learned, or about precise figures, they may write false statements that sound convincing. This is called hallucination. Their training data also stop at a certain date. Natural-sounding text is no evidence that the content is right."
-              ]
+              {
+                "h": "Capabilities",
+                "p": [
+                  "LLMs are good at summarising, translating, organising text and drafting code. They can generate text that fits the context, drawing on the wording and knowledge learned from large amounts of text."
+                ]
+              },
+              {
+                "h": "Hallucination and knowledge cutoff",
+                "p": [
+                  "Asked about things they have not learned, or about precise figures, they may write false statements that sound convincing. This is called hallucination. Their training data also stop at a certain date. Natural-sounding text is no evidence that the content is right."
+                ]
+              }
             ]
           }
         },
@@ -376,27 +816,35 @@
           "ja": {
             "title": "検索拡張生成",
             "units": [
-              [
-                "RAGの仕組み",
-                "鉱山の報告書や保安規程のような手元の文書は、モデルの学習には含まれていません。そこで、質問に関係する部分を文書から検索し、質問と一緒にモデルへ渡します。この方法を検索拡張生成（RAG）といいます。"
-              ],
-              [
-                "根拠の提示と計算",
-                "答えの根拠となった箇所を示させれば、人が元の文書で確認できます。計算は、モデルに直接答えさせるより、プログラムを書かせて実行するほうが確実です。"
-              ]
+              {
+                "h": "RAGの仕組み",
+                "p": [
+                  "鉱山の報告書や保安規程のような手元の文書は、モデルの学習には含まれていません。そこで、質問に関係する部分を文書から検索し、質問と一緒にモデルへ渡します。この方法を検索拡張生成（RAG）といいます。"
+                ]
+              },
+              {
+                "h": "根拠の提示と計算",
+                "p": [
+                  "答えの根拠となった箇所を示させれば、人が元の文書で確認できます。計算は、モデルに直接答えさせるより、プログラムを書かせて実行するほうが確実です。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "Retrieval-augmented generation",
             "units": [
-              [
-                "How RAG works",
-                "Documents such as mine reports and safety regulations are not part of the model's training. Relevant passages are therefore retrieved from the documents and passed to the model together with the question. This is called retrieval-augmented generation (RAG)."
-              ],
-              [
-                "Citing sources and calculation",
-                "Asking for the supporting passage lets a person check the original. For calculations, having the model write and run a program is more reliable than asking it for the answer directly."
-              ]
+              {
+                "h": "How RAG works",
+                "p": [
+                  "Documents such as mine reports and safety regulations are not part of the model's training. Relevant passages are therefore retrieved from the documents and passed to the model together with the question. This is called retrieval-augmented generation (RAG)."
+                ]
+              },
+              {
+                "h": "Citing sources and calculation",
+                "p": [
+                  "Asking for the supporting passage lets a person check the original. For calculations, having the model write and run a program is more reliable than asking it for the answer directly."
+                ]
+              }
             ]
           }
         },
@@ -405,27 +853,35 @@
           "ja": {
             "title": "業務での利用",
             "units": [
-              [
-                "情報の取り扱いと判断の責任",
-                "入力した情報が外部のサービスに送られる場合は、未公開の探査データや契約情報の扱いに注意します。保安や投資に関わる判断では、LLMの出力は材料の一つにとどめ、資格と責任を持つ人が決めます。"
-              ],
-              [
-                "導入前の評価",
-                "導入の前に、答えが分かっている質問を用意して、どの程度正しく答えるかを測っておくと、任せられる範囲を決められます。"
-              ]
+              {
+                "h": "情報の取り扱いと判断の責任",
+                "p": [
+                  "入力した情報が外部のサービスに送られる場合は、未公開の探査データや契約情報の扱いに注意します。保安や投資に関わる判断では、LLMの出力は材料の一つにとどめ、資格と責任を持つ人が決めます。"
+                ]
+              },
+              {
+                "h": "導入前の評価",
+                "p": [
+                  "導入の前に、答えが分かっている質問を用意して、どの程度正しく答えるかを測っておくと、任せられる範囲を決められます。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "Use in practice",
             "units": [
-              [
-                "Data handling and responsibility",
-                "When input is sent to an external service, take care with unpublished exploration data and contract information. For decisions on safety or investment, treat LLM output as one input, with the decision made by a qualified, accountable person."
-              ],
-              [
-                "Evaluation before deployment",
-                "Before deployment, measure accuracy on questions whose answers you already know. This shows which tasks can be delegated."
-              ]
+              {
+                "h": "Data handling and responsibility",
+                "p": [
+                  "When input is sent to an external service, take care with unpublished exploration data and contract information. For decisions on safety or investment, treat LLM output as one input, with the decision made by a qualified, accountable person."
+                ]
+              },
+              {
+                "h": "Evaluation before deployment",
+                "p": [
+                  "Before deployment, measure accuracy on questions whose answers you already know. This shows which tasks can be delegated."
+                ]
+              }
             ]
           }
         }
@@ -452,27 +908,35 @@
           "ja": {
             "title": "ブロックチェーンの仕組み",
             "units": [
-              [
-                "ブロックと台帳",
-                "ブロックチェーンは、取引の記録をブロックにまとめ、時間の順につないだ台帳です。各ブロックは、前のブロックの内容から計算した値（ハッシュ値）を含みます。"
-              ],
-              [
-                "分散管理と合意",
-                "台帳の写しを複数の参加者が持ち、新しい記録は決められた手順で合意してから追加します。特定の管理者だけに頼らずに、記録を共有できます。"
-              ]
+              {
+                "h": "ブロックと台帳",
+                "p": [
+                  "ブロックチェーンは、取引の記録をブロックにまとめ、時間の順につないだ台帳です。各ブロックは、前のブロックの内容から計算した値（ハッシュ値）を含みます。"
+                ]
+              },
+              {
+                "h": "分散管理と合意",
+                "p": [
+                  "台帳の写しを複数の参加者が持ち、新しい記録は決められた手順で合意してから追加します。特定の管理者だけに頼らずに、記録を共有できます。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "How a blockchain works",
             "units": [
-              [
-                "Blocks and the ledger",
-                "A blockchain is a ledger in which records are grouped into blocks and linked in time order. Each block contains a value, called a hash, computed from the previous block."
-              ],
-              [
-                "Distributed copies and consensus",
-                "Several participants hold copies of the ledger, and new records are added only after agreement by a defined procedure. Records can be shared without relying on a single administrator."
-              ]
+              {
+                "h": "Blocks and the ledger",
+                "p": [
+                  "A blockchain is a ledger in which records are grouped into blocks and linked in time order. Each block contains a value, called a hash, computed from the previous block."
+                ]
+              },
+              {
+                "h": "Distributed copies and consensus",
+                "p": [
+                  "Several participants hold copies of the ledger, and new records are added only after agreement by a defined procedure. Records can be shared without relying on a single administrator."
+                ]
+              }
             ]
           }
         },
@@ -481,27 +945,35 @@
           "ja": {
             "title": "ハッシュ関数",
             "units": [
-              [
-                "ハッシュ関数の性質",
-                "ハッシュ関数は、どんなデータからも決まった長さの値を計算します。同じデータからは必ず同じ値が出て、1文字でも変えるとまったく違う値になります。"
-              ],
-              [
-                "改ざんの検知",
-                "過去のブロックを書き換えるとハッシュ値が変わり、次のブロックに記録された値と合わなくなります。分析証明書などの文書は、本体を別に保管し、ハッシュ値だけを台帳に記録する方法がよく使われます。"
-              ]
+              {
+                "h": "ハッシュ関数の性質",
+                "p": [
+                  "ハッシュ関数は、どんなデータからも決まった長さの値を計算します。同じデータからは必ず同じ値が出て、1文字でも変えるとまったく違う値になります。"
+                ]
+              },
+              {
+                "h": "改ざんの検知",
+                "p": [
+                  "過去のブロックを書き換えるとハッシュ値が変わり、次のブロックに記録された値と合わなくなります。分析証明書などの文書は、本体を別に保管し、ハッシュ値だけを台帳に記録する方法がよく使われます。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "Hash functions",
             "units": [
-              [
-                "Properties of hash functions",
-                "A hash function computes a fixed-length value from any data. The same data always give the same value, and changing a single character gives a completely different one."
-              ],
-              [
-                "Tamper detection",
-                "Altering a past block changes its hash, which then no longer matches the value recorded in the next block. Documents such as assay certificates are commonly stored elsewhere, with only their hash recorded on the ledger."
-              ]
+              {
+                "h": "Properties of hash functions",
+                "p": [
+                  "A hash function computes a fixed-length value from any data. The same data always give the same value, and changing a single character gives a completely different one."
+                ]
+              },
+              {
+                "h": "Tamper detection",
+                "p": [
+                  "Altering a past block changes its hash, which then no longer matches the value recorded in the next block. Documents such as assay certificates are commonly stored elsewhere, with only their hash recorded on the ledger."
+                ]
+              }
             ]
           }
         },
@@ -510,27 +982,35 @@
           "ja": {
             "title": "鉱物のトレーサビリティ",
             "units": [
-              [
-                "責任ある鉱物調達",
-                "スズ、タンタル、タングステン、金、コバルトなどでは、紛争や児童労働に関わらない調達（責任ある鉱物調達）が求められています。"
-              ],
-              [
-                "受け渡しの記録",
-                "鉱山からの出荷、輸送、製錬所での受け入れといった受け渡しのたびに、誰が、いつ、どれだけ渡したかを記録します。記録がつながっていれば、製品から鉱山までさかのぼれます。製錬で複数の鉱山の原料が混ざる点が、鉱物ならではの難しさです。"
-              ]
+              {
+                "h": "責任ある鉱物調達",
+                "p": [
+                  "スズ、タンタル、タングステン、金、コバルトなどでは、紛争や児童労働に関わらない調達（責任ある鉱物調達）が求められています。"
+                ]
+              },
+              {
+                "h": "受け渡しの記録",
+                "p": [
+                  "鉱山からの出荷、輸送、製錬所での受け入れといった受け渡しのたびに、誰が、いつ、どれだけ渡したかを記録します。記録がつながっていれば、製品から鉱山までさかのぼれます。製錬で複数の鉱山の原料が混ざる点が、鉱物ならではの難しさです。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "Mineral traceability",
             "units": [
-              [
-                "Responsible mineral sourcing",
-                "For tin, tantalum, tungsten, gold, cobalt and other minerals, buyers are expected to source responsibly, avoiding links to conflict and child labour."
-              ],
-              [
-                "Chain-of-custody records",
-                "At each handover (shipment from the mine, transport, receipt at the smelter) the record states who transferred how much and when. If the records connect, a product can be traced back to the mine. A difficulty particular to minerals is that material from several mines is mixed at the smelter."
-              ]
+              {
+                "h": "Responsible mineral sourcing",
+                "p": [
+                  "For tin, tantalum, tungsten, gold, cobalt and other minerals, buyers are expected to source responsibly, avoiding links to conflict and child labour."
+                ]
+              },
+              {
+                "h": "Chain-of-custody records",
+                "p": [
+                  "At each handover (shipment from the mine, transport, receipt at the smelter) the record states who transferred how much and when. If the records connect, a product can be traced back to the mine. A difficulty particular to minerals is that material from several mines is mixed at the smelter."
+                ]
+              }
             ]
           }
         },
@@ -539,27 +1019,35 @@
           "ja": {
             "title": "限界と運用",
             "units": [
-              [
-                "入力情報の真正性",
-                "ブロックチェーンが守るのは、記録された後のデータです。最初に入力された産地や量が偽りであれば、偽りのまま保存されます。"
-              ],
-              [
-                "現物との照合と運用設計",
-                "そのため、現物と記録を結びつける工夫が必要です。封印やタグ、現地の監査に加えて、鉱石の化学組成やスペクトルの特徴から産地を確かめる研究も進んでいます。技術だけでなく、誰が入力し、誰が確認するかという運用の設計が成否を分けます。"
-              ]
+              {
+                "h": "入力情報の真正性",
+                "p": [
+                  "ブロックチェーンが守るのは、記録された後のデータです。最初に入力された産地や量が偽りであれば、偽りのまま保存されます。"
+                ]
+              },
+              {
+                "h": "現物との照合と運用設計",
+                "p": [
+                  "そのため、現物と記録を結びつける工夫が必要です。封印やタグ、現地の監査に加えて、鉱石の化学組成やスペクトルの特徴から産地を確かめる研究も進んでいます。技術だけでなく、誰が入力し、誰が確認するかという運用の設計が成否を分けます。"
+                ]
+              }
             ]
           },
           "en": {
             "title": "Limitations and operation",
             "units": [
-              [
-                "Authenticity of input data",
-                "A blockchain protects data after they are recorded. If the origin or quantity entered at the start is false, it is preserved as false."
-              ],
-              [
-                "Linking material to records and process design",
-                "The physical material must therefore be tied to the record. Seals, tags and on-site audits are used, and research is under way on verifying origin from the chemical composition and spectral characteristics of ore. Success depends on the design of the process, including who enters data and who verifies them, as much as on the technology."
-              ]
+              {
+                "h": "Authenticity of input data",
+                "p": [
+                  "A blockchain protects data after they are recorded. If the origin or quantity entered at the start is false, it is preserved as false."
+                ]
+              },
+              {
+                "h": "Linking material to records and process design",
+                "p": [
+                  "The physical material must therefore be tied to the record. Seals, tags and on-site audits are used, and research is under way on verifying origin from the chemical composition and spectral characteristics of ore. Success depends on the design of the process, including who enters data and who verifies them, as much as on the technology."
+                ]
+              }
             ]
           }
         }

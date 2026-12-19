@@ -93,8 +93,8 @@ jobs:
               assert shelf.count('class=book ') == 6 and f'href=/{lang}mining/' in shelf
               assert f'href=/{lang}textbook/' in mining
               assert 'machine-learning-hokkaidouniversity.netlify.app' in shelf and not Path('public',lang,'textbook/python').exists()
-              for book in ('hyperspectral', 'muon', 'llm', 'blockchain'):
-                  assert Path('public',lang,'textbook',book,'index.html').read_text().count('class=lesson>') == 4, (lang, book)
+              for book, chapters in (('hyperspectral', 6), ('muon', 4), ('llm', 4), ('blockchain', 4)):
+                  assert Path('public',lang,'textbook',book,'index.html').read_text().count('class=lesson>') == chapters, (lang, book)
               resources = Path('public',lang,'resources/index.html').read_text()
               for key in ('prices','reserves','production','demand','trade','critical'):
                   assert 'id='+key in resources

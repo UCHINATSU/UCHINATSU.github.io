@@ -1,6 +1,6 @@
 ---
 title: "Hyperspectral imaging"
-description: "Reflectance spectra, spectral properties of minerals, measurement and calibration, and analysis methods."
+description: "Fundamentals of spectral measurement, acquisition and preprocessing, classification, quantification, band selection and field deployment, based on the authors' research."
 layout: book
 book: hyperspectral
 textbook_page: true

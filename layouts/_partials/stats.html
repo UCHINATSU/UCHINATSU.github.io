@@ -5,7 +5,7 @@
   (slice "metrics" "研究実績" "Research Metrics" "M3 20h18M5 16v-4h3v4m3 0V8h3v8m3 0V4h3v12")
   (slice "network" "共同研究の輪" "Global Network" "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2q-9 10 0 20 9-10 0-20")
   (slice "trends" "研究の動向" "Research Trends" "M2 18l7-8 5 4 8-10m-7 0h7v7")
-  (slice "media-stats" "メディア発信" "Media coverage" "M3 4h14v16H3zM17 8h4v12h-4M6 8h8M6 12h8M6 16h5")
+  (slice "funding" "研究費・配分額" "Research funding" "M3 3h18v18H3zM8 6l4 6 4-6m-4 6v6m-4-6h8m-8 3h8")
   (slice "visitors" "訪問者と人気研究" "Visitors" "M1 12Q12-5 23 12 12 29 1 12ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0") }}
 <section class="stats" id="directory">
 <h2>{{ .Title }}</h2>
@@ -48,16 +48,6 @@
 <div class="arow"><span>{{ .year }}</span><div aria-hidden="true"><i style="width:{{ mul 100 (div (float .papers) $max) }}%"></i><i style="width:{{ mul 100 (div (float .talks) $max) }}%"></i></div><span>{{ .papers }}</span><span>{{ .talks }}</span></div>
 {{ end }}</div>
 </section>
-<section class="stats" id="funding">
-<h2>{{ if $ja }}研究費・配分額{{ else }}Research funding{{ end }}</h2>
-<div class="metrics money">
-<div>{{ if $ja }}研究代表者の課題{{ else }}Principal investigator{{ end }}<b>¥{{ lang.FormatNumberCustom 0 $t.pi }}</b></div>
-<div>{{ if $ja }}研究分担者の課題{{ else }}Co-investigator{{ end }}<b>¥{{ lang.FormatNumberCustom 0 $t.co }}</b></div>
-</div>
-<p class="explain">{{ if $ja }}全{{ len $d.projects }}件のうち{{ $t.available }}件に配分額の記載があります。金額は課題全体の配分額で、間接経費や開始予定の課題を含みます。分担者の金額は本人への配分額を示すものではありません。{{ else }}{{ $t.available }} of {{ len $d.projects }} projects list a budget. Figures include indirect costs where reported and future awards. They cover whole projects, including those where I am a co-investigator.{{ end }}</p>
-<h3>{{ if $ja }}代表課題の開始年度別配分額（4月始まり）{{ else }}PI budgets by starting fiscal year (April–March){{ end }}</h3>
-{{ partial "bars.html" (dict "items" $s.funding "kind" "yen" "lang" $lang) }}
-</section>
 {{ else if eq $i 1 }}
 {{ partial "explore/field.html" $ }}
 {{ partial "partners.html" $ }}
@@ -73,6 +63,16 @@
 <h2>{{ if $ja }}研究キーワードの出現件数{{ else }}Keywords in research titles{{ end }}</h2>
 <p class="explain">{{ if $ja }}論文・MISC・講演・研究課題の計{{ $s.works }}件について、日英の題名に各語や略称が含まれる件数です。同じ業績で同じ語は1回だけ数えます。題名に出ていない研究も<a href="/research/">研究紹介</a>に掲載しています。{{ else }}Each of {{ $s.works }} papers, miscellaneous works, presentations and projects counts once per term if either title includes that term or an abbreviation. See <a href="/en/research/">research themes</a> for topics beyond titles.{{ end }}</p>
 {{ partial "bars.html" (dict "items" $s.words "kind" "words" "lang" $lang) }}
+</section>
+{{ else if eq (index $v 0) "funding" }}
+<section class="stats">
+<div class="metrics money">
+<div>{{ if $ja }}研究代表者の課題{{ else }}Principal investigator{{ end }}<b>¥{{ lang.FormatNumberCustom 0 $t.pi }}</b></div>
+<div>{{ if $ja }}研究分担者の課題{{ else }}Co-investigator{{ end }}<b>¥{{ lang.FormatNumberCustom 0 $t.co }}</b></div>
+</div>
+<p class="explain">{{ if $ja }}全{{ len $d.projects }}件のうち{{ $t.available }}件に配分額の記載があります。金額は課題全体の配分額で、間接経費や開始予定の課題を含みます。分担者の金額は本人への配分額を示すものではありません。{{ else }}{{ $t.available }} of {{ len $d.projects }} projects list a budget. Figures include indirect costs where reported and future awards. They cover whole projects, including those where I am a co-investigator.{{ end }}</p>
+<h3>{{ if $ja }}代表課題の開始年度別配分額（4月始まり）{{ else }}PI budgets by starting fiscal year (April–March){{ end }}</h3>
+{{ partial "bars.html" (dict "items" $s.funding "kind" "yen" "lang" $lang) }}
 </section>
 {{ else }}
 {{ partial (printf "explore/%s.html" (index $v 0)) $ }}

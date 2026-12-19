@@ -1,0 +1,63 @@
+{{ define "main" }}
+{{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}{{ $root := cond $ja "/" "/en/" }}{{ $book := site.Data.mining }}
+<article class="textbook">
+<section id="contents">
+<h2>{{ .Title }}<small>{{ if $ja }}鉱山工学入門{{ else }}Introduction to mining engineering{{ end }}</small></h2>
+<div class="book-lead">
+<h3>{{ if $ja }}地中の銅は、どうやって電線になるのか{{ else }}How does copper in rock become wire?{{ end }}</h3>
+<p>{{ if $ja }}銅品位0.5％の鉱石から、銅を1 t取り出すには、どれだけの岩石を掘る必要があるでしょうか。銅鉱山を例に、鉱床を見つけてから金属を取り出し、採掘を終えた土地を管理するまでをたどります。{{ else }}How much rock must we mine to recover one tonne of copper from ore grading 0.5%? Follow a copper project from the search for a deposit to metal production and care of the land after mining.{{ end }}</p>
+</div>
+<nav class="sequence" aria-label="{{ if $ja }}資源開発の流れ{{ else }}Stages of mineral development{{ end }}">
+{{ range $i,$c := $book.chapters }}<a href="#{{ .id }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ index (index . $lang) 0 }}</a>{{ end }}
+</nav>
+<p class="book-note">{{ if $ja }}各工程を選ぶと、その章に移動します。実際には操業中も探査を続け、閉山の計画は開発前から立てます。{{ else }}Select a stage to go to that chapter. Exploration continues during production, and closure planning begins before construction.{{ end }}</p>
+</section>
+{{ range $i,$c := $book.chapters }}{{ $t := index $c $lang }}
+<section id="{{ .id }}" class="lesson">
+<h2><span>{{ printf "%02d" (add 1 $i) }}</span>{{ index $t 0 }}<a href="#contents">{{ if $ja }}目次{{ else }}Contents{{ end }} ↑</a></h2>
+<div class="lesson-body">
+<h3>{{ index $t 1 }}</h3>
+<p>{{ index $t 2 }}</p><p>{{ index $t 3 }}</p>
+{{ if eq .id "exploration" }}
+<figure class="drilling">
+<svg viewBox="0 0 600 187" role="img" aria-label="{{ if $ja }}3本のボーリング孔のうち、AとBが鉱体と交差し、Cでは交差しない地質断面図{{ else }}Drill holes A and B intersect the inferred ore body. C misses it.{{ end }}">
+<rect width="600" height="187" fill="#e8f4f7"/>
+<path d="M0 39L74 8L97 25L137 15L197 49L283 37L396 15L481 47L560 19L600 36V96H0" fill="#bfd7df"/>
+<path d="M0 56Q101 19 181 47T370 51T600 54V187H0Z" fill="#e7d6b7"/>
+<path d="M0 82Q80 55 157 76T350 88T600 85V187H0Z" fill="#cdb9a1"/>
+<path d="M0 121Q75 87 211 114T433 113T600 102V187H0Z" fill="#aba69c"/>
+<path d="M0 144Q80 108 221 136T444 131T600 125V187H0Z" fill="#868d8d"/>
+<path d="M0 56Q101 19 181 47T370 51T600 54" fill="none" stroke="#548166" stroke-width="5"/>
+<path d="M85 87Q121 56 210 84T371 102Q435 126 349 160Q293 177 232 135T85 108Z" fill="#dc874a" stroke="#8b471c" stroke-width="2" stroke-dasharray="6 4"/>
+<g fill="none" stroke="#233f57" stroke-width="3"><path d="M141 39V151M317 62V178M475 39V175"/><path d="M140 72V110M317 106V164" stroke="#fff3c2" stroke-width="7"/></g>
+<g font-size="18" text-anchor="middle" font-weight="bold" fill="#143650"><text x="141" y="31">A</text><text x="317" y="48">B</text><text x="475" y="31">C</text></g>
+<path d="M242 103L177 155H84" fill="none" stroke="#523721" stroke-width="1.5"/><circle cx="242" cy="103" r="4" fill="#523721"/>
+<text x="27" y="176" fill="white" font-weight="bold" font-size="17">{{ if $ja }}推定した鉱体{{ else }}Inferred ore body{{ end }}</text>
+</svg>
+<figcaption>{{ if $ja }}図1　ボーリング調査の断面模式図。AとBで銅を含む区間（淡黄色）を確認し、Cでは確認できませんでした。橙色の範囲は推定です。特にBとCの間では、追加の調査で境界を絞り込めます。{{ else }}Fig. 1. Holes A and B intersect copper mineralisation (pale yellow). C does not. The orange outline is an interpretation. Further drilling between B and C could narrow down its boundary.{{ end }}</figcaption>
+</figure>
+{{ else if eq .id "evaluation" }}
+<div class="concept">{{ if $ja }}<b>品位</b>は鉱石に含まれる目的の金属の質量割合です。<br>1,000 kg × 0.5 ÷ 100 ＝ 5 kg{{ else }}<b>Grade</b> is the mass fraction of the target metal in the ore.<br>1,000 kg × 0.5 ÷ 100 = 5 kg{{ end }}</div>
+{{ else if eq .id "extraction" }}
+<div class="concept">{{ if $ja }}<b>剝土比</b>は、露天掘りで鉱石を採るためにどれだけの土や岩を除くかを示します。質量比で表すと、鉱石1 tを採るのにズリが3 t出る場合は3：1です。運ぶ岩石は合わせて4 tになります。{{ else }}The <b>stripping ratio</b> compares waste removed with ore mined. A mass ratio of 3 to 1 means moving three tonnes of waste for each tonne of ore, or four tonnes in total.{{ end }}</div>
+{{ partial "mining-methods.html" $ }}
+{{ else if eq .id "processing" }}
+{{ partial "mining-calc.html" $ }}
+{{ else if eq .id "closure" }}
+<div class="concept">{{ if $ja }}<b>冒頭の問いに戻る</b>　銅品位0.5％、選鉱での銅回収率90％なら、精鉱中に銅1 tを回収するための鉱石は約222 tです。剝土比が質量で3：1なら、ズリを含めて動かす量は約889 tです。製錬での損失はここでは考えません。{{ else }}<b>Back to the opening question.</b> With a grade of 0.5% and recovery of 90%, about 222 t of ore yield 1 t of copper in concentrate. At a 3 to 1 stripping ratio, roughly 889 t of rock must be moved. This example excludes smelting and refining losses.{{ end }}</div>
+{{ end }}
+</div></section>
+{{ end }}
+<section id="reading">
+<h2>{{ if $ja }}参考資料と関連ページ{{ else }}Further reading{{ end }}</h2>
+<div class="lesson-body">
+<ul>
+<li><a href="https://mric.jogmec.go.jp/public/report/2014-08/Non-ferrous_metals_report_20140829.pdf">JOGMEC · {{ if $ja }}非鉄金属資源の探査と評価{{ else }}Non-ferrous mineral exploration (Japanese){{ end }} (PDF)</a></li>
+<li>Penn State · MNG 230　<a href="https://courses.ems.psu.edu/mng230/node/826">{{ if $ja }}露天掘り{{ else }}Surface mining{{ end }}</a> / <a href="https://courses.ems.psu.edu/mng230/node/827">{{ if $ja }}坑内掘り{{ else }}Underground mining{{ end }}</a></li>
+<li><a href="https://www2.mmc.co.jp/naoshima/process/">{{ if $ja }}三菱マテリアル 直島製錬所 · 銅の製錬工程{{ else }}Mitsubishi Materials · Copper smelting and refining (Japanese){{ end }}</a></li>
+<li><a href="https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/publications/code-practice-metal-mines/chapter-2.html">{{ if $ja }}カナダ政府 · 鉱山の開発と環境管理{{ else }}Government of Canada · The mine life cycle{{ end }}</a></li>
+<li><a href="https://www.jogmec.go.jp/content/300056562.pdf">JOGMEC · {{ if $ja }}休廃止鉱山の鉱害防止{{ else }}Pollution control at closed mines (Japanese){{ end }} (PDF)</a></li>
+</ul>
+<p><a href="{{ $root }}research/#satellite">{{ if $ja }}研究紹介でスマートマイニングを読む{{ else }}Explore smart mining{{ end }}</a>　<a href="{{ $root }}resources/#reserves">{{ if $ja }}資源統計で埋蔵量を調べる{{ else }}Compare mineral reserves{{ end }}</a></p>
+</div></section>
+</article>{{ end }}

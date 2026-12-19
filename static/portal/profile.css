@@ -224,7 +224,7 @@ footer>span:first-child{width:100%}
 .breakdown li{grid-template-columns:1fr max-content}
 .breakdown li>span{color:#173e67;font-variant-numeric:tabular-nums}
 @media(max-width:800px){
-#index nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+#index nav{grid-template-columns:repeat(3,minmax(0,1fr))}#index a:nth-child(3n){border-right:0}#index a:nth-child(n+4){border-top:1px solid #ddd}
 #index a{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:9px 1px;font-size:13px;line-height:16px;border-top:0}
 #index a:last-child{border-right:none}
 #coauthors summary{min-height:34px;padding:8px 12px;font-size:13px}

@@ -1,0 +1,19 @@
+{{ $ja := eq .Language.Lang "ja" }}
+<div id="balance">
+<h3>{{ if $ja }}例題　鉱石から何トンの精鉱ができるか{{ else }}Worked example · How much concentrate?{{ end }}</h3>
+<p>{{ if $ja }}乾燥した鉱石1,000 tを選鉱する例です。回収率は、鉱石に含まれる銅のうち精鉱に移る割合です。{{ else }}Start with 1,000 dry tonnes of ore. Recovery is the fraction of the copper in the feed that reports to the concentrate.{{ end }}</p>
+<div id="adjust" hidden>
+{{ range $r := slice (slice "grade" "鉱石の銅品位" "Feed grade" 0.1 2 0.1 0.5) (slice "recovery" "銅の回収率" "Recovery" 50 100 1 90) (slice "quality" "精鉱の銅品位" "Concentrate grade" 15 40 1 25) }}
+<label>{{ index $r (cond $ja 1 2) }}<b id="{{ index $r 0 }}-value">{{ index $r 6 }}%</b>
+<input id="{{ index $r 0 }}" type="range" min="{{ index $r 3 }}" max="{{ index $r 4 }}" step="{{ index $r 5 }}" value="{{ index $r 6 }}"></label>
+{{ end }}
+</div>
+<ol class="math" aria-live="polite">
+<li>{{ if $ja }}鉱石中の銅{{ else }}Copper in ore{{ end }}<span id="contained">1,000 t × 0.5% ＝ 5 t</span></li>
+<li>{{ if $ja }}精鉱中の銅{{ else }}Copper recovered{{ end }}<span id="recovered">5 t × 90% ＝ 4.5 t</span></li>
+<li>{{ if $ja }}精鉱の質量{{ else }}Concentrate mass{{ end }}<span id="product">4.5 t ÷ 25% ＝ 18 t</span></li>
+</ol>
+<p>{{ if $ja }}このとき尾鉱は約 <b id="tail">982</b> t、尾鉱中に残る銅は約 <b id="loss">0.5</b> tです。{{ else }}The remaining <b id="tail">982</b> t of tailings contain about <b id="loss">0.5</b> t of copper.{{ end }}</p>
+<p class="book-note">{{ if $ja }}水や添加物を除いた計算例です。精鉱の品位だけを上げると、回収した銅の量を変えずに精鉱の質量が減ります。実際の操業では品位と回収率は互いに影響します。{{ else }}This example excludes water and additives. Increasing concentrate grade alone reduces the mass of concentrate for the same recovered copper. In practice grade and recovery interact.{{ end }}</p>
+<button id="reset-example" type="button" hidden>{{ if $ja }}例題の値に戻す{{ else }}Reset example{{ end }}</button>
+</div>

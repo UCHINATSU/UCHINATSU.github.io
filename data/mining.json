@@ -1,0 +1,239 @@
+{
+ "chapters": [
+  {
+   "id": "exploration",
+   "ja": [
+    "探査",
+    "鉱床はどこに、どのくらい広がるか",
+    "金属を含む鉱物がまとまって分布する場所を鉱床といいます。銅を探すときは、まず地質図や衛星画像で岩石の種類や変質の広がりを読み、現地で岩石や土壌を採取します。地中の電気的な性質を調べる物理探査も手掛かりになります。",
+    "候補地では、地中に細い孔を掘るボーリングで円柱状の岩石試料（コア）を採取し、区間ごとに銅の含有率（品位）を測ります。1本の孔で銅が見つかっても、横にどこまで続くかは分かりません。複数の孔を照らし合わせて鉱床の形を推定し、次に調べる場所を決めます。"
+   ],
+   "en": [
+    "Exploration",
+    "Where is the deposit and how far does it extend?",
+    "A mineral deposit is a natural concentration of minerals. To look for copper, geologists use maps and satellite images to identify promising rocks and alteration zones. They sample rocks and soils in the field and may survey the electrical properties of the ground.",
+    "Drilling recovers cylinders of rock called core. Assays measure copper content, or grade, at intervals along each core. A single intersection tells us little about how far the deposit extends sideways. Geologists compare several holes to model its shape and decide where to drill next."
+   ]
+  },
+  {
+   "id": "evaluation",
+   "ja": [
+    "鉱床評価",
+    "銅があることと、鉱山になることの違い",
+    "試料の分析値と岩石の密度を使い、地下を小さな区画に分けて、それぞれの岩石の質量と品位を推定します。例えば銅品位0.5％の鉱石1 tには、銅が5 kg含まれます。このうち製品として取り出せるのは一部です。",
+    "鉱物資源量のうち、十分な地質情報に基づき、採掘や選鉱の試験結果、金属価格、費用、環境・社会条件などを考慮して経済的に採掘できると評価された部分が埋蔵量です。同じ品位でも、深い場所ほど岩石を運び上げる費用が増え、採算が変わります。"
+   ],
+   "en": [
+    "Evaluation",
+    "When can a deposit become a mine?",
+    "Engineers divide the deposit into blocks and estimate the mass and grade of each block using assays and rock density. A tonne of ore grading 0.5% copper contains 5 kg of copper. Only part of that metal will reach the final product.",
+    "Reserves are the economically mineable part of a sufficiently well-defined mineral resource. Estimates account for mining and processing tests, prices, costs, environmental and social constraints and other factors. At the same grade, lifting rock from greater depth can change the economics."
+   ]
+  },
+  {
+   "id": "development",
+   "ja": [
+    "計画・開発",
+    "鉱山をつくる前に、閉じ方も考える",
+    "鉱床の形に合わせて採掘法と採掘順序を比べ、選鉱場、道路、電力、水の確保に必要な費用を見積もります。採掘前の水質や生態系を調査し、地域の人々と水利用や土地の将来像を話し合います。閉山後の管理費も含めて事業の実現可能性を調べるのが、フィージビリティスタディ（FS）です。",
+    "必要な許認可を得て開発が決まると、露天掘りでは鉱床を覆う土や岩を取り除き、坑内掘りでは立坑や斜坑を設けます。鉱石を運ぶ道に加え、排水設備や、坑内に新鮮な空気を送る通気系統も整えます。"
+   ],
+   "en": [
+    "Development",
+    "Plan for closure before construction",
+    "Teams compare mining methods and sequences, budget for the processing plant, roads, power and water, and document baseline water quality and ecosystems. They discuss water use and future land use with local communities. A feasibility study tests whether the project can proceed, including the cost of closure and long-term care.",
+    "After approval and permitting, surface mines remove overlying material. Underground mines develop shafts or inclined access routes. Drainage, haulage and, underground, ventilation systems must also be in place."
+   ]
+  },
+  {
+   "id": "extraction",
+   "ja": [
+    "採掘",
+    "鉱床の形に合わせて掘り方を選ぶ",
+    "地表から鉱床の上の土や岩を取り除いて掘る方法が露天掘りです。地下に坑道を延ばして鉱石を取り出す方法が坑内掘りです。浅く広い銅鉱床でも、深部ほど周囲の岩を多く取り除く必要が生じ、途中から坑内掘りに移る場合があります。",
+    "掘り出した岩石は品位などに応じて、選鉱場へ送る鉱石、後で処理する貯鉱、処理の対象外となるズリに分けます。採掘時に周囲の岩が混ざると、選鉱場に届く鉱石の品位が下がります。これを希釈といいます。"
+   ],
+   "en": [
+    "Mining",
+    "Match the method to the deposit",
+    "Surface mines remove the material above a deposit. Underground mines reach it through shafts or tunnels. Even a broad, shallow copper mine can switch to underground methods as the amount of surrounding rock that must be removed increases with depth.",
+    "After excavation, rock is routed to the plant, stockpiled for later processing or set aside as waste rock. When surrounding rock mixes with ore during mining, it reduces the grade delivered to the plant. This is called dilution."
+   ]
+  },
+  {
+   "id": "processing",
+   "ja": [
+    "選鉱",
+    "岩石から銅を含む鉱物を集める",
+    "硫化銅鉱石の例を見ましょう。まず鉱石を砕き、さらに細かくすりつぶして、黄銅鉱などの有用な鉱物を周囲の鉱物から切り離します。次に、水の中で鉱物の表面の性質を調整し、銅を含む鉱物を気泡に付着させて浮かせます。これが浮遊選鉱（浮選）です。",
+    "回収した鉱物を濃縮したものが精鉱、選鉱後に残るものが尾鉱です。精鉱には鉄や硫黄なども含まれています。精鉱の重さと、その中に含まれる銅の重さを区別しましょう。"
+   ],
+   "en": [
+    "Processing",
+    "Separate copper minerals from other grains",
+    "Consider a copper sulphide ore. Crushing and grinding free grains of minerals such as chalcopyrite from the surrounding minerals. In water, the surfaces of selected grains are conditioned so that they attach to bubbles and rise. This separation is called froth flotation.",
+    "The enriched product is concentrate. The remaining material is called tailings. Concentrate also contains iron, sulphur and other elements, so the mass of concentrate differs from the mass of copper it contains."
+   ]
+  },
+  {
+   "id": "refining",
+   "ja": [
+    "製錬・精製",
+    "精鉱を金属の銅に変える",
+    "硫化銅精鉱を炉で処理し、鉄をスラグという層に分け、硫黄を主に二酸化硫黄として取り除きます。銅の濃度を高めた粗銅をさらに精製し、電解精製用の陽極板に鋳造します。",
+    "電解精製では、陽極から銅がイオンとして溶け出し、陰極に高純度の銅が析出します。この電気銅を溶かして棒状に鋳造・圧延し、細い穴の開いた工具に通して引き伸ばすと、電線に使う銅線になります。鉱石の種類によっては、銅を溶液に溶かしてから電気分解で回収する方法もあります。"
+   ],
+   "en": [
+    "Refining",
+    "From concentrate to metal",
+    "Smelting and converting separate iron into slag and remove sulphur mainly as sulphur dioxide. The resulting blister copper is further refined and cast into anodes.",
+    "In electrorefining, copper dissolves from the anode as ions and deposits as high-purity metal at the cathode. The copper is melted, cast and rolled into rod, then drawn through dies to make electrical wire. Other ores may be leached and the copper recovered directly from solution by electrowinning."
+   ]
+  },
+  {
+   "id": "closure",
+   "ja": [
+    "閉山・管理",
+    "採掘が終わっても続く仕事",
+    "操業中から、使い終えた場所の斜面を整え、表土を戻して植生を回復させます。閉山時には坑口の安全を確保し、ズリの堆積場や尾鉱を保管する施設が長期にわたり安定するよう整備します。",
+    "硫化鉱物が水や酸素に触れると、酸性の水が生じ、金属が溶け出す場合があります。そこで、閉山後も河川の水質や流量、地盤の動きなどを測定し、必要に応じて排水処理を続けます。探査や計画の段階で測った水質が、変化を判断する基準になります。"
+   ],
+   "en": [
+    "Closure",
+    "What work continues after mining?",
+    "Rehabilitation starts during operations. Crews reshape slopes, replace topsoil and restore vegetation where mining is complete. At closure they secure entrances and stabilise waste rock and tailings facilities for the long term.",
+    "Exposure of sulphide minerals to water and oxygen can generate acidic drainage that dissolves metals. Monitoring of stream chemistry, flow and ground movement may continue after closure, along with water treatment where needed. Baseline data collected before mining help identify changes."
+   ]
+  }
+ ],
+ "methods": [
+  {
+   "id": "pit",
+   "ja": [
+    "オープンピット法",
+    "浅く広がる塊状の鉱床",
+    "鉱床を囲む斜面にベンチと呼ばれる段を設け、上から順に掘り下げます。大型の積込機とトラックを使いやすく、大規模な銅鉱山や鉄鉱山で見られます。",
+    "深くなるほど斜面を広く取る必要があり、鉱石に対して除去するズリが増えます。"
+   ],
+   "en": [
+    "Open-pit mining",
+    "Broad, shallow deposits",
+    "Successive steps called benches lead down into a pit. Large loaders and trucks can move sizeable quantities of rock in copper and iron mines.",
+    "A deeper pit may require wider slopes and more waste removal for each tonne of ore."
+   ],
+   "name": "Open-pit mining"
+  },
+  {
+   "id": "strip",
+   "ja": [
+    "ストリップマイニング",
+    "地表近くを横に延びる炭層",
+    "細長い区画ごとに上の地層を取り除き、露出した石炭を採ります。次の区画から除いた土や岩を、隣の採掘跡に戻しながら横へ進みます。",
+    "掘り終えた土地を順に復旧できますが、石炭の上を覆う地層が厚いと移動量が増えます。"
+   ],
+   "en": [
+    "Strip mining",
+    "Near-surface coal seams",
+    "Miners expose a long strip of coal. As the operation advances sideways, overburden from the next cut goes into the previous excavation.",
+    "Reclamation can follow the working front. Thick cover increases the volume that must be moved."
+   ],
+   "name": "Strip mining"
+  },
+  {
+   "id": "pillar",
+   "ja": [
+    "ルーム・アンド・ピラー法",
+    "ほぼ水平に広がる層状の鉱床",
+    "部屋のような空間を格子状に掘り、ところどころ鉱石を柱として残します。残した鉱柱が上の岩盤を支えます。石炭や石灰石などに使われます。",
+    "太い柱ほど多くの資源が残ります。天盤の安定性と鉱石の回収率の両方を考えます。"
+   ],
+   "en": [
+    "Room and pillar",
+    "Nearly horizontal beds",
+    "A grid of rooms is excavated, leaving pillars of the deposit to support the roof. Coal and limestone are common examples.",
+    "Larger pillars leave more material behind. Extraction must be balanced against roof stability."
+   ],
+   "name": "Room and pillar"
+  },
+  {
+   "id": "longwall",
+   "ja": [
+    "長壁式採炭法",
+    "厚さが比較的一様で連続する炭層",
+    "長い切羽（採掘する面）に沿って採炭機が移動します。油圧で天盤を支える装置も前進し、支保の後方では岩盤を崩落させます。",
+    "連続的に石炭を採れる一方、地表の沈下が建物や河川に与える影響の評価が必要です。"
+   ],
+   "en": [
+    "Longwall mining",
+    "Continuous coal seams",
+    "A shearer travels along a long coal face. Hydraulic supports move forward with the face and the roof behind them is allowed to cave.",
+    "The method supports continuous production. Surface subsidence can affect buildings and waterways."
+   ],
+   "name": "Longwall mining"
+  },
+  {
+   "id": "fill",
+   "ja": [
+    "カット・アンド・フィル法",
+    "急傾斜で幅が変わる鉱脈",
+    "鉱脈に沿って一層ずつ掘り、空間に砕いた岩石や処理した尾鉱などを充填します。図の上向き採掘では、充填した面を次の作業床にします。",
+    "曲がった鉱脈でも鉱石を選んで採りやすく、充填に時間と費用がかかります。"
+   ],
+   "en": [
+    "Cut and fill",
+    "Steep veins of variable width",
+    "Ore is taken in slices and the void is filled with broken rock or prepared tailings. In the upward sequence shown, fill becomes the floor for the next slice.",
+    "Selective extraction can follow a winding vein. Placing fill takes time and costs money."
+   ],
+   "name": "Cut and fill"
+  },
+  {
+   "id": "stope",
+   "ja": [
+    "サブレベルストーピング法",
+    "鉱石と周囲の岩盤が堅固な急傾斜の鉱床",
+    "複数の高さに中段坑道を設けます。中段から区画内の鉱石を破砕し、重力で下に落ちた鉱石を下部の坑道から搬出します。",
+    "大きな空間を一時的に保てる岩盤が必要です。採掘後に空間を充填する場合もあります。"
+   ],
+   "en": [
+    "Sublevel open stoping",
+    "Steep deposits in competent rock",
+    "Tunnels access the ore at several elevations. Ore broken from these sublevels falls through an open chamber, or stope, for collection below.",
+    "Rock must remain stable around the opening while it is mined. The stope may be filled afterwards."
+   ],
+   "name": "Sublevel open stoping"
+  },
+  {
+   "id": "subcave",
+   "ja": [
+    "サブレベルケービング法",
+    "厚みがあり、上盤が崩れやすい鉱床",
+    "上の中段から下の中段へ順に鉱石を破砕して取り出し、上盤（鉱床の上側の岩盤）を崩落させて空間を埋めます。",
+    "崩れた岩が鉱石に混ざりやすく、鉱石をどこまで回収するかで希釈の程度が変わります。"
+   ],
+   "en": [
+    "Sublevel caving",
+    "Thick deposits with a caving hanging wall",
+    "Mining proceeds downwards from one sublevel to the next. As broken ore is removed, the rock above the deposit caves into the space.",
+    "Caved waste can mix with the ore. Drawing more material can raise recovery at the cost of dilution."
+   ],
+   "name": "Sublevel caving"
+  },
+  {
+   "id": "block",
+   "ja": [
+    "ブロックケービング法",
+    "大規模で自重による崩落が進む鉱体",
+    "鉱体の底部を切り取って支えを失わせると、鉱体そのものが自重で崩れます。下部の複数の取出口から鉱石を回収すると、崩落域が上へ広がります。",
+    "大量の鉱石を扱えますが、操業前の坑道整備に大きな投資を要し、地表沈下への配慮も必要です。"
+   ],
+   "en": [
+    "Block caving",
+    "Large ore bodies that cave under gravity",
+    "Removing support beneath the ore body allows it to fracture under its own weight. As ore is collected at several drawpoints below, the cave propagates upwards.",
+    "Large volumes can be recovered. Upfront development costs and subsidence are important constraints."
+   ],
+   "name": "Block caving"
+  }
+ ]
+}

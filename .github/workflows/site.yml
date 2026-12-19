@@ -69,8 +69,10 @@ jobs:
           for lang in ('', 'en/'):
               home = Path('public',lang,'index.html').read_text()
               assert 'id=basic' in home and 'labnews' not in home
-              for section in ('', 'research/', 'stats/', 'news/'):
+              for section in ('', 'research/', 'stats/', 'news/', 'mining/', 'resources/'):
                   page = Path('public',lang,section,'index.html').read_text()
+                  assert f'href=/{lang}mining/' in page
+                  assert ('id=coauthors' in page) == (section == '')
                   assert f'href=/{lang}news/' in page, (lang, section, 'missing news navigation')
               research = Path('public',lang,'research/index.html').read_text()
               assert 'id=trace' in research and 'fieldwork.webp' in research
@@ -81,7 +83,10 @@ jobs:
               assert 'id=visitors' in stats and all('id='+x not in stats for x in ('adventure','facts','pairs','authors'))
               assert research.count('<details id=position-') == 7
               assert 'id=funding' in stats and 'id=connections' not in stats
-              assert 'id=fieldwork' in stats and 'id=media-stats' in stats
+              assert 'id=fieldwork' in stats and 'id=media-stats' not in stats
+              assert stats.index('id=trends') < stats.index('id=funding') < stats.index('id=visitors')
+              mining = Path('public',lang,'mining/index.html').read_text()
+              assert mining.count('class=method ') == 8 and 'id=extraction' in mining
               assert 'id=marine' in research and 'id=xr' in research and 'wc-wrap' not in research
               assert 'href=/' + lang + 'resources/' in home
               resources = Path('public',lang,'resources/index.html').read_text()

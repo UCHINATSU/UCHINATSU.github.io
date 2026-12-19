@@ -8,15 +8,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ index $p.name $lang }} | {{ if $ja }}北海道大学{{ else }}Hokkaido University{{ end }}</title>
-<meta name="description" content="{{ index $p.bio $lang | truncate 150 }}">
+<meta name="description" content="{{ if .Params.mining_page }}{{ .Description }}{{ else }}{{ index $p.bio $lang | truncate 150 }}{{ end }}">
 {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
 <link rel="icon" href="/portal/mark.svg">
-<link rel="stylesheet" href="/portal/profile.css?v=13">
+<link rel="stylesheet" href="/portal/profile.css?v=14">
 <script defer src="/portal/profile.js?v=7"></script>
 {{ if .Params.research_page }}<link rel="preload" as="image" href="/portal/fieldwork.webp"><link rel="stylesheet" href="/portal/research.css?v=3"><script defer src="/portal/research.js?v=2"></script>{{ end }}
 {{ if .Params.stats_page }}<link rel="stylesheet" href="/portal/discover.css?v=3"><script defer src="/portal/discover.js?v=3"></script>{{ end }}
 {{ if or .Params.stats_page .Params.research_page }}<script defer src="/portal/ranking.js?v=1"></script>{{ end }}
 {{ if .Params.resources_page }}<link rel="stylesheet" href="/portal/resources.css?v=2">{{ end }}
+{{ if .Params.mining_page }}<link rel="stylesheet" href="/portal/mining.css?v=1"><script defer src="/portal/mining.js?v=1"></script>{{ end }}
 </head>
 <body id="top">
 <a class="skip" href="#main">{{ if $ja }}本文へ{{ else }}Skip to content{{ end }}</a>
@@ -61,8 +62,10 @@
 <a href="{{ $root }}news/" {{ if eq .Section "news" }}aria-current="location"{{ end }}><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" fill="none"><path d="M3 5h15v14q0 2 2 2H5q-2 0-2-2ZM18 9h4v10q0 2-2 2M7 9h7M7 13h7M7 17h4"/></svg>{{ if $ja }}お知らせ{{ else }}News{{ end }}</a>
 <a href="{{ $root }}stats/" {{ if .Params.stats_page }}aria-current="location"{{ end }}><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 21h20M4 18v-6h3v6ZM11 18V4h3v14ZM18 18V8h3v10Z"/></svg>{{ if $ja }}研究統計{{ else }}Statistics{{ end }}</a>
 <a href="{{ $root }}resources/" {{ if .Params.resources_page }}aria-current="location"{{ end }}><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M2 9l5-6h10l5 6-10 12ZM2 9h20M7 3l5 18 5-18"/></svg>{{ if $ja }}資源統計{{ else }}Mineral Statistics{{ end }}</a>
+<a href="{{ $root }}mining/" {{ if .Params.mining_page }}aria-current="location"{{ end }}><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" fill="none"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 9l4 1m6 0 4-1"/></svg>{{ if $ja }}資源開発{{ else }}Mining{{ end }}</a>
 {{ with site.Data.activities }}<a href="{{ $root }}activities/">{{ if $ja }}活動記録{{ else }}Activities{{ end }}</a>{{ end }}
 </nav></div>
+{{ if .IsHome }}
 <details id="coauthors" open>
 <summary>{{ if $ja }}共著者の一覧{{ else }}Coauthors{{ end }}</summary>
 <div class="people">
@@ -73,6 +76,7 @@
 {{ end }}
 </div>
 </details>
+{{ end }}
 </aside>
 <main id="main" class="{{ if and (not .IsHome) (not .Params.rmkey) (not .Params.category) }}inner{{ end }}">{{ block "main" . }}{{ end }}</main>
 </div>

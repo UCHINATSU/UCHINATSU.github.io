@@ -1,0 +1,71 @@
+.textbook{--ink:#193e61;--teal:#0b706d;--edge:#d4e1e7;color:#273d4e;line-height:1.85;overflow-wrap:anywhere}
+.inner .textbook section{padding:0;border-color:var(--edge)}
+.inner .textbook h2{border:0;color:var(--ink);background:#f1f6f9;padding:13px 18px;gap:13px;line-height:1.45;font-size:16px}
+.textbook h2 small{color:#4a6676;font-size:13px}
+.inner .lesson>h2{background:linear-gradient(118deg,#193959,#12576a);color:#fff;font-size:17px}
+.lesson h2 span{color:#99e7db;font-weight:600;font-size:14px}
+.lesson h2 a{margin-left:auto;font-size:13px;padding:3px 2px}
+.textbook h3{font-size:17px;line-height:1.55;color:var(--ink);margin:0 0 10px;font-weight:600}
+.textbook p+p{margin-top:.8em}
+.book-lead,.lesson-body{padding:19px 22px}
+.book-lead h3{font-size:20px}
+.sequence{display:grid;grid-template-columns:repeat(7,1fr);background:var(--edge);gap:1px;border-block:1px solid var(--edge)}
+.sequence a{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;color:var(--ink);background:#f5fafb;padding:12px 4px;font-weight:500;line-height:1.45;font-size:13px}
+.sequence a:hover,.sequence a:focus-visible{background:#dbefec}
+.sequence a[href="#extraction"]{background:var(--teal);color:#fff}
+.sequence a:not(:last-child):after{content:"";position:absolute;z-index:1;top:44%;right:-4px;width:7px;height:7px;background:inherit;border:solid #9ab5be;border-width:1px 1px 0 0;transform:rotate(45deg)}
+.sequence span{color:var(--teal);font-size:12px;font-weight:600;margin-bottom:4px}
+.sequence a[href="#extraction"] span{color:#b8efe8}
+.textbook .book-note,.drilling figcaption,.methods .key{font-size:13px;color:#4d6375;line-height:1.7}
+#contents .book-note{padding:12px 20px}
+.textbook .drilling{margin:18px 0 0}
+.drilling svg,.method-drawing{display:block;width:100%}
+.drilling figcaption{margin-top:8px}
+.concept{margin-top:16px;background:#f2f8f8;border-left:3px solid #238783;padding:12px 16px}
+.concept b,.plate-body strong{color:#106462}
+.methods{margin-top:25px}
+.key span{display:inline-flex;align-items:center;gap:5px;margin-left:10px}
+.key i{display:inline-block;width:12px;height:12px;background:#df8c4c}
+.key span:nth-child(2) i{background:#374451}
+.key span:nth-child(3) i{background:white;border:1px solid #645d53}
+#selectors{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.textbook button{font-size:13px;line-height:1.5;padding:8px 13px;background:#fff;border:1px solid #b6cdd7;border-radius:4px;color:#194c6b}
+.textbook button:hover{border-color:#14756c;background:#eef8f6}
+#selectors button[aria-pressed="true"]{background:#146e6e;color:white;border-color:#146e6e}
+#plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:12px 0 19px}
+.method{border:1px solid #cddde4;padding-top:14px;border-radius:5px;overflow:hidden;break-inside:avoid}
+.plate-tag,.method h4,.method .english{padding:0 15px}
+.plate-tag{font-size:12px;color:var(--teal);display:flex;gap:9px;align-items:center}
+.plate-tag b{background:#e6f3f3;border-radius:3px;padding:0 6px}
+.method h4{font-size:16px;margin:6px 0;color:var(--ink);line-height:1.4}
+.method .english{font-size:12px;color:#516575;line-height:1.45}
+.method-drawing{background:#f0f6f9;border-top:1px solid var(--edge);margin-top:10px}
+.method-drawing text{fill:#213f55;font-size:12px;font-weight:500}
+.method-drawing .ore{fill:#df8c4c;stroke:#ae5624;stroke-width:1.2}
+.method-drawing .void{fill:white;stroke:#60544a;stroke-width:1.2}
+.method-drawing .direction{fill:none;stroke:#0b4856;stroke-width:3;stroke-linecap:round}
+.plate-body{padding:13px 15px;line-height:1.7}
+.plate-body p{margin-top:6px}
+.plate-body p+p{border-top:1px dashed #d3dfe6;padding-top:8px;color:#425869}
+.review{margin-bottom:10px;border:1px solid var(--edge)}
+.review summary{background:#f2f6fa;color:var(--ink);line-height:1.55}
+.review summary:after{flex:none}
+.review p{padding:14px}
+#balance{background:#f2f7fa;margin-top:18px;padding:18px 19px;font-variant-numeric:tabular-nums}
+#adjust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:15px 0}
+#adjust label{font-size:13px;color:var(--ink)}
+#adjust b{display:block;font-size:19px;color:#076964;font-weight:500}
+#adjust input{display:block;width:100%;margin:0;height:26px;accent-color:#0c7570;cursor:pointer}
+.math{padding:0;list-style:none;border:1px solid var(--edge);background:white}
+.math li{display:flex;justify-content:space-between;flex-wrap:wrap;padding:8px 14px;gap:0 10px}
+.math li+li{border-top:1px solid var(--edge)}
+.math li span{color:var(--ink);font-weight:500}
+.math li:last-child,.math li:last-child span{background:#e1f2ef;color:#086060;font-weight:600}
+#reset-example{margin-top:12px}
+#reading ul{padding-left:20px;margin-bottom:12px}
+#reading a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1040px){.sequence{grid-template-columns:repeat(4,1fr)}.sequence a:nth-child(4):after{display:none}.sequence a:last-child{grid-column:span 2}.method h4{font-size:15px}}
+@media(max-width:740px){#plates{grid-template-columns:1fr}.lesson-body,.book-lead,#balance{padding:14px}.book-lead h3{font-size:18px}.lesson-body h3{font-size:16px}.sequence a{font-size:12px;padding:9px 3px}.textbook button{padding:8px 10px}.concept{padding:10px 12px}#contents .book-note{padding:10px 14px}#adjust{grid-template-columns:1fr;gap:6px}#adjust b{float:right;font-size:15px}.math li{padding:8px 11px}.math li span{width:100%}.key span{margin-left:0;margin-right:12px}}
+@media print{.textbook .method[hidden]{display:block!important}#selectors,#reset-example,.lesson h2 a{display:none}.inner .textbook .lesson h2,.lesson h2 span{color:#173855;background:white}.textbook{print-color-adjust:exact}.drilling,.concept,#balance{break-inside:avoid}}
+
+.textbook .plate-heading{margin-top:22px}

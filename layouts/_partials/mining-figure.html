@@ -1,0 +1,71 @@
+{{- $k := .id -}}{{- $ja := .ja -}}
+{{- $labels := dict
+ "pit" (slice "ベンチ" "Bench" 86 88 "鉱体" "Ore body" 187 139)
+ "strip" (slice "埋め戻した土岩" "Backfill" 68 80 "炭層" "Coal" 272 112)
+ "pillar" (slice "採掘した空間" "Room" 63 97 "鉱柱" "Pillar" 226 96)
+ "longwall" (slice "崩落した岩盤" "Caved roof" 67 74 "炭層" "Coal" 265 104)
+ "fill" (slice "充填した部分" "Backfill" 126 127 "鉱脈" "Vein" 187 53)
+ "stope" (slice "採掘した空間" "Open stope" 155 88 "中段坑道" "Sublevel" 258 78)
+ "subcave" (slice "崩落した上盤" "Caved rock" 102 67 "未採掘の鉱石" "Intact ore" 201 116)
+ "block" (slice "崩れた鉱石" "Broken ore" 142 101 "取出口" "Drawpoint" 242 135)
+-}}
+{{- $l := index $labels $k -}}
+<svg viewBox="0 0 340 166" role="img" aria-label="{{ index $l (cond $ja 0 1) }} · {{ index $l (cond $ja 4 5) }}" class="method-drawing" stroke-linejoin="round">
+<defs>
+<pattern id="strata-{{ $k }}" width="66" height="29" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
+<rect width="66" height="29" fill="#d9d3c5"/><path d="M0 0h66v9H0" fill="#c9c1b0"/><path d="M0 0h66M0 17h66M21 9h45" stroke="#afa896" stroke-width=".7"/><path d="M0 24h22m14 0h8M3 5h9" stroke="#b8b19e"/>
+</pattern>
+<pattern id="rubble-{{ $k }}" width="27" height="22" patternUnits="userSpaceOnUse">
+<rect width="27" height="22" fill="{{ if eq $k "block" }}#b55625{{ else }}#887f74{{ end }}"/>
+<path d="M1 2l11-1 2 7-8 4-5-4ZM16 3l8-2 2 8-6 2ZM10 13l8-3 5 6-8 5-6-3ZM0 14l6-1 2 7H0ZM24 13l3 2v6h-4Z" fill="{{ if eq $k "block" }}#f1a660{{ else }}#b9b0a1{{ end }}"/>
+</pattern>
+<pattern id="fill-{{ $k }}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#8ebab7"/><path d="M0 10L10 0" stroke="#417f7c" stroke-width="2"/></pattern>
+</defs>
+<rect y="35" width="340" height="131" fill="url(#strata-{{ $k }})"/>
+{{ if eq $k "pit" }}
+<path class="ore" d="M97 166L116 117L107 90L159 47L212 68L236 124L224 166Z"/>
+<path d="M0 35H340V51H310L298 69H274L262 87H238L226 105H208L196 123H143L131 105H111L99 87H75L63 69H41L29 51H0Z" fill="#e4f4fa"/>
+<path d="M0 51H29L41 69H63L75 87H99L111 105H131L143 123H196L208 105H226L238 87H262L274 69H298L310 51H340" fill="none" stroke="#62554a" stroke-width="2.5"/>
+<path d="M0 51h29m281 0h30" stroke="#5b9373" stroke-width="5"/>
+{{ else if eq $k "strip" }}
+<path d="M0 35H340V55H230L198 100V122H117L83 55H0Z" fill="#e4f4fa"/>
+<path d="M0 54L32 46L58 53L77 45L107 61L141 122H0Z" fill="url(#rubble-strip)" stroke="#74685a"/>
+<path d="M198 100H340V122H198Z" fill="#374451"/><path d="M0 54L32 46L58 53L77 45L105 60M230 55H340" stroke="#608e63" fill="none" stroke-width="4"/>
+<path d="M148 79H186M175 72l11 7-11 7" class="direction"/>
+{{ else if eq $k "pillar" }}
+<path class="ore" d="M0 74H340V119H0Z"/>
+{{ range slice 37 119 247 }}<rect x="{{ . }}" y="74" width="48" height="45" class="void"/>{{ end }}
+<rect x="182" y="74" width="30" height="45" class="void"/>
+{{ else if eq $k "longwall" }}
+<path d="M0 37L64 44L130 39L161 80V122H0Z" fill="url(#rubble-longwall)" stroke="#776e63"/>
+<path d="M202 80H340V122H202Z" fill="#374451"/><path d="M130 80H202V122H148Z" class="void"/>
+<path d="M137 84H194M150 118H189M163 86l-7 31M178 86l-5 31" stroke-width="6" stroke="#247f7c"/><circle cx="193" cy="105" r="9" stroke="#7c4827" fill="#ed9d43" stroke-width="3"/>
+<path class="direction" d="M142 143H206m-10-7 10 7-10 7"/>
+{{ else if eq $k "fill" }}
+<path class="ore" d="M144 35H236L204 75L177 133L161 166H53L101 119L121 80Z"/>
+<path d="M53 166L101 119L110 100H192L161 166Z" fill="url(#fill-fill)" stroke="#467977"/>
+<path class="void" d="M110 100L126 72H206L192 100Z"/>
+<path class="direction" d="M235 129V76m-7 10 7-10 7 10"/>
+{{ else if eq $k "stope" }}
+<path class="ore" d="M127 35H235L186 166H71Z"/>
+<path class="void" d="M153 45H212L182 119L151 139H119L116 127Z"/>
+<path d="M125 129l14-14 8 5 10-10 18 11-23 17h-29Z" fill="#d98042"/>
+<path class="void" d="M208 45h102v11H204ZM201 73h109v11H196ZM188 102h122v11H184ZM125 136h185v12H125Z"/>
+<path class="direction" d="M171 62V98m-6-8 6 8 6-8"/>
+{{ else if eq $k "subcave" }}
+<path class="ore" d="M139 35H262L200 166H75Z"/>
+<path d="M0 35H211L174 74L136 111L99 140L66 166H5Z" fill="url(#rubble-subcave)" stroke="#7f7465"/>
+<path class="void" d="M185 56h130v11H177ZM155 88h160v11H146ZM118 120h197v11H109Z"/>
+<path class="direction" d="M292 49V144m-7-9 7 9 7-9"/>
+{{ else }}
+<path class="ore" d="M39 35H294L270 127H66Z"/>
+<path d="M60 118L78 74L127 57L172 43L228 64L278 118L249 138H235L205 118L178 138H163L131 118L104 138H88Z" fill="url(#rubble-block)" stroke="#985021"/>
+<path class="void" d="M26 138H314V150H26Z"/><path class="direction" d="M170 104V64m-7 9 7-9 7 9"/>
+{{ end }}
+{{ range $i := slice 0 4 }}
+{{ $x := index $l (add $i 2) }}{{ $y := index $l (add $i 3) }}{{ $edge := cond (eq $i 0) 77 263 }}
+<path d="M{{ $edge }} 26V42L{{ $x }} {{ $y }}" fill="none" stroke="#203d53" stroke-width="1.4"/>
+<circle cx="{{ $x }}" cy="{{ $y }}" r="3.4" fill="#163954" stroke="white" stroke-width="1.4"/>
+<text x="{{ $edge }}" y="20" text-anchor="middle">{{ index $l (add $i (cond $ja 0 1)) }}</text>
+{{ end }}
+</svg>

@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # 毎週火曜 6:00 JST (月曜 21:00 UTC)。毎日にしたい場合: "0 21 * * *"
-    - cron: "0 21 * * 1"
+    # 毎日 6:00 JST（前日 21:00 UTC）
+    - cron: "0 21 * * *"
   workflow_dispatch: {}   # Actionsタブから手動実行も可能
 
 permissions:

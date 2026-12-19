@@ -24,11 +24,17 @@ WORDS = [
 def stats(data):
     works = [(category, row) for category in ('papers','misc','presentations','projects')
              for row in data[category]]
+    recent = {}
+    keys = ('satellite','ocean','spectra','muon','twin','llm')
     words = []
-    for ja, en, pattern in WORDS:
+    for index,(ja, en, pattern) in enumerate(WORDS):
         matches = [row for _, row in works if re.search(pattern, unicodedata.normalize(
             'NFKC', ' '.join(row['title'].values())), re.I)]
         words.append(dict(ja=ja, en=en, count=len(matches)))
+        if index < len(keys):
+            rows = [dict(category=k, sid=item['id'].split('/')[-1], date=item['start'] or '')
+                    for k,item in works if k in ('papers','presentations') and item in matches]
+            recent[keys[index]] = sorted(rows, key=lambda row:row['date'], reverse=True)[:6]
     totals = Counter(pi=0, co=0, other=0, available=0, omitted=0, original=0)
     projects = {item['id'].split('/')[-1]:item for item in data['projects']}
     funding = Counter()
@@ -52,7 +58,7 @@ def stats(data):
     years = sorted({i['year'] for k,i in works if k in ('papers','presentations') and i.get('year')})
     annual = [dict(year=y, papers=sum(i.get('year') == y for i in data['papers']),
                    talks=sum(i.get('year') == y for i in data['presentations'])) for y in years]
-    return dict(words=sorted(words,key=lambda i:-i['count']), totals=dict(totals),
+    return dict(recent=recent, words=sorted(words,key=lambda i:-i['count']), totals=dict(totals),
                 funding=[dict(year=y,count=funding[y]) for y in sorted(funding)],
                 annual=annual, works=len(works),
                 peer=sum(bool(p.get('peer_reviewed')) for p in data['papers']))

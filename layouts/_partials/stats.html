@@ -2,7 +2,7 @@
 {{ $s := site.Data.stats }}{{ $t := $s.totals }}{{ $d := site.Data.researchmap }}
 <section class="stats">
 <h2>{{ .Title }}</h2>
-<nav class="stats-nav"><a href="#citations">{{ if $ja }}引用指標{{ else }}Citations{{ end }}</a><a href="#output">{{ if $ja }}研究業績{{ else }}Output{{ end }}</a><a href="#topics">{{ if $ja }}キーワード{{ else }}Keywords{{ end }}</a><a href="#funding">{{ if $ja }}研究費{{ else }}Funding{{ end }}</a></nav>
+<nav class="stats-nav"><a href="#world">{{ if $ja }}国際共同研究{{ else }}International collaboration{{ end }}</a><a href="#authors">{{ if $ja }}共著者・注目論文{{ else }}Co-authors and papers{{ end }}</a><a href="#history">{{ if $ja }}引用指標{{ else }}Citations{{ end }}</a><a href="#output">{{ if $ja }}研究業績{{ else }}Output{{ end }}</a><a href="#topics">{{ if $ja }}キーワード{{ else }}Keywords{{ end }}</a><a href="#funding">{{ if $ja }}研究費{{ else }}Funding{{ end }}</a></nav>
 {{ with index site.Data.bibliometrics 0 }}
 <div class="metrics" id="citations">
 <div>h-index<b>{{ .h }}</b></div><div>i10-index<b>{{ .i10 }}</b></div>
@@ -10,7 +10,13 @@
 <div>{{ if $ja }}収録文献数{{ else }}Works{{ end }}<b>{{ .works }}</b></div>
 </div>
 <p class="explain"><a href="{{ .author }}">OpenAlex ↗</a> · {{ .date }}　{{ if $ja }}ORCIDで照合した著者の全収録文献が対象です。h指数は、被引用数がそれぞれ h 回以上の文献が h 件以上あるときの最大の h です。i10指数は10回以上引用された文献の数です。{{ else }}Based on all works attributed to this ORCID in OpenAlex. The h-index is the largest h for which h works have at least h citations each. The i10-index counts works cited at least ten times.{{ end }}</p>
-<h3>{{ if $ja }}年別の被引用数{{ else }}Citations received by year{{ end }}</h3>
+{{ end }}
+</section>
+{{ partial "partners.html" . }}
+<script defer src="/portal/partners.js?v=1"></script>
+<section class="stats" id="history">
+{{ with index site.Data.bibliometrics 0 }}
+<h2>{{ if $ja }}年別の被引用数{{ else }}Citations received by year{{ end }}</h2>
 {{ partial "bars.html" (dict "items" .years "kind" "citations" "lang" $lang) }}
 {{ end }}
 </section>

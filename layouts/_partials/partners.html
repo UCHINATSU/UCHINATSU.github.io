@@ -1,0 +1,86 @@
+{{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}
+{{ $root := cond $ja "/" "/en/" }}
+{{ $d := site.Data.researchmap }}
+{{ $p := site.Data.partners }}
+<section id="world" class="stats">
+<h2>{{ if $ja }}国際共同研究{{ else }}International collaboration{{ end }}</h2>
+{{ if $p.n }}
+<div class="metrics">
+<div>{{ if $ja }}海外の国・地域{{ else }}Countries abroad{{ end }}<b>{{ len $p.countries }}</b></div>
+<div>{{ if $ja }}海外の所属機関{{ else }}Institutions abroad{{ end }}<b>{{ $p.institutes }}</b></div>
+<div>{{ if $ja }}国際共著論文{{ else }}International papers{{ end }}<b>{{ $p.international }}<small> / {{ $p.n }}</small></b></div>
+<div>{{ if $ja }}国際共著率{{ else }}International share{{ end }}<b>{{ $p.percentage }}%</b></div>
+</div>
+<div class="atlas">
+<svg viewBox="0 0 720 290" aria-label="{{ if $ja }}海外共著者の所属国。国名から共著論文を選択できます。{{ else }}Select a country to see papers with co-authors there.{{ end }}">
+<image href="/portal/world.svg" width="720" height="290"/>
+{{ range $p.countries }}
+{{ $loc := .location }}
+{{ if isset $loc "x" }}
+<path class="route" data-line="{{ .code }}" d="M643 86 Q{{ div (add 643 $loc.x) 2 }} {{ math.Max 7 (sub (div (add 86 $loc.y) 2) (add 24 (div (math.Abs (sub $loc.x 643)) 3))) }} {{ $loc.x }} {{ $loc.y }}"/>
+{{ end }}{{ end }}
+<circle cx="643" cy="86" r="5" fill="#193b66" stroke="white" stroke-width="2"/>
+<text x="653" y="88">{{ if $ja }}札幌{{ else }}Sapporo{{ end }}</text>
+{{ range $p.countries }}
+{{ $loc := .location }}
+{{ if isset $loc "x" }}
+<a href="#region-{{ .code }}" data-country="{{ .code }}" aria-label="{{ index $loc $lang }} ({{ .count }})">
+<title>{{ index $loc $lang }} · {{ .count }}</title>
+<circle cx="{{ $loc.x }}" cy="{{ $loc.y }}" r="16" fill="transparent"/>
+<circle class="dot" cx="{{ $loc.x }}" cy="{{ $loc.y }}" r="{{ add 5 (math.Min .count 6) }}"/>
+<text x="{{ $loc.x }}" y="{{ sub $loc.y 15 }}" text-anchor="middle">{{ .code }}</text>
+</a>
+{{ end }}{{ end }}
+</svg>
+<p class="map-key">{{ if $ja }}国名を選ぶと、共著者の所属機関と論文を表示します。数字は共著論文数です。{{ else }}Choose a country to see institutions and papers. Numbers show paper counts.{{ end }}</p>
+<nav class="country-list" aria-label="{{ if $ja }}国・地域を選択{{ else }}Choose a country{{ end }}">
+{{ range $p.countries }}<a href="#region-{{ .code }}" data-country="{{ .code }}">{{ index .location $lang }} <b>{{ .count }}</b></a>{{ end }}
+</nav>
+<div class="country-results" aria-live="polite">
+{{ range $p.countries }}
+{{ $ids := .ids }}
+<article id="region-{{ .code }}" data-region="{{ .code }}">
+<h3>{{ index .location $lang }} · {{ if $ja }}共著論文{{ .count }}件{{ else }}{{ .count }} {{ if eq .count 1 }}paper{{ else }}papers{{ end }}{{ end }}</h3>
+<ul class="institutions">{{ range .institutes }}<li>{{ .name }} <span>({{ .count }})</span></li>{{ end }}</ul>
+<ul class="partner-papers">
+{{ range $d.papers }}{{ $sid := partial "record-slug.html" .id }}
+{{ if in $ids $sid }}<li><time>{{ .year }}</time><a href="{{ $root }}records/papers/{{ $sid }}/">{{ index .title $lang }}</a></li>{{ end }}{{ end }}
+</ul>
+</article>
+{{ end }}
+</div>
+</div>
+<p class="explain data-note">OpenAlex · {{ $p.date }}　{{ if $ja }}登録論文{{ $p.total }}件中、DOIと著者を照合できた{{ $p.n }}件を集計。出版時に海外機関の所属を記載した共著者がいる論文を国際共著とし、日本との兼任も含めます。複数国にまたがる論文は各国で1件、全体では1件です。地図の点は国の代表位置です。{{ else }}{{ $p.n }} of {{ $p.total }} papers matched by DOI and author. A paper counts once overall and once per country if a co-author listed a non-Japanese institution, including dual affiliations. Points represent countries.{{ end }} <a href="https://www.naturalearthdata.com/">Natural Earth</a></p>
+{{ end }}
+{{ $international := where $d.projects "international" true }}
+{{ with $international }}
+<h3>{{ if $ja }}国際共同研究として登録された課題{{ else }}Projects designated as international collaborations{{ end }}</h3>
+<ul class="collab-projects">
+{{ range . }}
+{{ $id := partial "record-slug.html" .id }}
+<li><span>{{ .start }}{{ with .end }} – {{ . }}{{ end }}</span>
+{{ if eq $id "55685457" }}<strong>{{ if $ja }}インド · インド工科大学カラグプル校{{ else }}India · Indian Institute of Technology Kharagpur{{ end }}</strong>{{ end }}
+{{ if eq $id "53752586" }}<strong>{{ if $ja }}チリ・エクアドル・ペルー{{ else }}Chile, Ecuador and Peru{{ end }}</strong>{{ end }}
+<a href="{{ $root }}records/projects/{{ $id }}/">{{ index .title $lang }}</a></li>
+{{ end }}</ul>
+{{ end }}
+</section>
+{{ if $p.n }}
+<section class="stats" id="authors">
+<h2>{{ if $ja }}論文の著者と公開状況{{ else }}Authorship and access{{ end }}</h2>
+<div class="metrics">
+<div>{{ if $ja }}筆頭著者の論文{{ else }}First-author papers{{ end }}<b>{{ $p.first }}</b></div>
+<div>{{ if $ja }}オープンアクセス{{ else }}Open access{{ end }}<b>{{ $p.oa }}<small> / {{ $p.n }}</small></b></div>
+<div>{{ if $ja }}共著者数{{ else }}Co-authors{{ end }}<b>{{ $p.people }}</b></div>
+<div>{{ if $ja }}海外所属の共著者{{ else }}Affiliated abroad{{ end }}<b>{{ $p.abroad }}</b></div>
+</div>
+<p class="explain">{{ if $ja }}照合した{{ $p.n }}件の論文のうち、最も大きな研究チームは著者{{ $p.largest }}人です。共著者は本人を除き、OpenAlexの著者IDごとに1人と数えています。ID未付与の著者は人数に含みません。{{ else }}The largest team among the {{ $p.n }} matched papers has {{ $p.largest }} authors. Co-author counts exclude Natsuo Okada and authors without OpenAlex IDs. Each ID counts once.{{ end }}</p>
+<h3>{{ if $ja }}被引用数の多い論文{{ else }}Most cited papers{{ end }}</h3>
+<ul class="partner-papers most-cited">
+{{ range $p.top }}{{ $w := . }}
+{{ with site.GetPage (printf "/records/papers/%s" .sid) }}
+<li><span>{{ $w.cited }}{{ if $ja }}回{{ else }} cites{{ end }}</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{ end }}{{ end }}
+</ul>
+</section>
+{{ end }}

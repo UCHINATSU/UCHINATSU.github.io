@@ -1,4 +1,111 @@
 {
+ "recent": {
+  "satellite": [
+   {
+    "category": "presentations",
+    "sid": "55416809",
+    "date": "2026-11-30"
+   },
+   {
+    "category": "presentations",
+    "sid": "55008314",
+    "date": "2026-09-22"
+   },
+   {
+    "category": "presentations",
+    "sid": "54510649",
+    "date": "2026-09-15"
+   },
+   {
+    "category": "presentations",
+    "sid": "52030309",
+    "date": "2026-03-16"
+   },
+   {
+    "category": "presentations",
+    "sid": "52030296",
+    "date": "2026-03-05"
+   },
+   {
+    "category": "presentations",
+    "sid": "45677926",
+    "date": "2024-03-17"
+   }
+  ],
+  "ocean": [],
+  "spectra": [
+   {
+    "category": "presentations",
+    "sid": "54201174",
+    "date": "2026-12-03"
+   },
+   {
+    "category": "presentations",
+    "sid": "55395578",
+    "date": "2026-11-02"
+   },
+   {
+    "category": "presentations",
+    "sid": "55007976",
+    "date": "2026-09-22"
+   },
+   {
+    "category": "presentations",
+    "sid": "55007912",
+    "date": "2026-09-22"
+   },
+   {
+    "category": "presentations",
+    "sid": "54510649",
+    "date": "2026-09-15"
+   },
+   {
+    "category": "presentations",
+    "sid": "53126271",
+    "date": "2026-06-26"
+   }
+  ],
+  "muon": [],
+  "twin": [
+   {
+    "category": "presentations",
+    "sid": "54990405",
+    "date": "2026-12-07"
+   },
+   {
+    "category": "presentations",
+    "sid": "53174055",
+    "date": "2026-11-25"
+   },
+   {
+    "category": "presentations",
+    "sid": "55186028",
+    "date": "2026-10-15"
+   },
+   {
+    "category": "presentations",
+    "sid": "55008314",
+    "date": "2026-09-22"
+   },
+   {
+    "category": "presentations",
+    "sid": "55007956",
+    "date": "2026-09-22"
+   },
+   {
+    "category": "presentations",
+    "sid": "55007922",
+    "date": "2026-09-22"
+   }
+  ],
+  "llm": [
+   {
+    "category": "presentations",
+    "sid": "54964235",
+    "date": "2026-09-09"
+   }
+  ]
+ },
  "words": [
   {
    "ja": "ハイパースペクトル",

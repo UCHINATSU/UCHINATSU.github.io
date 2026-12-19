@@ -16,13 +16,26 @@
 <h3>{{ $text.title }}</h3>
 <p>{{ $text.body }}</p>
 <div class="references">
+{{ $known := slice }}
 {{ range .refs }}
+  {{ $known = $known | append (index . 1) }}
   {{ $ref := . }}{{ $category := index . 0 }}
   {{ with site.GetPage (printf "/records/%s/%s" $category (index . 1)) }}
     <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ if $ja }}{{ index $ref 2 }}{{ else }}{{ index $ref 3 }}{{ end }}</a>
   {{ end }}
 {{ end }}
 </div>
+{{ $recent := index site.Data.stats.recent .key }}
+{{ $others := slice }}
+{{ range $recent }}{{ if not (in $known .sid) }}{{ $others = $others | append . }}{{ end }}{{ end }}
+{{ with first 2 $others }}
+<ul class="recent">
+{{ range . }}{{ $row := . }}
+{{ with site.GetPage (printf "/records/%s/%s" $row.category $row.sid) }}
+<li><time>{{ $row.date }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{ end }}{{ end }}
+</ul>
+{{ end }}
 </div>
 </article>
 {{ end }}

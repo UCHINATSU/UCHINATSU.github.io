@@ -12,12 +12,6 @@
 {{ range $i,$c := $book.chapters }}<a href="#{{ .id }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ index (index . $lang) 0 }}</a>{{ end }}
 </nav>
 <p class="book-note">{{ if $ja }}各章の最後に確認問題があります。解答を開く前に、自分の言葉で説明してみてください。{{ else }}Each chapter ends with a question. Try explaining your reasoning before revealing the answer.{{ end }}</p>
-<div id="materials" class="course-link">
-<div class="course-type">{{ if $ja }}関連教材{{ else }}Further study{{ end }}<small>{{ if $ja }}日本語・英語{{ else }}日本語 / EN{{ end }}</small></div>
-<div><a href="https://machine-learning-hokkaidouniversity.netlify.app/" target="_blank" rel="noopener noreferrer">{{ if $ja }}機械学習をゼロから ｜ 資源情報学概論{{ else }}Machine Learning from Scratch · Resource Informatics{{ end }} <span aria-hidden="true">↗</span></a>
-<p class="credit">{{ if $ja }}作成者{{ else }}Created by{{ end }}　<b lang="en">Subham Sarkar</b></p>
-<p>{{ if $ja }}鉱山・資源のデータを使って機械学習の基礎を学べます。第1章の探査で集めたデータから、何を予測できるか考えながら取り組んでみてください。{{ else }}Learn the basics of machine learning with mining and resource data. As you work through the material, consider what you might predict from the exploration data in Chapter 1.{{ end }}</p></div>
-</div>
 </section>
 {{ range $i,$c := $book.chapters }}{{ $t := index $c $lang }}{{ $study := index $c.study $lang }}{{ $num := add 1 $i }}
 <section id="{{ .id }}" class="lesson">

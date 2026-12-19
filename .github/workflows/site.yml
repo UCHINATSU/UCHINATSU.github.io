@@ -34,6 +34,15 @@ jobs:
         if: steps.sync.outcome != 'skipped'
         run: python3 scripts/fetch_updates.py
 
+      - name: Update mineral statistics
+        if: steps.sync.outcome != 'skipped'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python3 -m pip install -q beautifulsoup4==4.13.4 openpyxl==3.1.5
+          if ! command -v pdftotext >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
+          python3 -B scripts/minerals.py
+
       - name: Build statistics
         run: |
           python3 scripts/statistics_page.py

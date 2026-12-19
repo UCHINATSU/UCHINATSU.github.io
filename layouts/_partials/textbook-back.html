@@ -1,0 +1,1 @@
+{{ $ja := eq .Language.Lang "ja" }}<p class="shelf-back"><a href="{{ cond $ja "/" "/en/" }}textbook/">← {{ if $ja }}教科書の一覧{{ else }}All books{{ end }}</a></p>

@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}{{ $root := cond $ja "/" "/en/" }}{{ $book := site.Data.mining }}
 <article class="textbook">
+{{ partial "textbook-back.html" . }}
 <section id="contents">
 <h2>{{ .Title }}<small>{{ if $ja }}鉱山工学入門　全7章{{ else }}Introduction to mining engineering · 7 chapters{{ end }}</small></h2>
 <div class="book-lead">

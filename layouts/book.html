@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}{{ $root := cond $ja "/" "/en/" }}
+{{ $book := index (where site.Data.textbook.books "id" .Params.book) 0 }}{{ $b := index $book $lang }}{{ $chapters := $book.chapters }}
+<article class="textbook">
+{{ partial "textbook-back.html" . }}
+<section id="contents">
+<h2>{{ $b.title }}<small>{{ $b.sub }}{{ if $ja }}　全{{ len $chapters }}章{{ else }} · {{ len $chapters }} chapters{{ end }}</small></h2>
+<div class="book-lead">
+<h3>{{ $b.lead_h }}</h3>
+<p>{{ $b.lead_p }}</p>
+</div>
+<nav class="steps" aria-label="{{ if $ja }}目次{{ else }}Contents{{ end }}">
+{{ range $i, $c := $chapters }}<a href="#{{ .id }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ index (index . $lang) 0 }}</a>{{ end }}
+</nav>
+<p class="book-note">{{ if $ja }}各章の最後に確認問題があります。解答を開く前に、自分の言葉で説明してみてください。{{ else }}Each chapter ends with a question. Try explaining your reasoning before revealing the answer.{{ end }}</p>
+</section>
+{{ range $i, $c := $chapters }}{{ $t := index $c $lang }}{{ $q := index $c.q $lang }}{{ $num := add 1 $i }}
+<section id="{{ .id }}" class="lesson">
+<h2><span>{{ if $ja }}第{{ $num }}章{{ else }}Chapter {{ $num }}{{ end }}</span>{{ index $t 0 }}<a href="#contents">{{ if $ja }}目次{{ else }}Contents{{ end }} ↑</a></h2>
+<div class="lesson-body">
+<h3>{{ index $t 1 }}</h3>
+<p>{{ index $t 2 }}</p>
+{{ with .code }}<pre class="code" translate="no"><code>{{ . }}</code></pre>{{ end }}
+<div class="self-check">
+<h4>{{ if $ja }}第{{ $num }}章の確認問題{{ else }}Chapter {{ $num }} review{{ end }}</h4>
+<p>{{ index $q 0 }}</p>
+<details class="review"><summary>{{ if $ja }}解答・解説{{ else }}Answer and explanation{{ end }}</summary><p>{{ index $q 1 }}</p></details>
+</div>
+</div>
+<nav class="chapter-links" aria-label="{{ if $ja }}第{{ $num }}章の前後{{ else }}Chapter {{ $num }} navigation{{ end }}">
+{{ if gt $i 0 }}{{ $prev := index $chapters (sub $i 1) }}<a href="#{{ $prev.id }}">← {{ if $ja }}第{{ $i }}章{{ else }}Ch. {{ $i }}{{ end }}　{{ index (index $prev $lang) 0 }}</a>{{ else }}<a href="#contents">↑ {{ if $ja }}目次{{ else }}Contents{{ end }}</a>{{ end }}
+{{ if lt $num (len $chapters) }}{{ $next := index $chapters $num }}<a href="#{{ $next.id }}">{{ if $ja }}第{{ add 1 $num }}章{{ else }}Ch. {{ add 1 $num }}{{ end }}　{{ index (index $next $lang) 0 }} →</a>{{ else }}<a href="{{ $root }}textbook/">{{ if $ja }}教科書の一覧{{ else }}All books{{ end }} →</a>{{ end }}
+</nav></section>
+{{ end }}
+{{ with $book.links }}
+<section id="reading">
+<h2>{{ if $ja }}参考資料{{ else }}Further reading{{ end }}</h2>
+<div class="lesson-body">
+<ul>
+{{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ index . $lang }}</a></li>{{ end }}
+</ul>
+</div></section>
+{{ end }}
+</article>{{ end }}

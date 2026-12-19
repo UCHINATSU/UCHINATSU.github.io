@@ -69,9 +69,9 @@ jobs:
           for lang in ('', 'en/'):
               home = Path('public',lang,'index.html').read_text()
               assert 'id=basic' in home and 'labnews' not in home
-              for section in ('', 'research/', 'stats/', 'news/', 'mining/', 'resources/'):
+              for section in ('', 'research/', 'stats/', 'news/', 'mining/', 'resources/', 'textbook/'):
                   page = Path('public',lang,section,'index.html').read_text()
-                  assert f'href=/{lang}mining/' in page
+                  assert f'href=/{lang}textbook/' in page
                   assert ('id=coauthors' in page) == (section == '')
                   assert f'href=/{lang}news/' in page, (lang, section, 'missing news navigation')
               research = Path('public',lang,'research/index.html').read_text()
@@ -89,6 +89,11 @@ jobs:
               assert mining.count('class=method ') == 8 and 'id=extraction' in mining
               assert 'id=marine' in research and 'id=xr' in research and 'wc-wrap' not in research
               assert 'href=/' + lang + 'resources/' in home
+              shelf = Path('public',lang,'textbook/index.html').read_text()
+              assert shelf.count('class=book ') == 6 and f'href=/{lang}mining/' in shelf
+              assert f'href=/{lang}textbook/' in mining
+              for book in ('python', 'hyperspectral', 'muon', 'llm', 'blockchain'):
+                  assert Path('public',lang,'textbook',book,'index.html').read_text().count('class=lesson>') == 4, (lang, book)
               resources = Path('public',lang,'resources/index.html').read_text()
               for key in ('prices','reserves','production','demand','trade','critical'):
                   assert 'id='+key in resources

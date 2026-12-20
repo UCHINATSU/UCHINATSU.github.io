@@ -9,49 +9,25 @@
 <button type="button" class="photo shot0" data-caption="{{ $intro }}" aria-label="{{ if $ja }}拡大{{ else }}Enlarge{{ end }} · {{ $intro }}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
 </div>
 <p class="image-note">{{ $notice }}</p>
-<div class="position-tools"><a href="#themes">{{ if $ja }}研究テーマ一覧へ{{ else }}Skip to research themes{{ end }} ↓</a>
-<button hidden id="read-all" aria-controls="position" type="button" data-open="{{ if $ja }}全文を読む{{ else }}Read all{{ end }}" data-close="{{ if $ja }}すべて閉じる{{ else }}Close all{{ end }}"></button></div>
-<div id="position">{{ range $i,$c := $position.chapters }}
-<details id="position-{{ add $i 1 }}"><summary><span>{{ add $i 1 }}.</span>{{ index $c 0 }}</summary>
-{{ range after 1 $c }}<p>{{ . }}</p>{{ end }}</details>
-{{ end }}</div>
-<nav class="topics" id="themes" aria-label="{{ if $ja }}研究テーマを選択{{ else }}Choose a research topic{{ end }}">
-{{ range $i, $theme := site.Data.themes }}<a href="#{{ .key }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ (index . $lang).title }}</a>{{ end }}
-</nav>
-<p class="image-note" style="padding:7px 15px">{{ if $ja }}テーマの選択回数をCounterAPIで集計しています。{{ else }}Topic selections are counted using CounterAPI.{{ end }} <a href="{{ if not $ja }}/en{{ end }}/stats/#visitors">{{ if $ja }}人気テーマを見る{{ else }}Topic ranking{{ end }}</a></p>
+<details id="position" class="overview-full">
+<summary><span class="show-text">{{ if $ja }}全文を表示{{ else }}Read full overview{{ end }}</span><span class="hide-text">{{ if $ja }}閉じる{{ else }}Close{{ end }}</span></summary>
+<div class="overview-full-text">
+{{ range $i,$c := $position.chapters }}
+<h4 id="position-{{ add $i 1 }}">{{ index $c 0 }}</h4>
+{{ range after 1 $c }}<p>{{ . }}</p>{{ end }}
+{{ end }}
+</div>
+</details>
 </section>
 <section class="themes">
-<h2>{{ if $ja }}主な研究テーマ{{ else }}Research themes{{ end }}</h2>
+<h2 id="themes">{{ if $ja }}主な研究テーマ{{ else }}Research themes{{ end }}</h2>
 {{ range $i, $theme := site.Data.themes }}
 {{ $text := index . $lang }}
 <article id="{{ .key }}" class="theme">
 <button type="button" class="photo shot{{ add $i 1 }}" data-caption="{{ $text.alt }}" aria-label="{{ if $ja }}拡大{{ else }}Enlarge{{ end }} · {{ $text.alt }}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
 <div class="topic-copy">
-<h3><span>{{ printf "%02d" (add 1 $i) }}</span>{{ $text.title }}</h3>
-<p class="question">{{ $text.question }}</p>
+<h3>{{ $text.title }}</h3>
 <p>{{ $text.body }}</p>
-</div>
-<div class="topic-bottom">
-{{ $known := slice }}
-{{ with .refs }}<div class="references">
-{{ range . }}
-  {{ $known = $known | append (index . 1) }}
-  {{ $ref := . }}{{ $category := index . 0 }}
-  {{ with site.GetPage (printf "/records/%s/%s" $category (index . 1)) }}
-    <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ if $ja }}{{ index $ref 2 }}{{ else }}{{ index $ref 3 }}{{ end }}</a>
-  {{ end }}
-{{ end }}</div>{{ end }}
-{{ $others := slice }}
-{{ range index site.Data.stats.recent .key }}{{ if not (in $known .sid) }}{{ $others = $others | append . }}{{ end }}{{ end }}
-{{ with first 2 $others }}
-<ul class="recent">
-{{ range . }}{{ $row := . }}
-{{ with site.GetPage (printf "/records/%s/%s" $row.category $row.sid) }}
-<li><time>{{ $row.date }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-{{ end }}{{ end }}
-</ul>
-{{ end }}
-<a class="return-topics" href="#themes">↑ {{ if $ja }}テーマ一覧{{ else }}All themes{{ end }}</a>
 </div>
 </article>
 {{ end }}

@@ -24,26 +24,3 @@
     if (event.key === 'ArrowLeft') show(index - 1);
   });
 })();
-(() => {
-  const control = document.getElementById('read-all');
-  const rows = [...document.querySelectorAll('#position details')];
-  if (!control || !rows.length) return;
-  function sync() {
-    const open = rows.every(row => row.open);
-    control.textContent = open ? control.dataset.close : control.dataset.open;
-    control.setAttribute('aria-expanded',String(open));
-  }
-  function follow() {
-    const target = rows.find(row => '#' + row.id === location.hash);
-    if (target) { target.open = true; target.scrollIntoView({block:'start'}); }
-  }
-  rows.forEach(row => row.addEventListener('toggle',sync));
-  control.addEventListener('click',() => {
-    const open = !rows.every(row => row.open);
-    rows.forEach(row => row.open = open);
-    sync();
-  });
-  control.hidden = false;
-  follow(); sync();
-  window.addEventListener('hashchange',follow);
-})();

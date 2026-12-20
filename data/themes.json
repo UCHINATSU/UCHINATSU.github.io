@@ -1,286 +1,268 @@
 [
- {
-  "key": "satellite",
-  "ja": {
-   "title": "スマートマイニング",
-   "body": "スマートマイニングとは、鉱山工学にセンサー、通信、AI、自動制御などの情報技術を組み合わせ、鉱山の安全性と生産性を高め、環境への負荷を減らす取り組みです。探査、採掘、運搬、選鉱から閉山後の環境管理までを対象とします。現場の状態を計測し、データを分析して、その結果を作業の判断や機械の制御に生かすことが基本です。",
-   "question": "スマートマイニングとは何か",
-   "alt": "青緑色の水面と尾鉱ダムの堤体を上空から見た様子"
+  {
+    "key": "satellite",
+    "ja": {
+      "title": "スマートマイニング",
+      "body": "鉱山の計測・通信・情報処理・自動制御を組み合わせた技術です。探査、採掘、運搬、選鉱、環境管理に応用し、安全性と生産性の向上を図ります。",
+      "alt": "青緑色の水面と尾鉱ダムの堤体を上空から見た様子"
+    },
+    "en": {
+      "title": "Smart mining",
+      "body": "Smart mining combines sensing, communications, data processing and automated control. Applications include exploration, extraction, haulage, mineral processing and environmental monitoring.",
+      "alt": "Aerial view of a tailings dam and its turquoise pond"
+    },
+    "refs": [
+      [
+        "misc",
+        "53788715",
+        "スマートマイニング＋の解説",
+        "Smart Mining+"
+      ],
+      [
+        "projects",
+        "55685457",
+        "インドとの小規模鉱山の自律化研究",
+        "Low-cost autonomous mining with India"
+      ],
+      [
+        "projects",
+        "53752586",
+        "アンデス諸国との技術開発",
+        "Joint development with Andean countries"
+      ]
+    ]
   },
-  "en": {
-   "title": "Smart mining",
-   "body": "Smart mining combines mining engineering with sensing, communications, AI and automated control to improve safety and productivity and reduce environmental impacts. It spans exploration, extraction, haulage and processing through to environmental management after closure. The basic principle is to measure conditions in the field, analyse the data and use the results to guide decisions and control equipment.",
-   "question": "What is smart mining?",
-   "alt": "Aerial view of a tailings dam and its turquoise pond"
+  {
+    "key": "ocean",
+    "ja": {
+      "title": "エクストリームマイニング",
+      "body": "地下深部や深海など、厳しい環境での資源開発を対象とします。遠隔観測や機械の遠隔操作・自律制御により、人が立ち入りにくい場所で探査や採掘を行う技術です。",
+      "alt": "乾燥地の岩山を上空から調べる観測ドローン"
+    },
+    "en": {
+      "title": "Extreme mining",
+      "body": "Extreme mining concerns mineral development in harsh environments, such as deep underground and the deep sea. Remote sensing, remotely operated equipment and autonomous systems can support exploration and extraction in inaccessible areas.",
+      "alt": "A survey drone above a rocky desert"
+    },
+    "refs": [
+      [
+        "social",
+        "55685439",
+        "日印連携と極限環境資源開発",
+        "India–Japan collaboration"
+      ],
+      [
+        "presentations",
+        "50940463",
+        "ゴビ砂漠のリチウム鉱石探査",
+        "Exploring for lithium in the Gobi"
+      ]
+    ]
   },
-  "refs": [
-   [
-    "misc",
-    "53788715",
-    "スマートマイニング＋の解説",
-    "Smart Mining+"
-   ],
-   [
-    "projects",
-    "55685457",
-    "インドとの小規模鉱山の自律化研究",
-    "Low-cost autonomous mining with India"
-   ],
-   [
-    "projects",
-    "53752586",
-    "アンデス諸国との技術開発",
-    "Joint development with Andean countries"
-   ]
-  ]
- },
- {
-  "key": "ocean",
-  "ja": {
-   "title": "エクストリームマイニング",
-   "body": "地下深部や深海、宇宙では、現場に何度も足を運んで試料を採ることが難しくなります。こうした極限環境で資源を探し、開発するために、離れた場所から得た観測データで地質や鉱物をどこまで推定できるかを考えています。モンゴルのゴビ砂漠でのリチウム鉱石探査は、ドローンと衛星の画像を組み合わせた例です。",
-   "question": "人が近づきにくい場所で、どう資源を探すか",
-   "alt": "乾燥地の岩山を上空から調べる観測ドローン"
+  {
+    "key": "spectra",
+    "ja": {
+      "title": "ハイパースペクトル",
+      "body": "多数の波長帯で光の反射特性を計測する技術です。鉱物の識別、鉱石と廃石の選別、地表や岩石試料の鉱物分布の把握などに応用されます。",
+      "alt": "分光カメラで円柱状の岩石試料を計測する様子"
+    },
+    "en": {
+      "title": "Hyperspectral imaging",
+      "body": "Hyperspectral imaging measures reflected light across many narrow wavelength bands. Mining applications include mineral identification, ore and waste sorting, and mapping mineral distributions in outcrops and rock samples.",
+      "alt": "A spectral camera scanning drill cores"
+    },
+    "refs": [
+      [
+        "papers",
+        "41282628",
+        "ヒ素含有鉱石の分類",
+        "Classifying arsenic-bearing ores"
+      ],
+      [
+        "papers",
+        "46567193",
+        "鉱石選別に使う波長の選択",
+        "Wavelength selection for ore sorting"
+      ],
+      [
+        "papers",
+        "51398351",
+        "ボーリングコア中のヒ素の検出",
+        "Arsenic detection in drill cores"
+      ],
+      [
+        "projects",
+        "50768722",
+        "北海道沿岸のアマモ場の観測",
+        "Coastal monitoring in Hokkaido"
+      ]
+    ]
   },
-  "en": {
-   "title": "Extreme mining",
-   "body": "Deep underground, on the seafloor or in space, repeated sampling can be difficult. I study what remote observations can tell us about geology and mineral resources. One example is the use of drone and satellite imagery to explore for lithium ore in the Gobi Desert in Mongolia.",
-   "question": "How can we explore places that are hard to reach?",
-   "alt": "A survey drone above a rocky desert"
+  {
+    "key": "muon",
+    "ja": {
+      "title": "ミューオン",
+      "body": "宇宙線によって生じるミューオンの透過量から、物体内部の密度分布を推定する技術をミュオグラフィと呼びます。鉱山では岩盤内部の構造や空洞の調査に利用できます。",
+      "alt": "岩盤に囲まれた坑道内のミューオン検出器"
+    },
+    "en": {
+      "title": "Muons",
+      "body": "Muography estimates the density distribution inside an object from the transmission of cosmic-ray muons. In mining, it can be used to investigate internal rock structures and cavities.",
+      "alt": "A muon detector inside a rock tunnel"
+    },
+    "refs": []
   },
-  "refs": [
-   [
-    "social",
-    "55685439",
-    "日印連携と極限環境資源開発",
-    "India–Japan collaboration"
-   ],
-   [
-    "presentations",
-    "50940463",
-    "ゴビ砂漠のリチウム鉱石探査",
-    "Exploring for lithium in the Gobi"
-   ]
-  ]
- },
- {
-  "key": "spectra",
-  "ja": {
-   "title": "ハイパースペクトル",
-   "body": "一見よく似た岩石でも、含まれる鉱物によって、どの波長の光をどれだけ反射するかが変わります。ハイパースペクトルカメラは、画像の一点ごとに、この違いを細かく記録します。私は、鉱石やボーリングで採取した岩石の画像を機械学習で解析し、ヒ素を含む鉱物の分布を調べています。現場での選別を速めるため、判別に必要な波長をどこまで絞れるかも検討しています。同じ分光技術を北海道沿岸のアマモ場の調査にも応用しています。",
-   "question": "よく似た鉱石を、光で見分けられるか",
-   "alt": "分光カメラで円柱状の岩石試料を計測する様子"
+  {
+    "key": "twin",
+    "ja": {
+      "title": "デジタルツイン",
+      "body": "実際の設備や地形などを計測データと結び付け、コンピューター上に再現する技術です。鉱山の操業計画、設備管理、岩盤の変位監視、閉山後の環境管理などに応用されます。",
+      "alt": "地形と地下の地層を重ねた鉱山の三次元モデル"
+    },
+    "en": {
+      "title": "Digital twin",
+      "body": "A digital twin represents physical objects or systems in a computer model linked to measurement data. Mining applications include operational planning, equipment management, rock displacement monitoring and post-closure management.",
+      "alt": "A 3D mine model showing terrain and subsurface layers"
+    },
+    "refs": [
+      [
+        "presentations",
+        "54990405",
+        "地表・地質・地下水を統合したデジタルツイン",
+        "A web-based digital twin for abandoned mines"
+      ],
+      [
+        "presentations",
+        "55007922",
+        "休廃止鉱山の地下水予測",
+        "Groundwater prediction at a closed mine"
+      ],
+      [
+        "projects",
+        "55050716",
+        "噴火湾デジタルツイン",
+        "Funka Bay digital twin"
+      ]
+    ]
   },
-  "en": {
-   "title": "Hyperspectral imaging",
-   "body": "Rocks that look alike can reflect light differently at particular wavelengths. A hyperspectral camera records this pattern at each point in an image. I use machine learning to identify arsenic-bearing minerals in ore and drill cores. I also study which wavelengths are essential for the task, so that sorting equipment can make decisions more quickly. We also apply spectral imaging to eelgrass beds along the coast of Hokkaido.",
-   "question": "Can light distinguish similar-looking ores?",
-   "alt": "A spectral camera scanning drill cores"
+  {
+    "key": "llm",
+    "ja": {
+      "title": "大規模言語モデル",
+      "body": "大量のテキストを学習し、文章の生成や情報の整理を行うモデルです。鉱山では作業記録、技術文書、保守マニュアルの検索や分析に応用できます。",
+      "alt": "坑道の三次元データを表示した現場の端末"
+    },
+    "en": {
+      "title": "Large language models",
+      "body": "Large language models learn from large text collections to generate and organise information. Mining applications include searching and analysing operating records, technical documents and maintenance manuals.",
+      "alt": "A field computer displaying a 3D tunnel survey"
+    },
+    "refs": [
+      [
+        "presentations",
+        "54964235",
+        "石灰石鉱山でのLLMとデジタルツインの連携",
+        "Connecting a mine digital twin to an LLM"
+      ]
+    ]
   },
-  "refs": [
-   [
-    "papers",
-    "41282628",
-    "ヒ素含有鉱石の分類",
-    "Classifying arsenic-bearing ores"
-   ],
-   [
-    "papers",
-    "46567193",
-    "鉱石選別に使う波長の選択",
-    "Wavelength selection for ore sorting"
-   ],
-   [
-    "papers",
-    "51398351",
-    "ボーリングコア中のヒ素の検出",
-    "Arsenic detection in drill cores"
-   ],
-   [
-    "projects",
-    "50768722",
-    "北海道沿岸のアマモ場の観測",
-    "Coastal monitoring in Hokkaido"
-   ]
-  ]
- },
- {
-  "key": "muon",
-  "ja": {
-   "title": "ミューオン",
-   "body": "山の内部を、岩盤を掘り進めずに調べる方法を研究しています。宇宙線が大気に衝突して生まれるミューオンは、厚い岩盤も通り抜ける粒子です。通り道にある物質の密度が高いほど、また距離が長いほど、到達する粒子は少なくなります。方向ごとの粒子数と地形を照らし合わせ、岩盤内部の密度の違いを画像にするのがミュオグラフィです。",
-   "question": "山を掘らずに、岩盤の内部を見るには",
-   "alt": "岩盤に囲まれた坑道内のミューオン検出器"
+  {
+    "key": "trace",
+    "ja": {
+      "title": "ブロックチェーン",
+      "body": "取引や記録を連結されたデータとして複数の参加者で共有し、記録の改変を検出しやすくする技術です。鉱物資源の生産・流通履歴や検査記録の管理に応用されます。",
+      "alt": "鉱石試料に付けた識別コードを読み取る様子"
+    },
+    "en": {
+      "title": "Blockchain",
+      "body": "Blockchain is a shared record system that links data to make alterations detectable. Mining applications include tracking the production and movement of minerals and managing inspection records.",
+      "alt": "Scanning the identification code on an ore sample"
+    },
+    "refs": [
+      [
+        "projects",
+        "51162102",
+        "責任ある鉱物調達のための技術開発",
+        "Responsible mineral sourcing"
+      ],
+      [
+        "presentations",
+        "55546491",
+        "環境管理の記録を共有する仕組み",
+        "Sharing environmental records"
+      ],
+      [
+        "media",
+        "52285302",
+        "エチオピアとの共同研究",
+        "Collaboration with Ethiopia"
+      ]
+    ]
   },
-  "en": {
-   "title": "Muon imaging",
-   "body": "How can we look inside a mountain without excavating it? Muons produced when cosmic rays interact with the atmosphere can pass through thick rock. Fewer arrive along paths through denser or thicker material. Comparing counts from different directions with the terrain helps us map density contrasts inside rock. This imaging method is called muography.",
-   "question": "How can we see inside a mountain without digging?",
-   "alt": "A muon detector inside a rock tunnel"
+  {
+    "key": "marine",
+    "ja": {
+      "title": "海洋環境モニタリング",
+      "body": "海流、水質、浮遊物質などを観測し、海洋環境の状態や変化を把握する技術です。沿岸鉱山や海底資源開発に伴う粉じん、排水、堆積物の拡散の評価に利用できます。",
+      "alt": "山々に囲まれた湾を航行する海洋観測船"
+    },
+    "en": {
+      "title": "Marine environmental monitoring",
+      "body": "Marine environmental monitoring uses observations of currents, water quality and suspended material to assess environmental conditions. It can help evaluate the dispersion of dust, mine drainage and sediment associated with coastal and seabed mining.",
+      "alt": "An oceanographic research vessel in a mountain-lined bay"
+    },
+    "refs": [
+      [
+        "misc",
+        "54332609",
+        "採石場の粉じんと大気・海洋輸送",
+        "Atmospheric and ocean transport of quarry dust"
+      ],
+      [
+        "projects",
+        "55050716",
+        "噴火湾デジタルツインの構築",
+        "A digital twin of Funka Bay"
+      ],
+      [
+        "presentations",
+        "55186028",
+        "赤潮・漁具・ホタテ幼生への応用",
+        "Applications in fisheries"
+      ],
+      [
+        "projects",
+        "52142181",
+        "海流モデルと船舶観測",
+        "Ocean models and ship observations"
+      ]
+    ]
   },
-  "refs": []
- },
- {
-  "key": "twin",
-  "ja": {
-   "title": "デジタルツイン",
-   "body": "鉱山が操業を終えた後も、地下水の動きは周辺の環境に影響します。地表の起伏、地下の地層、地下水の観測結果を同じ座標で重ね、実際の鉱山をコンピューター上に再現する「デジタルツイン」を構築しています。地表からは見えない地下の構造を、現場の担当者がさまざまな角度から確かめ、管理方法を検討できるようにすることが目標です。北海道の噴火湾では、海の状態を再現し、赤潮やホタテの幼生の移動を調べています。",
-   "question": "閉山後の地下水はどこへ流れるか",
-   "alt": "地形と地下の地層を重ねた鉱山の三次元モデル"
-  },
-  "en": {
-   "title": "Digital twins",
-   "body": "Groundwater can continue to affect the surrounding environment after mining ends. We bring topography, geological layers and groundwater observations into a shared three-dimensional model of the site, known as a digital twin. The goal is to let people managing a closed mine examine hidden structures from different angles and compare management options. In Funka Bay, we use a marine digital twin to study red tides and the movement of scallop larvae.",
-   "question": "Where does groundwater flow after a mine closes?",
-   "alt": "A 3D mine model showing terrain and subsurface layers"
-  },
-  "refs": [
-   [
-    "presentations",
-    "54990405",
-    "地表・地質・地下水を統合したデジタルツイン",
-    "A web-based digital twin for abandoned mines"
-   ],
-   [
-    "presentations",
-    "55007922",
-    "休廃止鉱山の地下水予測",
-    "Groundwater prediction at a closed mine"
-   ],
-   [
-    "projects",
-    "55050716",
-    "噴火湾デジタルツイン",
-    "Funka Bay digital twin"
-   ]
-  ]
- },
- {
-  "key": "llm",
-  "ja": {
-   "title": "大規模言語モデル",
-   "body": "坑内掘りの石灰石鉱山を対象に、大規模言語モデル（LLM）と鉱山のデジタルツインを組み合わせる研究をしています。例えば「この坑道の近くにどんな観測記録があるか」という質問から、対応する場所やデータを探すことを想定しています。回答の根拠を元の記録や三次元モデルに戻って確かめられる仕組みを目指しています。",
-   "question": "坑道について質問すると、どの記録が見つかるか",
-   "alt": "坑道の三次元データを表示した現場の端末"
-  },
-  "en": {
-   "title": "Large language models",
-   "body": "I study how large language models can work with a digital twin of an underground limestone mine. A question such as “What observations were made near this tunnel?” could help locate the relevant records. The goal is to let users check the answer against the original measurements and the 3D model.",
-   "question": "Can a question lead us to the right mine records?",
-   "alt": "A field computer displaying a 3D tunnel survey"
-  },
-  "refs": [
-   [
-    "presentations",
-    "54964235",
-    "石灰石鉱山でのLLMとデジタルツインの連携",
-    "Connecting a mine digital twin to an LLM"
-   ]
-  ]
- },
- {
-  "key": "trace",
-  "ja": {
-   "title": "ブロックチェーン",
-   "body": "製品に使われている銅が、どの鉱山で採掘され、どのような環境管理のもとで生産されたかを、後から確かめるには何が必要でしょうか。採掘や検査の記録を鉱山会社、検証機関、規制当局が共有し、誰がいつ記録を加えたかをたどれる仕組みを研究しています。記録の変更を検出できるブロックチェーンを活用し、責任ある鉱物調達を支えることが目標です。",
-   "question": "鉱物がたどった道をどう確かめるか",
-   "alt": "鉱石試料に付けた識別コードを読み取る様子"
-  },
-  "en": {
-   "title": "Blockchain",
-   "body": "Where did the copper in a product come from, and what environmental checks took place at the mine? I study how mine operators, independent verifiers and regulators can share records of extraction and inspection. A permissioned blockchain can help identify who added each record, when it was added and whether it was later altered. The goal is to support responsible mineral sourcing.",
-   "question": "Can we trace a mineral back to its source?",
-   "alt": "Scanning the identification code on an ore sample"
-  },
-  "refs": [
-   [
-    "projects",
-    "51162102",
-    "責任ある鉱物調達のための技術開発",
-    "Responsible mineral sourcing"
-   ],
-   [
-    "presentations",
-    "55546491",
-    "環境管理の記録を共有する仕組み",
-    "Sharing environmental records"
-   ],
-   [
-    "media",
-    "52285302",
-    "エチオピアとの共同研究",
-    "Collaboration with Ethiopia"
-   ]
-  ]
- },
- {
-  "key": "marine",
-  "ja": {
-   "title": "海洋研究",
-   "question": "鉱山から出た粉じんや排水は、海のどこまで届くのか",
-   "body": "沿岸の採石場から風で運ばれた粉じんは、海面に落ちた後も海流によって移動します。大気中の拡散と海中の輸送を一続きで捉えることで、採石場から離れた海域への影響も調べられます。鉱山排水を含め、資源開発が沿岸環境に及ぼす影響を評価し、どこで水質を監視し、どのような対策を取るべきかを考える研究です。北海道の噴火湾では、船舶観測と海流モデルを組み合わせた海洋デジタルツインの構築にも取り組んでいます。",
-   "alt": "山々に囲まれた湾を航行する海洋観測船"
-  },
-  "en": {
-   "title": "Marine research",
-   "question": "How far do mine dust and wastewater travel at sea?",
-   "body": "Wind carries dust from coastal quarries to the sea, where currents transport it further. Linking atmospheric dispersion and ocean transport helps us assess impacts beyond the immediate area of a quarry. We study how mineral development, including mine drainage, affects coastal waters and how to choose monitoring sites and mitigation measures. In Funka Bay, Hokkaido, we also combine ship observations and ocean circulation models to build a marine digital twin.",
-   "alt": "An oceanographic research vessel in a mountain-lined bay"
-  },
-  "refs": [
-   [
-    "misc",
-    "54332609",
-    "採石場の粉じんと大気・海洋輸送",
-    "Atmospheric and ocean transport of quarry dust"
-   ],
-   [
-    "projects",
-    "55050716",
-    "噴火湾デジタルツインの構築",
-    "A digital twin of Funka Bay"
-   ],
-   [
-    "presentations",
-    "55186028",
-    "赤潮・漁具・ホタテ幼生への応用",
-    "Applications in fisheries"
-   ],
-   [
-    "projects",
-    "52142181",
-    "海流モデルと船舶観測",
-    "Ocean models and ship observations"
-   ]
-  ]
- },
- {
-  "key": "xr",
-  "ja": {
-   "title": "XR（拡張現実・仮想現実など）",
-   "question": "離れた場所から、同じ地層を見て議論できるか",
-   "body": "地質図や柱状図だけでは、地層の傾きや坑道との位置関係を思い描きにくいことがあります。そこで、VR（仮想現実）を使って地質情報を立体的に見渡し、複数の人が異なる視点から同じ場所を確認できる仕組みを研究しています。仮想空間を共有する技術を、現地に集まりにくい実習や遠隔モニタリングに生かす方法も検討しています。",
-   "alt": "XRヘッドセットを使って三次元地質モデルを確認する研究者"
-  },
-  "en": {
-   "title": "Extended reality (XR)",
-   "question": "Can people in different places examine the same rock layers?",
-   "body": "The relationship between inclined strata and tunnels can be difficult to infer from maps and borehole logs. Our work on virtual reality (VR) explores how people in different locations can examine the same 3D geological model from different viewpoints. We also investigate shared virtual spaces for practical education and remote monitoring.",
-   "alt": "Exploring a 3D geological model with an XR headset"
-  },
-  "refs": [
-   [
-    "projects",
-    "41284706",
-    "VRによる双方向型地質情報基盤",
-    "An interactive VR geology platform"
-   ],
-   [
-    "presentations",
-    "50940428",
-    "メタバースを活用した教育と遠隔監視",
-    "Virtual learning and remote monitoring"
-   ]
-  ]
- }
+  {
+    "key": "xr",
+    "ja": {
+      "title": "XR",
+      "body": "VRやARなど、仮想空間や現実空間にデジタル情報を表示する技術の総称です。鉱山では地質や坑道の三次元可視化、作業訓練、遠隔での現場確認に応用されます。",
+      "alt": "XRヘッドセットを使って三次元地質モデルを確認する研究者"
+    },
+    "en": {
+      "title": "XR",
+      "body": "Extended reality (XR) encompasses technologies such as VR and AR, which present digital information in virtual or physical spaces. Mining applications include 3D geological and tunnel visualisation, worker training and remote site inspection.",
+      "alt": "Exploring a 3D geological model with an XR headset"
+    },
+    "refs": [
+      [
+        "projects",
+        "41284706",
+        "VRによる双方向型地質情報基盤",
+        "An interactive VR geology platform"
+      ],
+      [
+        "presentations",
+        "50940428",
+        "メタバースを活用した教育と遠隔監視",
+        "Virtual learning and remote monitoring"
+      ]
+    ]
+  }
 ]

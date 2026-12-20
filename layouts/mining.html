@@ -11,6 +11,7 @@
 <nav class="sequence" aria-label="{{ if $ja }}資源開発の流れ{{ else }}Stages of mineral development{{ end }}">
 {{ range $i,$c := $book.chapters }}<a href="#{{ .id }}"><span>{{ printf "%02d" (add 1 $i) }}</span>{{ index (index . $lang) 0 }}</a>{{ end }}
 </nav>
+{{ partial "training-link.html" . }}
 {{ partial "textbook-disclaimer.html" . }}
 </section>
 {{ range $i,$c := $book.chapters }}{{ $t := index $c $lang }}{{ $study := index $c.study $lang }}{{ $num := add 1 $i }}

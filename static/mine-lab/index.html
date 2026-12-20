@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>採掘法選定シミュレーター | MINE LAB</title>
+<meta name="description" content="鉱床断面・岩盤・概算収支を比較し、追加調査を受けて採掘法を提案する、全9案件の鉱山工学演習。">
+<link rel="stylesheet" href="lab.css?v=1">
+<script defer src="cases.js?v=1"></script>
+<script defer src="section.js?v=1"></script>
+<script defer src="lab.js?v=1"></script>
+</head>
+<body>
+<header><div class="bar wrap">
+<div class="brand"><svg width="41" height="38" viewBox="0 0 44 40" aria-hidden="true"><path fill="#ffab54" d="M1 32 18 4l7 12 5-8 13 24h-7l-6-12-5 8-7-12-9 16z"/><path stroke="#fff" stroke-width="3" d="M12 33h20M16 28h4"/></svg><div>MINE LAB<small>採掘法選定シミュレーター</small></div></div>
+<nav><a href="/mining/">資源開発ノート ↗</a><button data-act="guide">研修ガイド</button><button data-act="report" class="report">成績表</button></nav>
+</div></header>
+<main class="wrap" id="lab"><noscript>この演習には JavaScript が必要です。</noscript></main>
+<footer class="wrap">MINE LAB　／　鉱山工学演習　　全案件は架空です。実際の設計・安全判断には使用できません。<span id="save"></span></footer>
+<dialog id="modal" aria-labelledby="dialogtitle"><div class="dlghead"><h2 id="dialogtitle"></h2><button data-act="close" aria-label="閉じる">×</button></div><div id="body"></div></dialog>
+</body>
+</html>

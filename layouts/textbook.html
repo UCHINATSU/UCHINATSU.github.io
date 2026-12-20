@@ -7,6 +7,7 @@
 <h3>{{ if $ja }}はじめに{{ else }}Introduction{{ end }}</h3>
 <p>{{ if $ja }}鉱山工学の基礎と、資源分野で用いる計測・情報技術について、項目ごとにまとめた個人の研究ノートです。間違いが含まれる可能性があります。{{ else }}Personal research notes on the basics of mining engineering and the sensing and information technologies used in the resources sector, organised by topic. They may contain errors.{{ end }}</p>
 </div>
+{{ partial "training-link.html" . }}
 <div class="books">
 {{ range $i, $book := $books }}{{ $b := index $book $lang }}{{ $chapters := cond (eq $book.id "mining") site.Data.mining.chapters $book.chapters }}
 <a class="book" {{ with $book.external }}href="{{ . }}" target="_blank" rel="noopener noreferrer"{{ else }}href="{{ $root }}{{ $book.path }}"{{ end }}>

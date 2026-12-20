@@ -1,0 +1,8 @@
+{{ $ja := eq site.Language.Lang "ja" }}
+{{ $total := len (site.Data.labnews | default slice) }}
+{{ $pages := int (div (add $total 24) 25) }}
+{{ if gt $pages 1 }}
+{{ range seq 2 $pages }}
+{{ $.AddPage (dict "path" (printf "news/page/%d" .) "title" (printf "%s (%d)" (cond $ja "お知らせ" "Lab news") .) "layout" "news-archive" "params" (dict "news_page_number" .)) }}
+{{ end }}
+{{ end }}

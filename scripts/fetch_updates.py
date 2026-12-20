@@ -9,6 +9,7 @@ from urllib.request import Request, urlopen
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
 LAB = 'https://resource-management.eng.hokudai.ac.jp/jpn/notification.html'
+ARCHIVE = 'https://resource-management.eng.hokudai.ac.jp/jpn/category/official/'
 JST = timezone(timedelta(hours=9))
 
 
@@ -31,42 +32,94 @@ def photo(node):
     return lab_url(node.get('src'), '/jpn/wp-content/uploads/') if node else ''
 
 
+def article_image(node):
+    if not node:
+        return ''
+    # Use a smaller thumbnail when the archive supplies responsive sizes.
+    for candidate in (node.get('srcset') or '').split(','):
+        fields = candidate.strip().split()
+        if len(fields) == 2 and fields[1].endswith('w') and fields[1][:-1].isdigit():
+            if int(fields[1][:-1]) <= 400:
+                src = lab_url(fields[0], '/jpn/wp-content/uploads/')
+                if src:
+                    return src
+    return photo(node) or lab_url(node.get('data-src'), '/jpn/wp-content/uploads/')
+
+
+def announcement_rows(soup, archive=False):
+    selector = '#post_list_tab_1 .p-postList__item' if archive else '.wp-block-latest-posts__list > li'
+    items = {}
+    for li in soup.select(selector):
+        anchor = li.select_one('a.p-postList__link[href]' if archive else 'a[href]')
+        stamp = li.select_one('time.c-postTimes__posted[datetime]' if archive else 'time[datetime]')
+        title = li.select_one('.p-postList__title') if archive else anchor
+        if not anchor or not stamp or not title:
+            continue
+        url = lab_url(anchor['href'], '/jpn/')
+        if not url:
+            continue
+        try:
+            day = date.fromisoformat(stamp['datetime'][:10]).isoformat()
+        except (ValueError, TypeError):
+            continue
+        text = title.get_text(' ', strip=True)
+        if text:
+            image = li.select_one('.c-postThumb__img' if archive else '.wp-block-latest-posts__featured-image img')
+            items[url] = dict(url=url, date=day, title=text, image=article_image(image))
+    return items
+
+
 def news(html):
     from bs4 import BeautifulSoup
-    soup = BeautifulSoup(html, 'html.parser')
-    items = {}
-    for li in soup.select('.wp-block-latest-posts__list > li'):
-        anchor = li.select_one('a[href]')
-        time = li.select_one('time[datetime]')
-        if not anchor or not time: continue
-        url = lab_url(anchor['href'], '/jpn/')
-        if not url or not url.endswith('.html'): continue
-        day = date.fromisoformat(time['datetime'][:10])
-        items[url] = dict(url=url, date=day.isoformat(), title=anchor.get_text(strip=True),
-                          image=photo(li.select_one('.wp-block-latest-posts__featured-image img')))
-    if len(items)<5: raise ValueError('missing announcements list')
-    file = DATA / 'labnews.json'
-    old = {x['url']:x for x in json.loads(file.read_text()) if x.get('bodyMatch')=='岡田'} if file.exists() else {}
-    def detail(row):
+    # The notification page only shows the latest 50 items. Traverse the
+    # official category archive as well; no article-body/name filtering.
+    latest = announcement_rows(BeautifulSoup(html, 'html.parser'))
+    if not latest:
+        raise ValueError('missing announcements list')
+    archive = BeautifulSoup(fetch(ARCHIVE), 'html.parser')
+    first = announcement_rows(archive, archive=True)
+    if not first:
+        raise ValueError('missing official archive')
+    page_numbers = [int(a.get_text(strip=True)) for a in archive.select('.c-pagination a.page-numbers')
+                    if a.get_text(strip=True).isdigit()]
+    last = max([1] + page_numbers)
+
+    def get_page(n):
         try:
-            page = BeautifulSoup(fetch(row['url']), 'html.parser')
-            body = page.select_one('article .post_content:not(.p-toc)')
-            if not body: raise ValueError('article body not found')
-            for el in body.select('script,style,nav,aside,.p-toc,.p-postList,.p-authorBox,.p-articleFoot'):
-                el.decompose()
-            if '岡田' not in re.sub(r'\s+', '', body.get_text()):
-                return None
-            row['bodyMatch']='岡田'
-            row['image']=row['image'] or photo(page.select_one('article .p-articleThumb img')) or photo(body.select_one('img'))
-            return row
+            soup = BeautifulSoup(fetch(ARCHIVE + f'page/{n}'), 'html.parser')
+            current = soup.select_one('.c-pagination .current')
+            if not current or current.get_text(strip=True) != str(n):
+                raise ValueError('unexpected archive page')
+            rows = announcement_rows(soup, archive=True)
+            if not rows:
+                raise ValueError('empty archive page')
+            return n, rows
         except Exception as e:
-            print('[news] article unavailable',row['url'],str(e)[:100])
-            return old.get(row['url'])
-    with ThreadPoolExecutor(3) as pool:
-        matched = [item for item in pool.map(detail,items.values()) if item]
-    print('[news] checked',len(items),'matched',len(matched),'images',sum(bool(x.get('image')) for x in matched))
-    if not matched: raise ValueError('no verified articles')
-    return sorted(matched,key=lambda x:x['date'],reverse=True)
+            print('[news] archive page unavailable', n, str(e)[:150])
+            return n, {}
+
+    items = dict(first)
+    complete = True
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for n, rows in pool.map(get_page, range(2, last + 1)):
+            if not rows or not (set(rows) - set(items)):
+                complete = False
+            items.update(rows)
+            print('[news] archive page', n, 'entries', len(rows))
+
+    for url, row in latest.items():
+        if url in items and not row['image']:
+            row['image'] = items[url]['image']
+        items[url] = row
+
+    # Do not lose earlier verified entries if an archive page is unavailable.
+    file = DATA / 'labnews.json'
+    if file.exists() and not complete:
+        for row in json.loads(file.read_text(encoding='utf-8')):
+            row.pop('bodyMatch', None)
+            items.setdefault(row['url'], row)
+    print('[news] archive pages', last, 'entries', len(items), 'complete', complete)
+    return sorted(items.values(), key=lambda x: (x['date'], x['url']), reverse=True)
 
 
 def save(key, rows):

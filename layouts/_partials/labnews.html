@@ -1,11 +1,25 @@
 {{ $ja := eq .Language.Lang "ja" }}
-{{ $list := where site.Data.labnews "bodyMatch" "岡田" }}
+{{ $root := cond $ja "/" "/en/" }}
+{{ $list := site.Data.labnews | default slice }}
+{{ $number := int (.Params.news_page_number | default 1) }}
+{{ $total := len $list }}
+{{ $last := int (div (add $total 24) 25) }}
+{{ $offset := mul (sub $number 1) 25 }}
+{{ $rows := first 25 $list }}
+{{ if gt $offset 0 }}{{ $rows = first 25 (after $offset $list) }}{{ end }}
 <section class="labnews">
-<h2>{{ if $ja }}お知らせ{{ else }}Lab news{{ end }} <span class="count">{{ len $list }}</span></h2>
-<p class="source"><a href="https://resource-management.eng.hokudai.ac.jp/jpn/notification.html">{{ if $ja }}北海道大学 資源マネージメント研究室{{ else }}Resource Management Laboratory, Hokkaido University (in Japanese){{ end }} ↗</a><br>{{ if $ja }}研究室のお知らせから、本文に「岡田」とある記事を掲載しています。写真は各記事の掲載画像です。{{ else }}Articles whose body mentions 岡田 (Okada). Photographs are from the laboratory’s announcements.{{ end }}</p>
-<ul>{{ range $list }}
+<h2>{{ if $ja }}お知らせ{{ else }}Lab news{{ end }} <span class="count">{{ $total }}</span></h2>
+<p class="source"><a href="https://resource-management.eng.hokudai.ac.jp/jpn/notification.html">{{ if $ja }}北海道大学 資源マネージメント研究室{{ else }}Resource Management Laboratory, Hokkaido University (in Japanese){{ end }} ↗</a></p>
+<ul>{{ range $rows }}
 <li><a class="news-item" href="{{ .url }}">
 {{ with .image }}<img src="{{ . }}" width="104" height="104" loading="lazy" decoding="async" alt="">{{ end }}
 <span><time datetime="{{ .date }}">{{ replace .date "-" "/" }}</time><span lang="ja">{{ .title }}</span></span></a></li>
 {{ end }}</ul>
+{{ if gt $last 1 }}
+<nav class="news-pagination" aria-label="{{ if $ja }}お知らせのページ{{ else }}News pages{{ end }}">
+{{ if gt $number 1 }}{{ $previous := sub $number 1 }}<a rel="prev" href="{{ if eq $previous 1 }}{{ $root }}news/{{ else }}{{ $root }}news/page/{{ $previous }}/{{ end }}">{{ if $ja }}前へ{{ else }}Previous{{ end }}</a>{{ end }}
+{{ range seq 1 $last }}{{ if eq . $number }}<span aria-current="page">{{ . }}</span>{{ else }}<a href="{{ if eq . 1 }}{{ $root }}news/{{ else }}{{ $root }}news/page/{{ . }}/{{ end }}">{{ . }}</a>{{ end }}{{ end }}
+{{ if lt $number $last }}<a rel="next" href="{{ $root }}news/page/{{ add $number 1 }}/">{{ if $ja }}次へ{{ else }}Next{{ end }}</a>{{ end }}
+</nav>
+{{ end }}
 </section>

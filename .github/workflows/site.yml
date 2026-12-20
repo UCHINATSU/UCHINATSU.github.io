@@ -69,13 +69,26 @@ jobs:
           for lang in ('', 'en/'):
               home = Path('public',lang,'index.html').read_text()
               assert 'id=basic' in home and 'labnews' not in home
-              for section in ('', 'research/', 'stats/', 'news/', 'mining/', 'resources/', 'textbook/'):
+              for section in ('', 'research/', 'stats/', 'news/', 'mining/', 'resources/', 'textbook/', 'other/'):
                   page = Path('public',lang,section,'index.html').read_text()
-                  assert f'href=/{lang}textbook/' in page
+                  assert f'href=/{lang}other/' in page
                   assert ('id=coauthors' in page) == (section == '')
                   assert f'href=/{lang}news/' in page, (lang, section, 'missing news navigation')
               research = Path('public',lang,'research/index.html').read_text()
               assert 'id=trace' in research and 'fieldwork.webp' in research
+              other = Path('public',lang,'other/index.html').read_text()
+              for sub in ('stats/', 'resources/', 'textbook/'):
+                  assert f'href=/{lang}{sub}' in other, (lang, sub, 'missing other link')
+              assert '201' in other
+              import json
+              news = json.loads(Path('data/labnews.json').read_text())
+              total = len(news)
+              for n in range(1, (total + 24)//25 + 1):
+                  archive = Path('public',lang,'news', 'index.html') if n == 1 else Path('public',lang,'news','page',str(n),'index.html')
+                  html = archive.read_text()
+                  assert html.count('class=news-item') == min(25, total - (n-1)*25), (lang, n, 'incorrect news pagination')
+                  if n < (total + 24)//25:
+                      assert f'href=/{lang}news/page/{n+1}/' in html
               stats = Path('public',lang,'stats/index.html').read_text()
               assert 'class=breakdown' not in stats and 'LOTUSは移行前後' not in stats
               assert 'data-visits' in home and 'x.com/NOkadamining' in home
@@ -88,7 +101,7 @@ jobs:
               mining = Path('public',lang,'mining/index.html').read_text()
               assert mining.count('class=method ') == 8 and 'id=extraction' in mining
               assert 'id=marine' in research and 'id=xr' in research and 'wc-wrap' not in research
-              assert 'href=/' + lang + 'resources/' in home
+              assert 'href=/' + lang + 'other/' in home
               shelf = Path('public',lang,'textbook/index.html').read_text()
               assert shelf.count('class=book ') == 6 and f'href=/{lang}mining/' in shelf
               assert f'href=/{lang}textbook/' in mining

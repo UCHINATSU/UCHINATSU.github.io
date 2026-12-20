@@ -1,27 +1,38 @@
 {{- $lang := .Language.Lang -}}{{- $ja := eq $lang "ja" -}}
-{{- $notice := cond $ja "画像はすべてAIで作成した研究のイメージです。" "All images are AI-generated illustrations of the research." -}}
+{{- $notice := cond $ja "AI生成イメージ" "AI-generated illustration" -}}
 {{- $intro := cond $ja "朝日を受ける露天掘り鉱山" "An open-pit mine at sunrise" -}}
 <section class="overview">
 <h2>{{ .Title }}</h2>
 <div class="statement">
 {{ $position := index site.Data.position $lang }}
 <div><h3>{{ $position.title }}</h3><p>{{ $position.lead }}</p></div>
-<button type="button" class="photo shot0" data-caption="{{ $intro }}" aria-label="{{ if $ja }}拡大{{ else }}Enlarge{{ end }} · {{ $intro }}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
+<button type="button" class="photo shot0" data-caption="{{ $intro }}" data-generated="true" aria-label="{{ if $ja }}拡大{{ else }}Enlarge{{ end }} · {{ $intro }}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
 </div>
 <p class="image-note">{{ $notice }}</p>
-<div id="position" class="overview-full-text">
+<details id="position" class="overview-full">
+<summary><span class="show-text">{{ if $ja }}全文を表示{{ else }}Read full overview{{ end }}</span><span class="hide-text">{{ if $ja }}閉じる{{ else }}Close{{ end }}</span></summary>
+<div class="overview-full-text">
 {{ range $i,$c := $position.chapters }}
 <h4 id="position-{{ add $i 1 }}">{{ index $c 0 }}</h4>
 {{ range after 1 $c }}<p>{{ . }}</p>{{ end }}
 {{ end }}
 </div>
+</details>
 </section>
 <section class="themes">
 <h2 id="themes">{{ if $ja }}主な研究テーマ{{ else }}Research themes{{ end }}</h2>
 {{ range $i, $theme := site.Data.themes }}
 {{ $text := index . $lang }}
 <article id="{{ .key }}" class="theme">
-<button type="button" class="photo shot{{ add $i 1 }}" data-caption="{{ $text.alt }}" aria-label="{{ if $ja }}拡大{{ else }}Enlarge{{ end }} · {{ $text.alt }}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
+<figure class="theme-figure">
+{{ if .photo }}
+<button type="button" class="photo actual-photo" data-photo="{{ .photo }}" data-caption="{{ $text.alt }}" aria-label="{{ if $ja }}拡大{{ else }}Enlarge{{ end }} · {{ $text.alt }}" aria-haspopup="dialog"><img src="{{ .photo }}" alt="{{ $text.alt }}" loading="lazy" decoding="async"><span aria-hidden="true"></span></button>
+<figcaption>{{ $text.alt }}</figcaption>
+{{ else }}
+<button type="button" class="photo shot{{ add $i 1 }}" data-caption="{{ $text.alt }}" data-generated="true" aria-label="{{ if $ja }}拡大{{ else }}Enlarge{{ end }} · {{ $text.alt }}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
+<figcaption>{{ $notice }}</figcaption>
+{{ end }}
+</figure>
 <div class="topic-copy">
 <h3>{{ $text.title }}</h3>
 <p>{{ $text.body }}</p>
@@ -30,10 +41,10 @@
 {{ end }}
 </section>
 <dialog id="gallery" aria-labelledby="gallery-caption">
-<div class="photo" id="gallery-photo"></div>
+<div class="photo" id="gallery-photo"><img id="gallery-image" alt="" hidden></div>
 <div class="gallery-controls">
 <button type="button" id="previous" aria-label="{{ if $ja }}前の画像{{ else }}Previous image{{ end }}">‹</button>
-<div aria-live="polite"><p id="gallery-caption"></p><small>{{ $notice }}</small></div>
+<div aria-live="polite"><p id="gallery-caption"></p><small id="gallery-note">{{ $notice }}</small></div>
 <button type="button" id="next" aria-label="{{ if $ja }}次の画像{{ else }}Next image{{ end }}">›</button>
 </div>
 <button type="button" id="gallery-close" autofocus aria-label="{{ if $ja }}閉じる{{ else }}Close{{ end }}">×</button>

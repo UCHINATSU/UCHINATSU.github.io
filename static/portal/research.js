@@ -5,9 +5,24 @@
   let index = 0;
   const show = (i) => {
     index = (i + buttons.length) % buttons.length;
-    document.getElementById('gallery-photo').className = 'photo shot' + index;
+    const selected = buttons[index];
+    const galleryPhoto = document.getElementById('gallery-photo');
+    const galleryImage = document.getElementById('gallery-image');
+    const galleryNote = document.getElementById('gallery-note');
+    if (selected.dataset.photo) {
+      galleryPhoto.className = 'photo actual-photo';
+      galleryImage.src = selected.dataset.photo;
+      galleryImage.alt = selected.dataset.caption;
+      galleryImage.hidden = false;
+    } else {
+      galleryPhoto.className = 'photo shot' + index;
+      galleryImage.hidden = true;
+      galleryImage.removeAttribute('src');
+      galleryImage.alt = '';
+    }
+    galleryNote.hidden = selected.dataset.generated !== 'true';
     document.getElementById('gallery-caption').textContent =
-      (index + 1) + ' / ' + buttons.length + '　' + buttons[index].dataset.caption;
+      selected.dataset.caption;
   };
   buttons.forEach((button,i) => button.addEventListener('click', () => {
     show(i);

@@ -94,7 +94,11 @@ jobs:
               assert 'data-visits' in home and 'x.com/NOkadamining' in home
               assert stats.count('class=chapter ') == 5
               assert 'id=visitors' in stats and all('id='+x not in stats for x in ('adventure','facts','pairs','authors'))
-              assert 'id=position' in research and all('id=position-'+str(n) in research for n in range(1,8))
+              assert '<details id=position' in research or '<details class=overview-full id=position' in research
+              assert all('id=position-'+str(n) in research for n in range(1,8))
+              for key in ('muon','twin','spectra','xr','trace'):
+                  photo = f'/portal/research-photos/{key}.webp'
+                  assert photo in research and Path('public'+photo).stat().st_size > 0
               assert 'class=topics' not in research and 'class=question' not in research and 'class=references' not in research and 'class=recent' not in research
               assert 'id=rankings' not in stats
               assert 'id=funding' in stats and 'id=connections' not in stats

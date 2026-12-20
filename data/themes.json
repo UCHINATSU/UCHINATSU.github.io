@@ -64,12 +64,12 @@
     "ja": {
       "title": "ハイパースペクトル",
       "body": "多数の波長帯で光の反射特性を計測する技術です。鉱物の識別、鉱石と廃石の選別、地表や岩石試料の鉱物分布の把握などに応用されます。",
-      "alt": "分光カメラで円柱状の岩石試料を計測する様子"
+      "alt": "鉱山にてハイパースペクトル撮影をしている様子"
     },
     "en": {
       "title": "Hyperspectral imaging",
       "body": "Hyperspectral imaging measures reflected light across many narrow wavelength bands. Mining applications include mineral identification, ore and waste sorting, and mapping mineral distributions in outcrops and rock samples.",
-      "alt": "A spectral camera scanning drill cores"
+      "alt": "Hyperspectral imaging at a mine"
     },
     "refs": [
       [
@@ -96,33 +96,35 @@
         "北海道沿岸のアマモ場の観測",
         "Coastal monitoring in Hokkaido"
       ]
-    ]
+    ],
+    "photo": "/portal/research-photos/spectra.webp"
   },
   {
     "key": "muon",
     "ja": {
       "title": "ミューオン",
       "body": "宇宙線によって生じるミューオンの透過量から、物体内部の密度分布を推定する技術をミュオグラフィと呼びます。鉱山では岩盤内部の構造や空洞の調査に利用できます。",
-      "alt": "岩盤に囲まれた坑道内のミューオン検出器"
+      "alt": "小型ミューオン測定機で計測している様子"
     },
     "en": {
       "title": "Muons",
       "body": "Muography estimates the density distribution inside an object from the transmission of cosmic-ray muons. In mining, it can be used to investigate internal rock structures and cavities.",
-      "alt": "A muon detector inside a rock tunnel"
+      "alt": "Measurements using a compact muon detector"
     },
-    "refs": []
+    "refs": [],
+    "photo": "/portal/research-photos/muon.webp"
   },
   {
     "key": "twin",
     "ja": {
       "title": "デジタルツイン",
       "body": "実際の設備や地形などを計測データと結び付け、コンピューター上に再現する技術です。鉱山の操業計画、設備管理、岩盤の変位監視、閉山後の環境管理などに応用されます。",
-      "alt": "地形と地下の地層を重ねた鉱山の三次元モデル"
+      "alt": "Minecraftを活用したデジタルツインを構築している様子"
     },
     "en": {
       "title": "Digital twin",
       "body": "A digital twin represents physical objects or systems in a computer model linked to measurement data. Mining applications include operational planning, equipment management, rock displacement monitoring and post-closure management.",
-      "alt": "A 3D mine model showing terrain and subsurface layers"
+      "alt": "Building a digital twin using Minecraft"
     },
     "refs": [
       [
@@ -143,7 +145,8 @@
         "噴火湾デジタルツイン",
         "Funka Bay digital twin"
       ]
-    ]
+    ],
+    "photo": "/portal/research-photos/twin.webp"
   },
   {
     "key": "llm",
@@ -171,12 +174,12 @@
     "ja": {
       "title": "ブロックチェーン",
       "body": "取引や記録を連結されたデータとして複数の参加者で共有し、記録の改変を検出しやすくする技術です。鉱物資源の生産・流通履歴や検査記録の管理に応用されます。",
-      "alt": "鉱石試料に付けた識別コードを読み取る様子"
+      "alt": "さくらサイエンスプログラム(FY2025)にてブロックチェーン実習を行った様子"
     },
     "en": {
       "title": "Blockchain",
       "body": "Blockchain is a shared record system that links data to make alterations detectable. Mining applications include tracking the production and movement of minerals and managing inspection records.",
-      "alt": "Scanning the identification code on an ore sample"
+      "alt": "Blockchain practical training during the Sakura Science Program (FY2025)"
     },
     "refs": [
       [
@@ -197,7 +200,8 @@
         "エチオピアとの共同研究",
         "Collaboration with Ethiopia"
       ]
-    ]
+    ],
+    "photo": "/portal/research-photos/trace.webp"
   },
   {
     "key": "marine",
@@ -243,12 +247,12 @@
     "ja": {
       "title": "XR",
       "body": "VRやARなど、仮想空間や現実空間にデジタル情報を表示する技術の総称です。鉱山では地質や坑道の三次元可視化、作業訓練、遠隔での現場確認に応用されます。",
-      "alt": "XRヘッドセットを使って三次元地質モデルを確認する研究者"
+      "alt": "VRシアター"
     },
     "en": {
       "title": "XR",
       "body": "Extended reality (XR) encompasses technologies such as VR and AR, which present digital information in virtual or physical spaces. Mining applications include 3D geological and tunnel visualisation, worker training and remote site inspection.",
-      "alt": "Exploring a 3D geological model with an XR headset"
+      "alt": "VR Theater"
     },
     "refs": [
       [
@@ -263,6 +267,7 @@
         "メタバースを活用した教育と遠隔監視",
         "Virtual learning and remote monitoring"
       ]
-    ]
+    ],
+    "photo": "/portal/research-photos/xr.webp"
   }
 ]

@@ -9,10 +9,10 @@
 {{ if gt $offset 0 }}{{ $rows = first 25 (after $offset $list) }}{{ end }}
 <section class="labnews">
 <h2>{{ if $ja }}お知らせ{{ else }}Lab news{{ end }} <span class="count">{{ $total }}</span></h2>
-<p class="source"><a href="https://resource-management.eng.hokudai.ac.jp/jpn/notification.html">{{ if $ja }}北海道大学 資源マネージメント研究室{{ else }}Resource Management Laboratory, Hokkaido University (in Japanese){{ end }} ↗</a></p>
+<p class="source">{{ if $ja }}北海道大学 資源マネージメント研究室のお知らせを、このサイトに保存して掲載しています。{{ else }}Local copies of announcements from the Resource Management Laboratory, Hokkaido University (in Japanese).{{ end }}</p>
 <ul>{{ range $rows }}
-<li><a class="news-item" href="{{ .url }}">
-{{ with .image }}<img src="{{ . }}" width="104" height="104" loading="lazy" decoding="async" alt="">{{ end }}
+<li><a class="news-item" href="{{ $root }}news/{{ .slug | default (printf "pending-%s" (md5 .url)) }}/">
+{{ if hasPrefix (default "" .image) "/news/media/" }}{{ with .image }}<img src="{{ . }}" width="104" height="104" loading="lazy" decoding="async" alt="">{{ end }}{{ end }}
 <span><time datetime="{{ .date }}">{{ replace .date "-" "/" }}</time><span lang="ja">{{ .title }}</span></span></a></li>
 {{ end }}</ul>
 {{ if gt $last 1 }}

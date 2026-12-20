@@ -112,12 +112,6 @@ def news(html):
             row['image'] = items[url]['image']
         items[url] = row
 
-    # Do not lose earlier verified entries if an archive page is unavailable.
-    file = DATA / 'labnews.json'
-    if file.exists() and not complete:
-        for row in json.loads(file.read_text(encoding='utf-8')):
-            row.pop('bodyMatch', None)
-            items.setdefault(row['url'], row)
     print('[news] archive pages', last, 'entries', len(items), 'complete', complete)
     return sorted(items.values(), key=lambda x: (x['date'], x['url']), reverse=True)
 
@@ -159,7 +153,20 @@ def main():
                             ('bibliometrics', 'https://api.openalex.org/authors/https://orcid.org/' + ORCID,
                              lambda raw: citations(json.loads(raw)))]:
         try:
-            save(key, parse(fetch(url)))
+            if key == 'labnews':
+                from archive_news import mirror
+                source = DATA / 'labnews.json'
+                old = json.loads(source.read_text(encoding='utf-8')) if source.exists() else []
+                try:
+                    rows = parse(fetch(url))
+                except Exception as exc:
+                    print('[news] retaining index', exc)
+                    rows = []
+                    if not old or all(item.get('body') for item in old):
+                        continue
+                save(key, mirror(rows, old, datetime.now(JST).date()))
+            else:
+                save(key, parse(fetch(url)))
         except Exception as error:
             print(f'[updates] {key}: retaining cached copy ({error})')
 

@@ -6,3 +6,8 @@
 {{ $.AddPage (dict "path" (printf "news/page/%d" .) "title" (printf "%s (%d)" (cond $ja "お知らせ" "Lab news") .) "layout" "news-archive" "params" (dict "news_page_number" .)) }}
 {{ end }}
 {{ end }}
+
+{{ range $index, $row := site.Data.labnews }}
+  {{ $slug := $row.slug | default (printf "pending-%s" (md5 $row.url)) }}
+  {{ $.AddPage (dict "path" (printf "news/%s" $slug) "title" $row.title "layout" "news-detail" "params" (dict "news_index" $index)) }}
+{{ end }}

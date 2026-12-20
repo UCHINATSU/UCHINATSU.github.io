@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{ $ja := eq .Language.Lang "ja" }}
+{{ $root := cond $ja "/" "/en/" }}
+{{ $index := int .Params.news_index }}
+{{ $list := site.Data.labnews }}
+{{ $row := index $list $index }}
+{{ $number := add 1 (int (div $index 25)) }}
+{{ $return := printf "%snews/" $root }}
+{{ if gt $number 1 }}{{ $return = printf "%snews/page/%d/" $root $number }}{{ end }}
+<article class="news-detail">
+  <a href="{{ $return }}">← {{ if $ja }}お知らせ一覧{{ else }}Back to news{{ end }}</a>
+  <div class="news-date"><time datetime="{{ $row.date }}">{{ replace $row.date "-" "/" }}</time></div>
+  <h2 lang="ja">{{ $row.title }}</h2>
+  <div class="news-copy" lang="ja">
+    {{ if $row.body }}
+      {{ if $ja }}{{ $row.body | safeHTML }}{{ else }}{{ replace $row.body "href=\"/news/" "href=\"/en/news/" | replaceRE "href=\"/en/news/media/" "href=\"/news/media/" | safeHTML }}{{ end }}
+    {{ else }}
+      {{ if hasPrefix (default "" $row.image) "/news/media/" }}<figure><img src="{{ $row.image }}" alt=""></figure>{{ end }}
+      <p>{{ if $ja }}本文をまだ取得できていません。次回の更新時に再取得します。{{ else }}The article text is not available yet. It will be retried during the next update.{{ end }}</p>
+    {{ end }}
+  </div>
+  <p class="credit">{{ if $ja }}出典　北海道大学 資源マネージメント研究室「お知らせ」{{ else }}Source　Resource Management Laboratory, Hokkaido University{{ end }}</p>
+  <nav aria-label="{{ if $ja }}記事の移動{{ else }}Browse news{{ end }}">
+    {{ if gt $index 0 }}{{ with index $list (sub $index 1) }}<a href="{{ $root }}news/{{ .slug | default (printf "pending-%s" (md5 .url)) }}/">← {{ if $ja }}新しい記事{{ else }}Newer{{ end }}</a>{{ end }}{{ end }}
+    <a href="{{ $return }}">{{ if $ja }}一覧に戻る{{ else }}News list{{ end }}</a>
+    {{ if lt (add $index 1) (len $list) }}{{ with index $list (add $index 1) }}<a href="{{ $root }}news/{{ .slug | default (printf "pending-%s" (md5 .url)) }}/">{{ if $ja }}過去の記事{{ else }}Older{{ end }} →</a>{{ end }}{{ end }}
+  </nav>
+</article>
+{{ end }}

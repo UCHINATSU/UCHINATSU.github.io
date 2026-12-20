@@ -16,3 +16,6 @@
 .news-detail .credit{margin:32px 0 16px}
 .news-detail nav{display:flex;justify-content:space-between;border-top:1px solid #d6e0e6;padding-top:16px;gap:8px;flex-wrap:wrap}
 @media(max-width:600px){.news-detail{padding:6px 3px 20px}.news-detail nav a{font-size:13px}}
+
+.news-copy .news-cover{margin:0 0 clamp(18px,3vw,32px)}
+.news-copy .news-cover img{display:block;width:auto;max-width:100%;height:auto;margin:0 auto;border-radius:0}

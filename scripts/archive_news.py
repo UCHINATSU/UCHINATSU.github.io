@@ -112,6 +112,35 @@ def picture(urls):
     return ''
 
 
+def media_id(src):
+    # WordPress stores the same upload as e.g. foo-150x150, foo-1024x768 and foo-scaled.
+    stem = Path(unquote(urlsplit(src).path)).with_suffix('').as_posix()
+    return re.sub(r'(?:-\d+x\d+|-scaled|-rotated)+$', '', stem)
+
+
+def featured_image(page, body, thumbnail):
+    hero = page.select_one('article .p-articleThumb img, .p-articleThumb img')
+    urls = sources(hero)
+    alt = (hero.get('alt') or '') if hero else ''
+    if not urls and thumbnail:
+        meta = page.select_one('meta[property="og:image"][content]')
+        if meta:
+            src = official(meta['content'], UPLOADS)
+            if src and media_id(src) == media_id(thumbnail):
+                urls.append(src)
+        if not urls:
+            original = re.sub(r'-\d+x\d+(?=\.[^.]+$)', '', thumbnail)
+            if original != thumbnail:
+                urls.append(original)
+    if not urls:
+        # Without a featured image the list uses the first photo in the article.
+        first = next((img for img in body.select('img') if sources(img)), None)
+        urls = sources(first)
+        if first:
+            alt = first.get('alt') or ''
+    return urls, alt
+
+
 def parse_article(html, url, links, thumbnail):
     page = BeautifulSoup(html, 'html.parser')
     body = page.select_one('article .post_content:not(.p-toc), article .entry-content')
@@ -120,10 +149,18 @@ def parse_article(html, url, links, thumbnail):
     for el in body.select('script, style, noscript, nav, aside, .p-toc, .p-postList, .p-authorBox, '
                           '.p-articleFoot, form, object, svg, template, iframe, button, .wp-block-search'):
         el.decompose()
+    hero, alt_text = featured_image(page, body, thumbnail)
+    thumb = picture([thumbnail]) if thumbnail else ''
+    cover = picture(hero)
+    if not cover:
+        cover = thumb
+    cover_ids = {media_id(src) for src in hero}
+    cover_caption = ''
     photos = []
     missing = []
 
     def convert(el):
+        nonlocal cover_caption, alt_text
         if isinstance(el, Comment):
             return ''
         if isinstance(el, NavigableString):
@@ -131,6 +168,14 @@ def parse_article(html, url, links, thumbnail):
         tag = el.name
         if tag == 'img':
             candidates = sources(el)
+            if cover and any(media_id(src) in cover_ids for src in candidates):
+                alt_text = alt_text or el.get('alt') or ''
+                figure = el.find_parent('figure')
+                if figure and len(figure.select('img')) == 1:
+                    caption = figure.find('figcaption')
+                    if caption:
+                        cover_caption = caption.get_text(' ', strip=True)
+                return ''
             src = picture(candidates)
             alt = escape(el.get('alt') or '', quote=True)
             if not src:
@@ -139,6 +184,9 @@ def parse_article(html, url, links, thumbnail):
                 return alt
             photos.append(src)
             return f'<img src="{src}" alt="{alt}" loading="lazy" decoding="async">'
+        if tag == 'figcaption' and el.parent.name == 'figure' and len(el.parent.select('img')) == 1:
+            if cover and any(media_id(src) in cover_ids for src in sources(el.parent.img)):
+                return ''
         if tag in ('br', 'hr'):
             return f'<{tag}>'
         content = ''.join(convert(x) for x in el.children)
@@ -172,21 +220,12 @@ def parse_article(html, url, links, thumbnail):
 
     copy = ''.join(convert(child) for child in body.children).strip()
     text = ' '.join(body.stripped_strings)
-    hero = sources(page.select_one('article .p-articleThumb img, .p-articleThumb img'))
-    if not photos and hero:
-        cover = picture(hero)
-        if cover:
-            photos.append(cover)
-        else:
-            missing.append(hero[0])
-    thumb = picture([thumbnail]) if thumbnail else ''
-    if not photos and thumb:
-        photos.append(thumb)
-    if photos and '<img ' not in copy:
-        copy += f'<figure><img src="{photos[0]}" alt=""></figure>'
-    if not text and not photos:
+    if hero and not cover:
+        missing.append(hero[0])
+    if not text and not photos and not cover:
         raise ValueError('empty body')
-    return dict(body=copy, summary=text[:145], image=thumb or (photos[0] if photos else ''),
+    return dict(body=copy, summary=text[:145], image=thumb or cover or (photos[0] if photos else ''),
+                cover=cover, cover_alt=alt_text, cover_caption=cover_caption,
                 pending=len(missing), mentions_okada='岡田' in re.sub(r'\s+', '', text))
 
 
@@ -211,7 +250,7 @@ def mirror(rows, previous, today=None):
             thumbnail = row.get('thumbnail', '')
         story = dict(title=row['title'], url=url, date=row['date'], slug=links[official(url)],
                      thumbnail=thumbnail)
-        if cached.get('body') and not cached.get('pending') and number >= 10 and \
+        if 'cover' in cached and cached.get('body') and not cached.get('pending') and number >= 10 and \
                 int(hashlib.sha256(url.encode()).hexdigest()[:8], 16) % 28 != day % 28 and \
                 row['title'] == cached['title'] and thumbnail == cached.get('thumbnail'):
             return cached
@@ -220,7 +259,7 @@ def mirror(rows, previous, today=None):
             html = download(url, 5_000_000).decode('utf-8')
             result = parse_article(html, url, links, thumbnail)
             if cached.get('body'):
-                if result['pending'] or (cached.get('image') and not result['image']) or \
+                if result['pending'] or (cached.get('image') and not result['image']) or (cached.get('cover') and not result['cover']) or \
                         (cached.get('summary') and not result['summary']):
                     return dict(cached, pending=max(result['pending'], 1))
             return dict(story, **result)
@@ -233,6 +272,7 @@ def mirror(rows, previous, today=None):
     with ThreadPoolExecutor(max_workers=3) as pool:
         result = list(pool.map(save_one, enumerate(ordered)))
     print('[mirror] bodies', sum(bool(r.get('body')) for r in result), 'of', len(result),
-          'images', sum(r.get('body', '').count('<img ') for r in result),
+          'covers', sum(bool(r.get('cover')) for r in result),
+          'inline', sum(r.get('body', '').count('<img ') for r in result),
           'files', len(list(MEDIA.iterdir())), 'pending', sum(r.get('pending', 0) for r in result))
     return result

@@ -12,9 +12,15 @@
   <div class="news-date"><time datetime="{{ $row.date }}">{{ replace $row.date "-" "/" }}</time></div>
   <h2 lang="ja">{{ $row.title }}</h2>
   <div class="news-copy" lang="ja">
+    {{ if hasPrefix (default "" $row.cover) "/news/media/" }}
+      <figure class="news-cover">
+        <img src="{{ $row.cover }}" alt="{{ $row.cover_alt | default "" }}" fetchpriority="high" decoding="async">
+        {{ with $row.cover_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
+    {{ end }}
     {{ if $row.body }}
       {{ if $ja }}{{ $row.body | safeHTML }}{{ else }}{{ replace $row.body "href=\"/news/" "href=\"/en/news/" | replaceRE "href=\"/en/news/media/" "href=\"/news/media/" | safeHTML }}{{ end }}
-    {{ else }}
+    {{ else if not $row.cover }}
       {{ if hasPrefix (default "" $row.image) "/news/media/" }}<figure><img src="{{ $row.image }}" alt=""></figure>{{ end }}
       <p>{{ if $ja }}本文をまだ取得できていません。次回の更新時に再取得します。{{ else }}The article text is not available yet. It will be retried during the next update.{{ end }}</p>
     {{ end }}

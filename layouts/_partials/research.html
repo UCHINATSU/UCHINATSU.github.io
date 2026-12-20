@@ -9,15 +9,12 @@
 <button type="button" class="photo shot0" data-caption="{{ $intro }}" aria-label="{{ if $ja }}拡大{{ else }}Enlarge{{ end }} · {{ $intro }}" aria-haspopup="dialog"><span aria-hidden="true"></span></button>
 </div>
 <p class="image-note">{{ $notice }}</p>
-<details id="position" class="overview-full">
-<summary><span class="show-text">{{ if $ja }}全文を表示{{ else }}Read full overview{{ end }}</span><span class="hide-text">{{ if $ja }}閉じる{{ else }}Close{{ end }}</span></summary>
-<div class="overview-full-text">
+<div id="position" class="overview-full-text">
 {{ range $i,$c := $position.chapters }}
 <h4 id="position-{{ add $i 1 }}">{{ index $c 0 }}</h4>
 {{ range after 1 $c }}<p>{{ . }}</p>{{ end }}
 {{ end }}
 </div>
-</details>
 </section>
 <section class="themes">
 <h2 id="themes">{{ if $ja }}主な研究テーマ{{ else }}Research themes{{ end }}</h2>

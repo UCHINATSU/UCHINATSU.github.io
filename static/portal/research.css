@@ -36,12 +36,7 @@ button.photo:hover span{background:#163e68}
 
 .shot8:before,.shot9:before{background-image:url(ocean-xr.webp);background-size:100% 200%}.shot9{--row:100%}
 .statement h3{font-size:18px;margin-bottom:9px}
-#position{margin:0 20px 18px;border-top:1px solid #dce6ed}
-#position summary{display:inline-flex;margin-top:12px;padding:8px 14px;min-height:36px;border:1px solid #bdcad5;border-radius:3px;background:#fff;color:#183d69;line-height:1.4}
-#position summary:hover{background:#f2f6fa}
-#position summary:after{margin-left:8px}
-#position .hide-text,#position[open] .show-text{display:none}
-#position[open] .hide-text{display:inline}
+#position{margin:0 20px 18px;border-top:1px solid #dce6ed;padding-top:12px}
 .overview-full-text{padding:12px 0 0}
 .overview-full-text h4{font-size:15px;font-weight:600;color:#183d69;margin:10px 0 7px}
 .overview-full-text p{line-height:1.8;margin:0 0 18px;max-width:52em}

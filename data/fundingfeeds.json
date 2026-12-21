@@ -1,0 +1,342 @@
+{
+  "at": "2026-12-22T00:47+09:00",
+  "sources": [
+    {
+      "name": "JST",
+      "url": "https://www.jst.go.jp/bosyu/bosyu.html",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "56e68a1bd8831df10a2f",
+      "links": [
+        {
+          "title": "創発的研究支援事業 2027年度研究提案募集",
+          "url": "https://www.jst.go.jp/souhatsu/call/index.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "e-ASIA共同研究プログラム令和9年度採択「農業(食料)」領域、「環境」領域 共同研究課題募集のお知らせ",
+          "url": "https://www.jst.go.jp/inter/program/announce/announce_easia_jrp_16th.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "2026年度 先端国際共同研究推進事業(ASPIRE)エネルギー分野 日独共同公募募集",
+          "url": "https://www.jst.go.jp/aspire/program/announce/announce_aspire2026_de.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "研究成果最適展開支援プログラム(A-STEP) 実装支援(返済型) 2026年度公募",
+          "url": "https://www.jst.go.jp/a-step/koubo/index.html",
+          "since": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "NEDO",
+      "url": "https://www.nedo.go.jp/form/event.php?f=koubo.html&o=-date&p=1",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "3c60ba8320a3b682c468",
+      "links": [
+        {
+          "title": "「カーボンリサイクル・次世代火力発電等技術開発/CO2排出削減・有効利用実用化技術開発」の公募について(予告)",
+          "url": "https://www.nedo.go.jp/koubo/EV1_100332.html",
+          "since": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "JOGMEC",
+      "url": "https://www.jogmec.go.jp/bid/search.php",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "612a28704d17f5b061ea",
+      "links": [
+        {
+          "title": "金属鉱産物備蓄物資の入札参加資格登録について",
+          "url": "https://www.jogmec.go.jp/bid/bid_01383.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "令和9年度「金属資源メジャー等の財務分析等に係るオンライン情報の提供業務」",
+          "url": "https://www.jogmec.go.jp/bid/bid_00285.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "「洋上風力発電の導入促進に向けた基礎調査に係る業務(秋田県秋田市沖:海底地盤調査)フェーズ2」及び「洋上風力発電の導入促進に向けた基礎調査に係る業務(千葉県旭市沖:海底地盤調査)フェーズ2」",
+          "url": "https://www.jogmec.go.jp/bid/bid_00278.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "令和9年度「鉱物資源市場分析等に係るレポート及びオンライン情報の提供業務」",
+          "url": "https://www.jogmec.go.jp/bid/bid_00276.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "令和9年度 金属資源技術研究所における産業廃棄物処理業務",
+          "url": "https://www.jogmec.go.jp/bid/bid_00267.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "令和8・9年度 地熱資源調査のためのボーリング調査(越後三山只見A地域)に係る温泉モニタリング",
+          "url": "https://www.jogmec.go.jp/bid/bid_00262.html",
+          "since": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "JICA",
+      "url": "https://www.jica.go.jp/activities/schemes/partner/news/index.html",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "73ff0e2aac431ab5757b",
+      "links": []
+    },
+    {
+      "name": "JSPS",
+      "url": "https://www.jsps.go.jp/j-grantsinaid/",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "5470f33865afef2b06c0",
+      "links": []
+    },
+    {
+      "name": "SATREPS",
+      "url": "https://www.jst.go.jp/global/info/koubo/index.html",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "27115f852c90e7f15a2f",
+      "links": []
+    },
+    {
+      "name": "LOTUS",
+      "url": "https://www.jst.go.jp/program/india/",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "d2a56c078dcab46da229",
+      "links": [
+        {
+          "title": "2027年度LOTUS Programme公募予告を掲載しました。",
+          "url": "https://www.jst.go.jp/program/india/file/news/20261214j.pdf",
+          "since": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "JST PRESTO",
+      "url": "https://www.jst.go.jp/kisoken/boshuu/teian.html",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "797beb1ca731b2337ebe",
+      "links": [
+        {
+          "title": "戦略目標「生体環境インタラクション~生物とエクスポソームの相互作用の解明~」に基づく新規研究領域(さきがけ) 2026年度研究提案募集を開始しました。",
+          "url": "https://www.jst.go.jp/kisoken/boshuu/teian/top/ryoiki/ryoiki_p05.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "戦略目標「生体環境インタラクション~生物とエクスポソームの相互作用の解明~」に基づく新規研究領域(さきがけ) 2026年度研究提案募集の予告を掲載しました。",
+          "url": "https://www.jst.go.jp/kisoken/boshuu/teian/top/info/info_260410.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "CREST・さきがけ・ACT-X 2026年度研究提案募集を開始しました。",
+          "url": "https://www.jst.go.jp/kisoken/boshuu/teian/top/info/info_260407-1.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "戦略的創造研究推進事業CRESTにおけるフランスANRとの日仏共同提案募集(2026年度)を開始しました。",
+          "url": "https://www.jst.go.jp/kisoken/boshuu/teian/top/info/info_260407-2.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "2026年度CREST・さきがけ・ACT-X募集説明会情報(既存領域)を掲載しました。",
+          "url": "https://www.jst.go.jp/kisoken/boshuu/teian/top/setsumeikai.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "2026年度CREST・さきがけ・ACT-X研究提案募集の予告を掲載しました。",
+          "url": "https://www.jst.go.jp/kisoken/boshuu/teian/top/info/info_260303.html",
+          "since": "2026-12-22"
+        },
+        {
+          "title": "戦略的創造研究推進事業CRESTにおけるフランスANRとの日仏共同提案予告(2026年度)を掲載しました。",
+          "url": "https://www.jst.go.jp/kisoken/boshuu/teian/top/info/info_260113.html",
+          "since": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "JST FOREST",
+      "url": "https://www.jst.go.jp/souhatsu/call/",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "bb47836e6ed160e0f32f",
+      "links": [
+        {
+          "title": "募集要項「第 6 章 創発パネルについて」",
+          "url": "https://www.jst.go.jp/souhatsu/document/call2027.pdf",
+          "since": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "JST NEXUS",
+      "url": "https://www.jst.go.jp/aspire/nexus/koubo/index.html",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "5d3c847b74f3d85efefe",
+      "links": []
+    },
+    {
+      "name": "ERCA",
+      "url": "https://www.erca.go.jp/suishinhi/koubo/",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "2039b49bbcdb03a34a0b",
+      "links": []
+    },
+    {
+      "name": "JAXA",
+      "url": "https://earth.jaxa.jp/ja/research/cooperation/",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "ec058ab14c52a4bd023f",
+      "links": [
+        {
+          "title": "第4回地球観測研究公募",
+          "url": "https://earth.jaxa.jp/ja/research/cooperation/ra4/index.html",
+          "since": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "JST Science Portal",
+      "url": "https://scienceportal.jst.go.jp/funding/",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "7480394bd688625cbe89",
+      "links": []
+    },
+    {
+      "name": "JFC",
+      "url": "https://www.jfc.or.jp/news_subsidy/",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "95f286f7323de782cfed",
+      "links": []
+    },
+    {
+      "name": "e-Rad",
+      "url": "https://www.e-rad.go.jp/eRad/E1031S02?lang=ja",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "a99d5005557fc363f8cf",
+      "links": []
+    },
+    {
+      "name": "e-GRANT",
+      "url": "https://www.e-grant.jp/",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "61a0dc10208874b4ce8a",
+      "links": []
+    },
+    {
+      "name": "EU Funding & Tenders",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": false
+    },
+    {
+      "name": "Belmont Forum",
+      "url": "https://belmontforum.org/open-opportunities/",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "961afbcbd4df7745bd1f",
+      "links": []
+    },
+    {
+      "name": "JSPS International",
+      "url": "https://www.jsps.go.jp/j-bilat/semina/shinsei_bosyu.html",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "d04b8c79f5ad48c8dffa",
+      "links": [
+        {
+          "title": "二国間交流事業(共同研究・セミナー)令和9(2027)年度分募集要項(PDF/1,972KB)",
+          "url": "https://www.jsps.go.jp/file/storage/j-bilat/semina/shinsei_bosyu/1_FY2027_Bilateral_Call_for_proposal_ver2.pdf",
+          "since": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "A-STEP",
+      "url": "https://www.jst.go.jp/a-step/",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "09fe85c57a35f77c3a00",
+      "links": []
+    },
+    {
+      "name": "JSPS PE",
+      "url": "https://www.jsps.go.jp/j-fellow/j-oubei-s/boshu.html",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "ffd839f5caf1ffa05d26",
+      "links": []
+    },
+    {
+      "name": "JSPS Invitational",
+      "url": "https://www.jsps.go.jp/j-inv/boshu/index.html",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "be15334f6b213c751eb1",
+      "links": []
+    },
+    {
+      "name": "JSPS Standard",
+      "url": "https://www.jsps.go.jp/j-fellow/j-ippan/boshu.html",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "ffd839f5caf1ffa05d26",
+      "links": []
+    },
+    {
+      "name": "AJ-CORE",
+      "url": "https://www.jst.go.jp/inter/program/multilateral/aj-core.html",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": false
+    },
+    {
+      "name": "JOGMEC Metals",
+      "url": "https://www.jogmec.go.jp/activities/metal/technology-development/needs.html",
+      "attempt": "2026-12-22T00:47+09:00",
+      "ok": true,
+      "success": "2026-12-22T00:47+09:00",
+      "signature": "8f5cd3a4895499c37d50",
+      "links": []
+    }
+  ]
+}

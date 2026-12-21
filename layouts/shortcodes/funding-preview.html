@@ -1,10 +1,8 @@
-{{ $l := .Page.Language.Lang }}{{ $ja := eq $l "ja" }}{{ $d := site.Data.fundingwatch }}{{ $url := cond $ja "/funding/" "/en/funding/" }}
-<link rel="stylesheet" href="/portal/funding-watch.css?v=5">
-<div class="rf rf-mini" lang="{{ $l }}">
-<div class="rf-bar"><a class="rf-name" href="{{ $url }}">{{ if $ja }}研究費公募情報{{ else }}Research funding{{ end }}</a><span>{{ if $ja }}要項確認 {{ else }}Reviewed {{ end }}{{ $d.checked_at }}</span></div>
-{{ range first 4 (where $d.items "status" "in" (slice "open" "forecast")) }}
-<a class="rf-pick" href="{{ $url }}#{{ .id }}" data-date="{{ .deadline }}"><span class="rf-state {{ .status }}">{{ if eq .status "forecast" }}{{ if $ja }}予告{{ else }}Planned{{ end }}{{ else if eq (int .priority) 1 }}{{ if $ja }}重点{{ else }}Priority{{ end }}{{ else }}{{ if $ja }}公募{{ else }}Open{{ end }}{{ end }}</span><b>{{ index .title $l }}</b><span>{{ if .deadline }}{{ substr .deadline 0 10 }}{{ else if .period }}{{ index .period $l }}{{ else }}{{ index .deadline_label $l }}{{ end }}</span></a>
-{{ end }}
-<a class="rf-all" href="{{ $url }}">{{ if $ja }}公募・予告・次回準備をすべて見る{{ else }}Explore all funding opportunities{{ end }} →</a>
-</div>
-<script defer src="/portal/funding-watch.js?v=5"></script>
+{{ $ja := eq .Page.Language.Lang "ja" }}{{ $url := cond $ja "/funding/" "/en/funding/" }}
+<link rel="stylesheet" href="/portal/funding-watch.css?v=12">
+{{ with site.Data.fundingdigest }}
+<div class="gr gr-preview">
+<div class="gr-head"><div><a class="gr-heading" href="{{ $url }}">{{ if $ja }}研究費・公募情報{{ else }}Research funding{{ end }}</a><div>{{ if $ja }}収集日{{ else }}Collected{{ end }} {{ substr .at 0 10 }} · {{ len .sources }} {{ if $ja }}情報源{{ else }}sources{{ end }}</div></div><a class="gr-more" href="{{ $url }}">{{ if $ja }}一覧を開く{{ else }}Browse all{{ end }} →</a></div>
+{{ range first 4 .recent }}<a href="{{ .u }}" target="_blank" rel="noopener noreferrer" class="gr-pick"><small>{{ index .via 0 }}</small><span>{{ .t }}</span><span>↗</span></a>{{ end }}
+<div class="gr-foot"><a href="{{ $url }}#sources">{{ if $ja }}情報源と取得状況{{ else }}Source coverage{{ end }}</a><a href="{{ $url }}">{{ if $ja }}全分野から検索{{ else }}Search all fields{{ end }} →</a></div>
+</div>{{ else }}<a href="{{ $url }}">{{ if $ja }}研究費・公募情報{{ else }}Research funding{{ end }}</a>{{ end }}

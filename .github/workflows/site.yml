@@ -78,6 +78,7 @@ jobs:
 
       - name: Build
         run: |
+          node --check static/portal/funding-watch.js
           hugo --minify --cleanDestinationDir
           test ! -e public/x/index.html
           test ! -e public/en/x/index.html
@@ -102,8 +103,13 @@ jobs:
               import json
               calls = json.loads(Path('data/fundingwatch.json').read_text())['items']
               assert len(set(x['id'] for x in calls)) == len(calls) > 0
-              assert funding.count('class=rf-call ') == len(calls)
-              assert 'id=rf-board' in funding
+              assert 'id=grants' in funding and 'id=gr-list' in funding
+              index = json.loads(Path('public/portal/funding-index.json').read_text())
+              digest = json.loads(Path('data/fundingdigest.json').read_text())
+              assert index['at']==digest['at'] and len(index['items'])==digest['count']>0
+              assert len(index['sources'])==len(digest['sources'])
+              names = {s['name'] for s in index['sources']}
+              assert all(x['u'].startswith(('http://','https://')) and x['t'] and set(x['via'])<=names for x in index['items'])
               assert all(x['url'].startswith('https://') and x['title'][lang.strip('/') or 'ja'] for x in calls)
               import json
               news = json.loads(Path('data/labnews.json').read_text())

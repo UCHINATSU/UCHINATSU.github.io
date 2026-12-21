@@ -86,7 +86,7 @@
  [
   "e-Rad",
   "https://www.e-rad.go.jp/eRad/E1031S02?lang=ja",
-  "html",
+  "erad",
   "hub"
  ],
  [
@@ -308,7 +308,7 @@
  [
   "JICA 調達予定",
   "https://www.jica.go.jp/about/announce/program/",
-  "jica",
+  "html",
   "exchange"
  ],
  [
@@ -356,7 +356,7 @@
  [
   "北里大学",
   "https://www.kitasato-u.ac.jp/jp/academics/research_support/ura/grant/index.html",
-  "html",
+  "table",
   "uni"
  ],
  [
@@ -380,7 +380,7 @@
  [
   "金沢大学",
   "https://o-fsi.w3.kanazawa-u.ac.jp/researcher/fund/",
-  "html",
+  "table",
   "uni"
  ],
  [
@@ -1212,15 +1212,27 @@
   "exchange"
  ],
  [
-  "JST 産学共創",
-  "https://www.jst.go.jp/mirai/jp/open-call/",
+  "JST 未来社会創造事業",
+  "https://www.jst.go.jp/mirai/jp/",
   "html",
   "jp"
  ],
  [
-  "JST 研究開発戦略",
+  "JST 社会技術研究開発",
   "https://www.jst.go.jp/ristex/proposal/",
   "html",
   "jp"
+ ],
+ [
+  "鳥取大学",
+  "https://www.alrc.tottori-u.ac.jp/japanese/activity/kyoudo/r09youkou.html",
+  "html",
+  "uni"
+ ],
+ [
+  "名古屋大学",
+  "https://www.isee.nagoya-u.ac.jp/co-re/",
+  "html",
+  "uni"
  ]
 ]

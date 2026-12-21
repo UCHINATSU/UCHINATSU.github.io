@@ -1,58 +1,24 @@
 {{ define "main" }}
-{{ $l := .Language.Lang }}{{ $ja := eq $l "ja" }}{{ $d := site.Data.fundingwatch }}
-{{ $status := dict "open" (cond $ja "募集中" "Open") "forecast" (cond $ja "公式予告" "Planned") "watch" (cond $ja "次回・要確認" "Watch") "closed" (cond $ja "終了" "Closed") }}
-{{ $route := dict "pi" (cond $ja "個人・代表" "PI") "team" (cond $ja "共同研究" "Joint research") "host" (cond $ja "招へい" "Host") "org" (cond $ja "法人・機関" "Institution") }}
-{{ $groups := dict "domestic" (cond $ja "国内公的資金" "Domestic") "international" (cond $ja "国際連携" "International") "foundation" (cond $ja "財団・学会" "Foundations") "contract" (cond $ja "委託・産学連携" "Contracts & industry") }}
-<link rel="stylesheet" href="/portal/funding-watch.css?v=5">
-<script defer src="/portal/funding-watch.js?v=5"></script>
-<div class="rf" id="rf-board" lang="{{ $l }}" data-review="{{ $d.checked_at }}">
-<div class="rf-top"><a href="{{ if $ja }}/other/{{ else }}/en/other/{{ end }}">← {{ if $ja }}その他{{ else }}Other{{ end }}</a><span>{{ if $ja }}要項確認 {{ else }}Reviewed {{ end }}{{ $d.checked_at }} · JST</span></div>
-<div class="rf-bar"><h2>{{ .Title }}</h2><a href="#sources">{{ if $ja }}取得状況{{ else }}Sources{{ end }} ↓</a></div>
-<div class="rf-news">{{ index $d.summary $l }}</div>
-<div class="rf-alert" hidden></div>
-<div class="rf-tools" hidden>
-<div class="rf-tabs">{{ range $k := slice "active" "open" "forecast" "watch" "closed" "all" }}<button data-mode="{{ $k }}" aria-pressed="{{ if eq $k "active" }}true{{ else }}false{{ end }}">{{ if eq $k "active" }}{{ if $ja }}公募・予告{{ else }}Current{{ end }}{{ else if eq $k "all" }}{{ if $ja }}全件{{ else }}All{{ end }}{{ else }}{{ index $status $k }}{{ end }} <b></b></button>{{ end }}</div>
-<div class="rf-search">
-<input type="search" aria-label="{{ if $ja }}公募検索{{ else }}Search calls{{ end }}" placeholder="{{ if $ja }}制度・国・研究テーマで検索{{ else }}Search funder, country or theme{{ end }}">
-<select id="rf-group" aria-label="{{ if $ja }}分野{{ else }}Category{{ end }}"><option value="">{{ if $ja }}全区分{{ else }}Categories{{ end }}</option>{{ range $k,$v := $groups }}<option value="{{ $k }}">{{ $v }}</option>{{ end }}</select>
-<select id="rf-route" aria-label="{{ if $ja }}応募形態{{ else }}Applicant{{ end }}"><option value="">{{ if $ja }}全応募形態{{ else }}All routes{{ end }}</option>{{ range $k,$v := $route }}<option value="{{ $k }}">{{ $v }}</option>{{ end }}</select>
-<select id="rf-order" aria-label="{{ if $ja }}並び順{{ else }}Sort by{{ end }}"><option value="priority">{{ if $ja }}重点枠を先に{{ else }}Priority first{{ end }}</option><option value="deadline">{{ if $ja }}締切順{{ else }}Deadline{{ end }}</option><option value="posted">{{ if $ja }}発表日順{{ else }}By publication{{ end }}</option></select>
+{{ $ja := eq .Language.Lang "ja" }}{{ $d := site.Data.fundingdigest }}
+<link rel="stylesheet" href="/portal/funding-watch.css?v=12">
+<script defer src="/portal/funding-watch.js?v=12"></script>
+<div class="gr" id="grants" lang="{{ .Language.Lang }}" data-run="{{ $d.at }}">
+<div class="gr-nav"><a href="{{ if $ja }}/other/{{ else }}/en/other/{{ end }}">← {{ if $ja }}その他{{ else }}Other{{ end }}</a><a href="#sources">{{ if $ja }}情報源と取得状況{{ else }}Source coverage{{ end }} ↓</a></div>
+<div class="gr-hero">
+<div class="gr-head"><h2>{{ if $ja }}研究費・公募情報{{ else }}Research funding{{ end }}</h2><span id="stamp">{{ if $ja }}収集{{ else }}Collected{{ end }} {{ substr $d.at 0 10 }} {{ substr $d.at 11 5 }} JST</span></div>
+<div class="gr-query"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input type="search" id="q" aria-label="{{ if $ja }}公募を検索{{ else }}Find funding{{ end }}" placeholder="{{ if $ja }}公募名・機関名・キーワードを入力{{ else }}Search titles, funders or keywords{{ end }}"></div>
+<div class="gr-filters">{{ range $id := slice "region" "source" "order" }}<select id="{{ $id }}" aria-label="{{ if eq $id "region" }}{{ if $ja }}情報源の種類{{ else }}Source type{{ end }}{{ else if eq $id "source" }}{{ if $ja }}機関名{{ else }}Source{{ end }}{{ else }}{{ if $ja }}表示順{{ else }}Order{{ end }}{{ end }}"></select>{{ end }}</div>
 </div>
-<div class="rf-meta"><span aria-live="polite"></span><button id="rf-reset">{{ if $ja }}条件をクリア{{ else }}Clear filters{{ end }}</button></div>
+<div id="health" role="status"></div>
+<div class="gr-tabs" id="modes"></div>
+<div class="gr-nav"><span id="total" aria-live="polite">{{ if $ja }}一覧を読み込んでいます{{ else }}Loading opportunities{{ end }}</span><div><button id="clear">{{ if $ja }}リセット{{ else }}Reset{{ end }}</button><button id="csv" disabled>CSV ↓</button></div></div>
+<div id="gr-list"></div><div class="gr-pages" id="pages"></div>
+<div class="gr-hint">{{ if $ja }}各情報源の公開見出しを原文で収集し、同じリンクなどをまとめています。「要確認」は受付状況が未確認の情報です。締切の表記は募集元の現地日付を基本とし、日本時間に換算したものはJSTと表示します。応募前に掲載元の要項をご確認ください。{{ else }}Original public listings are grouped by link. Listings marked “Check” have unconfirmed status. Dates follow the source unless labelled JST. Verify terms and times with the funder.{{ end }}</div>
+<details id="sources"><summary>{{ if $ja }}情報源と取得状況{{ else }}Source coverage{{ end }} · {{ len $d.sources }}</summary>
+<p class="gr-hint">{{ if $ja }}件数は今回抽出した見出し数です。0件には、募集のない場合とページから読み取れない場合の両方があります。前回分は記録として残しています。{{ else }}Counts show extracted entries, before merging. Zero may mean no calls or an unsupported page format. Earlier records are retained separately.{{ end }}</p>
+<div class="gr-filters"><input id="sq" type="search" aria-label="{{ if $ja }}情報源検索{{ else }}Find a source{{ end }}" placeholder="{{ if $ja }}情報源名で検索{{ else }}Search sources{{ end }}"><select id="state" aria-label="{{ if $ja }}取得結果{{ else }}Status{{ end }}"></select></div>
+<div id="coverage"></div></details>
+<noscript>{{ if $ja }}検索にはJavaScriptが必要です。{{ else }}Enable JavaScript to search.{{ end }}<a href="/portal/funding-index.json">JSON</a></noscript>
 </div>
-<div class="rf-grid rf-thead"><span>{{ if $ja }}区分{{ else }}Status{{ end }}</span><span>{{ if $ja }}公募名・募集元{{ else }}Call & agency{{ end }}</span><span>{{ if $ja }}支援額の目安{{ else }}Funding{{ end }}</span><span>{{ if $ja }}締切・予定（日本時間）{{ else }}Due / plans (JST){{ end }}</span></div>
-<div id="rf-list">
-{{ range $d.items }}
-<details class="rf-call" id="{{ .id }}" data-status="{{ .status }}" data-priority="{{ .priority }}" data-date="{{ .deadline }}" data-posted="{{ .posted }}" data-group="{{ .group }}" data-route="{{ .route }}">
-<summary class="rf-grid">
-<span class="rf-type"><span class="rf-state {{ .status }}">{{ index $status .status }}</span>{{ if eq (int .priority) 1 }}<small>{{ if $ja }}重点{{ else }}Priority{{ end }}</small>{{ end }}</span>
-<span class="rf-title"><b>{{ index .title $l }}</b><small>{{ if and (in .agency " / ") (not (hasPrefix .agency "JST")) }}{{ index (split .agency " / ") (cond $ja 0 1) }}{{ else }}{{ .agency }}{{ end }}{{ with .route }} · {{ index $route . }}{{ end }}</small></span>
-<span class="rf-budget">{{ with .budget }}{{ index . $l }}{{ else }}{{ index .amount $l }}{{ end }}</span>
-<span class="rf-date">{{ if .deadline }}{{ substr .deadline 0 10 }}{{ if gt (len .deadline) 10 }} {{ substr .deadline 11 5 }}{{ end }}{{ else if .period }}{{ index .period $l }}{{ else }}{{ index .deadline_label $l }}{{ end }}<small></small></span>
-</summary>
-<div class="rf-detail">
-<p>{{ index .focus $l }}</p>
-<dl>
-<dt>{{ if $ja }}代表・申請者{{ else }}Lead applicant{{ end }}</dt><dd>{{ index .eligibility $l }}</dd>
-<dt>{{ if $ja }}共同先{{ else }}Partners{{ end }}</dt><dd>{{ index .partner $l }}</dd>
-<dt>{{ if $ja }}支援額{{ else }}Funding{{ end }}</dt><dd>{{ index .amount $l }}</dd>
-<dt>{{ if $ja }}北大への配分{{ else }}Funding to HU{{ end }}</dt><dd>{{ index .japan_funding $l }}</dd>
-<dt>{{ if $ja }}締切・予定{{ else }}Dates{{ end }}</dt><dd>{{ index .deadline_label $l }}</dd>
-<dt>{{ if $ja }}注意点{{ else }}Notes{{ end }}</dt><dd>{{ index .notice $l }}</dd>
-</dl>
-<div class="rf-links"><a href="{{ .url }}" rel="noopener noreferrer" target="_blank">{{ if $ja }}募集元で確認{{ else }}Official source{{ end }} ↗</a>{{ with .more }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if $ja }}補足資料{{ else }}More details{{ end }} ↗</a>{{ end }}<span>{{ if $ja }}確認 {{ else }}Checked {{ end }}{{ .verified }}</span></div>
-</div>
-</details>
-{{ end }}</div>
-<p class="rf-empty" hidden>{{ if $ja }}該当する公募がありません。条件をクリアするか、別の区分を選んでください。{{ else }}No matching opportunities. Clear filters or try a different tab.{{ end }}</p>
-<div class="rf-note">{{ if $ja }}「重点」は大型枠や早期調整が必要な制度です。金額は課題全体・企業・招へい者分を含む場合があります。各行を開いて応募条件と資金の受取先をご確認ください。学内締切は募集元の締切より早い場合があります。<a href="https://www.hokudai.ac.jp/research/research-support/research-grants/josei/kenkyujosei/index.html">北大の研究助成情報 ↗</a>{{ else }}Priority includes major grants and calls requiring early coordination. Open a row for eligibility, funding recipient and official guidance. Internal deadlines may be earlier. <a href="https://www.hokudai.ac.jp/research/research-support/research-grants/josei/kenkyujosei/index.html">HU funding information ↗</a>{{ end }}</div>
-<div id="sources">
-{{ with site.Data.fundingfeeds }}
-<div class="rf-bar"><strong>{{ if $ja }}募集元の自動取得状況{{ else }}Automated source checks{{ end }}</strong><span>{{ substr .at 0 10 }} {{ substr .at 11 5 }} JST</span></div>
-<div class="rf-note">{{ if $ja }}{{ len .sources }}サイト中{{ len (where .sources "ok" true) }}サイトの公開ページを取得。取得は応募条件の照合を意味しません。見出しは要項確認前のため、終了分を含む場合があります。{{ else }}Read {{ len (where .sources "ok" true) }} of {{ len .sources }} sites. Headlines below are unreviewed and may include past calls.{{ end }}</div>
-<details class="rf-feeds"><summary>{{ if $ja }}サイト別の取得結果・参考見出し{{ else }}Source status and unreviewed links{{ end }}</summary>
-{{ range .sources }}<div class="rf-source"><div><a href="{{ .url }}">{{ .name }}{{ if eq .name "EU Funding & Tenders" }}{{ if $ja }}（原材料関連）{{ else }} (raw materials){{ end }}{{ end }} ↗</a>{{ if .ok }}<span>{{ if $ja }}取得済{{ else }}Read{{ end }}{{ with .changed }} · {{ . }} {{ if $ja }}更新検知{{ else }}change{{ end }}{{ end }}</span>{{ else }}<span class="rf-fail">{{ if $ja }}取得不可{{ else }}Unavailable{{ end }}{{ with .success }} · {{ substr . 0 10 }}{{ end }}</span>{{ end }}</div>{{ if .ok }}{{ range .links }}{{ if not (where $d.items "url" .url) }}<a href="{{ .url }}">{{ .title }}</a>{{ end }}{{ end }}{{ end }}</div>{{ end }}
-</details>
-{{ else }}<p>{{ if $ja }}自動取得の記録はまだありません。{{ else }}No automated source log yet.{{ end }}</p>{{ end }}
-</div></div>
 {{ end }}

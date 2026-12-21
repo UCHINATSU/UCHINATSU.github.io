@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-22",
+  "summary": {
+    "ja": "初回掲載：JST、JSPS、NEDO、SATREPSと関連財団の公式公募を確認しました。",
+    "en": "Initial review of official JST, JSPS, NEDO, SATREPS and selected foundation calls."
+  },
+  "items": [
+    {
+      "id": "souhatsu-2027",
+      "agency": "JST",
+      "group": "domestic",
+      "priority": 1,
+      "status": "open",
+      "title": {
+        "ja": "創発的研究支援事業 2027年度",
+        "en": "FOREST — FY2027"
+      },
+      "deadline": "2027-01-28T12:00:00+09:00",
+      "deadline_label": {
+        "ja": "2027/01/28 12:00 JST",
+        "en": "28 Jan 2027, noon JST"
+      },
+      "amount": {
+        "ja": "最大5,000万円（直接経費・原則7年、前半3年2,000万円）",
+        "en": "Up to ¥50m direct costs / 7 years (¥20m in first 3 years)"
+      },
+      "eligibility": {
+        "ja": "個人の独立した研究構想。原則、博士号取得後15年以下等の条件あり",
+        "en": "Individual research vision; normally within 15 years of PhD, subject to other criteria"
+      },
+      "partner": {
+        "ja": "必須ではない",
+        "en": "Not required"
+      },
+      "japan_funding": {
+        "ja": "所属研究機関と委託契約",
+        "en": "Contract with host research institution"
+      },
+      "focus": {
+        "ja": "独創的な資源工学・計測・AIの基礎研究構想。長期的な学術的問いが必要。",
+        "en": "Original fundamental research in resource engineering, sensing and AI; requires a long-term scientific question."
+      },
+      "notice": {
+        "ja": "1人1件。所属機関の事前手続き・応募要件を確認。",
+        "en": "One application per person; check all eligibility and internal procedures."
+      },
+      "url": "https://www.jst.go.jp/souhatsu/call/",
+      "posted": "2026-12-17",
+      "verified": "2026-12-22"
+    },
+    {
+      "id": "easia-16-environment",
+      "agency": "JST",
+      "group": "international",
+      "priority": 1,
+      "status": "open",
+      "title": {
+        "ja": "e-ASIA 第16回共同研究公募（環境・農業）",
+        "en": "e-ASIA JRP 16th Call (Environment & Agriculture)"
+      },
+      "deadline": "2027-03-31T14:00:00+09:00",
+      "deadline_label": {
+        "ja": "2027/03/31 14:00 JST（日本側 e-Rad）",
+        "en": "31 Mar 2027, 14:00 JST (Japan e-Rad)"
+      },
+      "amount": {
+        "ja": "日本側上限2,700万円（直接経費・3年）＋間接経費",
+        "en": "Japan: up to ¥27m direct costs / 3 years + overhead"
+      },
+      "eligibility": {
+        "ja": "日本側PIとして応募可能。参加国・領域別要件あり",
+        "en": "Japan-based PI; country- and theme-specific conditions apply"
+      },
+      "partner": {
+        "ja": "公募参加国の3カ国以上",
+        "en": "At least 3 participating countries"
+      },
+      "japan_funding": {
+        "ja": "JSTから日本側に委託研究費",
+        "en": "JST funds the Japan-based team"
+      },
+      "focus": {
+        "ja": "資源回収・循環経済、環境汚染管理、海洋・水産等。環境領域との親和性が高い。",
+        "en": "Resource recovery, circular economy, pollution management and aquaculture; strong environmental fit."
+      },
+      "notice": {
+        "ja": "Lead PIの事務局締切は同日17:00。各国の参加テーマ・資金形態を確認。今回の掲載参加国にインドは含まれていない。",
+        "en": "Lead PI deadline is 17:00 the same day. Check each country's themes and funding mode; India is not on the currently listed roster."
+      },
+      "url": "https://www.jst.go.jp/inter/program/announce/announce_easia_jrp_16th.html",
+      "posted": "2026-12-11",
+      "verified": "2026-12-22"
+    },
+    {
+      "id": "nexus-vietnam-3",
+      "agency": "JST",
+      "group": "international",
+      "priority": 1,
+      "status": "forecast",
+      "title": {
+        "ja": "NEXUS 第3回 日越共同研究（AI・半導体）",
+        "en": "NEXUS Japan–Vietnam 3rd call (AI & semiconductors)"
+      },
+      "deadline": "",
+      "deadline_label": {
+        "ja": "2027年1～4月（予定）",
+        "en": "Jan–Apr 2027 (planned)"
+      },
+      "amount": {
+        "ja": "研究費未公表。人材育成経費は1人最大390万円/年（予告）",
+        "en": "Research budget TBD; up to ¥3.9m/person/year for talent development (preview)"
+      },
+      "eligibility": {
+        "ja": "日本・ベトナムの研究者。正式要領待ち",
+        "en": "Researchers in Japan and Vietnam; full guidelines pending"
+      },
+      "partner": {
+        "ja": "ベトナム側PIと機関間合意書が必要",
+        "en": "Vietnamese PI and institutional agreement required"
+      },
+      "japan_funding": {
+        "ja": "日本側配賦の人材育成費あり。研究費詳細は未公表",
+        "en": "Japan-side talent development funding announced; research budget TBD"
+      },
+      "focus": {
+        "ja": "AI・デジタルツイン・データ基盤の関連テーマを検討。サブトピックは調整中。",
+        "en": "Potential fit for AI, digital twins and data infrastructure; subtopics under discussion."
+      },
+      "notice": {
+        "ja": "機関間合意書の準備を早期に開始。予告の日程は変更され得る。",
+        "en": "Allow ample time for the institutional agreement. Indicative dates may change."
+      },
+      "url": "https://www.jst.go.jp/aspire/nexus/koubo/country/vietnam.html",
+      "posted": "",
+      "verified": "2026-12-22"
+    },
+    {
+      "id": "paloma-2027",
+      "agency": "パロマ環境技術開発財団 / Paloma Foundation",
+      "group": "foundation",
+      "priority": 2,
+      "status": "open",
+      "title": {
+        "ja": "2027年度 研究助成金",
+        "en": "FY2027 Research Grant"
+      },
+      "deadline": "2026-12-31",
+      "deadline_label": {
+        "ja": "2026/12/31（時刻の指定なし）",
+        "en": "31 Dec 2026 (no time specified)"
+      },
+      "amount": {
+        "ja": "100～500万円程度（1～2年）",
+        "en": "Approx. ¥1–5m / 1–2 years"
+      },
+      "eligibility": {
+        "ja": "日本在住の大学・研究機関所属研究者",
+        "en": "Japan-resident researchers at universities or research institutions"
+      },
+      "partner": {
+        "ja": "必須の記載なし",
+        "en": "No mandatory partner stated"
+      },
+      "japan_funding": {
+        "ja": "研究費助成。原則間接経費除外",
+        "en": "Research grant; overhead generally excluded"
+      },
+      "focus": {
+        "ja": "環境負荷低減・環境保全・安全・加工技術等。鉱山環境の実測研究と関連し得る。",
+        "en": "Environmental mitigation, conservation, safety and processing; potentially relevant to mine environmental field studies."
+      },
+      "notice": {
+        "ja": "メール申請。締切時刻は要項に明記なし。",
+        "en": "Email application. No deadline time given in guidelines."
+      },
+      "url": "https://www.paloma-kg-zaidan.or.jp/assets/download/2027_application_guidelines.pdf",
+      "posted": "",
+      "verified": "2026-12-22"
+    },
+    {
+      "id": "fukada-2027",
+      "agency": "深田地質研究所 / Fukada Geological Institute",
+      "group": "foundation",
+      "priority": 2,
+      "status": "open",
+      "title": {
+        "ja": "2027年度 深田研究助成",
+        "en": "FY2027 Fukada Research Grant"
+      },
+      "deadline": "2027-02-01T16:00:00+09:00",
+      "deadline_label": {
+        "ja": "2027/02/01 16:00 必着",
+        "en": "1 Feb 2027, 16:00 JST"
+      },
+      "amount": {
+        "ja": "最大50万円",
+        "en": "Up to ¥500k"
+      },
+      "eligibility": {
+        "ja": "助教・博士後期課程等の若手研究者（推薦要）",
+        "en": "Assistant professors, doctoral students and comparable early-career researchers (recommendation required)"
+      },
+      "partner": {
+        "ja": "不要。推薦者1名が必要",
+        "en": "No partner required; one recommender"
+      },
+      "japan_funding": {
+        "ja": "助成対象。経理処理は所属機関に確認",
+        "en": "Grant; confirm institutional accounting"
+      },
+      "focus": {
+        "ja": "地質・地盤・地球物理・環境・防災の野外調査または試験実験を含む研究。",
+        "en": "Geology, geotechnical engineering, geophysics, environment or disaster research with fieldwork or experiments."
+      },
+      "notice": {
+        "ja": "推薦は1件まで。共同研究では役割・意義を明示。",
+        "en": "Recommender may nominate only one; specify role in collaborative work."
+      },
+      "url": "https://fukadaken.or.jp/wp-content/uploads/27_fukada_grant-in-aid_guidelines.pdf",
+      "posted": "2026-12-01",
+      "verified": "2026-12-22"
+    },
+    {
+      "id": "nedo-geniac-survey-2027",
+      "agency": "NEDO",
+      "group": "contract",
+      "priority": 3,
+      "status": "forecast",
+      "title": {
+        "ja": "生成AI基盤モデル・GENIAC関連調査（予告）",
+        "en": "Generative AI foundation model / GENIAC survey (preview)"
+      },
+      "deadline": "",
+      "deadline_label": {
+        "ja": "2026年12月下旬開始予定",
+        "en": "Expected opening in late Dec 2026"
+      },
+      "amount": {
+        "ja": "未公表",
+        "en": "Not announced"
+      },
+      "eligibility": {
+        "ja": "大学等・企業等が対象。正式仕様待ち",
+        "en": "Universities, companies and others; specifications pending"
+      },
+      "partner": {
+        "ja": "未確認",
+        "en": "Not confirmed"
+      },
+      "japan_funding": {
+        "ja": "調査事業。契約条件は正式公募で確認",
+        "en": "Commissioned survey; contract details pending"
+      },
+      "focus": {
+        "ja": "AI-Ready化やデータセット構築の調査。通常の研究助成ではなく調査委託。",
+        "en": "AI-ready data and dataset development survey; commissioned work rather than a standard grant."
+      },
+      "notice": {
+        "ja": "Jグランツの利用を予定。GビズID等を確認。",
+        "en": "Planned submission via J-Grants; check G-Biz ID requirements."
+      },
+      "url": "https://www.nedo.go.jp/koubo/CD1_100463.html",
+      "posted": "2026-11-24",
+      "verified": "2026-12-22"
+    },
+    {
+      "id": "aspire-de-energy-2026",
+      "agency": "JST / DFG",
+      "group": "international",
+      "priority": 3,
+      "status": "open",
+      "title": {
+        "ja": "ASPIRE 日独共同公募（エネルギー）",
+        "en": "ASPIRE Japan–Germany: Energy"
+      },
+      "deadline": "2027-01-14T17:00:00+09:00",
+      "deadline_label": {
+        "ja": "2027/01/14 17:00 JST",
+        "en": "14 Jan 2027, 17:00 JST"
+      },
+      "amount": {
+        "ja": "日本側最大5億円（間接経費含む・最大5年）",
+        "en": "Japan-side up to ¥500m incl. overhead / up to 5 years"
+      },
+      "eligibility": {
+        "ja": "日本の研究機関所属研究者。重複応募制限あり",
+        "en": "Researchers in Japan; restrictions on overlapping ASPIRE applications"
+      },
+      "partner": {
+        "ja": "ドイツ研究機関との共同提案",
+        "en": "German research institution required"
+      },
+      "japan_funding": {
+        "ja": "JSTから日本側に支援（課題全体上限。個別配分は未定）",
+        "en": "JST funding for Japanese team (project ceiling; individual shares unknown)"
+      },
+      "focus": {
+        "ja": "エネルギー変換・貯蔵技術の基礎研究に直接該当する場合のみ検討。",
+        "en": "Consider only if directly aligned to fundamental energy conversion or storage research."
+      },
+      "notice": {
+        "ja": "事前連絡の依頼期限は12/18に経過済み。応募可否を募集元に照会。",
+        "en": "Requested advance contact date (18 Dec) has passed; check with JST before applying."
+      },
+      "url": "https://www.jst.go.jp/aspire/program/announce/announce_aspire2026_de.html",
+      "posted": "2026-11-05",
+      "verified": "2026-12-22"
+    },
+    {
+      "id": "presto-next",
+      "agency": "JST",
+      "group": "domestic",
+      "priority": 1,
+      "status": "watch",
+      "title": {
+        "ja": "さきがけ（次回公募）",
+        "en": "PRESTO — next call"
+      },
+      "deadline": "",
+      "deadline_label": {
+        "ja": "次回公式日程未発表／準備目安 2027年2月中旬",
+        "en": "Next call not announced; preparation target: mid-Feb 2027"
+      },
+      "amount": {
+        "ja": "制度概要：3,000～4,000万円程度／課題・3年6カ月以内",
+        "en": "Program overview: approx. ¥30–40m/project / up to 3.5 years"
+      },
+      "eligibility": {
+        "ja": "独立した個人研究。次回領域の要件を確認",
+        "en": "Independent individual research; check next call's requirements"
+      },
+      "partner": {
+        "ja": "必須ではない",
+        "en": "Not required"
+      },
+      "japan_funding": {
+        "ja": "日本側研究機関での研究実施",
+        "en": "Research at host institution"
+      },
+      "focus": {
+        "ja": "次回研究領域と戦略目標の公開を監視。",
+        "en": "Monitor announcement of next research areas and strategic objectives."
+      },
+      "notice": {
+        "ja": "準備目安は公式締切ではありません。2026年度募集は終了。",
+        "en": "Preparation target is not an official deadline. The FY2026 call has closed."
+      },
+      "url": "https://www.jst.go.jp/kisoken/boshuu/teian.html",
+      "posted": "",
+      "verified": "2026-12-22"
+    },
+    {
+      "id": "kaken-next",
+      "agency": "JSPS",
+      "group": "domestic",
+      "priority": 1,
+      "status": "watch",
+      "title": {
+        "ja": "科研費 基盤研究・挑戦的研究・若手研究（次回）",
+        "en": "KAKENHI: Scientific Research, Challenging Research, Early-Career — next call"
+      },
+      "deadline": "",
+      "deadline_label": {
+        "ja": "次回正式日程未確認／準備目安 2027年6月中旬",
+        "en": "Next dates not confirmed; preparation target: mid-Jun 2027"
+      },
+      "amount": {
+        "ja": "研究種目により異なる",
+        "en": "Varies by category"
+      },
+      "eligibility": {
+        "ja": "種目ごとの応募資格。重複制限を確認",
+        "en": "Category-specific eligibility and restrictions"
+      },
+      "partner": {
+        "ja": "種目・研究体制による",
+        "en": "Depends on category and research structure"
+      },
+      "japan_funding": {
+        "ja": "交付対象研究機関",
+        "en": "Eligible host research institution"
+      },
+      "focus": {
+        "ja": "次回公募・募集要領更新を最優先で確認。",
+        "en": "Prioritize monitoring for the next call and revised guidelines."
+      },
+      "notice": {
+        "ja": "2027年度分は2026/9/17に締切済み。準備目安は公式日程ではない。",
+        "en": "FY2027 call closed 17 Sep 2026; preparation target is not an official deadline."
+      },
+      "url": "https://www.jsps.go.jp/j-grantsinaid/02_koubo/kiban.html",
+      "posted": "",
+      "verified": "2026-12-22"
+    },
+    {
+      "id": "satreps-next",
+      "agency": "JST / JICA",
+      "group": "international",
+      "priority": 1,
+      "status": "watch",
+      "title": {
+        "ja": "SATREPS（次回公募）",
+        "en": "SATREPS — next call"
+      },
+      "deadline": "",
+      "deadline_label": {
+        "ja": "次回公式日程未発表",
+        "en": "Next dates not announced"
+      },
+      "amount": {
+        "ja": "次回要項待ち",
+        "en": "Awaiting next guidelines"
+      },
+      "eligibility": {
+        "ja": "日本側研究代表者・研究機関。ODA側の手続きあり",
+        "en": "Japan-side PI / institution; ODA procedures apply"
+      },
+      "partner": {
+        "ja": "開発途上国の相手機関・相手国政府との調整",
+        "en": "Partner institution and government coordination in a developing country"
+      },
+      "japan_funding": {
+        "ja": "JST・JICAの支援範囲を次回要項で再確認",
+        "en": "Confirm support scope in forthcoming JST/JICA guidelines"
+      },
+      "focus": {
+        "ja": "環境・エネルギー、防災等の国際的課題。相手国の調整を早期に開始。",
+        "en": "Global environment, energy and disaster challenges; begin partner-country coordination early."
+      },
+      "notice": {
+        "ja": "2027年度分は2026/10/19に終了。次回の予告を監視。",
+        "en": "FY2027 call closed 19 Oct 2026; monitor the next announcement."
+      },
+      "url": "https://www.jst.go.jp/global/koubo/",
+      "posted": "",
+      "verified": "2026-12-22"
+    }
+  ]
+}

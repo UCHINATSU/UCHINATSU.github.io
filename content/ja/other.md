@@ -4,6 +4,7 @@ layout: page
 other_page: true
 ---
 
+- [研究費公募情報（毎日更新）](/funding/)
 - [研究統計](/stats/)
 - [資源統計](/resources/)
 - [研究ノート](/textbook/)

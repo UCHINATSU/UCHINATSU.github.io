@@ -1,58 +1,58 @@
 {{ define "main" }}
-{{ $lang := .Language.Lang }}{{ $ja := eq $lang "ja" }}{{ $d := site.Data.fundingwatch }}
-{{ $status := dict "open" (cond $ja "募集中" "Open") "forecast" (cond $ja "公式予告" "Announced") "watch" (cond $ja "次回準備" "Next cycle") "closed" (cond $ja "終了" "Closed") }}
-{{ $groups := dict "domestic" (cond $ja "国内公的資金" "Domestic public funding") "international" (cond $ja "国際共同研究" "International collaboration") "foundation" (cond $ja "民間財団・学会" "Foundations & societies") "contract" (cond $ja "委託・調査・技術協力" "Contracts & technical cooperation") }}
-<link rel="stylesheet" href="/portal/funding-watch.css?v=1">
-<script defer src="/portal/funding-watch.js?v=1"></script>
-<div id="funding-watch" class="fw" data-lang="{{ $lang }}" data-checked="{{ $d.checked_at }}">
-  <div class="fw-top"><a href="{{ if $ja }}/other/{{ else }}/en/other/{{ end }}">{{ if $ja }}その他{{ else }}Other{{ end }}</a><span aria-hidden="true"> / </span>{{ .Title }}</div>
-  <h2 class="fw-heading">{{ .Title }}</h2>
-  <p class="fw-desc">{{ if $ja }}資源工学・鉱業・環境・AI・計測技術・国際共同研究に関連する研究費の公募・予告を、募集元の公開情報から整理しています。{{ else }}A curated overview of funding calls and announcements relevant to resource engineering, mining, environment, AI, sensing and international research.{{ end }}</p>
-  <div class="fw-update"><div><span>{{ if $ja }}最終確認日（日本時間）{{ else }}Last checked (Japan time){{ end }}</span><time datetime="{{ $d.checked_at }}">{{ $d.checked_at }}</time></div><p>{{ index $d.summary $lang }}</p></div>
-  <div id="fw-stale" class="fw-warning" hidden>{{ if $ja }}最終確認から数日経過しています。最新の日程は公式要項をご確認ください。{{ else }}The listing has not been checked for several days. Please consult official calls for up-to-date information.{{ end }}</div>
-  <div class="fw-controls" hidden>
-    <div class="fw-tabs" role="group" aria-label="{{ if $ja }}表示する公募{{ else }}Call status{{ end }}">
-      <button type="button" data-filter="active" aria-pressed="true">{{ if $ja }}公募・予告{{ else }}Open & announced{{ end }}</button>
-      <button type="button" data-filter="watch" aria-pressed="false">{{ if $ja }}次回準備{{ else }}Next cycle{{ end }}</button>
-      <button type="button" data-filter="closed" aria-pressed="false">{{ if $ja }}終了分{{ else }}Closed{{ end }}</button>
-      <button type="button" data-filter="all" aria-pressed="false">{{ if $ja }}すべて{{ else }}All{{ end }}</button>
-    </div>
-    <div class="fw-filterrow">
-      <label><span>{{ if $ja }}キーワード検索{{ else }}Search{{ end }}</span><input type="search" id="fw-search" placeholder="{{ if $ja }}例：JST、資源、AI{{ else }}e.g. JST, mining, AI{{ end }}"></label>
-      <label><span>{{ if $ja }}種類{{ else }}Type{{ end }}</span><select id="fw-group"><option value="all">{{ if $ja }}すべて{{ else }}All types{{ end }}</option>{{ range $key, $label := $groups }}<option value="{{ $key }}">{{ $label }}</option>{{ end }}</select></label>
-      <label><span>{{ if $ja }}並べ替え{{ else }}Sort by{{ end }}</span><select id="fw-sort"><option value="priority">{{ if $ja }}優先度{{ else }}Priority{{ end }}</option><option value="deadline">{{ if $ja }}締切が近い順{{ else }}Earliest deadline{{ end }}</option><option value="recent">{{ if $ja }}掲載日が新しい順{{ else }}Newest announcement{{ end }}</option></select></label>
-    </div>
-  </div>
-  <div class="fw-results"><span id="fw-count" aria-live="polite"></span><span>{{ if $ja }}優先案件・早期準備を優先掲載{{ else }}Priority calls and early preparation first{{ end }}</span></div>
-  <div id="fw-list">
-  {{ range $d.items }}
-    <article class="fw-item" id="fund-{{ .id }}" data-status="{{ .status }}" data-group="{{ .group }}" data-priority="{{ .priority }}" data-deadline="{{ .deadline }}" data-posted="{{ .posted }}" data-verified="{{ .verified }}">
-      <div class="fw-meta"><span class="fw-status">{{ index $status .status }}</span>{{ if eq (int .priority) 1 }}<span class="fw-priority">{{ if $ja }}優先{{ else }}Priority{{ end }}</span>{{ end }}<span>{{ .agency }} · {{ index $groups .group }}</span></div>
-      <h3><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ index .title $lang }}</a></h3>
-      <div class="fw-deadline"><div><small>{{ if eq .status "watch" }}{{ if $ja }}次回・準備目安{{ else }}Next cycle / preparation{{ end }}{{ else }}{{ if $ja }}締切・予定{{ else }}Deadline / planned dates{{ end }}{{ end }}</small><div>{{ index .deadline_label $lang }} <span class="fw-left"></span></div></div><div><small>{{ if $ja }}助成・支援額{{ else }}Funding{{ end }}</small><div>{{ index .amount $lang }}</div></div></div>
-      <p class="fw-focus">{{ index .focus $lang }}</p>
-      <dl class="fw-criteria">
-        <dt>{{ if $ja }}代表応募の条件{{ else }}PI eligibility{{ end }}</dt><dd>{{ index .eligibility $lang }}</dd>
-        <dt>{{ if $ja }}共同先{{ else }}Partners{{ end }}</dt><dd>{{ index .partner $lang }}</dd>
-        <dt>{{ if $ja }}日本側資金{{ else }}Japan-side funding{{ end }}</dt><dd>{{ index .japan_funding $lang }}</dd>
-      </dl>
-      <p class="fw-note">{{ index .notice $lang }}</p>
-      <div class="fw-foot"><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ if $ja }}公式公募・要項を確認{{ else }}Official call & guidelines{{ end }} ↗</a><span>{{ if $ja }}確認{{ else }}Verified{{ end }} {{ .verified }}</span></div>
-    </article>
-  {{ end }}
-  </div>
-  <p class="fw-empty" id="fw-empty" hidden>{{ if $ja }}該当する公募はありません。検索条件を変更してください。{{ else }}No matching calls. Adjust the filters or search terms.{{ end }}</p>
-  <details class="fw-sources">
-    <summary>{{ if $ja }}調査先・掲載方針{{ else }}Monitoring scope & listing policy{{ end }}</summary>
-    <div class="fw-sourcebody">
-      <h3>{{ if $ja }}毎日チェック対象{{ else }}Daily monitoring targets{{ end }}</h3>
-      <p><a href="https://www.nedo.go.jp/koubo/kobosearch.html" target="_blank" rel="noopener">NEDO</a> · <a href="https://www.jsps.go.jp/j-grantsinaid/" target="_blank" rel="noopener">JSPS / KAKENHI</a> · <a href="https://www.jst.go.jp/bosyu/bosyu.html" target="_blank" rel="noopener">JST</a> · e-Rad · e-GRANT · {{ if $ja }}助成財団センター{{ else }}Japan Foundation Center{{ end }} · JST Science Portal · EU Funding &amp; Tenders</p>
-      <h3>{{ if $ja }}国内・国際（週内の巡回対象）{{ else }}Domestic & international (weekly rotation){{ end }}</h3>
-      <p>{{ if $ja }}JOGMEC、JICA、経産省、環境省・ERCA、国交省、JAXA・RESTEC、民間財団・学会、北大Dash、他大学・地域・企業の公開公募一覧、研究費サーチ・UMIN FIND。{{ else }}JOGMEC, JICA, METI, MOE/ERCA, MLIT, JAXA/RESTEC, foundations, academic societies, Hokkaido University Dash, university, regional and industry listings, research funding portals and UMIN FIND.{{ end }}</p>
-      <p><a href="https://www.jst.go.jp/global/koubo/" target="_blank" rel="noopener">SATREPS</a> · <a href="https://www.jsps.go.jp/j-bilat/semina/shinsei_bosyu.html" target="_blank" rel="noopener">JSPS bilateral</a> · ASPIRE · NEXUS · LOTUS · e-ASIA · AJ-CORE · Belmont Forum · {{ if $ja }}欧州・北米・アジア・大洋州・中南米・アフリカ・中東の公的資金機関{{ else }}funding agencies in Europe, North America, Asia, Oceania, Latin America, Africa, and the Middle East{{ end }}</p>
-      <p>{{ if $ja }}大型資金、主要な研究助成、国際調整に時間を要する案件を早期に掲載します。公募予告、募集中、次回準備（正式日程未発表を含む）、募集終了を区別します。{{ else }}Major research grants and calls requiring substantial international preparation are listed early. Official announcements, open calls, next-cycle preparation (including dates not yet announced) and closed calls are distinguished.{{ end }}</p>
-    </div>
-  </details>
-  <div class="fw-disclaimer">{{ if $ja }}公開情報に基づく参考一覧であり、すべての公募を網羅するものではありません。助成額は公募上限等であり個別の配分を保証しません。応募資格・学内締切・手続きは公式要項と所属機関に必ずご確認ください。{{ else }}This is a non-exhaustive reference based on public information. Funding ceilings do not guarantee individual allocations. Always verify eligibility, institutional deadlines and procedures with official guidelines and your institution.{{ end }}</div>
+{{ $l := .Language.Lang }}{{ $ja := eq $l "ja" }}{{ $d := site.Data.fundingwatch }}
+{{ $status := dict "open" (cond $ja "募集中" "Open") "forecast" (cond $ja "公式予告" "Planned") "watch" (cond $ja "次回・要確認" "Watch") "closed" (cond $ja "終了" "Closed") }}
+{{ $route := dict "pi" (cond $ja "個人・代表" "PI") "team" (cond $ja "共同研究" "Joint research") "host" (cond $ja "招へい" "Host") "org" (cond $ja "法人・機関" "Institution") }}
+{{ $groups := dict "domestic" (cond $ja "国内公的資金" "Domestic") "international" (cond $ja "国際連携" "International") "foundation" (cond $ja "財団・学会" "Foundations") "contract" (cond $ja "委託・産学連携" "Contracts & industry") }}
+<link rel="stylesheet" href="/portal/funding-watch.css?v=4">
+<script defer src="/portal/funding-watch.js?v=4"></script>
+<div class="rf" id="rf-board" lang="{{ $l }}" data-review="{{ $d.checked_at }}">
+<div class="rf-top"><a href="{{ if $ja }}/other/{{ else }}/en/other/{{ end }}">← {{ if $ja }}その他{{ else }}Other{{ end }}</a><span>{{ if $ja }}要項確認 {{ else }}Reviewed {{ end }}{{ $d.checked_at }} · JST</span></div>
+<div class="rf-bar"><h2>{{ .Title }}</h2><a href="#sources">{{ if $ja }}取得状況{{ else }}Sources{{ end }} ↓</a></div>
+<div class="rf-news">{{ index $d.summary $l }}</div>
+<div class="rf-alert" hidden></div>
+<div class="rf-tools" hidden>
+<div class="rf-tabs">{{ range $k := slice "active" "open" "forecast" "watch" "closed" }}<button data-mode="{{ $k }}" aria-pressed="{{ if eq $k "active" }}true{{ else }}false{{ end }}">{{ if eq $k "active" }}{{ if $ja }}公募・予告{{ else }}Current{{ end }}{{ else }}{{ index $status $k }}{{ end }} <b></b></button>{{ end }}</div>
+<div class="rf-search">
+<input type="search" aria-label="{{ if $ja }}公募検索{{ else }}Search calls{{ end }}" placeholder="{{ if $ja }}制度・国・研究テーマで検索{{ else }}Search funder, country or theme{{ end }}">
+<select id="rf-group" aria-label="{{ if $ja }}分野{{ else }}Category{{ end }}"><option value="">{{ if $ja }}全区分{{ else }}Categories{{ end }}</option>{{ range $k,$v := $groups }}<option value="{{ $k }}">{{ $v }}</option>{{ end }}</select>
+<select id="rf-route" aria-label="{{ if $ja }}応募形態{{ else }}Applicant{{ end }}"><option value="">{{ if $ja }}全応募形態{{ else }}All routes{{ end }}</option>{{ range $k,$v := $route }}<option value="{{ $k }}">{{ $v }}</option>{{ end }}</select>
+<select id="rf-order" aria-label="{{ if $ja }}並び順{{ else }}Sort by{{ end }}"><option value="priority">{{ if $ja }}重点枠を先に{{ else }}Priority first{{ end }}</option><option value="deadline">{{ if $ja }}締切順{{ else }}Deadline{{ end }}</option><option value="posted">{{ if $ja }}発表日順{{ else }}By publication{{ end }}</option></select>
 </div>
+<div class="rf-meta"><span aria-live="polite"></span><button id="rf-reset">{{ if $ja }}条件をクリア{{ else }}Clear filters{{ end }}</button></div>
+</div>
+<div class="rf-grid rf-thead"><span>{{ if $ja }}区分{{ else }}Status{{ end }}</span><span>{{ if $ja }}公募名・募集元{{ else }}Call & agency{{ end }}</span><span>{{ if $ja }}支援額の目安{{ else }}Funding{{ end }}</span><span>{{ if $ja }}締切・予定（日本時間）{{ else }}Due / plans (JST){{ end }}</span></div>
+<div id="rf-list">
+{{ range $d.items }}
+<details class="rf-call" id="{{ .id }}" data-status="{{ .status }}" data-priority="{{ .priority }}" data-date="{{ .deadline }}" data-posted="{{ .posted }}" data-group="{{ .group }}" data-route="{{ .route }}">
+<summary class="rf-grid">
+<span class="rf-type"><span class="rf-state {{ .status }}">{{ index $status .status }}</span>{{ if eq .priority 1 }}<small>{{ if $ja }}重点{{ else }}Priority{{ end }}</small>{{ end }}</span>
+<span class="rf-title"><b>{{ index .title $l }}</b><small>{{ if and (in .agency " / ") (not (hasPrefix .agency "JST")) }}{{ index (split .agency " / ") (cond $ja 0 1) }}{{ else }}{{ .agency }}{{ end }}{{ with .route }} · {{ index $route . }}{{ end }}</small></span>
+<span class="rf-budget">{{ with .budget }}{{ index . $l }}{{ else }}{{ index .amount $l }}{{ end }}</span>
+<span class="rf-date">{{ if .deadline }}{{ substr .deadline 0 10 }}{{ if gt (len .deadline) 10 }} {{ substr .deadline 11 5 }}{{ end }}{{ else if .period }}{{ index .period $l }}{{ else }}{{ index .deadline_label $l }}{{ end }}<small></small></span>
+</summary>
+<div class="rf-detail">
+<p>{{ index .focus $l }}</p>
+<dl>
+<dt>{{ if $ja }}代表・申請者{{ else }}Lead applicant{{ end }}</dt><dd>{{ index .eligibility $l }}</dd>
+<dt>{{ if $ja }}共同先{{ else }}Partners{{ end }}</dt><dd>{{ index .partner $l }}</dd>
+<dt>{{ if $ja }}支援額{{ else }}Funding{{ end }}</dt><dd>{{ index .amount $l }}</dd>
+<dt>{{ if $ja }}北大への配分{{ else }}Funding to HU{{ end }}</dt><dd>{{ index .japan_funding $l }}</dd>
+<dt>{{ if $ja }}締切・予定{{ else }}Dates{{ end }}</dt><dd>{{ index .deadline_label $l }}</dd>
+<dt>{{ if $ja }}注意点{{ else }}Notes{{ end }}</dt><dd>{{ index .notice $l }}</dd>
+</dl>
+<div class="rf-links"><a href="{{ .url }}" rel="noopener noreferrer" target="_blank">{{ if $ja }}募集元で確認{{ else }}Official source{{ end }} ↗</a>{{ with .more }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ if $ja }}補足資料{{ else }}More details{{ end }} ↗</a>{{ end }}<span>{{ if $ja }}確認 {{ else }}Checked {{ end }}{{ .verified }}</span></div>
+</div>
+</details>
+{{ end }}</div>
+<p class="rf-empty" hidden>{{ if $ja }}該当する公募がありません。条件をクリアするか、別の区分を選んでください。{{ else }}No matching opportunities. Clear filters or try a different tab.{{ end }}</p>
+<div class="rf-note">{{ if $ja }}「重点」は大型枠や早期調整が必要な制度です。金額は課題全体・企業・招へい者分を含む場合があります。各行を開いて応募条件と資金の受取先をご確認ください。学内締切は募集元の締切より早い場合があります。<a href="https://www.hokudai.ac.jp/research/research-support/research-grants/josei/kenkyujosei/index.html">北大の研究助成情報 ↗</a>{{ else }}Priority includes major grants and calls requiring early coordination. Open a row for eligibility, funding recipient and official guidance. Internal deadlines may be earlier. <a href="https://www.hokudai.ac.jp/research/research-support/research-grants/josei/kenkyujosei/index.html">HU funding information ↗</a>{{ end }}</div>
+<div id="sources">
+{{ with site.Data.fundingfeeds }}
+<div class="rf-bar"><strong>{{ if $ja }}募集元の自動取得状況{{ else }}Automated source checks{{ end }}</strong><span>{{ substr .at 0 10 }} {{ substr .at 11 5 }} JST</span></div>
+<div class="rf-note">{{ if $ja }}{{ len .sources }}サイト中{{ len (where .sources "ok" true) }}サイトの公開ページを取得。取得は応募条件の照合を意味しません。見出しは要項確認前のため、終了分を含む場合があります。{{ else }}Read {{ len (where .sources "ok" true) }} of {{ len .sources }} sites. Headlines below are unreviewed and may include past calls.{{ end }}</div>
+<details class="rf-feeds"><summary>{{ if $ja }}サイト別の取得結果・参考見出し{{ else }}Source status and unreviewed links{{ end }}</summary>
+{{ range .sources }}<div class="rf-source"><div><a href="{{ .url }}">{{ .name }} ↗</a>{{ if .ok }}<span>{{ if $ja }}取得済{{ else }}Read{{ end }}{{ with .changed }} · {{ . }} {{ if $ja }}更新検知{{ else }}change{{ end }}{{ end }}</span>{{ else }}<span class="rf-fail">{{ if $ja }}取得不可{{ else }}Unavailable{{ end }}{{ with .success }} · {{ substr . 0 10 }}{{ end }}</span>{{ end }}</div>{{ if .ok }}{{ range .links }}{{ if not (where $d.items "url" .url) }}<a href="{{ .url }}">{{ .title }}</a>{{ end }}{{ end }}{{ end }}</div>{{ end }}
+</details>
+{{ else }}<p>{{ if $ja }}自動取得の記録はまだありません。{{ else }}No automated source log yet.{{ end }}</p>{{ end }}
+</div></div>
 {{ end }}

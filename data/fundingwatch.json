@@ -2,8 +2,8 @@
   "schema_version": 1,
   "checked_at": "2026-12-22",
   "summary": {
-    "ja": "初回掲載：JST、JSPS、NEDO、SATREPSと関連財団の公式公募を確認しました。",
-    "en": "Initial review of official JST, JSPS, NEDO, SATREPS and selected foundation calls."
+    "ja": "日印LOTUSの予告と三菱財団の助成を追加。学振の欧米短期は機関手続きの期限にもご注意ください。",
+    "en": "Added the LOTUS forecast and Mitsubishi grants. Check the earlier institutional procedure for JSPS short-term fellowships."
   },
   "items": [
     {
@@ -47,7 +47,160 @@
       },
       "url": "https://www.jst.go.jp/souhatsu/call/",
       "posted": "2026-12-17",
-      "verified": "2026-12-22"
+      "verified": "2026-12-22",
+      "route": "pi",
+      "budget": {
+        "ja": "最大5,000万円",
+        "en": "Up to ¥50m"
+      }
+    },
+    {
+      "id": "lotus-2027",
+      "agency": "JST",
+      "group": "international",
+      "priority": 1,
+      "status": "forecast",
+      "route": "team",
+      "deadline": "",
+      "url": "https://www.jst.go.jp/program/india/file/news/20261214j.pdf",
+      "posted": "2026-12-14",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "LOTUS 日印研究交流 2027年度",
+        "en": "LOTUS Japan–India exchanges 2027"
+      },
+      "budget": {
+        "ja": "正式要項待ち",
+        "en": "TBA"
+      },
+      "amount": {
+        "ja": "次年度の金額・対象費目は正式要項で確認",
+        "en": "Await full funding terms"
+      },
+      "eligibility": {
+        "ja": "日本側受入機関の研究者。代表要件と継続課題との重複制限は未確認",
+        "en": "Japanese host researchers. PI and overlap rules pending"
+      },
+      "partner": {
+        "ja": "インド側大学等と若手の招へい・共同指導を調整",
+        "en": "Arrange visits and joint supervision with an Indian partner"
+      },
+      "japan_funding": {
+        "ja": "日本側受入経費の配分・契約条件は要確認",
+        "en": "Host allocation and agreement pending"
+      },
+      "focus": {
+        "ja": "日印で鉱山の画像計測や資源情報学を共同指導。候補者と指導計画を先に相談する。",
+        "en": "Identify early-career visitors and co-supervisors for mining and sensing research."
+      },
+      "notice": {
+        "ja": "1月公募開始、4月中旬締切予定。基本型・ASPIRE型の応募方法は正式要項で再確認。",
+        "en": "Opening expected in January. Check the Basic and ASPIRE routes at launch."
+      },
+      "deadline_label": {
+        "ja": "4月中旬締切予定",
+        "en": "Due mid-Apr 2027"
+      },
+      "period": {
+        "ja": "4月中旬締切予定",
+        "en": "Due mid-Apr 2027"
+      }
+    },
+    {
+      "id": "mitsubishi-58",
+      "agency": "三菱財団 / Mitsubishi Foundation",
+      "group": "foundation",
+      "priority": 1,
+      "status": "open",
+      "route": "pi",
+      "deadline": "2027-02-01T12:00:00+09:00",
+      "url": "https://www.mitsubishi-zaidan.jp/support/data/2027natural-science-app-gui.pdf",
+      "posted": "2026-12-01",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "三菱財団 自然科学研究助成（一般・若手）",
+        "en": "Mitsubishi Foundation — Natural Sciences"
+      },
+      "budget": {
+        "ja": "一般 最大2,000万円",
+        "en": "General ≤ ¥20m"
+      },
+      "amount": {
+        "ja": "一般は上限2,000万円。1,000万円超は理由が必要。若手は400万円。",
+        "en": "General up to ¥20m with justification above ¥10m. Early career ¥4m."
+      },
+      "eligibility": {
+        "ja": "国内に居住・研究拠点を置く研究者。若手は原則2027年4月1日時点で40歳未満、博士取得後10年未満等",
+        "en": "Researchers based and residing in Japan. Early career normally under 40 and within 10 years of PhD on 1 Apr 2027."
+      },
+      "partner": {
+        "ja": "個人または少人数のグループ",
+        "en": "Individual or small team"
+      },
+      "japan_funding": {
+        "ja": "所属機関で経理。間接経費は対象外",
+        "en": "Managed by the institution, no overhead"
+      },
+      "focus": {
+        "ja": "分光画像による鉱物識別や地盤変動の計測原理など、自然科学上の問いに絞る。",
+        "en": "Focus on fundamental questions in spectral mineral identification or deformation sensing."
+      },
+      "notice": {
+        "ja": "一般と若手は択一。共同研究者としての重複も確認。",
+        "en": "Choose one category and check duplicate participation restrictions."
+      },
+      "deadline_label": {
+        "ja": "2027-02-01 12:00 JST",
+        "en": "2027-02-01 12:00 JST"
+      }
+    },
+    {
+      "id": "paloma-2027",
+      "agency": "パロマ環境技術開発財団 / Paloma Foundation",
+      "group": "foundation",
+      "priority": 2,
+      "status": "open",
+      "title": {
+        "ja": "パロマ環境技術開発財団 研究助成金",
+        "en": "Paloma Foundation research grants"
+      },
+      "deadline": "2026-12-31",
+      "deadline_label": {
+        "ja": "2026/12/31（時刻の指定なし）",
+        "en": "31 Dec 2026 (no time specified)"
+      },
+      "amount": {
+        "ja": "100～500万円程度（1～2年）",
+        "en": "Approx. ¥1–5m / 1–2 years"
+      },
+      "eligibility": {
+        "ja": "日本在住の大学・研究機関所属研究者",
+        "en": "Japan-resident researchers at universities or research institutions"
+      },
+      "partner": {
+        "ja": "必須の記載なし",
+        "en": "No mandatory partner stated"
+      },
+      "japan_funding": {
+        "ja": "研究費助成。原則間接経費除外",
+        "en": "Research grant; overhead generally excluded"
+      },
+      "focus": {
+        "ja": "環境負荷低減・環境保全・安全・加工技術等。鉱山環境の実測研究と関連し得る。",
+        "en": "Environmental mitigation, conservation, safety and processing; potentially relevant to mine environmental field studies."
+      },
+      "notice": {
+        "ja": "メール申請。締切時刻は要項に明記なし。",
+        "en": "Email application. No deadline time given in guidelines."
+      },
+      "url": "https://www.paloma-kg-zaidan.or.jp/assets/download/2027_application_guidelines.pdf",
+      "posted": "",
+      "verified": "2026-12-22",
+      "route": "pi",
+      "budget": {
+        "ja": "100〜500万円程度",
+        "en": "¥1–5m"
+      }
     },
     {
       "id": "easia-16-environment",
@@ -90,7 +243,12 @@
       },
       "url": "https://www.jst.go.jp/inter/program/announce/announce_easia_jrp_16th.html",
       "posted": "2026-12-11",
-      "verified": "2026-12-22"
+      "verified": "2026-12-22",
+      "route": "team",
+      "budget": {
+        "ja": "日本側 2,700万円まで",
+        "en": "Japan ≤ ¥27m"
+      }
     },
     {
       "id": "nexus-vietnam-3",
@@ -133,50 +291,16 @@
       },
       "url": "https://www.jst.go.jp/aspire/nexus/koubo/country/vietnam.html",
       "posted": "",
-      "verified": "2026-12-22"
-    },
-    {
-      "id": "paloma-2027",
-      "agency": "パロマ環境技術開発財団 / Paloma Foundation",
-      "group": "foundation",
-      "priority": 2,
-      "status": "open",
-      "title": {
-        "ja": "2027年度 研究助成金",
-        "en": "FY2027 Research Grant"
+      "verified": "2026-12-22",
+      "route": "team",
+      "budget": {
+        "ja": "研究費未公表",
+        "en": "Research costs TBA"
       },
-      "deadline": "2026-12-31",
-      "deadline_label": {
-        "ja": "2026/12/31（時刻の指定なし）",
-        "en": "31 Dec 2026 (no time specified)"
-      },
-      "amount": {
-        "ja": "100～500万円程度（1～2年）",
-        "en": "Approx. ¥1–5m / 1–2 years"
-      },
-      "eligibility": {
-        "ja": "日本在住の大学・研究機関所属研究者",
-        "en": "Japan-resident researchers at universities or research institutions"
-      },
-      "partner": {
-        "ja": "必須の記載なし",
-        "en": "No mandatory partner stated"
-      },
-      "japan_funding": {
-        "ja": "研究費助成。原則間接経費除外",
-        "en": "Research grant; overhead generally excluded"
-      },
-      "focus": {
-        "ja": "環境負荷低減・環境保全・安全・加工技術等。鉱山環境の実測研究と関連し得る。",
-        "en": "Environmental mitigation, conservation, safety and processing; potentially relevant to mine environmental field studies."
-      },
-      "notice": {
-        "ja": "メール申請。締切時刻は要項に明記なし。",
-        "en": "Email application. No deadline time given in guidelines."
-      },
-      "url": "https://www.paloma-kg-zaidan.or.jp/assets/download/2027_application_guidelines.pdf",
-      "posted": "",
-      "verified": "2026-12-22"
+      "period": {
+        "ja": "1〜4月予定",
+        "en": "Jan–Apr"
+      }
     },
     {
       "id": "fukada-2027",
@@ -219,7 +343,12 @@
       },
       "url": "https://fukadaken.or.jp/wp-content/uploads/27_fukada_grant-in-aid_guidelines.pdf",
       "posted": "2026-12-01",
-      "verified": "2026-12-22"
+      "verified": "2026-12-22",
+      "route": "pi",
+      "budget": {
+        "ja": "最大50万円",
+        "en": "Up to ¥500k"
+      }
     },
     {
       "id": "nedo-geniac-survey-2027",
@@ -262,7 +391,16 @@
       },
       "url": "https://www.nedo.go.jp/koubo/CD1_100463.html",
       "posted": "2026-11-24",
-      "verified": "2026-12-22"
+      "verified": "2026-12-22",
+      "route": "org",
+      "budget": {
+        "ja": "未公表",
+        "en": "TBA"
+      },
+      "period": {
+        "ja": "12月下旬開始予定",
+        "en": "Starts late Dec"
+      }
     },
     {
       "id": "aspire-de-energy-2026",
@@ -271,8 +409,8 @@
       "priority": 3,
       "status": "open",
       "title": {
-        "ja": "ASPIRE 日独共同公募（エネルギー）",
-        "en": "ASPIRE Japan–Germany: Energy"
+        "ja": "ASPIRE 日独・エネルギー（事前連絡期限経過）",
+        "en": "ASPIRE Germany — prior contact date passed"
       },
       "deadline": "2027-01-14T17:00:00+09:00",
       "deadline_label": {
@@ -305,7 +443,12 @@
       },
       "url": "https://www.jst.go.jp/aspire/program/announce/announce_aspire2026_de.html",
       "posted": "2026-11-05",
-      "verified": "2026-12-22"
+      "verified": "2026-12-22",
+      "route": "team",
+      "budget": {
+        "ja": "日本側 最大5億円",
+        "en": "Japan ≤ ¥500m"
+      }
     },
     {
       "id": "presto-next",
@@ -348,7 +491,16 @@
       },
       "url": "https://www.jst.go.jp/kisoken/boshuu/teian.html",
       "posted": "",
-      "verified": "2026-12-22"
+      "verified": "2026-12-22",
+      "route": "pi",
+      "budget": {
+        "ja": "3,000〜4,000万円程度",
+        "en": "About ¥30–40m"
+      },
+      "period": {
+        "ja": "2月中旬に準備",
+        "en": "Prepare mid-Feb"
+      }
     },
     {
       "id": "kaken-next",
@@ -391,7 +543,16 @@
       },
       "url": "https://www.jsps.go.jp/j-grantsinaid/02_koubo/kiban.html",
       "posted": "",
-      "verified": "2026-12-22"
+      "verified": "2026-12-22",
+      "route": "pi",
+      "budget": {
+        "ja": "種目による",
+        "en": "Varies"
+      },
+      "period": {
+        "ja": "6月中旬に準備",
+        "en": "Prepare mid-Jun"
+      }
     },
     {
       "id": "satreps-next",
@@ -434,7 +595,846 @@
       },
       "url": "https://www.jst.go.jp/global/koubo/",
       "posted": "",
-      "verified": "2026-12-22"
+      "verified": "2026-12-22",
+      "route": "team",
+      "budget": {
+        "ja": "次回要項待ち",
+        "en": "TBA"
+      }
+    },
+    {
+      "id": "dpri-2027",
+      "agency": "京都大学 / Kyoto University",
+      "group": "domestic",
+      "priority": 2,
+      "status": "open",
+      "route": "team",
+      "deadline": "2027-01-12T12:00:00+09:00",
+      "url": "https://www.dpri.kyoto-u.ac.jp/kyodo/2027/2027-kobo-guideline-J.pdf",
+      "posted": "",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "京大防災研究所 一般共同研究 A1",
+        "en": "DPRI Kyoto — General Collaborative Research A1"
+      },
+      "budget": {
+        "ja": "年 最大200万円",
+        "en": "Up to ¥2m/yr"
+      },
+      "amount": {
+        "ja": "年200万円以内、1〜2年で総額400万円以内",
+        "en": "Up to ¥2m a year for 1–2 years, ¥4m total"
+      },
+      "eligibility": {
+        "ja": "所外の国内大学等の研究者が代表",
+        "en": "Researchers outside DPRI in Japanese institutions may lead"
+      },
+      "partner": {
+        "ja": "防災研究所の教員と事前協議",
+        "en": "Consult a DPRI faculty member before applying"
+      },
+      "japan_funding": {
+        "ja": "京大で執行。北大への直接配分とは異なる",
+        "en": "Administered at Kyoto, no direct transfer assumed"
+      },
+      "focus": {
+        "ja": "衛星InSARと現地計測を組み合わせた斜面崩壊の予兆検出。",
+        "en": "Landslide precursors using InSAR and in-situ sensing."
+      },
+      "notice": {
+        "ja": "共同研究先と観測地点、計測費の執行方法を先に決める。",
+        "en": "Agree on field sites and purchasing arrangements first."
+      },
+      "deadline_label": {
+        "ja": "2027-01-12 12:00 JST",
+        "en": "2027-01-12 12:00 JST"
+      }
+    },
+    {
+      "id": "alrc-2027",
+      "agency": "鳥取大学 / Tottori University",
+      "group": "domestic",
+      "priority": 2,
+      "status": "open",
+      "route": "team",
+      "deadline": "2027-01-29",
+      "url": "https://www.alrc.tottori-u.ac.jp/japanese/activity/kyoudo/r09youkou.html",
+      "posted": "",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "鳥取大 乾燥地研究センター 共同研究",
+        "en": "Tottori — Arid Land Research Center"
+      },
+      "budget": {
+        "ja": "年 最大100万円",
+        "en": "Up to ¥1m/yr"
+      },
+      "amount": {
+        "ja": "戦略型A 年100万円、B 年40万円、若手C 年60万円が上限",
+        "en": "Annual caps A ¥1m, B ¥400k, early career C ¥600k"
+      },
+      "eligibility": {
+        "ja": "国内大学等の研究者。若手Cは4月1日時点で39歳以下",
+        "en": "Researchers at Japanese institutions. C up to age 39 on 1 April"
+      },
+      "partner": {
+        "ja": "センター教員の事前承諾が必要",
+        "en": "Prior consent of a center faculty member required"
+      },
+      "japan_funding": {
+        "ja": "北大への直接配分は未確認",
+        "en": "Direct transfer to Hokkaido unconfirmed"
+      },
+      "focus": {
+        "ja": "乾燥地域の鉱山跡地で植生回復と水質を衛星・分光画像で追跡する。",
+        "en": "Monitor revegetation and water quality at former mines in drylands."
+      },
+      "notice": {
+        "ja": "対象地域と共同研究の区分を受入教員と確認する。",
+        "en": "Confirm area and category with the host."
+      },
+      "deadline_label": {
+        "ja": "2027-01-29（時刻未確認）",
+        "en": "2027-01-29 (time unconfirmed)"
+      }
+    },
+    {
+      "id": "isee-2027",
+      "agency": "名古屋大学 / Nagoya University",
+      "group": "domestic",
+      "priority": 2,
+      "status": "open",
+      "route": "team",
+      "deadline": "2027-01-15",
+      "url": "https://www.isee.nagoya-u.ac.jp/co-re/2027/kyodo/Guide/04_2027_Guide_General-Research.pdf",
+      "posted": "",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "名大 宇宙地球環境研究所 一般共同研究",
+        "en": "Nagoya ISEE — General Collaborative Research"
+      },
+      "budget": {
+        "ja": "原則10万円",
+        "en": "Typically ¥100k"
+      },
+      "amount": {
+        "ja": "旅費・消耗品など原則10万円",
+        "en": "Normally ¥100k for travel and supplies"
+      },
+      "eligibility": {
+        "ja": "国内大学等の研究者。学生は代表不可",
+        "en": "Researchers at Japanese institutions, excluding students as PI"
+      },
+      "partner": {
+        "ja": "所内教員との事前打合せ",
+        "en": "Discuss with an ISEE host first"
+      },
+      "japan_funding": {
+        "ja": "利用経費支援。北大への送金は未確認",
+        "en": "Project expenses supported, transfer unconfirmed"
+      },
+      "focus": {
+        "ja": "地球環境観測データや計測機器の共同利用。",
+        "en": "Joint use of Earth observation data and instruments."
+      },
+      "notice": {
+        "ja": "所属機関の承認手続きと申請システムの登録を確認。",
+        "en": "Check institutional approval and application registration."
+      },
+      "deadline_label": {
+        "ja": "2027-01-15（時刻未確認）",
+        "en": "2027-01-15 (time unconfirmed)"
+      }
+    },
+    {
+      "id": "jsps-pe2",
+      "agency": "JSPS",
+      "group": "international",
+      "priority": 2,
+      "status": "open",
+      "route": "host",
+      "deadline": "2027-02-01T17:00:00+09:00",
+      "url": "https://www.jsps.go.jp/j-fellow/j-oubei-s/boshu.html",
+      "posted": "",
+      "verified": "2026-12-22",
+      "more": "https://www.jsps.go.jp/file/storage/j-fellow/j-fellow_14/application_requirements/2027/2027_pe_2nd_besshi.pdf",
+      "title": {
+        "ja": "外国人特別研究員 欧米短期・第2回",
+        "en": "JSPS Short-term Fellowships (PE), round 2"
+      },
+      "budget": {
+        "ja": "受入側 月最大7万円",
+        "en": "Host ≤ ¥70k/mo"
+      },
+      "amount": {
+        "ja": "受入側の調査研究費は月数×7万円以内。本人の滞在費は博士取得後月36.2万円、取得前月20万円",
+        "en": "Host research allowance up to ¥70k/month. Visitor maintenance ¥362k/month after PhD or ¥200k before."
+      },
+      "eligibility": {
+        "ja": "原則常勤で科研費応募資格のある受入研究者が機関経由で申請",
+        "en": "Usually a full-time KAKENHI-eligible host via the institution"
+      },
+      "partner": {
+        "ja": "欧米等の対象国・地域の若手研究者を1〜12か月受入れ",
+        "en": "Eligible overseas early-career researcher for 1–12 months"
+      },
+      "japan_funding": {
+        "ja": "受入側の調査研究費は申請制。滞在費は本人分",
+        "en": "Research expenses on request, maintenance for the visitor"
+      },
+      "focus": {
+        "ja": "海外の博士課程学生・若手との鉱山計測や画像解析の短期共同研究。",
+        "en": "Host early-career researchers for mine mapping and image analysis."
+      },
+      "notice": {
+        "ja": "旧案内の1月8日から変更。機関のBOX用URL申請は1月29日17時まで。学内期限は別途確認。",
+        "en": "Revised from 8 Jan. Institution to request BOX URL by 29 Jan, 17:00 JST. Check internal dates."
+      },
+      "deadline_label": {
+        "ja": "2027-02-01 17:00 JST",
+        "en": "2027-02-01 17:00 JST"
+      }
+    },
+    {
+      "id": "jsps-s2",
+      "agency": "JSPS",
+      "group": "international",
+      "priority": 2,
+      "status": "forecast",
+      "route": "host",
+      "deadline": "2027-04-23T17:00:00+09:00",
+      "url": "https://www.jsps.go.jp/j-inv/boshu/index.html",
+      "posted": "",
+      "verified": "2026-12-22",
+      "more": "https://www.jsps.go.jp/j-inv/gaiyou.html",
+      "title": {
+        "ja": "外国人招へい研究者 短期・第2回",
+        "en": "JSPS Invitational Fellowships, short term, round 2"
+      },
+      "budget": {
+        "ja": "受入側 最大15万円",
+        "en": "Host ≤ ¥150k"
+      },
+      "amount": {
+        "ja": "本人に日額1.8万円と渡航費等。受入側の調査研究費は最大15万円",
+        "en": "Visitor ¥18k/day plus travel. Host research allowance up to ¥150k."
+      },
+      "eligibility": {
+        "ja": "原則常勤・科研費応募資格のある受入研究者が所属機関経由で申請",
+        "en": "Generally a full-time KAKENHI-eligible host via the institution"
+      },
+      "partner": {
+        "ja": "海外の中堅以上の研究者を14〜60日招へい",
+        "en": "Established overseas researcher for 14–60 days"
+      },
+      "japan_funding": {
+        "ja": "機関経由の調査研究費と本人の滞在費は別",
+        "en": "Host expenses distinct from visitor allowance"
+      },
+      "focus": {
+        "ja": "海外の共同研究者との集中講義・現場見学・研究打合せ。",
+        "en": "Lectures, site visits and joint research meetings."
+      },
+      "notice": {
+        "ja": "機関提出期限。候補者の要件と北大学内締切を事前に確認。",
+        "en": "Deadline for institution. Check candidate eligibility and earlier internal dates."
+      },
+      "deadline_label": {
+        "ja": "2027-04-23 17:00 JST",
+        "en": "2027-04-23 17:00 JST"
+      }
+    },
+    {
+      "id": "jsps-p2",
+      "agency": "JSPS",
+      "group": "international",
+      "priority": 2,
+      "status": "forecast",
+      "route": "host",
+      "deadline": "2027-04-23T17:00:00+09:00",
+      "url": "https://www.jsps.go.jp/j-fellow/j-ippan/boshu.html",
+      "posted": "",
+      "verified": "2026-12-22",
+      "more": "https://www.jsps.go.jp/j-fellow/j-ippan/gaiyou.html",
+      "title": {
+        "ja": "外国人特別研究員 一般・第2回",
+        "en": "JSPS Standard Postdoctoral Fellowships, round 2"
+      },
+      "budget": {
+        "ja": "本人 月36.2万円",
+        "en": "Visitor ¥362k/mo"
+      },
+      "amount": {
+        "ja": "本人に月36.2万円。研究費は別申請",
+        "en": "Visitor maintenance ¥362k/month. Research grant separate."
+      },
+      "eligibility": {
+        "ja": "原則常勤・科研費応募資格のある受入研究者が所属機関経由で申請",
+        "en": "Generally a full-time KAKENHI-eligible host via the institution"
+      },
+      "partner": {
+        "ja": "海外の博士研究者と12〜24か月の研究計画",
+        "en": "Overseas postdoctoral fellow for 12–24 months"
+      },
+      "japan_funding": {
+        "ja": "特別研究員奨励費は別途申請。滞在費は本人分",
+        "en": "Separate KAKENHI application. Maintenance goes to fellow."
+      },
+      "focus": {
+        "ja": "資源循環・環境モニタリングの国際共同研究。",
+        "en": "Resource recycling and environmental monitoring."
+      },
+      "notice": {
+        "ja": "機関提出期限。候補者の要件と北大学内締切を事前に確認。",
+        "en": "Deadline for institution. Check candidate eligibility and earlier internal dates."
+      },
+      "deadline_label": {
+        "ja": "2027-04-23 17:00 JST",
+        "en": "2027-04-23 17:00 JST"
+      }
+    },
+    {
+      "id": "horizon-27-16",
+      "agency": "EU · Horizon Europe",
+      "group": "international",
+      "priority": 2,
+      "status": "open",
+      "route": "team",
+      "deadline": "2027-02-03T01:00:00+09:00",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-16",
+      "posted": "2026-10-13",
+      "verified": "2026-12-22",
+      "more": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-7-digital-industry-and-space_horizon-2026-2027_en.pdf",
+      "title": {
+        "ja": "Horizon Europe 原料の革新的な処理技術",
+        "en": "Innovative processing of raw materials"
+      },
+      "budget": {
+        "ja": "全体 €10–12.5M",
+        "en": "Project €10–12.5m"
+      },
+      "amount": {
+        "ja": "1課題全体のEU拠出目安 1,000万〜1,250万ユーロ。北大分は未定",
+        "en": "Expected EU contribution €10–12.5m per project. Local share unknown."
+      },
+      "eligibility": {
+        "ja": "日本機関の参加・代表可否はトピックの国別制限等を確認",
+        "en": "Check topic-specific country and coordination rules for Japan"
+      },
+      "partner": {
+        "ja": "欧州の連携先と分担を協議。最低構成要件を確認",
+        "en": "Check consortium rules and agree on roles with European partners"
+      },
+      "japan_funding": {
+        "ja": "第2の柱で日本側も支援対象になり得る。配分は参加条件・予算合意次第",
+        "en": "Pillar II may cover Japanese costs subject to topic rules and agreed budget."
+      },
+      "focus": {
+        "ja": "分光選別・粉砕工程の制御や省エネ実証。",
+        "en": "Demonstrate spectral sorting and energy-efficient comminution."
+      },
+      "notice": {
+        "ja": "HORIZON-CL4-2027-01-MAT-PROD-16 ／ ブリュッセル時間2月2日17時。",
+        "en": "HORIZON-CL4-2027-01-MAT-PROD-16 · 2 Feb at 17:00 Brussels time."
+      },
+      "deadline_label": {
+        "ja": "2027-02-03 01:00 JST",
+        "en": "2027-02-03 01:00 JST"
+      }
+    },
+    {
+      "id": "horizon-27-17",
+      "agency": "EU · Horizon Europe",
+      "group": "international",
+      "priority": 2,
+      "status": "open",
+      "route": "team",
+      "deadline": "2027-02-03T01:00:00+09:00",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-17",
+      "posted": "2026-10-13",
+      "verified": "2026-12-22",
+      "more": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-7-digital-industry-and-space_horizon-2026-2027_en.pdf",
+      "title": {
+        "ja": "Horizon Europe 重要原材料の専門家ネットワーク",
+        "en": "Critical raw materials expert network"
+      },
+      "budget": {
+        "ja": "全体 €3M",
+        "en": "Project €3m"
+      },
+      "amount": {
+        "ja": "1課題全体のEU拠出目安 300万ユーロ。北大分は未定",
+        "en": "Expected EU contribution €3m per project. Local share unknown."
+      },
+      "eligibility": {
+        "ja": "日本機関の参加・代表可否はトピックの国別制限等を確認",
+        "en": "Check topic-specific country and coordination rules for Japan"
+      },
+      "partner": {
+        "ja": "欧州の連携先と分担を協議。最低構成要件を確認",
+        "en": "Check consortium rules and agree on roles with European partners"
+      },
+      "japan_funding": {
+        "ja": "第2の柱で日本側も支援対象になり得る。配分は参加条件・予算合意次第",
+        "en": "Pillar II may cover Japanese costs subject to topic rules and agreed budget."
+      },
+      "focus": {
+        "ja": "重要鉱物の調達・技術課題の国際調査。",
+        "en": "International mapping of critical mineral supply and technical needs."
+      },
+      "notice": {
+        "ja": "HORIZON-CL4-2027-01-MAT-PROD-17 ／ ブリュッセル時間2月2日17時。",
+        "en": "HORIZON-CL4-2027-01-MAT-PROD-17 · 2 Feb at 17:00 Brussels time."
+      },
+      "deadline_label": {
+        "ja": "2027-02-03 01:00 JST",
+        "en": "2027-02-03 01:00 JST"
+      }
+    },
+    {
+      "id": "horizon-27-22",
+      "agency": "EU · Horizon Europe",
+      "group": "international",
+      "priority": 2,
+      "status": "open",
+      "route": "team",
+      "deadline": "2027-02-03T01:00:00+09:00",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-22",
+      "posted": "2026-10-13",
+      "verified": "2026-12-22",
+      "more": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-7-digital-industry-and-space_horizon-2026-2027_en.pdf",
+      "title": {
+        "ja": "Horizon Europe 重要原材料の代替・利用効率化",
+        "en": "Critical raw materials substitution and efficiency"
+      },
+      "budget": {
+        "ja": "全体 €6–7.5M",
+        "en": "Project €6–7.5m"
+      },
+      "amount": {
+        "ja": "1課題全体のEU拠出目安 600万〜750万ユーロ。北大分は未定",
+        "en": "Expected EU contribution €6–7.5m per project. Local share unknown."
+      },
+      "eligibility": {
+        "ja": "日本機関の参加・代表可否はトピックの国別制限等を確認",
+        "en": "Check topic-specific country and coordination rules for Japan"
+      },
+      "partner": {
+        "ja": "欧州の連携先と分担を協議。最低構成要件を確認",
+        "en": "Check consortium rules and agree on roles with European partners"
+      },
+      "japan_funding": {
+        "ja": "第2の柱で日本側も支援対象になり得る。配分は参加条件・予算合意次第",
+        "en": "Pillar II may cover Japanese costs subject to topic rules and agreed budget."
+      },
+      "focus": {
+        "ja": "重要鉱物の使用量削減と代替材料・プロセス開発。",
+        "en": "Reduce mineral use through materials and process innovation."
+      },
+      "notice": {
+        "ja": "HORIZON-CL4-2027-01-MAT-PROD-22 ／ ブリュッセル時間2月2日17時。",
+        "en": "HORIZON-CL4-2027-01-MAT-PROD-22 · 2 Feb at 17:00 Brussels time."
+      },
+      "deadline_label": {
+        "ja": "2027-02-03 01:00 JST",
+        "en": "2027-02-03 01:00 JST"
+      }
+    },
+    {
+      "id": "astep-loan",
+      "agency": "JST",
+      "group": "contract",
+      "priority": 3,
+      "status": "open",
+      "route": "org",
+      "deadline": "2027-03-31T12:00:00+09:00",
+      "url": "https://www.jst.go.jp/a-step/",
+      "posted": "",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "A-STEP 実装支援（返済型）",
+        "en": "A-STEP repayable implementation support"
+      },
+      "budget": {
+        "ja": "企業向け 最大5億円",
+        "en": "Company ≤ ¥500m"
+      },
+      "amount": {
+        "ja": "最大5億円。企業への返済型支援",
+        "en": "Up to ¥500m in repayable support for companies"
+      },
+      "eligibility": {
+        "ja": "対象のスタートアップ等が申請。大学教員単独では不可",
+        "en": "Eligible startup, no individual university PI application"
+      },
+      "partner": {
+        "ja": "大学発技術を実装する企業",
+        "en": "Company deploying university technology"
+      },
+      "japan_funding": {
+        "ja": "大学への直接助成ではない",
+        "en": "No direct university grant"
+      },
+      "focus": {
+        "ja": "計測機器や選別技術の事業化に向けた企業向けの枠。",
+        "en": "Commercialization of sensing or sorting technology."
+      },
+      "notice": {
+        "ja": "大学向けの産学共同ステージとは別枠。",
+        "en": "Distinct from university joint R&D stages."
+      },
+      "deadline_label": {
+        "ja": "2027-03-31 12:00 JST",
+        "en": "2027-03-31 12:00 JST"
+      }
+    },
+    {
+      "id": "nedo-co2",
+      "agency": "NEDO",
+      "group": "contract",
+      "priority": 3,
+      "status": "forecast",
+      "route": "org",
+      "deadline": "",
+      "url": "https://www.nedo.go.jp/koubo/EV1_100332.html",
+      "posted": "2026-12-18",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "CO₂利用技術の実用化（気体燃料）",
+        "en": "CO₂ utilization for gaseous fuels"
+      },
+      "budget": {
+        "ja": "金額未確認",
+        "en": "TBC"
+      },
+      "amount": {
+        "ja": "最長3年。金額要確認",
+        "en": "Up to three years. Budget unconfirmed."
+      },
+      "eligibility": {
+        "ja": "大学・企業等。代表機関の要件は要確認",
+        "en": "Universities and companies, lead criteria pending"
+      },
+      "partner": {
+        "ja": "実用化体制の条件を確認",
+        "en": "Check implementation partner requirements"
+      },
+      "japan_funding": {
+        "ja": "契約・分担により未確定",
+        "en": "Subject to contract"
+      },
+      "focus": {
+        "ja": "ガス化設備や炭素循環プロセスのモニタリング。",
+        "en": "Monitoring of gasification and carbon cycling."
+      },
+      "notice": {
+        "ja": "事前相談開始。4月は公募開始の予定で締切ではない。",
+        "en": "Pre-consultations available. April is the expected launch."
+      },
+      "deadline_label": {
+        "ja": "4月上旬開始予定",
+        "en": "Opens early Apr"
+      },
+      "period": {
+        "ja": "4月上旬開始予定",
+        "en": "Opens early Apr"
+      }
+    },
+    {
+      "id": "nedo-nep",
+      "agency": "NEDO",
+      "group": "contract",
+      "priority": 3,
+      "status": "forecast",
+      "route": "org",
+      "deadline": "",
+      "url": "https://www.nedo.go.jp/koubo/CA1_100549.html",
+      "posted": "2026-11-27",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "NEP 躍進コース",
+        "en": "NEP startup support"
+      },
+      "budget": {
+        "ja": "金額要確認",
+        "en": "TBC"
+      },
+      "amount": {
+        "ja": "正式要項を確認",
+        "en": "See full call"
+      },
+      "eligibility": {
+        "ja": "法人対象。研究者個人での応募不可",
+        "en": "Corporate applicant required"
+      },
+      "partner": {
+        "ja": "研究成果の事業化を担う法人",
+        "en": "Startup commercializing the technology"
+      },
+      "japan_funding": {
+        "ja": "法人向け。北大への配分未確認",
+        "en": "Company support. University share unknown."
+      },
+      "focus": {
+        "ja": "鉱山向けIoT・AIサービスの事業化。",
+        "en": "Mine IoT and AI commercialization."
+      },
+      "notice": {
+        "ja": "12月下旬の公募開始を予定。個人向け開拓コースは別枠。",
+        "en": "Expected opening in late December. Individual route is separate."
+      },
+      "deadline_label": {
+        "ja": "1月下旬締切予定",
+        "en": "Due late Jan"
+      },
+      "period": {
+        "ja": "1月下旬締切予定",
+        "en": "Due late Jan"
+      }
+    },
+    {
+      "id": "jica-ec",
+      "agency": "JICA",
+      "group": "contract",
+      "priority": 3,
+      "status": "watch",
+      "route": "org",
+      "deadline": "",
+      "url": "https://www.jica.go.jp/about/announce/program/detail/__icsFiles/afieldfile/2026/12/02/20261202_Gyoumu.pdf#page=3",
+      "posted": "2026-12-02",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "エクアドル・キト市の土石流対策（調達計画）",
+        "en": "Ecuador debris flow mitigation — procurement plan"
+      },
+      "budget": {
+        "ja": "業務委託",
+        "en": "Contract"
+      },
+      "amount": {
+        "ja": "契約額未確認",
+        "en": "Contract value unconfirmed"
+      },
+      "eligibility": {
+        "ja": "法人等の参加資格・大学の代表可否は要確認",
+        "en": "Check procurement eligibility for universities"
+      },
+      "partner": {
+        "ja": "現地機関、建設コンサルタント等との分担を検討",
+        "en": "Discuss with local partners and consultants"
+      },
+      "japan_funding": {
+        "ja": "受注・分担契約による。研究助成とは異なる",
+        "en": "Subject to procurement contract, not a grant"
+      },
+      "focus": {
+        "ja": "斜面変動の衛星監視、地形解析、土石流対策。",
+        "en": "Slope monitoring and terrain analysis for debris flows."
+      },
+      "notice": {
+        "ja": "管理番号26a00708000000。12月9日は公示予定日。正式公示・受付状況は未確認。",
+        "en": "Ref 26a00708000000. 9 December was the planned notice date. Current status unconfirmed."
+      },
+      "deadline_label": {
+        "ja": "公示要確認",
+        "en": "Check notice"
+      },
+      "period": {
+        "ja": "公示要確認",
+        "en": "Check notice"
+      }
+    },
+    {
+      "id": "jogmec-needs",
+      "agency": "JOGMEC",
+      "group": "contract",
+      "priority": 3,
+      "status": "watch",
+      "route": "org",
+      "deadline": "",
+      "url": "https://www.jogmec.go.jp/activities/metal/technology-development/needs.html",
+      "posted": "",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "金属鉱物・現場ニーズ等に対する技術支援事業",
+        "en": "Technical assistance for mining operations"
+      },
+      "budget": {
+        "ja": "企業向け",
+        "en": "Companies"
+      },
+      "amount": {
+        "ja": "対象経費の原則2分の1。次回条件は要確認",
+        "en": "Normally half of eligible costs, confirm next terms."
+      },
+      "eligibility": {
+        "ja": "鉱山会社・商社等が対象。大学単独申請は想定外",
+        "en": "Mining firms and trading companies, no independent university route"
+      },
+      "partner": {
+        "ja": "鉱山会社等を通じた技術協力を検討",
+        "en": "Coordinate with a mining company"
+      },
+      "japan_funding": {
+        "ja": "大学への委託可否は個別確認",
+        "en": "Check university subcontracting"
+      },
+      "focus": {
+        "ja": "選鉱効率化・鉱害防止など現場での技術検証。",
+        "en": "On-site mineral processing and pollution prevention trials."
+      },
+      "notice": {
+        "ja": "提案企業の要件と対象経費を募集時に再確認。",
+        "en": "Verify applicant and eligible costs at launch."
+      },
+      "deadline_label": {
+        "ja": "次回日程未確認",
+        "en": "Next dates unconfirmed"
+      }
+    },
+    {
+      "id": "jica-partner",
+      "agency": "JICA",
+      "group": "contract",
+      "priority": 2,
+      "status": "watch",
+      "route": "org",
+      "deadline": "",
+      "url": "https://www.jica.go.jp/activities/schemes/partner/news/index.html",
+      "posted": "",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "草の根技術協力事業",
+        "en": "JICA Partnership Program"
+      },
+      "budget": {
+        "ja": "次回要項待ち",
+        "en": "TBA"
+      },
+      "amount": {
+        "ja": "事業区分による",
+        "en": "Varies by scheme"
+      },
+      "eligibility": {
+        "ja": "大学等が組織として提案。区分別の要件あり",
+        "en": "Institutional application subject to scheme requirements"
+      },
+      "partner": {
+        "ja": "現地の実施機関、JICAとの事前相談を確認",
+        "en": "Identify local partner and consult JICA"
+      },
+      "japan_funding": {
+        "ja": "業務経費の対象範囲を確認",
+        "en": "Check reimbursable costs"
+      },
+      "focus": {
+        "ja": "資源地域での環境監視・技術者研修。",
+        "en": "Environmental monitoring and training in mining regions."
+      },
+      "notice": {
+        "ja": "2026年度募集は終了。事前相談の受付時期に注意。",
+        "en": "FY2026 round ended. Check consultation dates."
+      },
+      "deadline_label": {
+        "ja": "次回日程未確認",
+        "en": "Next dates unconfirmed"
+      }
+    },
+    {
+      "id": "bilat-next",
+      "agency": "JSPS",
+      "group": "international",
+      "priority": 2,
+      "status": "watch",
+      "route": "team",
+      "deadline": "",
+      "url": "https://www.jsps.go.jp/j-bilat/semina/shinsei_bosyu.html",
+      "posted": "",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "二国間交流事業 共同研究・セミナー",
+        "en": "Bilateral joint research and seminars"
+      },
+      "budget": {
+        "ja": "国・区分別",
+        "en": "Varies"
+      },
+      "amount": {
+        "ja": "国・機関別の上限を確認",
+        "en": "Check country and agency caps"
+      },
+      "eligibility": {
+        "ja": "日本側代表者の所属・職位等は次回要項を確認",
+        "en": "Verify Japanese PI requirements in next call"
+      },
+      "partner": {
+        "ja": "相手国側代表者と共同計画。両国での申請要否を確認",
+        "en": "Foreign PI and joint plan. Check parallel submissions."
+      },
+      "japan_funding": {
+        "ja": "日本側の交流経費が中心。研究費の範囲は要確認",
+        "en": "Primarily Japan-side exchange expenses"
+      },
+      "focus": {
+        "ja": "インド・アンデス諸国・アフリカとの研究者交流。",
+        "en": "Exchanges with India, Andean countries and Africa."
+      },
+      "notice": {
+        "ja": "2027年度分は9月3日締切済み。対象国は次回要項で照合。",
+        "en": "FY2027 deadline passed on 3 September. Verify eligible countries."
+      },
+      "deadline_label": {
+        "ja": "次回日程未確認",
+        "en": "Next dates unconfirmed"
+      }
+    },
+    {
+      "id": "ajcore-next",
+      "agency": "JST",
+      "group": "international",
+      "priority": 2,
+      "status": "watch",
+      "route": "team",
+      "deadline": "",
+      "url": "https://www.jst.go.jp/inter/program/multilateral/aj-core.html",
+      "posted": "",
+      "verified": "2026-12-22",
+      "title": {
+        "ja": "AJ-CORE アフリカとの国際共同研究",
+        "en": "AJ-CORE with African partners"
+      },
+      "budget": {
+        "ja": "次回要項待ち",
+        "en": "TBA"
+      },
+      "amount": {
+        "ja": "次回金額未確認",
+        "en": "Next amount unknown"
+      },
+      "eligibility": {
+        "ja": "日本側代表要件は次回公募で確認",
+        "en": "Verify Japanese PI requirements"
+      },
+      "partner": {
+        "ja": "第5回は日本・南アフリカと他のアフリカの国を含む3か国以上",
+        "en": "Round 5 required Japan, South Africa and at least one other African country"
+      },
+      "japan_funding": {
+        "ja": "日本側支援の条件・金額は次回要項待ち",
+        "en": "Japan-side terms pending"
+      },
+      "focus": {
+        "ja": "鉱山周辺の水質や植生変化を国際比較。",
+        "en": "Compare water and vegetation change near mines."
+      },
+      "notice": {
+        "ja": "エチオピア・モザンビークの参加可否は次回公募で確認。",
+        "en": "Check Ethiopia and Mozambique at launch."
+      },
+      "deadline_label": {
+        "ja": "次回日程未確認",
+        "en": "Next dates unconfirmed"
+      }
     }
   ]
 }

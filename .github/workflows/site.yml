@@ -86,6 +86,14 @@ jobs:
               for sub in ('stats/', 'resources/', 'textbook/'):
                   assert f'href=/{lang}{sub}' in other, (lang, sub, 'missing other link')
               assert '201' in other
+              assert f'href=/{lang}funding/' in other
+              funding = Path('public',lang,'funding/index.html').read_text()
+              import json
+              calls = json.loads(Path('data/fundingwatch.json').read_text())['items']
+              assert len(set(x['id'] for x in calls)) == len(calls) > 0
+              assert funding.count('class=rf-call ') == len(calls)
+              assert 'id=rf-board' in funding
+              assert all(x['url'].startswith('https://') and x['title'][lang.strip('/') or 'ja'] for x in calls)
               import json
               news = json.loads(Path('data/labnews.json').read_text())
               total = len(news)
@@ -125,6 +133,14 @@ jobs:
                   assert 'id='+key in resources
           assert Path('public/portal/fieldwork.webp').stat().st_size > 0
           PYTHON
+
+      - name: Save funding check on explicit refresh
+        if: steps.sync.outcome == 'skipped' && contains(github.event.head_commit.message, '[funding-check]') && hashFiles('data/fundingfeeds.json') != ''
+        run: |
+          git config user.name "researchmap-sync[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add -- data/fundingfeeds.json
+          git diff --cached --quiet || (git commit -m "sync: public funding sources" && git push)
 
       - name: Commit changes
         if: steps.sync.outcome != 'skipped'

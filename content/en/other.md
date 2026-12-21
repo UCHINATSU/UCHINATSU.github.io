@@ -4,7 +4,8 @@ layout: page
 other_page: true
 ---
 
-- [Research funding opportunities (daily updates)](/en/funding/)
+{{< funding-preview >}}
+
 - [Research statistics](/en/stats/)
 - [Mineral statistics](/en/resources/)
 - [Research notes](/en/textbook/)

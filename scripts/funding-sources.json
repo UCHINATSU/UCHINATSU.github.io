@@ -1,0 +1,97 @@
+[
+  [
+    "JST",
+    "https://www.jst.go.jp/bosyu/bosyu.html",
+    "jst"
+  ],
+  [
+    "NEDO",
+    "https://www.nedo.go.jp/form/event.php?f=koubo.html&o=-date&p=1",
+    "nedo"
+  ],
+  [
+    "JOGMEC",
+    "https://www.jogmec.go.jp/bid/search.php",
+    "jog"
+  ],
+  [
+    "JICA",
+    "https://www.jica.go.jp/activities/schemes/partner/news/index.html",
+    "news"
+  ],
+  [
+    "JSPS",
+    "https://www.jsps.go.jp/j-grantsinaid/",
+    "news"
+  ],
+  [
+    "SATREPS",
+    "https://www.jst.go.jp/global/info/koubo/index.html",
+    "news"
+  ],
+  [
+    "LOTUS",
+    "https://www.jst.go.jp/program/india/",
+    "news"
+  ],
+  [
+    "JST PRESTO",
+    "https://www.jst.go.jp/kisoken/boshuu/teian.html",
+    "news"
+  ],
+  [
+    "JST FOREST",
+    "https://www.jst.go.jp/souhatsu/call/",
+    "news"
+  ],
+  [
+    "JST NEXUS",
+    "https://www.jst.go.jp/aspire/nexus/koubo/index.html",
+    "news"
+  ],
+  [
+    "ERCA",
+    "https://www.erca.go.jp/suishinhi/koubo/",
+    "news"
+  ],
+  [
+    "JAXA",
+    "https://earth.jaxa.jp/ja/research/cooperation/",
+    "news"
+  ],
+  [
+    "JST Science Portal",
+    "https://scienceportal.jst.go.jp/funding/",
+    "index"
+  ],
+  [
+    "JFC",
+    "https://www.jfc.or.jp/news_subsidy/",
+    "index"
+  ],
+  [
+    "e-Rad",
+    "https://www.e-rad.go.jp/eRad/E1031S02?lang=ja",
+    "index"
+  ],
+  [
+    "e-GRANT",
+    "https://www.e-grant.jp/",
+    "index"
+  ],
+  [
+    "EU Funding & Tenders",
+    "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals",
+    "index"
+  ],
+  [
+    "Belmont Forum",
+    "https://belmontforum.org/open-opportunities/",
+    "news"
+  ],
+  [
+    "JSPS International",
+    "https://www.jsps.go.jp/j-bilat/semina/shinsei_bosyu.html",
+    "news"
+  ]
+]

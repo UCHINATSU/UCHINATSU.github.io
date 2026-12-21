@@ -280,7 +280,7 @@ def merge(scans,old):
             records[k]=dict(x,stale=True)
     items=list(records.values())
     items.sort(key=lambda x:(not x.get('stale'),x.get('changed') or x['first'],x.get('p','')),reverse=True)
-    return {'version':2,'at':NOW,'sources':sources,'items':items}
+    return {'version':2,'baseline':old.get('baseline',TODAY),'at':NOW,'sources':sources,'items':items}
 def save(file,obj):
     file.parent.mkdir(exist_ok=True,parents=True)
     tmp=file.with_suffix('.tmp')
@@ -292,15 +292,15 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
         result=merge(list(pool.map(check,SOURCES)),old)
     current=[x for x in result['items'] if not x.get('stale')]
-    if not current:raise RuntimeError('No current data. Keeping previous index.')
+    if not any(s['count']>0 for s in result['sources']):raise RuntimeError('No current data. Keeping previous index.')
     def preview_key(x):
-        return (x.get('changed',x['first']),x.get('p') if x.get('p','')<=TODAY else '',x.get('s')=='open')
+        return (x.get('changed',x['first']),x.get('p','') if x.get('p','')<=TODAY else '',x.get('s')=='open')
     recent=[];names=set()
     for x in sorted(current,key=preview_key,reverse=True):
         if x.get('d','9999')<TODAY or x.get('s')=='watch' or x['via'][0] in names:continue
         if not x.get('p') and not x.get('verified') and not x.get('changed'):continue
         recent.append(x);names.add(x['via'][0])
-    summary=dict(at=NOW,sources=result['sources'],count=len(result['items']),fresh=len(current),recent=recent[:24])
+    summary=dict(new_count=sum(x['first']==TODAY and result['baseline']!=TODAY for x in current),changed_count=sum(x.get('changed')==TODAY for x in current),at=NOW,sources=result['sources'],count=len(result['items']),fresh=len(current),recent=recent[:24])
     print('COUNT',len(result['items']),len(current),flush=True)
     for src in result['sources']:
         rows=[x for x in current if src['name'] in x['via']]

@@ -113,7 +113,7 @@ async function start(){
  pool=data.items.map(x=>{
   x.status=x.stale?'old':x.d&&(x.d<today||(x.clock&&Date.parse(x.d+'T'+x.clock+':00+09:00')<Date.now()))?'closed':x.s||'check';
   x.archive=['closed','old'].includes(x.status);
-  x.fresh=!x.archive&&diff(today,x.first)<=6;
+  x.fresh=!x.archive&&x.first!==data.baseline&&diff(today,x.first)<=6;
   x.soon=!x.archive&&!!x.d&&diff(x.d,today)<=30;
   x.groups=x.via.map(n=>{const src=byName.get(n);if(src)src.hasRows=true;return src?.group});
   x.index=norm([x.t,x.a,...x.via,x.u,x.d,x.alt].join(' '));

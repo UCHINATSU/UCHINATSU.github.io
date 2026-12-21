@@ -21,7 +21,7 @@
 .rf-search input{padding:0 11px}
 .rf-meta{margin:10px 0}
 .rf-meta button{font-size:12px;text-decoration:underline}
-.rf .rf-grid{display:grid;grid-template-columns:76px minmax(0,1fr) 19% 23% 11px;gap:10px;align-items:center;padding:14px 10px;background:white;line-height:1.5;font-weight:400;color:#233e5a}
+.rf .rf-grid{display:grid;grid-template-columns:89px minmax(0,1fr) 19% 23% 11px;gap:10px;align-items:center;padding:14px 10px;background:white;line-height:1.5;font-weight:400;color:#233e5a}
 .rf .rf-thead{font-size:12px;font-weight:600;color:#526980;background:#edf2f7;padding:7px 10px}
 .rf .rf-call{border-bottom:1px solid var(--line);margin:0;scroll-margin-top:10px}
 .rf .rf-call[open] summary,.rf summary:hover,.rf .rf-pick:hover{background:#f3f8fd}
@@ -49,10 +49,10 @@
 .rf-source>div>a{font-weight:600;font-size:14px}
 .rf-source>a{display:block;padding:4px 0}
 .rf-mini{margin:12px 0 22px;border:1px solid var(--line)}
-.rf .rf-pick{display:grid;grid-template-columns:64px 1fr auto;gap:10px;justify-items:start;align-items:center;padding:12px 15px;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.rf .rf-pick{display:grid;grid-template-columns:69px 1fr auto;gap:10px;justify-items:start;align-items:center;padding:12px 15px;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
 .rf .rf-all{display:block;font-weight:600;background:#f3f8fd;padding:12px 16px;text-align:right}
 @media(max-width:800px){
-.rf-tabs{gap:3px 12px;font-size:13px}
+.rf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 5px;font-size:12px}.rf-tabs button{padding:8px 0}.rf-tabs b{margin-left:1px}
 .rf-search{grid-template-columns:repeat(3,1fr)}
 .rf-search input{grid-column:1/-1}
 .rf .rf-thead{display:none}

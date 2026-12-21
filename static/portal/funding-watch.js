@@ -30,11 +30,12 @@ function updateDates(){
 function render(){
  const tokens=normalize(search.value.trim()).split(/\s+/);
  const matches=rows.filter(r=>(!group.value||r.dataset.group===group.value)&&(!route.value||r.dataset.route===route.value)&&tokens.every(w=>fields.get(r).includes(w)));
- const match=(r,m)=>m==='active'?['open','forecast'].includes(r.dataset.status):m===r.dataset.status;
+ const match=(r,m)=>m==='all'?true:m==='active'?['open','forecast'].includes(r.dataset.status):m===r.dataset.status;
  tabs.forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.mode===mode));b.querySelector('b').textContent=matches.filter(r=>match(r,b.dataset.mode)).length});
  const shown=matches.filter(r=>match(r,mode));
  const time=r=>r.dataset.date?(r.dataset.date.length===10?Date.parse(r.dataset.date+'T23:59:59+09:00'):Date.parse(r.dataset.date)):Infinity;
  shown.sort((a,b)=>{
+  if(mode==='all'&&order.value==='priority'){const rank={open:0,forecast:0,watch:1,closed:2};const diff=rank[a.dataset.status]-rank[b.dataset.status];if(diff)return diff}
   if(order.value==='posted')return b.dataset.posted.localeCompare(a.dataset.posted);
   if(order.value==='priority'){
    const n=Number(b.dataset.priority==='1')-Number(a.dataset.priority==='1');
@@ -55,7 +56,7 @@ function link(){
  if(location.hash==='#sources')get('#sources').scrollIntoView();
 }
 tabs.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
-[route,group,order].forEach(s=>s.onchange=render);search.oninput=render;
+[route,group,order].forEach(s=>s.onchange=render);search.oninput=()=>{mode=search.value.trim()?'all':'active';render()};
 get('#rf-reset').onclick=()=>{reset();render()};
 get('.rf-tools').hidden=false;updateDates();render();link();
 window.addEventListener('hashchange',link);

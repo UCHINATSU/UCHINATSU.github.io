@@ -6,6 +6,8 @@ on:
   schedule:
     # 毎日 6:00 JST（前日 21:00 UTC）
     - cron: "0 21 * * *"
+    # Separate funding-only refresh at 05:45 JST
+    - cron: "45 20 * * *"
   workflow_dispatch: {}   # Actionsタブから手動実行も可能
 
 permissions:
@@ -26,7 +28,7 @@ jobs:
       # Refresh on schedule, on manual runs, on the first deployment, or when explicitly requested.
       - name: Sync from researchmap
         id: sync
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[sync-researchmap]') || hashFiles('data/lastsync.json') == ''
+        if: (github.event_name != 'push' && github.event.schedule != '45 20 * * *') || contains(github.event.head_commit.message, '[sync-researchmap]') || hashFiles('data/lastsync.json') == ''
         continue-on-error: true
         run: python3 scripts/fetch_researchmap.py
 
@@ -45,11 +47,13 @@ jobs:
           if ! command -v pdftotext >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
           python3 -B scripts/minerals.py
 
-      - name: Scan public funding announcements
-        if: steps.sync.outcome != 'skipped' || contains(github.event.head_commit.message, '[funding-check]')
-        continue-on-error: true
-        timeout-minutes: 2
-        run: python3 -B scripts/funding_feeds.py
+      - name: Collect public funding calls
+        id: funding
+        if: github.event.schedule == '45 20 * * *' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[funding-check]')
+        timeout-minutes: 12
+        run: |
+          python3 -m pip install -q requests==2.32.5 lxml==5.4.0
+          python3 -B scripts/funding_feeds.py
 
       - name: Build statistics
         run: |
@@ -135,11 +139,11 @@ jobs:
           PYTHON
 
       - name: Save funding check on explicit refresh
-        if: steps.sync.outcome == 'skipped' && contains(github.event.head_commit.message, '[funding-check]') && hashFiles('data/fundingfeeds.json') != ''
+        if: steps.sync.outcome == 'skipped' && steps.funding.outcome == 'success'
         run: |
           git config user.name "researchmap-sync[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add -- data/fundingfeeds.json
+          git add -- data/fundingdigest.json static/portal/funding-index.json
           git diff --cached --quiet || (git commit -m "sync: public funding sources" && git push)
 
       - name: Commit changes
@@ -148,6 +152,7 @@ jobs:
           git config user.name  "researchmap-sync[bot]"
           git config user.email "actions@users.noreply.github.com"
           git add data content
+          if test -f static/portal/funding-index.json; then git add -- static/portal/funding-index.json; fi
           git diff --cached --quiet || git commit -m "sync: site data $(date -u +%Y-%m-%d)"
           git push
 

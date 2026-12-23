@@ -1,7 +1,7 @@
 {
  "critical": {
   "japan": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "items": [
     "マンガン",
     "ニッケル",
@@ -40,14 +40,14 @@
     "リン",
     "ウラン"
    ],
-   "period": "2026-12-22",
+   "period": "2026-12-23",
    "url": "https://laws.e-gov.go.jp/law/504CO0000000394"
   }
  },
  "demand": {
   "steps": {
    "base": "2025",
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "period": "2026",
    "url": "https://pvpc.info/analisis/minerales-criticos-energias-limpias/",
    "values": {
@@ -104,7 +104,7 @@
  },
  "imports": {
   "250410": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 40226.74,
@@ -137,7 +137,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/250410"
   },
   "260111": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 4766019.84,
@@ -170,7 +170,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260111"
   },
   "260200": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 93176.84,
@@ -203,7 +203,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260200"
   },
   "260300": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 5274278.28,
@@ -236,7 +236,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260300"
   },
   "260400": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 49503.84,
@@ -259,7 +259,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260400"
   },
   "260600": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 7988.29,
@@ -287,7 +287,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260600"
   },
   "260700": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 182267.92,
@@ -320,7 +320,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260700"
   },
   "260800": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 241632.98,
@@ -353,7 +353,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/260800"
   },
   "261390": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 1583.84,
@@ -376,7 +376,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/261390"
   },
   "2701": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 14859158.01,
@@ -409,7 +409,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/2701"
   },
   "270111": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 452607.74,
@@ -442,7 +442,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/270111"
   },
   "270112": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 14350972.83,
@@ -475,7 +475,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/270112"
   },
   "270119": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 484163.51,
@@ -508,7 +508,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/270119"
   },
   "270120": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 6.25,
@@ -521,7 +521,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/270120"
   },
   "270900": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 27775651.98,
@@ -554,7 +554,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/270900"
   },
   "280530": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 131973.86,
@@ -587,7 +587,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/280530"
   },
   "282200": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 8389.46,
@@ -620,7 +620,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/282200"
   },
   "282520": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 157901.44,
@@ -653,7 +653,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/282520"
   },
   "283691": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 107149.28,
@@ -686,7 +686,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/283691"
   },
   "284610": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 34358.37,
@@ -719,7 +719,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/284610"
   },
   "284690": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 94490.47,
@@ -752,7 +752,7 @@
    "url": "https://wits.worldbank.org/trade/comtrade/en/country/JPN/year/2025/tradeflow/Imports/partner/ALL/product/284690"
   },
   "810110": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "origins": [
     {
      "amount": 7288.21,
@@ -787,7 +787,7 @@
  },
  "prices": {
   "world": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "fx": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
    "months": [
     "2025-12",
@@ -1079,7 +1079,7 @@
  },
  "supply": {
   "cobalt": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "floor": false,
    "period": "2025",
    "prior": 302000,
@@ -1088,7 +1088,7 @@
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf"
   },
   "copper": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "floor": false,
    "period": "2025",
    "prior": 23000000,
@@ -1097,7 +1097,7 @@
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf"
   },
   "gold": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "floor": false,
    "period": "2025",
    "prior": 3280,
@@ -1106,7 +1106,7 @@
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf"
   },
   "graphite": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "floor": false,
    "period": "2025",
    "prior": 1550000,
@@ -1115,7 +1115,7 @@
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-graphite.pdf"
   },
   "lead": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "floor": false,
    "period": "2025",
    "prior": 4600000,
@@ -1124,7 +1124,7 @@
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lead.pdf"
   },
   "lithium": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "floor": false,
    "period": "2025",
    "prior": 222000,
@@ -1133,7 +1133,7 @@
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf"
   },
   "nickel": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "floor": true,
    "period": "2025",
    "prior": 3710000,
@@ -1142,7 +1142,7 @@
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nickel.pdf"
   },
   "rare-earths": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "floor": true,
    "period": "2025",
    "prior": 380000,
@@ -1151,7 +1151,7 @@
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
   },
   "silver": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "floor": false,
    "period": "2025",
    "prior": 25300,
@@ -1160,7 +1160,7 @@
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silver.pdf"
   },
   "tin": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "floor": true,
    "period": "2025",
    "prior": 294000,
@@ -1169,7 +1169,7 @@
    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tin.pdf"
   },
   "zinc": {
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "floor": false,
    "period": "2025",
    "prior": 11900000,

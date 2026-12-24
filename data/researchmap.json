@@ -2945,6 +2945,114 @@
    }
   },
   {
+   "id": "hu/3941500882669666457999",
+   "member": "okada_n",
+   "source": "hokudai",
+   "title": {
+    "ja": "定期航空便に搭載するマルチスペクトルカメラを用いた赤潮細胞密度推定モデルの構築",
+    "en": "定期航空便に搭載するマルチスペクトルカメラを用いた赤潮細胞密度推定モデルの構築"
+   },
+   "authors": {
+    "ja": "武井大樹; 高木力; 菅原昌大; 澤登笙; 松野孝平; 川村洋平; 岡田夏男; 小嶋雅之; 糸田拓馬; 笠井亮秀",
+    "en": "武井大樹; 高木力; 菅原昌大; 澤登笙; 松野孝平; 川村洋平; 岡田夏男; 小嶋雅之; 糸田拓馬; 笠井亮秀"
+   },
+   "venue": {
+    "ja": "",
+    "en": ""
+   },
+   "role": {
+    "ja": "",
+    "en": ""
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "start": "2026",
+   "end": "2026-11-14",
+   "year": 2026,
+   "doi": "",
+   "url": "",
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "peer_reviewed": false,
+   "invited": false
+  },
+  {
+   "id": "hu/3982121894777273861353",
+   "member": "okada_n",
+   "source": "hokudai",
+   "title": {
+    "ja": "弧状推進工法における推進力及び地盤のS波速度の予測",
+    "en": "弧状推進工法における推進力及び地盤のS波速度の予測"
+   },
+   "authors": {
+    "ja": "村越音弥; 児玉淳一; 川村洋平; 岡田夏男; 松尾敬太; 平林史成",
+    "en": "村越音弥; 児玉淳一; 川村洋平; 岡田夏男; 松尾敬太; 平林史成"
+   },
+   "venue": {
+    "ja": "",
+    "en": ""
+   },
+   "role": {
+    "ja": "",
+    "en": ""
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "start": "2026",
+   "end": "2026-05-30",
+   "year": 2026,
+   "doi": "",
+   "url": "",
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "peer_reviewed": false,
+   "invited": false
+  },
+  {
+   "id": "hu/3460898705291895105358",
+   "member": "okada_n",
+   "source": "hokudai",
+   "title": {
+    "ja": "アマモ場に生息するホッカイエビに対する音響テレメトリー手法の適用性評価",
+    "en": "アマモ場に生息するホッカイエビに対する音響テレメトリー手法の適用性評価"
+   },
+   "authors": {
+    "ja": "朱妍卉; 久保世里菜; 伊藤慶造; 岡田夏男; 川村洋平; 松本裕幸; 千葉晋; 宮城亜紀; 南憲吏; 宮下和士",
+    "en": "朱妍卉; 久保世里菜; 伊藤慶造; 岡田夏男; 川村洋平; 松本裕幸; 千葉晋; 宮城亜紀; 南憲吏; 宮下和士"
+   },
+   "venue": {
+    "ja": "",
+    "en": ""
+   },
+   "role": {
+    "ja": "",
+    "en": ""
+   },
+   "desc": {
+    "ja": "",
+    "en": ""
+   },
+   "start": "2026",
+   "end": "2026-05-19",
+   "year": 2026,
+   "doi": "",
+   "url": "",
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "peer_reviewed": false,
+   "invited": false
+  },
+  {
    "id": "https://api.researchmap.jp/okada_n/presentations/55690492",
    "member": "okada_n",
    "title": {
@@ -6758,6 +6866,42 @@
   }
  ],
  "academic": [
+  {
+   "id": "hu/4287933760513200119809",
+   "member": "okada_n",
+   "source": "hokudai",
+   "title": {
+    "ja": "Guest Editor",
+    "en": "Guest Editor"
+   },
+   "authors": {
+    "ja": "",
+    "en": ""
+   },
+   "venue": {
+    "ja": "Bon View Publishing",
+    "en": "Bon View Publishing"
+   },
+   "role": {
+    "ja": "審査・評価",
+    "en": "審査・評価"
+   },
+   "desc": {
+    "ja": "Serving as a Guest Editor for the special issue on foundation models and agentic AI in mining and geoscience, responsible for manuscript solicitation, editorial handling, and coordination of the peer-review process. ［国際学術貢献］",
+    "en": "Serving as a Guest Editor for the special issue on foundation models and agentic AI in mining and geoscience, responsible for manuscript solicitation, editorial handling, and coordination of the peer-review process. ［国際学術貢献］"
+   },
+   "start": "2026-12-23",
+   "end": "",
+   "year": 2026,
+   "doi": "",
+   "url": "https://ojs.bonviewpress.com/index.php/AIA/SI_FMAI-MG",
+   "volume": "",
+   "number": "",
+   "page_start": "",
+   "page_end": "",
+   "peer_reviewed": false,
+   "invited": false
+  },
   {
    "id": "https://api.researchmap.jp/okada_n/academic_contribution/55687061",
    "member": "okada_n",

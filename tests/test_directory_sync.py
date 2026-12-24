@@ -15,10 +15,10 @@ sample = identity+listing('論文',18)+listing('講演・口頭発表等',101)+'
 
 class Tests(unittest.TestCase):
     def test_merge(self):
-        data = {"academic":[{"id":"old","title":{"ja":"Special Issue Editor"},"start":"2025-06-01"}]}
-        rows = hu.parse(sample)
-        self.assertEqual(hu.merge(data,rows,"2026-12-21"),{"academic":1})
-        self.assertEqual(hu.merge(data,rows,"2026-12-21"),{})
+        data = {"academic":[{"id":"old","title":{"ja":"Special Issue Editor"},"start":"2025-06-01","venue":{"ja":"Journal"}}]}
+        rows = {"academic":hu.parse(sample)["academic"]}
+        self.assertEqual(hu.reconcile(data,rows,{},{})[0],{"academic":1})
+        self.assertEqual(hu.reconcile(data,rows,{},{})[0],{})
         self.assertEqual(data["academic"][0]["venue"]["en"],"Publisher")
         self.assertEqual(data["academic"][1]["id"],"old")
         self.assertEqual(len(data["academic"]),2)
@@ -32,16 +32,16 @@ class Tests(unittest.TestCase):
         older = dict(row, start="2026", id="hu/old")
         original = dict(row, source="researchmap",id="official")
         data = {"presentations":[original,older]}
-        hu.merge(data, {"presentations":[(parts,"")]}, "2026-12-21")
+        hu.reconcile(data, {"presentations":[(parts,"")]}, {}, {})
         self.assertEqual(data["presentations"],[original])
 
     def test_backdated(self):
         rows = hu.parse(sample)
         data, seen = {}, {}
-        hu.merge(data, rows, "2026-12-21", observed=seen)
+        hu.reconcile(data,rows,{},{})
         rows["papers"].append((["Late registration","Authors","Journal, 2025年06月"],""))
-        self.assertEqual(hu.merge(data,rows,"2026-12-21",seen),{"papers":1})
-        self.assertEqual(hu.merge(data,rows,"2026-12-21",seen),{})
+        self.assertEqual(hu.reconcile(data,rows,{},seen)[0],{"papers":1})
+        self.assertEqual(hu.reconcile(data,rows,{},seen)[0],{})
 
     def test_no_change_keeps_modification_date(self):
         with tempfile.TemporaryDirectory() as tmp,patch.object(hu,'urlopen') as fetch:
@@ -51,7 +51,7 @@ class Tests(unittest.TestCase):
             result.read.return_value = sample.encode()
             (folder/'researchmap.json').write_text('{"academic":[]}')
             (folder/'lastsync.json').write_text('{"at":"2026-12-21T09:16:41+09:00"}')
-            self.assertEqual(hu.refresh(folder), {"academic":1})
+            self.assertEqual(hu.refresh(folder), {"academic":2,"papers":18,"presentations":101})
             state = folder/'directorysync.json'
             prior = json.loads(state.read_text())
             prior["changed_at"] = "2026-12-24T09:59:25+09:00"

@@ -70,6 +70,7 @@ def announcement_rows(soup, archive=False):
 
 
 def news(html):
+    news.complete = False
     from bs4 import BeautifulSoup
     # The notification page only shows the latest 50 items. Traverse the
     # official category archive as well; no article-body/name filtering.
@@ -112,6 +113,7 @@ def news(html):
             row['image'] = items[url]['image']
         items[url] = row
 
+    news.complete = complete
     print('[news] archive pages', last, 'entries', len(items), 'complete', complete)
     return sorted(items.values(), key=lambda x: (x['date'], x['url']), reverse=True)
 
@@ -149,6 +151,14 @@ def citations(data):
 
 
 def main():
+    path = DATA / "feedchecks.json"
+    checks = json.loads(path.read_text()) if path.exists() else {}
+    now = datetime.now(JST).isoformat(timespec="seconds")
+    def mark(name, state):
+        prior = checks.get(name,{}).get('last_success')
+        checks[name] = dict(at=now,state=state,last_success=now if state=='ok' else prior)
+        if state != 'ok':
+            print(f"::warning title=Feed incomplete::{name} is {state}")
     for key, url, parse in [('labnews', LAB, news),
                             ('bibliometrics', 'https://api.openalex.org/authors/https://orcid.org/' + ORCID,
                              lambda raw: citations(json.loads(raw)))]:
@@ -161,21 +171,28 @@ def main():
                     rows = parse(fetch(url))
                 except Exception as exc:
                     print('[news] retaining index', exc)
+                    mark(key,'cached')
                     rows = []
                     if not old or all(item.get('body') for item in old):
                         continue
-                save(key, mirror(rows, old, datetime.now(JST).date()))
+                archived = mirror(rows, old, datetime.now(JST).date())
+                if rows:
+                    mark(key,'ok' if news.complete and all(x.get('body') for x in archived) else 'partial')
+                save(key, archived)
             else:
                 save(key, parse(fetch(url)))
+                mark(key,'ok')
         except Exception as error:
+            mark(key,'cached')
             print(f'[updates] {key}: retaining cached copy ({error})')
 
     try:
         from fetch_impact import refresh
-        refresh(DATA, fetch)
+        mark('impact',refresh(DATA, fetch))
     except Exception as error:
+        mark('impact','cached')
         print(f'[impact] retaining cached copy ({error})')
-
+    path.write_text(json.dumps(checks,indent=1)+'\n')
 
 if __name__ == '__main__':
     main()

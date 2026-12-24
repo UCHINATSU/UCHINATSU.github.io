@@ -84,15 +84,15 @@ def refresh(data_dir, fetch):
             if new["date"] < old["date"]:
                 raise ValueError("older snapshot")
             print(f"[impact] {doi} {key}: {new['date']}")
-            return doi, key, new
+            return doi, key, new, True
         except Exception as error:
             print(f"[impact] {doi} {key}: retaining snapshot ({str(error)[:130]})")
-            return doi, key, old
+            return doi, key, old, False
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         results = list(pool.map(check, jobs))
     changed = False
-    for doi, key, new in results:
+    for doi, key, new, ok in results:
         if data["papers"][doi][key] != new:
             data["papers"][doi][key] = new
             changed = True
@@ -100,3 +100,4 @@ def refresh(data_dir, fetch):
         temp = path.with_suffix(".tmp")
         temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         temp.replace(path)
+    return "ok" if results and all(row[3] for row in results) else "partial"

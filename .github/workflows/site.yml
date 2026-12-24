@@ -11,6 +11,7 @@ on:
   workflow_dispatch: {}   # Actionsタブから手動実行も可能
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -24,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Test sync and publication checks
+        run: python3 -B -m unittest discover -s tests
 
       # Refresh on schedule, on manual runs, on the first deployment, or when explicitly requested.
       - name: Sync public researcher records
@@ -151,6 +155,11 @@ jobs:
           assert Path('public/portal/fieldwork.webp').stat().st_size > 0
           PYTHON
 
+      - name: Check both languages and write compact status
+        env:
+          PROFILE_OUTCOME: ${{ steps.sync.outcome }}
+        run: python3 -B scripts/site_health.py build
+
       - name: Save funding check on explicit refresh
         if: steps.sync.outcome == 'skipped' && steps.funding.outcome == 'success'
         run: |
@@ -178,8 +187,24 @@ jobs:
         with:
           path: ./public
 
+      - name: Wait for Pages artifact to be discoverable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for delay in 0 3 5 10 20 30; do
+            sleep "$delay"
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name=="github-pages" and .expired==false) | .id' | grep -q '[0-9]'; then
+              exit 0
+            fi
+          done
+          echo "::warning::Artifact visibility could not be confirmed. Checking with deploy-pages."
+
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
+
+      - name: Verify live Japanese and English pages against this build
+        timeout-minutes: 5
+        run: python3 -B scripts/site_health.py verify
 
       - name: Report researcher sync failure after publishing cached data
         if: steps.sync.outcome == 'failure'

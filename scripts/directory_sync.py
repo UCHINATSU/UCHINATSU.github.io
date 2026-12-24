@@ -11,6 +11,8 @@ from urllib.request import Request, urlopen
 
 URL = "https://researchers.general.hokudai.ac.jp/search/detail.html?lang=ja&systemId=8be54a95ef95b7dd520e17560c007669"
 HEADINGS = {
+    "研究キーワード": "keywords", "研究分野": "fields",
+    "Research Keyword": "keywords", "Research Field": "fields",
     "論文": "papers", "その他活動・業績": "misc", "講演・口頭発表等": "presentations",
     "学術貢献活動": "academic", "社会貢献活動": "social", "メディア報道": "media",
     "共同研究・競争的資金等の研究課題": "projects", "受賞": "awards",
@@ -71,19 +73,27 @@ class Profile(HTMLParser):
         self.row = None
 
 
-def parse(raw):
+def read_profile(raw, english=False):
     doc = Profile()
     doc.feed(raw)
     doc.close()
     doc.finish()
     body = " ".join(doc.text)
-    if ("51022446" not in body or "岡田夏男" not in re.sub(r"\s", "", body)
+    if ("51022446" not in body or ("OkadaNatsuo" if english else "岡田夏男") not in re.sub(r"\s", "", body)
             or "https://researchmap.jp/okada_n" not in body + " ".join(doc.links)):
         raise ValueError("unexpected directory identity or unavailable page")
+    if english:
+        if not doc.groups["keywords"] or not doc.groups["fields"]:
+            raise ValueError("missing English profile sections")
+        return doc
     print("[HU] list sizes", {k: len(v) for k, v in doc.groups.items()})
     if len(doc.groups["papers"]) < 10 or len(doc.groups["presentations"]) < 50 or not doc.groups["academic"]:
         raise ValueError("incomplete directory or markup change")
-    return doc.groups
+    return doc
+
+
+def parse(raw):
+    return read_profile(raw).groups
 
 
 def iso(match):
@@ -98,9 +108,7 @@ def record(key, parts, url):
     full = " ".join(parts)
     when = DATE.search(full if key in ("awards","career","education","committees","memberships","teaching")
                        else " ".join(rest))
-    if not when:
-        return
-    start = iso(when)
+    start = iso(when) if when else ""
     match = re.search(r"20\d\d年(?:\d+月)?(?:\d+日)?\s*[-–〜～]\s*(" + DATE.pattern + ")", full)
     end = iso(DATE.search(match[1])) if match else ""
     author = venue = role = desc = doi = ""
@@ -113,7 +121,7 @@ def record(key, parts, url):
         if not rest:
             return
         author = rest[0].split(", ")[0]
-        venue = " ".join(rest).split(when[0])[0].removeprefix(author).strip(" ,")
+        venue = (" ".join(rest).split(when[0])[0] if when else " ".join(rest[1:])).removeprefix(author).strip(" ,")
         if urlsplit(url).hostname in ("doi.org","dx.doi.org"):
             doi = urlsplit(url).path.lstrip("/")
     elif key == "projects":
@@ -145,60 +153,44 @@ def record(key, parts, url):
     ident = "|".join((key, compact(title), start, compact(venue)))
     # Numeric suffix for the site's existing Hugo, statistics and permalink helpers.
     sid = str(int(hashlib.sha256(ident.encode()).hexdigest()[:18], 16))
-    return dict(id="hu/"+sid, member="okada_n", source="hokudai", title=ml(title),
+    row = dict(id="hu/"+sid, member="okada_n", source="hokudai", title=ml(title),
                 authors=ml(author), venue=ml(venue), role={"ja":role,"en":roles.get(role,role)}, desc={"ja":desc, "en":desc.removesuffix("［国際学術貢献］").strip()},
-                start=start, end=end, year=int(start[:4]), doi=doi, url=url,
+                start=start, end=end, year=int(start[:4]) if start else 0, doi=doi, url=url,
                 volume="", number="", page_start="", page_end="",
                 peer_reviewed="査読有り" in full, invited="招待講演" in full)
+    if key == "projects":
+        roles = {"研究代表者":("principal_investigator","Principal investigator"),
+                 "研究分担者":("coinvestigator","Co-investigator")}
+        labels = {v.strip() for v in re.split(r"[,、]"," , ".join(rest))}
+        found = labels.intersection(roles)
+        if len(found) == 1:
+            label = found.pop()
+            row["owner"], label_en = roles[label]
+            row["role"] = {"ja":label, "en":label_en}
+        if len(rest)>1 and not DATE.search(rest[0]):
+            row["desc"] = ml(rest[0])
+            row["venue"] = ml(rest[-1].split(",")[0]) if "," in rest[-1] else ml("")
+    return row
 
 
 def same(key, a, b):
     if a["doi"] and a["doi"].casefold() == b.get("doi","").casefold():
         return True
     t = compact(a["title"]["ja"])
-    if not any(t == compact(v) for v in b["title"].values()):
+    def compatible(v):
+        other = compact(v)
+        return t == other or (key in ("education","career") and min(len(t),len(other)) >= 8
+                              and (t.startswith(other) or other.startswith(t)))
+    if not any(compatible(v) for v in b["title"].values()):
         return False
-    if key in ("academic","committees","presentations","awards","social","media","teaching"):
+    if key in ("academic","committees","presentations","awards","social","media","teaching","projects","career","education","memberships"):
         precision = min(len(a["start"]),len(b["start"]))
-        if not precision or a["start"][:precision] != b["start"][:precision]:
+        if precision and a["start"][:precision] != b["start"][:precision]:
             return False
         if key in ("academic", "committees") and a["venue"]["ja"] and b["venue"]["ja"]:
             return compact(a["venue"]["ja"]) == compact(b["venue"]["ja"])
         return True
     return True
-
-
-def merge(data, groups, since, baseline=None, observed=None):
-    changes = defaultdict(int)
-    for key, rows in groups.items():
-        items = data.setdefault(key, [])
-        # Keep original researchmap records and their permalinks when an
-        # imprecisely dated supplementary record duplicates the same event.
-        original = [r for r in items if r.get("source") != "hokudai"]
-        items[:] = [r for r in items if r.get("source") != "hokudai"
-                    or not any(same(key, r, other) for other in original)]
-        for parts, url in rows:
-            row = record(key, parts, url)
-            if not row:
-                continue
-            signature = row["id"].split("/")[-1]
-            if observed is not None:
-                observed.setdefault(key, []).append(signature)
-            # Baseline existing historical rows once. Later additions may be backdated.
-            if row["start"] < since[:len(row["start"])] and (
-                    not baseline or key not in baseline or signature in baseline[key]):
-                continue
-            old = next((b for b in items if same(key, row, b)), None)
-            if old:
-                if old.get("source") == "hokudai":
-                    row["id"] = old["id"]
-                    old.update(row)
-                continue
-            items.append(row)
-            changes[key] += 1
-        if changes.get(key):
-            items.sort(key=lambda x:x["start"], reverse=True)
-    return dict(changes)
 
 
 def write(path, obj):
@@ -207,30 +199,208 @@ def write(path, obj):
     tmp.replace(path)
 
 
-def refresh(directory):
-    target = directory / "researchmap.json"
-    data = json.loads(target.read_text(encoding="utf-8"))
-    since = json.loads((directory/"lastsync.json").read_text())["at"][:10]
-    req = Request(URL, headers={"User-Agent":"NatsuoOkada-Profile/1.0 (+https://uchinatsu.github.io/)"})
+def reconcile(data, groups, english, previous):
+    """Compare every source record, not just titles first seen after the API cutoff."""
+    added, audit, seen = {}, {}, {}
+    review = {}
+    fingerprints = {}
+    def flag(key, reason, ident):
+        review.setdefault(key, {}).setdefault(reason, []).append(ident)
+    def code(r):
+        return r["id"].split("/")[-1]
+    for key, rows in groups.items():
+        if key in ("keywords", "fields"):
+            values = data.setdefault(key, [])
+            source = [parts[-1].split(", ")[-1].strip() for parts, _ in rows]
+            translations = english.get(key, [])
+            n = 0
+            for i, value in enumerate(source):
+                if not value or any(compact(value) == compact(v["ja"]) for v in values):
+                    continue
+                en = value
+                if len(translations) == len(source):
+                    vals = translations[i][0]
+                    en = vals[-1] if len(vals)>1 else vals[0].rsplit(", ",1)[-1]
+                values.append(dict(ja=value, en=en))
+                n += 1
+            if n:
+                added[key] = n
+            for i, val in enumerate(values):
+                if compact(val["ja"]) not in {compact(x) for x in source}:
+                    flag(key, "stored_only", str(i))
+            audit[key] = dict(source=len(rows), stored=len(values), matched=len(rows)-n, added=n,
+                              review=sum(map(len,review.get(key,{}).values())))
+            continue
+        items = data.setdefault(key, [])
+        originals = [r for r in items if r.get("source") != "hokudai"]
+        items[:] = [r for r in items if r.get("source") != "hokudai"
+                    or not any(same(key, r, o) for o in originals)]
+        parsed = []
+        for index, (parts, url) in enumerate(rows,1):
+            try:
+                r = record(key, parts, url)
+            except (ValueError, IndexError):
+                r = None
+            if r:
+                signature = code(r)
+                content = json.dumps([parts,url],ensure_ascii=False)
+                stamp = hashlib.sha256(content.encode()).hexdigest()[:24]
+                prior = previous.get("fingerprints",{}).get(key,{}).get(signature)
+                if prior and prior != stamp:
+                    flag(key,"source_changed",signature)
+                fingerprints.setdefault(key,{})[signature] = stamp
+                parsed.append(r)
+            else:
+                flag(key, "parse", str(index))
+        unmatched = set(range(len(items)))
+        missing = []
+        updated = 0
+        for r in parsed:
+            options = [i for i in sorted(unmatched) if same(key, r, items[i])]
+            if not options:
+                missing.append(r)
+                continue
+            best = max(options, key=lambda i: (items[i]["id"] == r["id"],
+                       compact(items[i]["venue"]["ja"]) == compact(r["venue"]["ja"]),
+                       items[i]["start"] == r["start"]))
+            unmatched.remove(best)
+            old = items[best]
+            before = json.dumps(old,sort_keys=True)
+            if key == "teaching":
+                continue
+            if old.get("source") == "hokudai":
+                r["id"] = old["id"]
+                for field, val in r.items():
+                    if val and (not isinstance(val,dict) or val.get("ja")):
+                        old[field] = val
+            else:
+                # Never discard more detailed API-only fields, costs or translations.
+                for field in ("doi","end","owner"):
+                    if not r.get(field):
+                        continue
+                    if not old.get(field):
+                        old[field] = r[field]
+                        if field == "owner":
+                            old["role"] = r["role"]
+                    elif old[field] != r[field] and not (
+                        field == "end" and old[field].startswith(r[field])):
+                        flag(key, "conflict_"+field, code(old))
+                if not old.get("url") and r["url"] and key in ("academic","media","social"):
+                    old["url"] = r["url"]
+            if json.dumps(old,sort_keys=True) != before:
+                updated += 1
+        held, n = [], 0
+        for r in missing:
+            # Syllabus listings alone do not establish who taught a course.
+            # Keep the direct record authoritative. Never publish mirror-only classes.
+            if key == "teaching":
+                flag(key, "directory_only", code(r))
+                continue
+            if not r["start"] or any(x["id"] == r["id"] for x in items):
+                held.append(r)
+                continue
+            # Avoid duplicate historical entries where the university describes the
+            # same training/position with a shortened name or different date format.
+            overlaps = [i for i in unmatched if items[i].get("start") and r["start"]
+                        and items[i]["start"][:7] == r["start"][:7]]
+            if (overlaps and len(rows) <= len(items)) or (
+                    any(compact(x["title"]["ja"]) == compact(r["title"]["ja"])
+                        for x in (items[i] for i in unmatched)) and len(rows) <= len(items)):
+                held.append(r)
+                continue
+            items.append(r)
+            n += 1
+        for i in sorted(unmatched):
+            flag(key, "stored_only", code(items[i]))
+        if n:
+            added[key] = n
+            items.sort(key=lambda x:x.get("start",""), reverse=True)
+        # Never infer a deletion from an incomplete mirror.
+        seen[key] = sorted(code(r) for r in parsed)
+        known = set(previous.get("seen",{}).get(key,[]))
+        if previous.get("version") == 2:
+            for removed in sorted(known-set(seen[key])):
+                flag(key,"disappeared",removed)
+        for x in held:
+            flag(key,"ambiguous_or_undated",code(x))
+        audit[key] = dict(source=len(rows), stored=len(items), matched=len(parsed)-len(missing),
+                          added=n, updated=updated, review=sum(map(len,review.get(key,{}).values())))
+        if held:
+            print("[HU] review",key,[x["title"]["ja"][:75] for x in held])
+    absent = [k for k, v in data.items() if v and k not in groups and k in HEADINGS.values()]
+    print("[HU] audit", json.dumps(audit,ensure_ascii=False))
+    if absent:
+        raise ValueError("missing profile sections: "+", ".join(absent))
+    return added, audit, seen, review, fingerprints
+
+
+def load_doc(lang):
+    url = URL.replace("lang=ja","lang="+lang)
+    req = Request(url, headers={"User-Agent":"NatsuoOkada-Profile/1.0 (+https://uchinatsu.github.io/)"})
     with urlopen(req, timeout=35) as response:
         if urlsplit(response.url).hostname != urlsplit(URL).hostname:
             raise ValueError("unrecognized directory redirect")
-        groups = parse(response.read(5_000_000).decode("utf-8"))
+        return read_profile(response.read(5_000_000).decode("utf-8"),lang=="en")
+
+
+def biography(doc, lang):
+    marker = "研究者基本情報" if lang=="ja" else "Researcher basic information"
+    name = "岡田夏男" if lang=="ja" else "OkadaNatsuo"
+    for i,label in enumerate(doc.text):
+        if label != marker:
+            continue
+        header = doc.text[max(i-14,0):i]
+        if not any(name in re.sub(r"\s","",v) for v in header):
+            continue
+        text = (" " if lang=="en" else "").join(x for x in header if len(x)>70)
+        if 100 <= len(text) <= 4000 and "@" not in text and "http" not in text:
+            return text
+    return ""
+
+
+def refresh(directory):
+    target = directory / "researchmap.json"
+    data = json.loads(target.read_text(encoding="utf-8"))
     state = directory / "directorysync.json"
     previous = json.loads(state.read_text(encoding="utf-8")) if state.exists() else {}
-    observed = {}
+    ja = load_doc("ja")
+    profile_path = directory / "profile.json"
+    profile = json.loads(profile_path.read_text(encoding="utf-8")) if profile_path.exists() else {}
+    english = {}
+    issues = []
+    if profile:
+        for lang in ("ja","en"):
+            try:
+                doc = ja if lang=="ja" else load_doc("en")
+                if lang=="en":
+                    english = doc.groups
+                value = biography(doc,lang)
+                if value:
+                    if compact(value) != compact(profile["bio"].get(lang, "")):
+                        issues.append("bio-changed-"+lang)
+                else:
+                    issues.append("bio-"+lang)
+            except Exception as exc:
+                print("[HU] biography not updated",lang,type(exc).__name__)
+                issues.append("bio-"+lang)
     before = json.dumps(data, sort_keys=True)
-    changes = merge(data, groups, since, previous.get("seen"), observed)
-    for key, ids in previous.get("seen", {}).items():
-        observed[key] = sorted(set(observed.get(key, [])) | set(ids))
-    if sum(changes.values()) > 35:
-        raise ValueError("unexpected number of additions; review the directory format")
-    print("[HU] additions", changes, "academic records", len(data["academic"]))
+    changes, audit, observed, details, fingerprints = reconcile(data, ja.groups, english, previous)
+    if sum(changes.values()) > 35 and previous:
+        raise ValueError("large unexpected change, verify directory format before importing")
+    for key,prior in previous.get("audit",{}).items():
+        if prior["source"] >= 5 and audit.get(key,{}).get("source",0) < prior["source"] * .8:
+            raise ValueError("unexpected decrease in "+key)
+    for key, row in audit.items():
+        if row["review"]:
+            issues.append(key)
+    print("[HU] additions",changes)
     now = datetime.now(JST).isoformat(timespec="seconds")
     changed = previous.get("changed_at", previous.get("at"))
     if json.dumps(data, sort_keys=True) != before:
         changed = now
         write(target, data)
-    write(state, {"at":now, "changed_at":changed, "source":URL,
-                  "added":changes, "seen":observed})
+    write(state, {"version":2, "at":now, "changed_at":changed, "source":URL, "added":changes,
+                  "seen":observed, "audit":audit, "review":issues, "details":details, "fingerprints":fingerprints})
+    if issues:
+        print("::warning title=Partial public profile update::Review "+", ".join(issues))
     return changes

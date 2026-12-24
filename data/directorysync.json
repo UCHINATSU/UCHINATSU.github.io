@@ -1,6 +1,6 @@
 {
  "version": 2,
- "at": "2026-12-24T21:34:19+09:00",
+ "at": "2026-12-24T21:36:25+09:00",
  "changed_at": "2026-12-24T09:59:25+09:00",
  "source": "https://researchers.general.hokudai.ac.jp/search/detail.html?lang=ja&systemId=8be54a95ef95b7dd520e17560c007669",
  "added": {},
@@ -360,7 +360,6 @@
   }
  },
  "review": [
-  "bio-changed-en",
   "teaching"
  ],
  "details": {

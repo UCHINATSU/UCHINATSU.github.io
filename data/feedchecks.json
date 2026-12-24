@@ -1,17 +1,27 @@
 {
  "labnews": {
-  "at": "2026-12-24T21:34:21+09:00",
+  "at": "2026-12-24T21:36:26+09:00",
   "state": "ok",
-  "last_success": "2026-12-24T21:34:21+09:00"
+  "last_success": "2026-12-24T21:36:26+09:00"
  },
  "bibliometrics": {
-  "at": "2026-12-24T21:34:21+09:00",
+  "at": "2026-12-24T21:36:26+09:00",
   "state": "ok",
-  "last_success": "2026-12-24T21:34:21+09:00"
+  "last_success": "2026-12-24T21:36:26+09:00"
  },
  "impact": {
-  "at": "2026-12-24T21:34:21+09:00",
+  "at": "2026-12-24T21:36:26+09:00",
   "state": "partial",
-  "last_success": null
+  "last_success": null,
+  "counts": {
+   "publisher": {
+    "ok": 0,
+    "cached": 4
+   },
+   "repository": {
+    "ok": 3,
+    "cached": 0
+   }
+  }
  }
 }

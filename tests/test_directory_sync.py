@@ -43,6 +43,22 @@ class Tests(unittest.TestCase):
         self.assertEqual(hu.merge(data,rows,"2026-12-21",seen),{"papers":1})
         self.assertEqual(hu.merge(data,rows,"2026-12-21",seen),{})
 
+    def test_no_change_keeps_modification_date(self):
+        with tempfile.TemporaryDirectory() as tmp,patch.object(hu,'urlopen') as fetch:
+            folder = Path(tmp)
+            result = fetch.return_value.__enter__.return_value
+            result.url = hu.URL
+            result.read.return_value = sample.encode()
+            (folder/'researchmap.json').write_text('{"academic":[]}')
+            (folder/'lastsync.json').write_text('{"at":"2026-12-21T09:16:41+09:00"}')
+            self.assertEqual(hu.refresh(folder), {"academic":1})
+            state = folder/'directorysync.json'
+            prior = json.loads(state.read_text())
+            prior["changed_at"] = "2026-12-24T09:59:25+09:00"
+            hu.write(state,prior)
+            self.assertEqual(hu.refresh(folder), {})
+            self.assertEqual(json.loads(state.read_text())["changed_at"],prior["changed_at"])
+
     def test_unavailable(self):
         for invalid in ("",identity,sample.replace('51022446','000'),sample.replace("論文","")):
             with self.assertRaises(ValueError):

@@ -36,7 +36,9 @@
 <div class="reading">{{ if $ja }}{{ $p.kana }}<span>({{ $p.name.en }})</span>{{ else }}{{ $p.name.ja }}{{ end }}</div>
 {{ if .IsHome }}<div class="home-tools">{{ with $p.links.x }}<a href="{{ . }}" rel="me noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-label="X"><path d="M18.9 2H22l-7.1 8.2L23.3 22h-6.6l-5.2-7.1L5.3 22H2.1l7.9-9L1.8 2h6.8l4.6 6.2zm-1.1 18h1.8L7.6 3.9h-2z"/></svg>@{{ strings.TrimPrefix "https://x.com/" . }}</a>{{ end }}<a href="{{ $root }}stats/#visitors">{{ if $ja }}累計訪問回数{{ else }}Total visits{{ end }} <b data-visits>…</b></a></div>{{ end }}
 </div>
-{{ with $p.modified }}<div class="modified">{{ if $ja }}更新日{{ else }}Updated{{ end }} <time datetime="{{ . }}">{{ $dt := time.AsTime . }}{{ ($dt.Add (time.ParseDuration "9h")).Format "2006/01/02" }}</time></div>{{ end }}
+{{ $updated := $p.modified }}
+{{ with site.Data.directorysync }}{{ with .changed_at }}{{ if or (not $updated) (gt (time.AsTime .).Unix (time.AsTime $updated).Unix) }}{{ $updated = . }}{{ end }}{{ end }}{{ end }}
+{{ with $updated }}<div class="modified">{{ if $ja }}更新日{{ else }}Updated{{ end }} <time datetime="{{ . }}">{{ $dt := time.AsTime . }}{{ ($dt.UTC.Add (time.ParseDuration "9h")).Format "2006/01/02" }}</time></div>{{ end }}
 </div>
 {{ $sections := slice (slice "basic" "基本情報" "Profile") (slice "keywords" "研究キーワード" "Research interests") (slice "fields" "研究分野" "Research areas") (slice "career" "経歴" "Experience") (slice "education" "学歴" "Education") (slice "committees" "委員歴" "Committee memberships") (slice "awards" "受賞" "Awards") (slice "papers" "論文" "Papers") (slice "misc" "MISC" "Miscellaneous") (slice "presentations" "講演・口頭発表等" "Presentations") (slice "teaching" "担当経験のある科目（授業）" "Teaching experience") (slice "memberships" "所属学協会" "Professional memberships") (slice "projects" "共同研究・競争的資金等の研究課題" "Research projects and grants") (slice "academic" "学術貢献活動" "Academic contributions") (slice "social" "社会貢献活動" "Social contributions") (slice "media" "メディア報道" "Media coverage") }}
 {{ .Store.Set "sections" $sections }}
@@ -77,7 +79,7 @@
 </aside>
 <main id="main" class="{{ if and (not .IsHome) (not .Params.rmkey) (not .Params.category) }}inner{{ end }}">{{ block "main" . }}{{ end }}</main>
 </div>
-<footer><span>© {{ now.Year }} Natsuo Okada <span id="vcount" hidden></span></span><span>{{ if $ja }}研究者情報の出典{{ else }}Source{{ end }}　researchmap{{ with site.Data.lastsync }} ・ {{ if $ja }}最終同期{{ else }}Last sync{{ end }} <time datetime="{{ .at }}">{{ replace (replace (substr .at 0 16) "T" " ") "-" "/" }} JST</time>{{ end }}{{ with site.Data.directorysync }}<br><a href="{{ .source }}">{{ if $ja }}北大研究者総覧{{ else }}HU Researcher Directory{{ end }}</a> ・ {{ if $ja }}業績確認{{ else }}Checked{{ end }} <time datetime="{{ .at }}">{{ replace (replace (substr .at 0 16) "T" " ") "-" "/" }} JST</time>{{ end }}</span><a href="#top">{{ if $ja }}ページ上部へ{{ else }}Back to top{{ end }}</a></footer>
+<footer><span>© {{ now.Year }} Natsuo Okada <span id="vcount" hidden></span></span><span>{{ if $ja }}研究者情報の出典{{ else }}Source{{ end }}　researchmap{{ with site.Data.lastsync }} ・ {{ if $ja }}直接同期{{ else }}Direct sync{{ end }} <time datetime="{{ .at }}">{{ replace (replace (substr .at 0 16) "T" " ") "-" "/" }} JST</time>{{ end }}{{ with site.Data.directorysync }}<br><a href="{{ .source }}">{{ if $ja }}北大研究者総覧{{ else }}HU Researcher Directory{{ end }}</a> ・ {{ if $ja }}業績確認{{ else }}Checked{{ end }} <time datetime="{{ .at }}">{{ replace (replace (substr .at 0 16) "T" " ") "-" "/" }} JST</time>{{ end }}</span><a href="#top">{{ if $ja }}ページ上部へ{{ else }}Back to top{{ end }}</a></footer>
 </div>
 </body>
 </html>

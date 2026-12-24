@@ -219,13 +219,18 @@ def refresh(directory):
     state = directory / "directorysync.json"
     previous = json.loads(state.read_text(encoding="utf-8")) if state.exists() else {}
     observed = {}
+    before = json.dumps(data, sort_keys=True)
     changes = merge(data, groups, since, previous.get("seen"), observed)
     for key, ids in previous.get("seen", {}).items():
         observed[key] = sorted(set(observed.get(key, [])) | set(ids))
     if sum(changes.values()) > 35:
         raise ValueError("unexpected number of additions; review the directory format")
     print("[HU] additions", changes, "academic records", len(data["academic"]))
-    write(target, data)
-    write(state, {"at":datetime.now(JST).isoformat(timespec="seconds"),
-                                          "source":URL, "added":changes, "seen":observed})
+    now = datetime.now(JST).isoformat(timespec="seconds")
+    changed = previous.get("changed_at", previous.get("at"))
+    if json.dumps(data, sort_keys=True) != before:
+        changed = now
+        write(target, data)
+    write(state, {"at":now, "changed_at":changed, "source":URL,
+                  "added":changes, "seen":observed})
     return changes

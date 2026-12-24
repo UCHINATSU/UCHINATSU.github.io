@@ -1,0 +1,104 @@
+{
+ "built_jst": "2026-12-24T21:34:55+09:00",
+ "run": "51585964687",
+ "attempt": "1",
+ "profile_step": "success",
+ "researchmap_direct": "2026-12-21T09:16:41+09:00",
+ "directory_checked": "2026-12-24T21:34:19+09:00",
+ "counts": {
+  "papers": 18,
+  "misc": 19,
+  "presentations": 101,
+  "awards": 3,
+  "projects": 28,
+  "career": 4,
+  "education": 4,
+  "committees": 3,
+  "memberships": 3,
+  "teaching": 3,
+  "academic": 2,
+  "social": 12,
+  "media": 8,
+  "keywords": 5,
+  "fields": 2
+ },
+ "directory_counts": {
+  "keywords": 5,
+  "fields": 2,
+  "career": 4,
+  "education": 4,
+  "committees": 3,
+  "awards": 3,
+  "papers": 18,
+  "misc": 19,
+  "presentations": 101,
+  "teaching": 2,
+  "memberships": 3,
+  "projects": 28,
+  "academic": 2,
+  "social": 12,
+  "media": 8
+ },
+ "added": {},
+ "updated": {},
+ "review": [
+  "bio-changed-en",
+  "teaching"
+ ],
+ "exceptions": {
+  "teaching": {
+   "directory_only": 1,
+   "stored_only": 2
+  }
+ },
+ "projects_with_amount": 22,
+ "amount_source_as_of": "2026-12-21T09:16:41+09:00",
+ "feeds": {
+  "labnews": {
+   "at": "2026-12-24T21:34:21+09:00",
+   "state": "ok",
+   "last_success": "2026-12-24T21:34:21+09:00"
+  },
+  "bibliometrics": {
+   "at": "2026-12-24T21:34:21+09:00",
+   "state": "ok",
+   "last_success": "2026-12-24T21:34:21+09:00"
+  },
+  "impact": {
+   "at": "2026-12-24T21:34:21+09:00",
+   "state": "partial",
+   "last_success": null
+  }
+ },
+ "news": {
+  "count": 168,
+  "missing_bodies": 0
+ },
+ "openalex_as_of": "2026-12-24",
+ "partners": {
+  "as_of": "2026-12-24",
+  "matched": 18,
+  "total": 18
+ },
+ "impact_papers_dated_today": 6,
+ "social_as_of": {
+  "x": "2026-12",
+  "linkedin": "2026-09"
+ },
+ "mineral_checks": {
+  "today": 36,
+  "total": 36
+ },
+ "calls": {
+  "at": "2026-12-24T09:48+09:00",
+  "count": 4062,
+  "fresh": 2782,
+  "retained": 1280,
+  "sources": {
+   "ok": 99,
+   "empty": 69,
+   "error": 38
+  }
+ },
+ "detail_pages_checked": 416
+}

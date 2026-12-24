@@ -204,6 +204,23 @@
     "https://openalex.org/A5100734516"
    ]
   },
+  "10.1038/s41598-025-01138-4": {
+   "sites": {},
+   "first": true,
+   "oa": true,
+   "cited": 2,
+   "team": 11,
+   "people": [
+    "https://openalex.org/A5006043828",
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5073665252",
+    "https://openalex.org/A5101017690",
+    "https://openalex.org/A5111192892",
+    "https://openalex.org/A5113416782",
+    "https://openalex.org/A5115413098"
+   ],
+   "abroad": []
+  },
   "10.2473/journalofmmij.137.1": {
    "sites": {},
    "first": true,
@@ -336,23 +353,6 @@
     "https://openalex.org/A5102883784",
     "https://openalex.org/A5118619373"
    ]
-  },
-  "10.1038/s41598-025-01138-4": {
-   "sites": {},
-   "first": true,
-   "oa": true,
-   "cited": 1,
-   "team": 11,
-   "people": [
-    "https://openalex.org/A5006043828",
-    "https://openalex.org/A5008887513",
-    "https://openalex.org/A5073665252",
-    "https://openalex.org/A5101017690",
-    "https://openalex.org/A5111192892",
-    "https://openalex.org/A5113416782",
-    "https://openalex.org/A5115413098"
-   ],
-   "abroad": []
   },
   "10.1007/s10163-024-02080-9": {
    "sites": {

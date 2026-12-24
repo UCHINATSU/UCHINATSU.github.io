@@ -23,6 +23,26 @@ class Tests(unittest.TestCase):
         self.assertEqual(data["academic"][1]["id"],"old")
         self.assertEqual(len(data["academic"]),2)
 
+    def test_conference_year_is_not_event_date(self):
+        title = "実験結果"
+        parts = [title, "著者", "2026年度春季講演会, 2026年05月30日, 日本語"]
+        row = hu.record("presentations",parts,"")
+        self.assertEqual(row["start"],"2026-05-30")
+        self.assertEqual(row["venue"]["ja"],"2026年度春季講演会")
+        older = dict(row, start="2026", id="hu/old")
+        original = dict(row, source="researchmap",id="official")
+        data = {"presentations":[original,older]}
+        hu.merge(data, {"presentations":[(parts,"")]}, "2026-12-21")
+        self.assertEqual(data["presentations"],[original])
+
+    def test_backdated(self):
+        rows = hu.parse(sample)
+        data, seen = {}, {}
+        hu.merge(data, rows, "2026-12-21", observed=seen)
+        rows["papers"].append((["Late registration","Authors","Journal, 2025年06月"],""))
+        self.assertEqual(hu.merge(data,rows,"2026-12-21",seen),{"papers":1})
+        self.assertEqual(hu.merge(data,rows,"2026-12-21",seen),{})
+
     def test_unavailable(self):
         for invalid in ("",identity,sample.replace('51022446','000'),sample.replace("論文","")):
             with self.assertRaises(ValueError):

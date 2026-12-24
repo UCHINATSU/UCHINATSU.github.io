@@ -1,7 +1,6 @@
 """Supplement the last complete researchmap data with public HU directory records."""
 import hashlib
 import json
-import os
 import re
 import unicodedata
 from collections import defaultdict
@@ -18,7 +17,7 @@ HEADINGS = {
     "所属学協会": "memberships", "委員歴": "committees", "経歴": "career",
     "学歴": "education", "主な担当授業": "teaching",
 }
-DATE = re.compile(r"(20\d\d)年(?:(\d{1,2})月)?(?:(\d{1,2})日)?")
+DATE = re.compile(r"(20\d\d)年(?!度)(?:(\d{1,2})月)?(?:(\d{1,2})日)?")
 JST = timezone(timedelta(hours=9))
 
 
@@ -142,11 +141,12 @@ def record(key, parts, url):
         url = ""
     def ml(s):
         return {"ja":s, "en":s}
+    roles = {"審査・評価":"Review and evaluation", "監修":"Supervision", "講師":"Lecturer"}
     ident = "|".join((key, compact(title), start, compact(venue)))
     # Numeric suffix for the site's existing Hugo, statistics and permalink helpers.
     sid = str(int(hashlib.sha256(ident.encode()).hexdigest()[:18], 16))
     return dict(id="hu/"+sid, member="okada_n", source="hokudai", title=ml(title),
-                authors=ml(author), venue=ml(venue), role=ml(role), desc=ml(desc),
+                authors=ml(author), venue=ml(venue), role={"ja":role,"en":roles.get(role,role)}, desc={"ja":desc, "en":desc.removesuffix("［国際学術貢献］").strip()},
                 start=start, end=end, year=int(start[:4]), doi=doi, url=url,
                 volume="", number="", page_start="", page_end="",
                 peer_reviewed="査読有り" in full, invited="招待講演" in full)
@@ -159,18 +159,34 @@ def same(key, a, b):
     if not any(t == compact(v) for v in b["title"].values()):
         return False
     if key in ("academic","committees","presentations","awards","social","media","teaching"):
-        return a["start"][:7] == b["start"][:7] and (
-            a["start"] == b["start"] or min(len(a["start"]),len(b["start"])) < 10)
+        precision = min(len(a["start"]),len(b["start"]))
+        if not precision or a["start"][:precision] != b["start"][:precision]:
+            return False
+        if key in ("academic", "committees") and a["venue"]["ja"] and b["venue"]["ja"]:
+            return compact(a["venue"]["ja"]) == compact(b["venue"]["ja"])
+        return True
     return True
 
 
-def merge(data, groups, since):
+def merge(data, groups, since, baseline=None, observed=None):
     changes = defaultdict(int)
     for key, rows in groups.items():
         items = data.setdefault(key, [])
+        # Keep original researchmap records and their permalinks when an
+        # imprecisely dated supplementary record duplicates the same event.
+        original = [r for r in items if r.get("source") != "hokudai"]
+        items[:] = [r for r in items if r.get("source") != "hokudai"
+                    or not any(same(key, r, other) for other in original)]
         for parts, url in rows:
             row = record(key, parts, url)
-            if not row or row["start"] < since[:len(row["start"])]:
+            if not row:
+                continue
+            signature = row["id"].split("/")[-1]
+            if observed is not None:
+                observed.setdefault(key, []).append(signature)
+            # Baseline existing historical rows once. Later additions may be backdated.
+            if row["start"] < since[:len(row["start"])] and (
+                    not baseline or key not in baseline or signature in baseline[key]):
                 continue
             old = next((b for b in items if same(key, row, b)), None)
             if old:
@@ -200,11 +216,16 @@ def refresh(directory):
         if urlsplit(response.url).hostname != urlsplit(URL).hostname:
             raise ValueError("unrecognized directory redirect")
         groups = parse(response.read(5_000_000).decode("utf-8"))
-    changes = merge(data, groups, since)
+    state = directory / "directorysync.json"
+    previous = json.loads(state.read_text(encoding="utf-8")) if state.exists() else {}
+    observed = {}
+    changes = merge(data, groups, since, previous.get("seen"), observed)
+    for key, ids in previous.get("seen", {}).items():
+        observed[key] = sorted(set(observed.get(key, [])) | set(ids))
     if sum(changes.values()) > 35:
         raise ValueError("unexpected number of additions; review the directory format")
     print("[HU] additions", changes, "academic records", len(data["academic"]))
     write(target, data)
-    write(directory/"directorysync.json", {"at":datetime.now(JST).isoformat(timespec="seconds"),
-                                          "source":URL, "added":changes})
+    write(state, {"at":datetime.now(JST).isoformat(timespec="seconds"),
+                                          "source":URL, "added":changes, "seen":observed})
     return changes

@@ -14,6 +14,7 @@ Hugo 用のデータファイルとお知らせ記事(Markdown)を生成する�
 
 import html as htmllib
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -825,8 +826,32 @@ def main():
     seen_path.write_text(json.dumps(sorted(seen), ensure_ascii=False, indent=0), encoding="utf-8")
     (DATA / "lastsync.json").write_text(json.dumps({"at": datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="seconds")}) + "\n")
     print("[info] data/researchmap.json / data/profile.json を更新しました。")
+    (DATA / "directorysync.json").unlink(missing_ok=True)
     return 0
 
 
+def run():
+    # Standard GitHub runners have no registered researchmap egress IP.
+    # Retain the full API importer for execution from a registered network.
+    if os.getenv("GITHUB_ACTIONS") != "true" or os.getenv("RESEARCHMAP_REGISTERED_IP") == "1":
+        return main()
+    from directory_sync import refresh
+    try:
+        changes = refresh(DATA)
+    except Exception as exc:
+        print(f"[HU] {type(exc).__name__}: {exc}")
+        print("::error title=Profile sync failed::University directory unavailable or incomplete. Check last successful sync before relying on the published site.")
+        summary = "❌ 北大研究者総覧の取得に失敗しました。前回の業績を保持しています。"
+        result = 1
+    else:
+        result = 0
+        summary = f"北海道大学研究者総覧から公開業績を確認しました。追加 {sum(changes.values())} 件。researchmap API の直接同期とは別です。"
+    print(summary)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fp:
+            fp.write("### 研究者情報の更新\n\n" + summary + "\n")
+    return result
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run())

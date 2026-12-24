@@ -32,6 +32,7 @@
 {{ end }}
 {{ with $r.doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}">{{ . }}</a></dd>{{ end }}
 {{ with $r.url }}{{ if and (not (strings.Contains (lower .) "researchmap.jp")) (not (and $r.doi (strings.Contains . $r.doi))) (findRE "^https?://" .) }}<dt>{{ if $ja }}関連リンク{{ else }}Related link{{ end }}</dt><dd><a href="{{ . }}">{{ . }}</a></dd>{{ end }}{{ end }}
+{{ if eq $r.source "hokudai" }}{{ with site.Data.directorysync }}<dt>{{ if $ja }}出典{{ else }}Source{{ end }}</dt><dd><a href="{{ .source }}">{{ if $ja }}北海道大学 研究者総覧{{ else }}Hokkaido University Researcher Directory{{ end }}</a></dd>{{ end }}{{ end }}
 </dl>
 <a class="back-list" href="{{ $path }}#item-{{ partial "record-slug.html" $r.id }}">{{ if $ja }}{{ $category }}の一覧に戻る{{ else }}Back to {{ $category }}{{ end }}</a>
 </article>

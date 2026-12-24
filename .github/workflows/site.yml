@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
 
       # Refresh on schedule, on manual runs, on the first deployment, or when explicitly requested.
-      - name: Sync from researchmap
+      - name: Sync public researcher records
         id: sync
         if: (github.event_name != 'push' && github.event.schedule != '45 20 * * *') || contains(github.event.head_commit.message, '[sync-researchmap]') || hashFiles('data/lastsync.json') == ''
         continue-on-error: true
@@ -180,3 +180,9 @@ jobs:
 
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
+
+      - name: Report researcher sync failure after publishing cached data
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo "::error::Profile sync failed. Pages was deployed using the last saved researcher data."
+          exit 1

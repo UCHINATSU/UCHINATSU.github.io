@@ -17,7 +17,8 @@ DATA = ROOT / "data"
 JST = timezone(timedelta(hours=9))
 PROOF = "portal/site-health.json"
 BASE = "https://uchinatsu.github.io/"
-PAGES = ("index.html", "stats/index.html", "en/index.html", "en/stats/index.html")
+PAGES = ("index.html", "stats/index.html", "en/index.html", "en/stats/index.html",
+         "teaching/index.html", "en/teaching/index.html")
 
 
 def read(name):
@@ -156,10 +157,10 @@ def verify():
         with ThreadPoolExecutor(max_workers=3) as pool:
             pending = [p for p,ok in zip(pending,pool.map(matches,pending)) if not ok]
         if not pending:
-            print("Public report, Japanese and English home and statistics match build",report["run"])
+            print("Public report, Japanese and English home, statistics and teaching match build",report["run"])
             if os.getenv("GITHUB_STEP_SUMMARY"):
                 with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as out:
-                    out.write("\n公開照合済み（日英トップ・統計・更新記録）\n")
+                    out.write("\n公開照合済み（日英トップ・統計・授業・更新記録）\n")
             return
         print("Still unverified:",pending)
     raise SystemExit("Public deployment not confirmed: "+", ".join(pending))

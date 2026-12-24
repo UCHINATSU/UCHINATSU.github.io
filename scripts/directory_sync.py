@@ -343,7 +343,7 @@ def load_doc(lang):
         return read_profile(response.read(5_000_000).decode("utf-8"),lang=="en")
 
 
-def biography(doc, lang):
+def biography(doc, lang, saved=""):
     marker = "研究者基本情報" if lang=="ja" else "Researcher basic information"
     name = "岡田夏男" if lang=="ja" else "OkadaNatsuo"
     for i,label in enumerate(doc.text):
@@ -352,6 +352,10 @@ def biography(doc, lang):
         header = doc.text[max(i-14,0):i]
         if not any(name in re.sub(r"\s","",v) for v in header):
             continue
+        # Header can include a long affiliation, job title and line breaks.
+        # The biography is the last block before the basic-information heading.
+        if saved and compact(" ".join(header)).endswith(compact(saved)):
+            return saved
         text = (" " if lang=="en" else "").join(x for x in header if len(x)>70)
         if 100 <= len(text) <= 4000 and "@" not in text and "http" not in text:
             return text
@@ -374,7 +378,7 @@ def refresh(directory):
                 doc = ja if lang=="ja" else load_doc("en")
                 if lang=="en":
                     english = doc.groups
-                value = biography(doc,lang)
+                value = biography(doc,lang,profile["bio"].get(lang, ""))
                 if value:
                     if compact(value) != compact(profile["bio"].get(lang, "")):
                         issues.append("bio-changed-"+lang)

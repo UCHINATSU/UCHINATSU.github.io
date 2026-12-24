@@ -100,4 +100,6 @@ def refresh(data_dir, fetch):
         temp = path.with_suffix(".tmp")
         temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         temp.replace(path)
-    return "ok" if results and all(row[3] for row in results) else "partial"
+    return {kind: {"ok":sum(r[3] for r in results if r[1]==kind),
+                   "cached":sum(not r[3] for r in results if r[1]==kind)}
+            for kind in sorted({row[1] for row in results})}

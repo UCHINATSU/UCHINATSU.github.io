@@ -11,6 +11,14 @@ import site_health as health
 
 
 class DirectoryTests(unittest.TestCase):
+    def test_bio_excludes_long_affiliation(self):
+        doc = hu.Profile()
+        bio = "First sentence. " * 12 + "Last sentence."
+        doc.text = ["Okada Natsuo","Department of Applied Science " * 4,
+                    "Assistant Professor",bio,"Researcher basic information"]
+        self.assertEqual(hu.biography(doc,"en",bio),bio)
+        self.assertNotEqual(hu.biography(doc,"en",bio+" appended text"),bio+" appended text")
+
     def test_syllabus_does_not_imply_teaching(self):
         rows = {"teaching":[(["Unconfirmed course, 2025年, 学部"],"")]}
         data = {"teaching":[]}

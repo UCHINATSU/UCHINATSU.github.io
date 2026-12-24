@@ -188,7 +188,9 @@ def main():
 
     try:
         from fetch_impact import refresh
-        mark('impact',refresh(DATA, fetch))
+        counts = refresh(DATA, fetch)
+        mark('impact','ok' if counts and all(not row['cached'] for row in counts.values()) else 'partial')
+        checks['impact']['counts'] = counts
     except Exception as error:
         mark('impact','cached')
         print(f'[impact] retaining cached copy ({error})')

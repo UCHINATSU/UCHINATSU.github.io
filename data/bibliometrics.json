@@ -1,10 +1,10 @@
 [
  {
   "author": "https://openalex.org/A5005055615",
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "h": 8,
   "i10": 8,
-  "cited": 278,
+  "cited": 279,
   "works": 31,
   "years": [
    {
@@ -37,7 +37,7 @@
    },
    {
     "year": 2026,
-    "count": 117
+    "count": 118
    }
   ]
  }

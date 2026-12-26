@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "works": {
   "10.1007/s42452-024-05888-0": {
    "sites": {
@@ -204,6 +204,21 @@
     "https://openalex.org/A5100734516"
    ]
   },
+  "10.1080/17480930.2022.2051135": {
+   "sites": {},
+   "first": false,
+   "oa": false,
+   "cited": 11,
+   "team": 6,
+   "people": [
+    "https://openalex.org/A5007752187",
+    "https://openalex.org/A5046029605",
+    "https://openalex.org/A5077866562",
+    "https://openalex.org/A5084119648",
+    "https://openalex.org/A5101017690"
+   ],
+   "abroad": []
+  },
   "10.1038/s41598-025-01138-4": {
    "sites": {},
    "first": true,
@@ -232,21 +247,6 @@
     "https://openalex.org/A5015491394",
     "https://openalex.org/A5059621973",
     "https://openalex.org/A5064402618",
-    "https://openalex.org/A5101017690"
-   ],
-   "abroad": []
-  },
-  "10.1080/17480930.2022.2051135": {
-   "sites": {},
-   "first": false,
-   "oa": false,
-   "cited": 10,
-   "team": 6,
-   "people": [
-    "https://openalex.org/A5007752187",
-    "https://openalex.org/A5046029605",
-    "https://openalex.org/A5077866562",
-    "https://openalex.org/A5084119648",
     "https://openalex.org/A5101017690"
    ],
    "abroad": []
@@ -303,20 +303,6 @@
     "https://openalex.org/A5086884734"
    ]
   },
-  "10.1007/s42452-025-06796-7": {
-   "sites": {},
-   "first": false,
-   "oa": true,
-   "cited": 1,
-   "team": 6,
-   "people": [
-    "https://openalex.org/A5008887513",
-    "https://openalex.org/A5075645248",
-    "https://openalex.org/A5078882081",
-    "https://openalex.org/A5101017690"
-   ],
-   "abroad": []
-  },
   "10.1007/s42797-025-00125-2": {
    "sites": {
     "https://openalex.org/I98365261": [
@@ -353,6 +339,20 @@
     "https://openalex.org/A5102883784",
     "https://openalex.org/A5118619373"
    ]
+  },
+  "10.1007/s42452-025-06796-7": {
+   "sites": {},
+   "first": false,
+   "oa": true,
+   "cited": 1,
+   "team": 6,
+   "people": [
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5075645248",
+    "https://openalex.org/A5078882081",
+    "https://openalex.org/A5101017690"
+   ],
+   "abroad": []
   },
   "10.1007/s10163-024-02080-9": {
    "sites": {

@@ -1,4 +1,19 @@
+# Search engines and AI search / assistant crawlers are welcome.
 User-agent: *
 Allow: /
 
+# AI search indexes and user-requested fetches (listed explicitly so the intent is clear)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckAssistBot
+Allow: /
+
+# Plain-text summaries for language models: /llms.txt and /llms-full.txt
 Sitemap: {{ "sitemap.xml" | absURL }}

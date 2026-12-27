@@ -81,3 +81,6 @@ def stats(data):
 if __name__ == '__main__':
     data = json.loads((DATA / 'researchmap.json').read_text(encoding='utf8'))
     (DATA / 'stats.json').write_text(json.dumps(stats(data),ensure_ascii=False,indent=1)+'\n',encoding='utf8')
+    # Keep the plain-text summaries for AI search (static/llms*.txt) in step with the data.
+    import llms
+    llms.build()

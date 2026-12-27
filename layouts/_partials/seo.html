@@ -10,7 +10,7 @@
 {{- $desc := .Description -}}
 {{- if not $desc -}}
   {{- if .IsHome -}}
-    {{- $desc = cond $ja "岡田夏男 (Natsuo Okada) は北海道大学大学院工学研究院の助教（資源マネージメント研究室、グローバル開発情報学研究室を兼任）。鉱山工学、Extreme Mining、AI・機械学習、ハイパースペクトルイメージング、デジタルツイン、資源探査・環境モニタリングの研究紹介、論文、研究課題、活動情報を掲載。" "Natsuo Okada, Assistant Professor at Hokkaido University, Japan (Resource Management Laboratory; concurrently Global Development Informatics Laboratory). Research on mining engineering, extreme mining, AI, hyperspectral imaging, digital twins, mineral exploration and environmental monitoring." -}}
+    {{- $desc = cond $ja "岡田夏男 (Natsuo Okada) は北海道大学大学院工学研究院の助教（資源マネージメント研究室、グローバル開発情報学分野を兼任）。鉱山工学、Extreme Mining、AI・機械学習、ハイパースペクトルイメージング、デジタルツイン、資源探査・環境モニタリングの研究紹介、論文、研究課題、活動情報を掲載。" "Natsuo Okada, Assistant Professor at Hokkaido University, Japan (Resource Management Laboratory; concurrently Global Development Informatics Laboratory). Research on mining engineering, extreme mining, AI, hyperspectral imaging, digital twins, mineral exploration and environmental monitoring." -}}
   {{- else if .Params.research_page -}}
     {{- $desc = cond $ja "北海道大学・岡田夏男の研究紹介。鉱山工学、極限環境資源開発、AI、デジタルツイン、資源探査と環境モニタリング。" "Research by Natsuo Okada at Hokkaido University: mining engineering, extreme mining, AI, digital twins, mineral exploration and environmental monitoring." -}}
   {{- else if .Params.stats_page -}}
@@ -61,6 +61,22 @@
 {{- if .IsHome -}}
   {{- $same := slice $p.links.orcid $p.links.researchmap $p.links.linkedin $p.links.x "https://www.researchgate.net/profile/Natsuo-Okada-2" "https://researchers.general.hokudai.ac.jp/search/detail.html?lang=en&systemId=8be54a95ef95b7dd520e17560c007669" -}}
   {{- $person := dict "@type" "Person" "@id" ("#person" | absURL) "name" $name "alternateName" (slice "Natsuo Okada" "岡田 夏男" "岡田夏男" "Okada Natsuo" "オカダ ナツオ") "url" .Permalink "image" $portrait "description" $desc "jobTitle" (index $p.job_title $lang) "worksFor" (dict "@type" "CollegeOrUniversity" "name" (cond $ja "北海道大学" "Hokkaido University") "url" "https://www.hokudai.ac.jp/") "sameAs" $same "knowsAbout" (slice "Mining engineering" "Extreme Mining" "Machine learning" "Digital twins" "Hyperspectral imaging" "Mineral exploration" "Environmental monitoring") -}}
+  {{- $awards := slice -}}
+  {{- range site.Data.researchmap.awards -}}{{- $awards = $awards | append (printf "%s (%s, %s)" (index .title $lang) (index .venue $lang) .start) -}}{{- end -}}
+  {{- $person = merge $person (dict "affiliation" (dict "@type" "Organization" "name" (index $p.affiliation $lang)) "identifier" $p.links.orcid "email" $p.email "award" $awards) -}}
   {{- $profile := dict "@context" "https://schema.org" "@type" "ProfilePage" "@id" (printf "%s#profile" .Permalink) "url" .Permalink "inLanguage" $lang "name" $title "description" $desc "mainEntity" $person -}}
 <script type="application/ld+json">{{ $profile | jsonify | safeJS }}</script>
+{{- end }}
+<link rel="alternate" type="text/plain" href="{{ "llms.txt" | absURL }}" title="Summary for AI assistants (llms.txt)">
+{{- if and (eq .Layout "record") (in (slice "papers" "misc") .Params.category) -}}
+  {{- $rec := index (index site.Data.researchmap .Params.category) .Params.position -}}
+  {{- $authors := slice -}}
+  {{- range split (index $rec.authors $lang | default "") ", " -}}
+    {{- with strings.TrimSpace . -}}{{- $authors = $authors | append (dict "@type" "Person" "name" .) -}}{{- end -}}
+  {{- end -}}
+  {{- $article := dict "@context" "https://schema.org" "@type" "ScholarlyArticle" "@id" (printf "%s#article" .Permalink) "url" .Permalink "headline" .Title "name" .Title "inLanguage" $lang "author" $authors -}}
+  {{- with $rec.start -}}{{- $article = merge $article (dict "datePublished" .) -}}{{- end -}}
+  {{- with index $rec.venue $lang -}}{{- $article = merge $article (dict "isPartOf" (dict "@type" "Periodical" "name" .)) -}}{{- end -}}
+  {{- with $rec.doi -}}{{- $article = merge $article (dict "sameAs" (printf "https://doi.org/%s" .) "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" .)) -}}{{- end }}
+<script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
 {{- end }}

@@ -1,15 +1,15 @@
 {
  "version": 2,
- "at": "2026-12-25T10:08:20+09:00",
+ "at": "2026-12-27T09:25:09+09:00",
  "changed_at": "2026-12-24T09:59:25+09:00",
  "source": "https://researchers.general.hokudai.ac.jp/search/detail.html?lang=ja&systemId=8be54a95ef95b7dd520e17560c007669",
  "added": {},
  "seen": {
   "career": [
    "1266396476721315660617",
+   "1387261719004397297176",
    "1502671042919601890786",
-   "798186215202792913726",
-   "939348154676833394846"
+   "798186215202792913726"
   ],
   "education": [
    "2603962188556293603440",
@@ -257,10 +257,10 @@
   "career": {
    "source": 4,
    "stored": 4,
-   "matched": 4,
+   "matched": 3,
    "added": 0,
    "updated": 0,
-   "review": 0
+   "review": 3
   },
   "education": {
    "source": 4,
@@ -360,9 +360,21 @@
   }
  },
  "review": [
+  "career",
   "teaching"
  ],
  "details": {
+  "career": {
+   "stored_only": [
+    "55428019"
+   ],
+   "disappeared": [
+    "939348154676833394846"
+   ],
+   "ambiguous_or_undated": [
+    "1387261719004397297176"
+   ]
+  },
   "teaching": {
    "directory_only": [
     "702043198601708171465"
@@ -375,7 +387,7 @@
  },
  "fingerprints": {
   "career": {
-   "939348154676833394846": "4cc9c068d3b99285520d55fd",
+   "1387261719004397297176": "474d84614d50fc24d2a68fbd",
    "1266396476721315660617": "8c4cb2b61f1d00d3b1372460",
    "1502671042919601890786": "cfdd5367555a6864bfc9e31a",
    "798186215202792913726": "4dcded5f7ab404cd463aaf3f"

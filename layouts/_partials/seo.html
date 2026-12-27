@@ -10,7 +10,7 @@
 {{- $desc := .Description -}}
 {{- if not $desc -}}
   {{- if .IsHome -}}
-    {{- $desc = cond $ja "岡田夏男 (Natsuo Okada) は北海道大学大学院工学研究院の助教。鉱山工学、Extreme Mining、AI・機械学習、ハイパースペクトルイメージング、デジタルツイン、資源探査・環境モニタリングの研究紹介、論文、研究課題、活動情報を掲載。" "Natsuo Okada, Assistant Professor at Hokkaido University, Japan. Research on mining engineering, extreme mining, AI, hyperspectral imaging, digital twins, mineral exploration and environmental monitoring." -}}
+    {{- $desc = cond $ja "岡田夏男 (Natsuo Okada) は北海道大学大学院工学研究院の助教（資源マネージメント研究室、グローバル開発情報学研究室を兼任）。鉱山工学、Extreme Mining、AI・機械学習、ハイパースペクトルイメージング、デジタルツイン、資源探査・環境モニタリングの研究紹介、論文、研究課題、活動情報を掲載。" "Natsuo Okada, Assistant Professor at Hokkaido University, Japan (Resource Management Laboratory; concurrently Global Development Informatics Laboratory). Research on mining engineering, extreme mining, AI, hyperspectral imaging, digital twins, mineral exploration and environmental monitoring." -}}
   {{- else if .Params.research_page -}}
     {{- $desc = cond $ja "北海道大学・岡田夏男の研究紹介。鉱山工学、極限環境資源開発、AI、デジタルツイン、資源探査と環境モニタリング。" "Research by Natsuo Okada at Hokkaido University: mining engineering, extreme mining, AI, digital twins, mineral exploration and environmental monitoring." -}}
   {{- else if .Params.stats_page -}}

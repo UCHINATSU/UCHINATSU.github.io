@@ -26,7 +26,9 @@
 {{ with index $r.role $lang }}<dt>{{ if $ja }}役割{{ else }}Role{{ end }}</dt><dd>{{ . }}</dd>{{ end }}
 {{ with index $r.desc $lang }}<dt>{{ if $ja }}詳細{{ else }}Details{{ end }}</dt><dd>{{ . }}</dd>{{ end }}
 {{ if eq $key "projects" }}
-{{ if not (isset $r "total_cost") }}<dt>{{ if $ja }}配分額{{ else }}Budget{{ end }}</dt><dd>{{ if $ja }}公開情報に記載なし{{ else }}No published amount{{ end }}</dd>{{ end }}
+<dt>{{ if $ja }}配分額{{ else }}Budget{{ end }}</dt>
+{{ if isset $r "total_cost" }}<dd>{{ if $ja }}総額 {{ lang.FormatNumber 0 $r.total_cost }}円{{ else }}Total JPY {{ lang.FormatNumber 0 $r.total_cost }}{{ end }}{{ if and (isset $r "direct_cost") (isset $r "indirect_cost") }}{{ if $ja }}（直接経費 {{ lang.FormatNumber 0 $r.direct_cost }}円、間接経費 {{ lang.FormatNumber 0 $r.indirect_cost }}円）{{ else }} (direct JPY {{ lang.FormatNumber 0 $r.direct_cost }}, indirect JPY {{ lang.FormatNumber 0 $r.indirect_cost }}){{ end }}{{ end }}</dd>
+{{ else }}<dd>{{ if $ja }}公開情報に記載なし{{ else }}No published amount{{ end }}</dd>{{ end }}
 {{ with $r.abstract }}{{ with index . $lang }}<dt>{{ if $ja }}研究概要{{ else }}Abstract{{ end }}</dt><dd>{{ . }}</dd>{{ end }}{{ end }}
 <dt>{{ if $ja }}研究費の集計{{ else }}Funding{{ end }}</dt><dd><a href="{{ if not $ja }}/en{{ end }}/stats/#funding">{{ if $ja }}研究統計で内訳を見る{{ else }}See funding breakdown{{ end }}</a></dd>
 {{ end }}

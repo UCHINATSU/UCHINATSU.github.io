@@ -206,6 +206,30 @@ jobs:
         timeout-minutes: 5
         run: python3 -B scripts/site_health.py verify
 
+      # Tell Bing (and other IndexNow search engines) which pages exist after a manual update.
+      - name: Notify IndexNow
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          python3 - <<'PYTHON'
+          import json, re, urllib.request
+          from pathlib import Path
+          urls = []
+          for path in sorted(Path('public').rglob('sitemap.xml')):
+              text = path.read_text(encoding='utf8')
+              if '<sitemapindex' in text:
+                  continue
+              urls += re.findall(r'<loc>([^<]+)</loc>', text)
+          urls = sorted(set(urls)) + ['https://uchinatsu.github.io/llms.txt', 'https://uchinatsu.github.io/llms-full.txt']
+          body = json.dumps({'host': 'uchinatsu.github.io', 'key': 'f166408c0646fb33d6887316b2eb30c7',
+                             'keyLocation': 'https://uchinatsu.github.io/f166408c0646fb33d6887316b2eb30c7.txt', 'urlList': urls[:10000]}).encode()
+          request = urllib.request.Request('https://api.indexnow.org/indexnow', data=body,
+                                           headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(request, timeout=60) as response:
+              print('IndexNow', response.status, len(urls), 'URLs')
+          PYTHON
+
       - name: Report researcher sync failure after publishing cached data
         if: steps.sync.outcome == 'failure'
         run: |

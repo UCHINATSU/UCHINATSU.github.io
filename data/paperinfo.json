@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "works": {
   "10.1007/s42452-024-05888-0": {
    "sites": {
@@ -303,6 +303,20 @@
     "https://openalex.org/A5086884734"
    ]
   },
+  "10.1007/s42452-025-06796-7": {
+   "sites": {},
+   "first": false,
+   "oa": true,
+   "cited": 1,
+   "team": 6,
+   "people": [
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5075645248",
+    "https://openalex.org/A5078882081",
+    "https://openalex.org/A5101017690"
+   ],
+   "abroad": []
+  },
   "10.1007/s42797-025-00125-2": {
    "sites": {
     "https://openalex.org/I98365261": [
@@ -339,20 +353,6 @@
     "https://openalex.org/A5102883784",
     "https://openalex.org/A5118619373"
    ]
-  },
-  "10.1007/s42452-025-06796-7": {
-   "sites": {},
-   "first": false,
-   "oa": true,
-   "cited": 1,
-   "team": 6,
-   "people": [
-    "https://openalex.org/A5008887513",
-    "https://openalex.org/A5075645248",
-    "https://openalex.org/A5078882081",
-    "https://openalex.org/A5101017690"
-   ],
-   "abroad": []
   },
   "10.1007/s10163-024-02080-9": {
    "sites": {

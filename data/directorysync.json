@@ -1,6 +1,6 @@
 {
  "version": 2,
- "at": "2026-12-27T09:25:09+09:00",
+ "at": "2026-12-28T09:44:41+09:00",
  "changed_at": "2026-12-24T09:59:25+09:00",
  "source": "https://researchers.general.hokudai.ac.jp/search/detail.html?lang=ja&systemId=8be54a95ef95b7dd520e17560c007669",
  "added": {},
@@ -257,10 +257,10 @@
   "career": {
    "source": 4,
    "stored": 4,
-   "matched": 3,
+   "matched": 4,
    "added": 0,
    "updated": 0,
-   "review": 3
+   "review": 0
   },
   "education": {
    "source": 4,
@@ -360,21 +360,9 @@
   }
  },
  "review": [
-  "career",
   "teaching"
  ],
  "details": {
-  "career": {
-   "stored_only": [
-    "55428019"
-   ],
-   "disappeared": [
-    "939348154676833394846"
-   ],
-   "ambiguous_or_undated": [
-    "1387261719004397297176"
-   ]
-  },
   "teaching": {
    "directory_only": [
     "702043198601708171465"

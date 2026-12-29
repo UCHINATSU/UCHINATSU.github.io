@@ -1,8 +1,8 @@
 {
- "built_jst": "2026-12-28T09:45:31+09:00",
- "run": "52197083884",
+ "built_jst": "2026-12-29T12:32:28+09:00",
+ "run": "52441552549",
  "attempt": "1",
- "profile_step": "success",
+ "profile_step": "failure",
  "researchmap_direct": "2026-12-21T09:16:41+09:00",
  "directory_checked": "2026-12-28T09:44:41+09:00",
  "counts": {
@@ -54,17 +54,17 @@
  "amount_source_as_of": "2026-12-21T09:16:41+09:00",
  "feeds": {
   "labnews": {
-   "at": "2026-12-28T09:44:44+09:00",
+   "at": "2026-12-29T12:31:51+09:00",
    "state": "ok",
-   "last_success": "2026-12-28T09:44:44+09:00"
+   "last_success": "2026-12-29T12:31:51+09:00"
   },
   "bibliometrics": {
-   "at": "2026-12-28T09:44:44+09:00",
+   "at": "2026-12-29T12:31:51+09:00",
    "state": "ok",
-   "last_success": "2026-12-28T09:44:44+09:00"
+   "last_success": "2026-12-29T12:31:51+09:00"
   },
   "impact": {
-   "at": "2026-12-28T09:44:44+09:00",
+   "at": "2026-12-29T12:31:51+09:00",
    "state": "partial",
    "last_success": null,
    "counts": {
@@ -80,12 +80,12 @@
   }
  },
  "news": {
-  "count": 168,
+  "count": 170,
   "missing_bodies": 0
  },
- "openalex_as_of": "2026-12-28",
+ "openalex_as_of": "2026-12-29",
  "partners": {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "matched": 18,
   "total": 18
  },
@@ -99,14 +99,14 @@
   "total": 36
  },
  "calls": {
-  "at": "2026-12-28T09:15+09:00",
-  "count": 4129,
-  "fresh": 3970,
-  "retained": 159,
+  "at": "2026-12-29T12:13+09:00",
+  "count": 4150,
+  "fresh": 3680,
+  "retained": 470,
   "sources": {
-   "ok": 110,
-   "empty": 72,
-   "error": 24
+   "ok": 99,
+   "empty": 70,
+   "error": 37
   }
  },
  "detail_pages_checked": 416

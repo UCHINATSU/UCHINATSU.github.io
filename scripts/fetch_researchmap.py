@@ -732,6 +732,9 @@ def main():
             if not isinstance(items, list) or any(not x.get("@id") for x in items):
                 raise ValueError(f"{rmtype} の応答形式が不正です。")
             items = [i for i in items if i.get("display","disclosed") == "disclosed"]
+            # Omit these two records from both the website and the diagnostic sample.
+            if rmtype == "academic_contribution":
+                items = [i for i in items if i["@id"].rsplit("/", 1)[-1] not in {"55727998", "55687061"}]
             full_graph.append({"@type": rmtype, "items": items})
             if items and rmtype not in raw_samples:
                 raw_samples[rmtype] = items[0]

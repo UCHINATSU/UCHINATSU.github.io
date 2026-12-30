@@ -87,7 +87,8 @@ def read_profile(raw, english=False):
             raise ValueError("missing English profile sections")
         return doc
     print("[HU] list sizes", {k: len(v) for k, v in doc.groups.items()})
-    if len(doc.groups["papers"]) < 10 or len(doc.groups["presentations"]) < 50 or not doc.groups["academic"]:
+    if len(doc.groups["papers"]) < 10 or len(doc.groups["presentations"]) < 50 or not (
+            doc.groups["academic"] or doc.groups["social"] or doc.groups["media"]):
         raise ValueError("incomplete directory or markup change")
     return doc
 
@@ -291,6 +292,9 @@ def reconcile(data, groups, english, previous):
                 updated += 1
         held, n = [], 0
         for r in missing:
+            # Keep source fingerprints for comparison without republishing hidden records.
+            if key == "academic" and code(r) in {"4287933760513200119809", "3979217026470872866417"}:
+                continue
             # Syllabus listings alone do not establish who taught a course.
             # Keep the direct record authoritative. Never publish mirror-only classes.
             if key == "teaching":

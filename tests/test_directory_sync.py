@@ -23,6 +23,20 @@ class Tests(unittest.TestCase):
         self.assertEqual(data["academic"][1]["id"],"old")
         self.assertEqual(len(data["academic"]),2)
 
+    def test_academic_visibility(self):
+        rows = hu.parse(sample)["academic"]
+        data = {"academic":[]}
+        original = hu.record
+        def with_source_id(key, parts, url):
+            row = original(key, parts, url)
+            if parts[0] == "Guest Editor":
+                row["id"] = "hu/4287933760513200119809"
+            return row
+        with patch.object(hu, "record", side_effect=with_source_id):
+            hu.reconcile(data, {"academic":rows}, {}, {})
+        self.assertEqual([r["title"]["ja"] for r in data["academic"]], ["Special Issue Editor"])
+        self.assertTrue(hu.parse(sample.replace("学術貢献活動", "社会貢献活動"))["social"])
+
     def test_conference_year_is_not_event_date(self):
         title = "実験結果"
         parts = [title, "著者", "2026年度春季講演会, 2026年05月30日, 日本語"]

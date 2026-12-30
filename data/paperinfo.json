@@ -1,5 +1,5 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "works": {
   "10.1007/s42452-024-05888-0": {
    "sites": {
@@ -84,7 +84,7 @@
    "sites": {},
    "first": true,
    "oa": true,
-   "cited": 108,
+   "cited": 109,
    "team": 6,
    "people": [
     "https://openalex.org/A5001993576",

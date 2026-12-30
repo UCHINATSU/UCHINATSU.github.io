@@ -14,6 +14,29 @@
 </div>
 <p class="explain">{{ if $ja }}SNSは毎週公開情報を確認し、より新しい数値が取得できた場合に更新します（リアルタイムではありません）。訪問回数は同じタブでのページ移動を1回とし、再訪を含みます。{{ else }}Follower counts are checked weekly and updated when newer verified figures are available; these are not live counts. Website visits count once per tab session and include repeat visits.{{ end }}</p>
 </section>
+<section class="stats" id="visit-geo" hidden>
+<h2>{{ if $ja }}訪問元の国・地域{{ else }}Visits by country and region{{ end }}</h2>
+<div class="vg-body">
+<div class="vg-toolbar">
+<div><span id="vg-since"></span><span id="vg-unknown"></span></div>
+<select id="vg-period" aria-label="{{ if $ja }}集計期間{{ else }}Reporting period{{ end }}"><option value="all">{{ if $ja }}全期間{{ else }}All months{{ end }}</option></select>
+</div>
+<div class="vg-kpis">
+<div>{{ if $ja }}期間内の訪問{{ else }}Visits in period{{ end }}<b id="vg-total"></b></div>
+<div>{{ if $ja }}国・地域数{{ else }}Countries & regions{{ end }}<b id="vg-count"></b></div>
+<div>{{ if $ja }}海外からの割合{{ else }}Outside Japan{{ end }}<b id="vg-share"></b></div>
+</div>
+<div class="vg-main">
+<figure>
+<div id="vg-map"></div>
+<figcaption><span id="vg-key"></span><output id="vg-place"></output></figcaption>
+</figure>
+<div class="vg-ranking"><div class="vg-heading">{{ if $ja }}国・地域別ランキング{{ else }}Top locations{{ end }}</div><div id="vg-list"></div></div>
+</div>
+<div class="vg-trend"><div class="vg-heading">{{ if $ja }}月別訪問回数{{ else }}Monthly visits{{ end }} <span id="vg-unit"></span></div><div id="vg-bars"></div></div>
+</div>
+<p class="explain">{{ if $ja }}日本時間で集計。国・地域は接続元からの推定で、VPNなどの影響を受けます。海外比率は判定できた訪問に占める日本国外の割合です。集計開始前の訪問は含みません。{{ else }}Months use Japan time. Locations are estimated from network connections and can be affected by VPNs. The international share excludes visits of unknown origin. Earlier visits are excluded.{{ end }}</p>
+</section>
 <section class="stats impact-papers" id="impact">
 <h2>{{ if $ja }}論文への社会的な反響{{ else }}Societal impact of publications{{ end }}</h2>
 {{ $score := 0 }}{{ $nScore := 0 }}{{ $news := 0 }}{{ $nNews := 0 }}{{ $x := 0 }}{{ $nX := 0 }}{{ $policy := 0 }}{{ $nPolicy := 0 }}

@@ -48,6 +48,13 @@ for (const button of document.querySelectorAll('.more[aria-controls]')) {
       if (!Number.isSafeInteger(d.count) || d.count < 0) throw Error();
       try { sessionStorage.setItem("vc","1"); } catch {}
       display(d.count);
+      if (document.getElementById('visit-geo') && d.geo) {
+        const publish = detail => window.dispatchEvent(new CustomEvent('visit-summary',{detail}));
+        if (d.geo === true) {
+          fetch(base + '/geo', {cache:'no-store',referrerPolicy:'no-referrer'})
+            .then(r=>r.ok ? r.json() : null).then(info=>{if (info) publish(info);}).catch(()=>{});
+        } else if (d.geo.months) publish(d.geo);
+      }
     }).catch(() => {
       for (const el of labels) el.textContent = ja ? "取得できません" : "Unavailable";
     }).finally(() => clearTimeout(timer));

@@ -1,5 +1,4 @@
 """Small machine-readable sync summary and independent deployment check. No AI/API key."""
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -18,7 +17,7 @@ JST = timezone(timedelta(hours=9))
 PROOF = "portal/site-health.json"
 BASE = "https://uchinatsu.github.io/"
 PAGES = ("index.html", "stats/index.html", "en/index.html", "en/stats/index.html",
-         "teaching/index.html", "en/teaching/index.html")
+         "teaching/index.html", "en/teaching/index.html", "other/index.html", "en/other/index.html")
 
 
 def read(name):
@@ -68,7 +67,6 @@ def make_report(now, data):
     today = now.date().isoformat()
     direct = read("lastsync")["at"]
     mirror = read("directorysync") if (DATA/"directorysync.json").exists() else {}
-    funding = read("fundingdigest")
     metrics = read("impact")
     news = read("labnews")
     partner = read("partners")
@@ -102,9 +100,6 @@ def make_report(now, data):
         "impact_papers_dated_today":paper_dates.count(today),
         "social_as_of":{k:v.get("date") for k,v in metrics["social"].items()},
         "mineral_checks":{"today":mineral_dates.count(today),"total":len(mineral_dates)},
-        "calls":{"at":funding["at"],"count":funding["count"],"fresh":funding["fresh"],
-                 "retained":funding["count"]-funding["fresh"],
-                 "sources":dict(Counter(i["state"] for i in funding["sources"]))},
     }
     return report
 
@@ -157,10 +152,10 @@ def verify():
         with ThreadPoolExecutor(max_workers=3) as pool:
             pending = [p for p,ok in zip(pending,pool.map(matches,pending)) if not ok]
         if not pending:
-            print("Public report, Japanese and English home, statistics and teaching match build",report["run"])
+            print("Public report, Japanese and English home, statistics, teaching and other pages match build",report["run"])
             if os.getenv("GITHUB_STEP_SUMMARY"):
                 with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as out:
-                    out.write("\n公開照合済み（日英トップ・統計・授業・更新記録）\n")
+                    out.write("\n公開照合済み（日英トップ・統計・授業・その他・更新記録）\n")
             return
         print("Still unverified:",pending)
     raise SystemExit("Public deployment not confirmed: "+", ".join(pending))

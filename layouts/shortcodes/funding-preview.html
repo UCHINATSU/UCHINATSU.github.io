@@ -1,8 +1,0 @@
-{{ $ja := eq .Page.Language.Lang "ja" }}{{ $url := cond $ja "/funding/" "/en/funding/" }}
-<link rel="stylesheet" href="/portal/funding-watch.css?v=12">
-{{ with site.Data.fundingdigest }}
-<div class="gr gr-preview">
-<div class="gr-head"><div><a class="gr-heading" href="{{ $url }}">{{ if $ja }}研究費・公募情報{{ else }}Research funding{{ end }}</a><div>{{ if $ja }}収集日{{ else }}Collected{{ end }} {{ substr .at 0 10 }} · {{ len .sources }} {{ if $ja }}情報源{{ else }}sources{{ end }}</div></div><a class="gr-more" href="{{ $url }}">{{ if $ja }}一覧を開く{{ else }}Browse all{{ end }} →</a></div>
-{{ range first 4 .recent }}<a href="{{ .u }}" target="_blank" rel="noopener noreferrer" class="gr-pick"><small>{{ index .via 0 }}</small><span>{{ .t }}</span><span>↗</span></a>{{ end }}
-<div class="gr-foot"><a href="{{ $url }}#sources">{{ if $ja }}情報源と取得状況{{ else }}Source coverage{{ end }}</a><a href="{{ $url }}">{{ if $ja }}全分野から検索{{ else }}Search all fields{{ end }} →</a></div>
-</div>{{ else }}<a href="{{ $url }}">{{ if $ja }}研究費・公募情報{{ else }}Research funding{{ end }}</a>{{ end }}

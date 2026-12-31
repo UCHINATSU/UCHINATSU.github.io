@@ -6,8 +6,6 @@ on:
   schedule:
     # 毎日 6:00 JST（前日 21:00 UTC）
     - cron: "0 21 * * *"
-    # Separate funding-only refresh at 05:45 JST
-    - cron: "45 20 * * *"
   workflow_dispatch: {}   # Actionsタブから手動実行も可能
 
 permissions:
@@ -32,7 +30,7 @@ jobs:
       # Refresh on schedule, on manual runs, on the first deployment, or when explicitly requested.
       - name: Sync public researcher records
         id: sync
-        if: (github.event_name != 'push' && github.event.schedule != '45 20 * * *') || contains(github.event.head_commit.message, '[sync-researchmap]') || hashFiles('data/lastsync.json') == ''
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[sync-researchmap]') || hashFiles('data/lastsync.json') == ''
         continue-on-error: true
         run: python3 scripts/fetch_researchmap.py
 
@@ -51,21 +49,6 @@ jobs:
           if ! command -v pdftotext >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y poppler-utils; fi
           python3 -B scripts/minerals.py
 
-      - uses: actions/setup-python@v5
-        id: grantpython
-        if: github.event.schedule == '45 20 * * *' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[funding-check]')
-        with:
-          python-version: '3.12'
-          update-environment: false
-
-      - name: Collect public funding calls
-        id: funding
-        if: github.event.schedule == '45 20 * * *' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[funding-check]')
-        timeout-minutes: 12
-        run: |
-          "${{ steps.grantpython.outputs.python-path }}" -m pip install -q requests==2.32.5 lxml==6.0.2
-          "${{ steps.grantpython.outputs.python-path }}" -B scripts/funding_feeds.py
-
       - name: Build statistics
         run: |
           python3 scripts/statistics_page.py
@@ -82,7 +65,6 @@ jobs:
 
       - name: Build
         run: |
-          node --check static/portal/funding-watch.js
           hugo --minify --cleanDestinationDir
           test ! -e public/x/index.html
           test ! -e public/en/x/index.html
@@ -102,19 +84,8 @@ jobs:
               for sub in ('stats/', 'resources/', 'textbook/'):
                   assert f'href=/{lang}{sub}' in other, (lang, sub, 'missing other link')
               assert '201' in other
-              assert f'href=/{lang}funding/' in other
-              funding = Path('public',lang,'funding/index.html').read_text()
-              import json
-              calls = json.loads(Path('data/fundingwatch.json').read_text())['items']
-              assert len(set(x['id'] for x in calls)) == len(calls) > 0
-              assert 'id=grants' in funding and 'id=gr-list' in funding
-              index = json.loads(Path('public/portal/funding-index.json').read_text())
-              digest = json.loads(Path('data/fundingdigest.json').read_text())
-              assert index['at']==digest['at'] and len(index['items'])==digest['count']>0
-              assert len(index['sources'])==len(digest['sources'])
-              names = {s['name'] for s in index['sources']}
-              assert all(x['u'].startswith(('http://','https://')) and x['t'] and set(x['via'])<=names for x in index['items'])
-              assert all(x['url'].startswith('https://') and x['title'][lang.strip('/') or 'ja'] for x in calls)
+              assert not Path('public',lang,'funding').exists()
+              assert f'href=/{lang}funding/' not in other
               import json
               news = json.loads(Path('data/labnews.json').read_text())
               total = len(news)
@@ -152,6 +123,7 @@ jobs:
               resources = Path('public',lang,'resources/index.html').read_text()
               for key in ('prices','reserves','production','demand','trade','critical'):
                   assert 'id='+key in resources
+          assert not any(Path('public/portal').glob('funding-*'))
           assert Path('public/portal/fieldwork.webp').stat().st_size > 0
           PYTHON
 
@@ -160,21 +132,12 @@ jobs:
           PROFILE_OUTCOME: ${{ steps.sync.outcome }}
         run: python3 -B scripts/site_health.py build
 
-      - name: Save funding check on explicit refresh
-        if: steps.sync.outcome == 'skipped' && steps.funding.outcome == 'success'
-        run: |
-          git config user.name "researchmap-sync[bot]"
-          git config user.email "actions@users.noreply.github.com"
-          git add -- data/fundingdigest.json static/portal/funding-index.json
-          git diff --cached --quiet || (git commit -m "sync: public funding sources" && git push)
-
       - name: Commit changes
         if: steps.sync.outcome != 'skipped'
         run: |
           git config user.name  "researchmap-sync[bot]"
           git config user.email "actions@users.noreply.github.com"
           git add data content
-          if test -f static/portal/funding-index.json; then git add -- static/portal/funding-index.json; fi
           git diff --cached --quiet || git commit -m "sync: site data $(date -u +%Y-%m-%d)"
           git push
 

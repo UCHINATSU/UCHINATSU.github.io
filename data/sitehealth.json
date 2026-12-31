@@ -98,16 +98,5 @@
   "today": 36,
   "total": 36
  },
- "calls": {
-  "at": "2026-12-30T10:36+09:00",
-  "count": 4159,
-  "fresh": 3708,
-  "retained": 451,
-  "sources": {
-   "ok": 106,
-   "empty": 72,
-   "error": 28
-  }
- },
  "detail_pages_checked": 416
 }

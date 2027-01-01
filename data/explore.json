@@ -1,27 +1,27 @@
 {
- "current": "2025/12 – 2026/11",
- "past": "2024/12 – 2025/11",
+ "current": "2026/01 – 2026/12",
+ "past": "2025/01 – 2025/12",
  "trends": [
   {
    "ja": "スマートマイニング",
    "en": "Smart mining",
+   "current": 12,
+   "past": 2,
+   "delta": 10
+  },
+  {
+   "ja": "デジタルツイン",
+   "en": "Digital twins",
    "current": 10,
    "past": 2,
    "delta": 8
   },
   {
-   "ja": "デジタルツイン",
-   "en": "Digital twins",
-   "current": 9,
-   "past": 2,
-   "delta": 7
-  },
-  {
    "ja": "人工知能",
    "en": "Artificial intelligence",
    "current": 9,
-   "past": 7,
-   "delta": 2
+   "past": 6,
+   "delta": 3
   },
   {
    "ja": "海洋研究",
@@ -31,6 +31,20 @@
    "delta": 2
   },
   {
+   "ja": "地下水",
+   "en": "Groundwater",
+   "current": 2,
+   "past": 0,
+   "delta": 2
+  },
+  {
+   "ja": "エクストリームマイニング",
+   "en": "Extreme mining",
+   "current": 1,
+   "past": 0,
+   "delta": 1
+  },
+  {
    "ja": "大規模言語モデル",
    "en": "Large language models",
    "current": 1,
@@ -38,17 +52,17 @@
    "delta": 1
   },
   {
-   "ja": "地下水",
-   "en": "Groundwater",
-   "current": 1,
-   "past": 0,
-   "delta": 1
-  },
-  {
    "ja": "ブロックチェーン",
    "en": "Blockchain",
-   "current": 0,
+   "current": 1,
    "past": 1,
+   "delta": 0
+  },
+  {
+   "ja": "ハイパースペクトル",
+   "en": "Hyperspectral imaging",
+   "current": 12,
+   "past": 13,
    "delta": -1
   },
   {
@@ -64,13 +78,6 @@
    "current": 5,
    "past": 7,
    "delta": -2
-  },
-  {
-   "ja": "ハイパースペクトル",
-   "en": "Hyperspectral imaging",
-   "current": 11,
-   "past": 14,
-   "delta": -3
   }
  ],
  "peak": 34,

@@ -1,5 +1,5 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "works": {
   "10.1007/s42452-024-05888-0": {
    "sites": {
@@ -84,7 +84,7 @@
    "sites": {},
    "first": true,
    "oa": true,
-   "cited": 109,
+   "cited": 110,
    "team": 6,
    "people": [
     "https://openalex.org/A5001993576",
@@ -251,30 +251,6 @@
    ],
    "abroad": []
   },
-  "10.3390/mining4040042": {
-   "sites": {
-    "https://openalex.org/I4210160534": [
-     "MZ",
-     "Instituto Superior Politecnico de Tete"
-    ]
-   },
-   "first": false,
-   "oa": true,
-   "cited": 4,
-   "team": 7,
-   "people": [
-    "https://openalex.org/A5003186589",
-    "https://openalex.org/A5008887513",
-    "https://openalex.org/A5035346226",
-    "https://openalex.org/A5040784514",
-    "https://openalex.org/A5101017690",
-    "https://openalex.org/A5109793947"
-   ],
-   "abroad": [
-    "https://openalex.org/A5003186589",
-    "https://openalex.org/A5109793947"
-   ]
-  },
   "10.1080/17480930.2024.2410041": {
    "sites": {
     "https://openalex.org/I78545622": [
@@ -301,6 +277,30 @@
    ],
    "abroad": [
     "https://openalex.org/A5086884734"
+   ]
+  },
+  "10.3390/mining4040042": {
+   "sites": {
+    "https://openalex.org/I4210160534": [
+     "MZ",
+     "Instituto Superior Politecnico de Tete"
+    ]
+   },
+   "first": false,
+   "oa": true,
+   "cited": 4,
+   "team": 7,
+   "people": [
+    "https://openalex.org/A5003186589",
+    "https://openalex.org/A5008887513",
+    "https://openalex.org/A5035346226",
+    "https://openalex.org/A5040784514",
+    "https://openalex.org/A5101017690",
+    "https://openalex.org/A5109793947"
+   ],
+   "abroad": [
+    "https://openalex.org/A5003186589",
+    "https://openalex.org/A5109793947"
    ]
   },
   "10.1007/s42452-025-06796-7": {
